@@ -1,0 +1,10 @@
+Nền tảng toán và huấn luyện / Math and training basics | Ngôn ngữ chung của mọi thứ phía sau: xác suất, entropy, gradient. / The shared language of everything that follows: probability, entropy, gradients.
+NLP truyền thống / Classical NLP | Tách từ, đếm, xác suất có điều kiện. Vẫn chạy trong tìm kiếm và RAG ngày nay. / Tokenizing, counting, conditional probability. Still at work in search and RAG today.
+Mô hình chuỗi / Sequence models | RNN, LSTM và lý do attention ra đời. / RNNs, LSTMs, and why attention was invented.
+Transformer cặn kẽ / The Transformer in depth | Từng phép nhân ma trận, từ một token đến BERT, GPT, T5. / Every matrix product, from a single token to BERT, GPT and T5.
+Kiến trúc hiện đại / Modern architectures | Những gì đã thay đổi từ 2019 đến cuối 2026: GQA, MLA, CSA, KDA, MoE, loop, diffusion. / What changed from 2019 to late 2026: GQA, MLA, CSA, KDA, MoE, loops, diffusion.
+Huấn luyện LLM / Training LLMs | Pretrain, tinh chỉnh, căn chỉnh, RL có kiểm chứng, suy luận. / Pretraining, fine-tuning, alignment, RL with verifiable rewards, reasoning.
+Sinh chữ và tối ưu tốc độ / Generation and inference | Sinh chữ thế nào, vì sao chậm, làm sao nhanh và rẻ. / How text is generated, why it is slow, and how to make it fast and cheap.
+Truy hồi, RAG và agent / Retrieval, RAG and agents | Nối LLM với tri thức và công cụ bên ngoài. / Connecting LLMs to outside knowledge and tools.
+Đánh giá và hiểu mô hình / Evaluating and understanding models | Mọi độ đo, từ BLEU đến RAG Triad, và cách không tự lừa mình. / Every metric, from BLEU to the RAG Triad, and how not to fool yourself.
+Ứng dụng và triển khai / Applications and deployment | Chọn model, tính chi phí, phục vụ, dựng RAG và agent, vận hành. / Choosing a model, costing, serving, building RAG and agents, operations.

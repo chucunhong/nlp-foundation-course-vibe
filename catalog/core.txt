@@ -1,0 +1,98 @@
+# Phần cốt lõi. Trang web hiện những mục này trước; mọi thứ còn lại nằm trong "Đọc thêm".
+# Dấu * đầu dòng: bài thuộc lộ trình cốt lõi. Sau dấu | là tên kỹ thuật cốt lõi của bài, đúng như trong catalog/techniques.
+* ban-do |
+* xac-suat | Entropy; KL divergence; Perplexity
+* mang-noron | Backpropagation; ReLU; Dropout
+* toi-uu | Momentum; Adam; AdamW; Muon
+dai-so | SVD (Eckart–Young)
+khai-quat | Double descent; Grokking
+lich-su | Turing test
+mo-hinh-sinh | VAE; GAN; Flow matching
+bandit | UCB1; Thompson sampling
+* tien-xu-ly | Levenshtein distance; MinHash
+* tokenization | BPE; WordPiece; Byte-level BPE; Byte Latent Transformer
+* bm25 | Inverted index; IDF; BM25
+* phan-loai | Naive Bayes; Logistic regression / MaxEnt; TextCNN
+* ngram | N-gram LM; Kneser–Ney
+* word-embedding | PMI / PPMI; word2vec; GloVe; fastText
+hmm-crf | HMM; Viterbi; CRF
+chu-de | LDA; BERTopic
+cu-phap | CFG; CKY; Biaffine parser
+dich-may | EM; IBM Models; Phrase-based MT
+trich-xuat | Semantic role labeling; SNLI / NLI; GLiNER
+hoi-dap | ELIZA; BiDAF; TextRank
+da-ngu | Back-translation; mT5; NLLB-200
+it-nhan | Uncertainty sampling; Snorkel; MAML
+y-nghia | TransE
+cay | Random forest; XGBoost
+may-tim-kiem | PageRank; Position-based click model
+thong-ke-tu | Brown clustering; Noisy-channel spelling correction
+tac-vu | RAKE; SARI
+* rnn | Elman RNN; BPTT; Gradient clipping
+* lstm | LSTM; GRU
+* seq2seq | Seq2seq; Bahdanau attention; Pointer-generator
+* self-attention | Transformer; Multi-head attention
+* vi-tri | Relative position (Shaw); RoPE; ALiBi; YaRN
+* khoi-transformer | ResNet; LayerNorm; Pre-norm; RMSNorm; GLU / SwiGLU; QK-Norm
+* ho-model | ELMo; GPT; BERT; T5; ModernBERT
+* mini-gpt |
+bieu-dat | RASP; Expressive power of CoT
+* attention-hieu-qua | MQA; GQA; MLA
+* sparse-attention | Longformer; NSA; DSA; CSA, HCA (DeepSeek-V4)
+* tuyen-tinh | Linear attention; Mamba; Mamba-2; Gated DeltaNet; Kimi Delta Attention
+* moe | Sparsely-gated MoE; Switch Transformer; DeepSeekMoE; Auxiliary-loss-free balancing
+residual-loop | Universal Transformer; Hyper-connections; mHC; Engram
+diffusion-lm | MDLM; LLaDA; Block Diffusion
+* da-phuong-thuc | ViT; CLIP; LLaVA; Whisper
+* doc-kien-truc |
+tieng-noi | WaveNet; Conformer; EnCodec; VALL-E
+mien-khac | Codex / HumanEval; OpenVLA
+tri-nho-dai | Neural Turing Machine; Infini-attention; LLMLingua
+* pretrain | Scaling laws (Kaplan); Chinchilla; GPT-3 / in-context learning; Deduplication; Multi-token prediction
+phan-tan | Mixed precision; Megatron-LM; ZeRO; FSDP
+* peft | Adapter; LoRA; QLoRA; DoRA
+* can-chinh | InstructGPT; PPO; DPO; Constitutional AI; KTO
+* rl-suy-luan | Chain-of-thought; Self-consistency; GRPO; DeepSeek-R1; Test-time compute scaling
+* chung-cat | Knowledge distillation; GKD (on-policy); MiniLLM
+hoc-lien-tuc | Elastic weight consolidation; MEMIT; NPO
+rl-agent | Rubrics as rewards; SWE-Gym; Truncated Importance Sampling (TIS)
+ghep-model | TIES merging; FrugalGPT; RouteLLM
+suy-luan-hieu-qua | Coconut; Chain of Draft
+giam-sat | Weak-to-strong generalization; CoT monitoring; AI control
+du-lieu | CCNet; DCLM; FineWeb2
+* giai-ma | Beam search; Top-k sampling; Nucleus (top-p); Min-p; Constrained decoding
+* kv-cache | KV cache; Continuous batching (Orca); PagedAttention (vLLM); RadixAttention (SGLang); DistServe / PD disaggregation
+* luong-tu | GPTQ; AWQ; SmoothQuant; BitNet b1.58; TurboQuant
+* speculative | Speculative decoding; Medusa; EAGLE; EAGLE-3
+phan-cung | Roofline
+* dense-retrieval | Sentence-BERT; DPR; ColBERT; SPLADE; Matryoshka embedding; monoBERT
+* ann | Product quantization; HNSW; DiskANN; RaBitQ
+* rag | RAG; RRF; HyDE; Contextual retrieval
+* rag-nang-cao | Self-RAG; CRAG (Corrective RAG); RAPTOR; GraphRAG; Search-R1
+* prompt | Least-to-most; DSPy; GEPA; Lost in the middle
+* agent | ReAct; Toolformer; Reflexion; MemGPT; MCP
+harness | Mem0; LongMemEval; Darwin Gödel Machine
+tim-kiem-thuc-chien | Filterable HNSW; MUVERA
+nhieu-agent | Recursive Language Model
+* do-do-phan-loai | Precision / Recall; F-measure; Cohen's kappa; Temperature scaling / ECE
+* do-do-sinh | BLEU; ROUGE; chrF; BERTScore; COMET; pass@k (HumanEval); FActScore
+* do-do-truy-hoi | MRR; nDCG; MTEB
+* rag-eval | RAG Triad; RAGAS; RAGChecker; AutoNuggetizer
+* llm-judge | MT-Bench / LLM-as-a-judge; Bootstrap; Bradley–Terry; Chatbot Arena
+benchmark | GLUE; MMLU; GPQA; SWE-bench; Humanity's Last Exam
+giai-thich | Induction heads; Superposition; Sparse autoencoder; Attribution graphs
+* an-toan | Indirect prompt injection; GCG; Semantic entropy; Watermark (green list); Why models hallucinate
+quy-nguon | Influence functions; TRAK; CKA
+ngon-ngu-hoc | Surprisal theory; BLiMP minimal pairs
+phan-tich-loi | Decision Score
+* chon-model |
+* phuc-vu | Little's law
+chay-cuc-bo |
+fine-tune-thuc-te | LoRA serving (S-LoRA)
+* rag-thuc-te |
+* agent-thuc-te |
+* van-hanh |
+agent-chay-dai | Tool search; Programmatic tool calling
+
+# Model tiêu biểu: mỗi cái đánh dấu một bước ngoặt hoặc là đại diện mới nhất của một dòng.
+models | ELIZA; IBM Models 1–5; word2vec; Seq2seq LSTM; RNNsearch; Transformer (big); ELMo; GPT-1; BERT-large; GPT-2 XL; T5-11B; PhoBERT; XLM-R; GPT-3; CLIP; Switch Transformer; InstructGPT; Chinchilla; PaLM; ChatGPT (GPT-3.5); LLaMA; GPT-4; Claude; LLaVA; Mistral 7B; Mamba 2.8B; Mixtral 8x7B; Llama 3.1 405B; GPT-4o; o1-preview; Qwen2.5; ModernBERT; DeepSeek-V3; DeepSeek-R1; LLaDA 8B; Kimi K2; gpt-oss-120b; GPT-5; Qwen3-Next 80B; Gemini 3 Pro; GPT-6.3 Astra; Gemini 4 Carbon; Claude Fable 5.2; Claude Opus 5.6; DeepSeek V4-Pro (1.6T); Kimi K3 (2.8T); Qwen4 (35B-A3B); DeepSeek-V4.1-Flash-1214 (552B)

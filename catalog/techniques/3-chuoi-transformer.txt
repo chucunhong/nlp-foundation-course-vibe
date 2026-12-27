@@ -1,0 +1,55 @@
+## Chuỗi và Transformer / Sequences and the Transformer
+### Mạng hồi quy / Recurrent networks
+Elman RNN | 1990 | rnn | | perceptron | Trạng thái ẩn tóm tắt quá khứ | A hidden state summarizes the past
+BPTT | 1990 | rnn | | backpropagation | Trải mạng theo thời gian rồi lan truyền ngược | Unroll through time, then backpropagate
+LSTM | 1997 | lstm | https://doi.org/10.1162/neco.1997.9.8.1735 | RNN | Cổng và ô nhớ cộng dồn để nhớ lâu | Gates and an additive cell for long memory
+BiRNN | 1997 | rnn | | RNN | Đọc cả hai chiều | Read in both directions
+GRU | 2014 | lstm | 1406.1078 | LSTM | Hai cổng thay vì ba, bỏ ô nhớ riêng | Two gates instead of three, no separate cell
+QRNN | 2016 | rnn | 1611.01576 | LSTM + CNN | Cổng tính song song bằng tích chập | Gates computed in parallel with convolution
+AWD-LSTM | 2017 | lstm | 1708.02182 | LSTM | Tập các cách điều chuẩn cho LSTM làm LM | A toolkit of regularization for LSTM language models
+xLSTM | 2024 | lstm | 2405.04517 | LSTM | Cổng mũ và ô nhớ ma trận | Exponential gates and matrix memory
+### Seq2seq và attention / Seq2seq and attention
+Seq2seq | 2014 | seq2seq | 1409.3215 | LSTM | Encoder nén câu, decoder viết ra | Encoder compresses the sentence, decoder writes
+Bahdanau attention | 2014 | seq2seq | 1409.0473 | seq2seq | Mỗi bước nhìn lại mọi trạng thái encoder | Look back at all encoder states at each step
+Luong attention | 2015 | seq2seq | 1508.04025 | Bahdanau attention | Điểm số bằng tích vô hướng | Score with a dot product
+Scheduled sampling | 2015 | seq2seq | 1506.03099 | teacher forcing | Dần cho model ăn đầu ra của chính nó | Gradually feed the model its own outputs
+Pointer network | 2015 | seq2seq | 1506.03134 | attention | Dùng attention để chỉ vào đầu vào | Use attention to point at the input
+Pointer-generator | 2017 | seq2seq | 1704.04368 | pointer network | Vừa chép vừa sinh khi tóm tắt | Copy and generate when summarizing
+ConvS2S | 2017 | seq2seq | 1705.03122 | CNN | Seq2seq hoàn toàn bằng tích chập | Fully convolutional seq2seq
+### Transformer / Transformer
+Transformer | 2017 | self-attention | 1706.03762 | attention | Bỏ hồi quy, chỉ dùng attention và FFN | Drop recurrence, keep attention and FFNs
+Multi-head attention | 2017 | self-attention | 1706.03762 | attention | Nhiều phép so khớp song song | Several matchings in parallel
+Pre-norm | 2020 | khoi-transformer | 2002.04745 | LayerNorm | Chuẩn hóa trước nhánh để gradient ổn định | Normalize before the branch for stable gradients
+RMSNorm | 2019 | khoi-transformer | 1910.07467 | LayerNorm | Bỏ trừ trung bình, nhanh hơn | Skip mean subtraction, faster
+GLU / SwiGLU | 2020 | khoi-transformer | 2002.05202 | GELU | FFN có cổng nhân | An FFN with a multiplicative gate
+QK-Norm | 2020 | khoi-transformer | 2010.04245 | LayerNorm | Chuẩn hóa q và k để logit không nổ | Normalize q and k so logits do not blow up
+DeepNorm | 2022 | khoi-transformer | 2203.00555 | Post-norm | Phóng to nhánh tắt để xếp 1000 lớp | Upscale the shortcut to stack 1,000 layers
+Differential Transformer | 2024 | attention-hieu-qua | 2410.05258 | attention | Trừ hai bản đồ attention để khử nhiễu | Subtract two attention maps to cancel noise
+Dynamic Tanh | 2025 | khoi-transformer | 2503.10622 | LayerNorm | Thay lớp chuẩn hóa bằng tanh có tham số | Replace normalization with a learned tanh
+Gated attention | 2025 | attention-hieu-qua | 2505.06708 | attention | Cổng sigmoid sau attention, giảm token hút | A sigmoid gate after attention that reduces sink tokens
+### Vị trí / Positions
+Relative position (Shaw) | 2018 | vi-tri | 1803.02155 | sinusoidal | Cộng vector theo khoảng cách vào k và v | Add distance vectors to keys and values
+Transformer-XL | 2019 | vi-tri | 1901.02860 | relative position | Vị trí tương đối và nhớ đoạn trước | Relative positions plus memory of the last segment
+RoPE | 2021 | vi-tri | 2104.09864 | sinusoidal | Xoay q và k theo vị trí | Rotate q and k by position
+ALiBi | 2021 | vi-tri | 2108.12409 | relative bias | Phạt tuyến tính theo khoảng cách | A linear penalty on distance
+Position interpolation | 2023 | vi-tri | 2306.15595 | RoPE | Co vị trí để kéo dài ngữ cảnh | Squeeze positions to extend the context
+YaRN | 2023 | vi-tri | 2309.00071 | position interpolation | Co mỗi tần số một mức khác nhau | Scale each frequency differently
+NoPE | 2023 | vi-tri | 2305.19466 | causal mask | Không mã hóa vị trí | No position encoding at all
+CoPE | 2024 | vi-tri | 2405.18719 | relative position | Vị trí đếm theo ngữ cảnh | Positions counted by context
+LongRoPE | 2024 | vi-tri | 2402.13753 | YaRN | Tìm hệ số co từng chiều bằng tiến hóa | Evolutionary search for per-dimension scaling
+### Các họ mô hình / Model families
+ULMFiT | 2018 | ho-model | 1801.06146 | AWD-LSTM | Pretrain rồi fine-tune từng lớp | Pretrain, then fine-tune layer by layer
+GPT | 2018 | ho-model | | Transformer | Chỉ decoder, học đoán token kế tiếp | Decoder only, trained on next-token prediction
+BERT | 2018 | ho-model | 1810.04805 | Transformer | Encoder hai chiều, điền từ bị che | Bidirectional encoder that fills masked words
+XLNet | 2019 | ho-model | 1906.08237 | BERT + Transformer-XL | Đoán theo thứ tự hoán vị ngẫu nhiên | Predict in random permutation orders
+RoBERTa | 2019 | ho-model | 1907.11692 | BERT | BERT được huấn luyện lâu và đúng cách | BERT trained longer and properly
+ALBERT | 2019 | ho-model | 1909.11942 | BERT | Dùng chung tham số giữa các lớp | Share parameters across layers
+DistilBERT | 2019 | chung-cat | 1910.01108 | BERT + distillation | Nhỏ hơn 40% nhờ chưng cất | 40% smaller through distillation
+T5 | 2019 | ho-model | 1910.10683 | Transformer | Mọi bài toán là văn bản sang văn bản | Every task is text to text
+BART | 2019 | ho-model | 1910.13461 | BERT + GPT | Khôi phục văn bản bị làm hỏng | Reconstruct corrupted text
+ELECTRA | 2020 | ho-model | 2003.10555 | BERT | Phát hiện token bị thay, học từ mọi vị trí | Detect replaced tokens, learning from every position
+DeBERTa | 2020 | ho-model | 2006.03654 | BERT | Tách nội dung và vị trí trong attention | Separate content and position in attention
+XLM-R | 2019 | ho-model | 1911.02116 | RoBERTa | Encoder 100 ngôn ngữ | An encoder for 100 languages
+PhoBERT | 2020 | ho-model | 2003.00744 | RoBERTa | Encoder cho tiếng Việt | An encoder for Vietnamese
+UL2 | 2022 | ho-model | 2205.05131 | T5 | Trộn nhiều kiểu gỡ nhiễu | Mix several denoising objectives
+ModernBERT | 2024 | ho-model | 2412.13663 | BERT | BERT với RoPE, GeGLU, ngữ cảnh 8k | BERT with RoPE, GeGLU and 8k context

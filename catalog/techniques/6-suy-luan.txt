@@ -1,0 +1,44 @@
+## Sinh chữ và suy luận / Generation and inference
+### Giải mã / Decoding
+Beam search | 1976 | giai-ma | | | Giữ k câu dở dang tốt nhất | Keep the k best partial sentences
+Top-k sampling | 2018 | giai-ma | 1805.04833 | sampling | Chỉ lấy trong k token cao nhất | Sample only from the top k tokens
+Nucleus (top-p) | 2019 | giai-ma | 1904.09751 | top-k | Lấy tập nhỏ nhất có tổng xác suất p | Use the smallest set with total probability p
+Repetition penalty (CTRL) | 2019 | giai-ma | 1909.05858 | | Phạt token đã xuất hiện | Penalize tokens already used
+Unlikelihood training | 2019 | giai-ma | 1908.04319 | | Dạy model đừng lặp lại | Teach the model not to repeat
+Typical sampling | 2022 | giai-ma | 2202.00666 | top-p | Chọn token có lượng tin gần entropy | Choose tokens whose surprise is near the entropy
+Contrastive decoding | 2022 | giai-ma | 2210.15097 | | Trừ đi model nhỏ để bỏ thói quen xấu | Subtract a small model to remove bad habits
+Min-p | 2024 | giai-ma | 2407.01082 | top-p | Ngưỡng theo tỉ lệ với token cao nhất | A threshold relative to the top token
+Constrained decoding | 2023 | giai-ma | 2307.09702 | finite automata | Chỉ cho token hợp ngữ pháp | Allow only tokens the grammar permits
+XGrammar | 2024 | giai-ma | 2411.15100 | constrained decoding | Tính sẵn mặt nạ để JSON gần như miễn phí | Precompute masks so JSON is nearly free
+Classifier-free guidance for LMs | 2023 | giai-ma | 2306.17806 | diffusion guidance | Khuếch đại ảnh hưởng của prompt | Amplify the influence of the prompt
+### Phục vụ / Serving
+KV cache | 2017 | kv-cache | | Transformer | Lưu K, V cũ để không tính lại | Store old K and V instead of recomputing
+Continuous batching (Orca) | 2022 | kv-cache | https://www.usenix.org/conference/osdi22/presentation/yu | batching | Thêm bớt yêu cầu sau mỗi token | Add and remove requests after every token
+PagedAttention (vLLM) | 2023 | kv-cache | 2309.06180 | virtual memory | Chia KV cache thành trang | Split the KV cache into pages
+RadixAttention (SGLang) | 2023 | kv-cache | 2312.07104 | prefix caching | Cây tiền tố dùng chung cache tự động | A prefix tree that shares cache automatically
+H2O | 2023 | kv-cache | 2306.14048 | KV cache | Bỏ token ít được chú ý | Evict tokens that get little attention
+Sarathi-Serve | 2024 | kv-cache | 2403.02310 | Orca | Cắt prefill thành khúc xen với decode | Chop prefill into chunks mixed with decoding
+DistServe / PD disaggregation | 2024 | kv-cache | 2401.09670 | | Prefill và decode trên máy riêng | Prefill and decode on separate machines
+Mooncake | 2024 | kv-cache | 2407.00079 | PD disaggregation | Kho KV cache chung cho cả cụm | A cluster-wide KV cache store
+### Lượng tử hóa / Quantization
+LLM.int8() | 2022 | luong-tu | 2208.07339 | int8 | Tách ngoại lệ ra tính ở 16 bit | Handle outliers separately in 16 bits
+GPTQ | 2022 | luong-tu | 2210.17323 | optimal brain surgeon | Bù lỗi làm tròn sang trọng số còn lại | Compensate rounding error in remaining weights
+SmoothQuant | 2022 | luong-tu | 2211.10438 | int8 | Chuyển ngoại lệ từ kích hoạt sang trọng số | Move outliers from activations to weights
+AWQ | 2023 | luong-tu | 2306.00978 | SmoothQuant | Bảo vệ kênh trọng số có kích hoạt lớn | Protect weight channels with large activations
+QuIP# | 2024 | luong-tu | 2402.04396 | GPTQ | Xoay cho hết ngoại lệ, lưới E8 | Rotate away outliers and use an E8 lattice
+KIVI | 2024 | luong-tu | 2402.02750 | KV cache | Nén KV cache xuống 2 bit | Compress the KV cache to 2 bits
+BitNet b1.58 | 2024 | luong-tu | 2402.17764 | binary networks | Trọng số chỉ −1, 0, 1 | Weights are only −1, 0, 1
+QuaRot | 2024 | luong-tu | 2404.00456 | QuIP | Xoay Hadamard cho cả trọng số, kích hoạt, cache | Hadamard rotation for weights, activations and cache
+SpinQuant | 2024 | luong-tu | 2405.16406 | QuaRot | Học ma trận xoay | Learn the rotation matrices
+TurboQuant | 2025 | luong-tu | 2504.19874 | random rotation | Xoay ngẫu nhiên rồi lượng tử hóa từng số, gần cận tối ưu | Random rotation then scalar quantization, near the optimal bound
+Wanda | 2023 | luong-tu | 2306.11695 | pruning | Cắt trọng số theo độ lớn nhân kích hoạt | Prune by weight times activation
+SparseGPT | 2023 | luong-tu | 2301.00774 | GPTQ | Cắt một nửa trọng số trong một lượt | Prune half the weights in one shot
+Lottery ticket | 2018 | luong-tu | 1803.03635 | pruning | Mạng con thưa huấn luyện được từ đầu | A sparse subnetwork that trains from scratch
+### Speculative decoding / Speculative decoding
+Speculative decoding | 2022 | speculative | 2211.17192 | rejection sampling | Model nhỏ đoán, model lớn kiểm cả loạt | A small model drafts, the large one verifies in bulk
+Speculative sampling | 2023 | speculative | 2302.01318 | rejection sampling | Bản độc lập của DeepMind, giữ đúng phân phối | DeepMind's independent version, preserving the distribution
+Medusa | 2024 | speculative | 2401.10774 | speculative decoding | Thêm nhiều đầu đoán vào chính model | Add several prediction heads to the model itself
+EAGLE | 2024 | speculative | 2401.15077 | Medusa | Đoán ở mức đặc trưng ẩn | Draft at the hidden-feature level
+Lookahead decoding | 2024 | speculative | 2402.02057 | Jacobi iteration | Lặp Jacobi, không cần model nháp | Jacobi iteration without a draft model
+EAGLE-3 | 2025 | speculative | 2503.01840 | EAGLE | Bỏ mục tiêu đặc trưng, trộn nhiều lớp | Drops the feature target and mixes several layers
+DFlash | 2026 | speculative | 2602.06036 | EAGLE + diffusion | Bản nháp do model khuếch tán viết một lượt | A diffusion model writes the whole draft at once

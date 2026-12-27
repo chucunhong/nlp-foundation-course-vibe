@@ -1,0 +1,62 @@
+## Ứng dụng ngôn ngữ / Language applications
+### Trích xuất và nghĩa / Extraction and meaning
+Lesk | 1986 | trich-xuat | https://doi.org/10.1145/318723.318728 | | Chọn nghĩa có định nghĩa trùng ngữ cảnh nhiều nhất | Pick the sense whose definition overlaps the context most
+Hearst patterns | 1992 | trich-xuat | https://aclanthology.org/C92-2082/ | | Mẫu "X như A, B" để tìm quan hệ là-một | "X such as A, B" patterns that reveal is-a relations
+Distant supervision | 2009 | trich-xuat | https://aclanthology.org/P09-1113/ | bootstrapping | Dùng kho tri thức gán nhãn tự động cho câu | Use a knowledge base to label sentences automatically
+Semantic role labeling | 2002 | trich-xuat | https://aclanthology.org/J02-3001/ | FrameNet, PropBank | Ai làm gì cho ai | Who did what to whom
+AMR | 2013 | trich-xuat | https://aclanthology.org/W13-2322/ | | Đồ thị nghĩa của câu | A graph of sentence meaning
+SNLI / NLI | 2015 | trich-xuat | 1508.05326 | textual entailment | Câu A có suy ra câu B không | Does sentence A entail sentence B
+Spider (text-to-SQL) | 2018 | trich-xuat | 1809.08887 | semantic parsing | Dịch câu hỏi thành SQL trên lược đồ lạ | Turn questions into SQL over unseen schemas
+GLiNER | 2023 | trich-xuat | 2311.08526 | BERT NER | NER với nhãn tùy ý bằng model nhỏ | NER with arbitrary labels from a small model
+### Hỏi đáp, tóm tắt, hội thoại / QA, summarization, dialogue
+ELIZA | 1966 | hoi-dap | https://doi.org/10.1145/365153.365168 | | Hội thoại bằng khớp mẫu | Dialogue by pattern matching
+MMR | 1998 | hoi-dap | https://doi.org/10.1145/290941.291025 | | Vừa liên quan vừa không trùng lặp | Relevant yet not redundant
+TextRank | 2004 | hoi-dap | https://aclanthology.org/W04-3252/ | PageRank | Xếp hạng câu bằng đồ thị giống nhau | Rank sentences on a similarity graph
+LexRank | 2004 | hoi-dap | 1109.2128 | PageRank | PageRank trên đồ thị câu tf-idf | PageRank over a tf-idf sentence graph
+DrQA | 2017 | hoi-dap | 1704.00051 | IR + reading comprehension | Tìm trên Wikipedia rồi đọc | Search Wikipedia, then read
+FEVER | 2018 | hoi-dap | 1803.05355 | fact checking | Kiểm chứng câu với Wikipedia | Verify claims against Wikipedia
+HotpotQA | 2018 | hoi-dap | 1809.09600 | SQuAD | Hỏi đáp cần nối hai tài liệu | Questions that join two documents
+PEGASUS | 2019 | hoi-dap | 1912.08777 | BART | Pretrain bằng cách đoán câu quan trọng | Pretrain by predicting key sentences
+LaMDA | 2022 | hoi-dap | 2201.08239 | Meena | Hội thoại có tra cứu và bộ lọc an toàn | Dialogue with lookup and safety filters
+### Đa ngữ / Multilingual
+Back-translation | 2015 | da-ngu | 1511.06709 | seq2seq | Dịch ngược dữ liệu đơn ngữ thành song ngữ | Turn monolingual data into parallel data
+Multilingual NMT | 2016 | da-ngu | 1611.04558 | GNMT | Một model nhiều ngôn ngữ, dịch được cặp chưa học | One model for many languages, including unseen pairs
+LASER | 2018 | da-ngu | 1812.10464 | seq2seq | Vector câu chung cho 93 ngôn ngữ | Shared sentence vectors for 93 languages
+LaBSE | 2020 | da-ngu | 2007.01852 | BERT + contrastive | Tìm cặp câu dịch trên 109 ngôn ngữ | Find translation pairs across 109 languages
+mT5 | 2020 | da-ngu | 2010.11934 | T5 | T5 cho 101 ngôn ngữ | T5 for 101 languages
+NLLB-200 | 2022 | da-ngu | 2207.04672 | multilingual NMT | Dịch 200 ngôn ngữ bằng MoE | Translate 200 languages with an MoE
+ViT5 | 2022 | da-ngu | 2205.06457 | T5 | Encoder–decoder cho tiếng Việt | An encoder–decoder for Vietnamese
+### Tiếng nói / Speech
+RNN-T | 2012 | tieng-noi | 1211.3711 | CTC | CTC cộng mạng đoán, nhận dạng trực tiếp | CTC plus a prediction network, for streaming
+WaveNet | 2016 | tieng-noi | 1609.03499 | | Sinh từng mẫu âm bằng tích chập giãn | Generate audio sample by sample with dilated convolutions
+Tacotron 2 | 2017 | tieng-noi | 1712.05884 | seq2seq + WaveNet | Chữ thành mel rồi thành sóng âm | Text to mel, then to waveform
+Conformer | 2020 | tieng-noi | 2005.08100 | Transformer + CNN | Attention nhìn xa, tích chập nhìn gần | Attention for far, convolution for near context
+HiFi-GAN | 2020 | tieng-noi | 2010.05646 | GAN | Vocoder nhanh và chất lượng cao | A fast, high-quality vocoder
+HuBERT | 2021 | tieng-noi | 2106.07447 | wav2vec 2.0 | Đoán cụm âm thanh ở đoạn bị che | Predict sound clusters in masked spans
+VITS | 2021 | tieng-noi | 2106.06103 | VAE + flow + GAN | TTS đầu cuối một giai đoạn | One-stage end-to-end TTS
+EnCodec | 2022 | tieng-noi | 2210.13438 | SoundStream, residual VQ | Nén âm thanh thành token | Compress audio into tokens
+VALL-E | 2023 | tieng-noi | 2301.02111 | EnCodec + LM | TTS là mô hình ngôn ngữ trên mã âm thanh | TTS as a language model over audio codes
+Moshi | 2024 | tieng-noi | 2410.00037 | neural codecs + LLM | Trò chuyện hai chiều cùng lúc | Full-duplex conversation
+F5-TTS | 2024 | tieng-noi | 2410.06885 | flow matching | TTS không tự hồi quy, bắt chước giọng nhanh | Non-autoregressive TTS with quick voice cloning
+### Học liên tục / Continual learning
+Elastic weight consolidation | 2016 | hoc-lien-tuc | 1612.00796 | Fisher information | Phạt thay đổi tham số quan trọng với việc cũ | Penalize changes to parameters old tasks need
+Test-time training layers | 2024 | hoc-lien-tuc | 2407.04620 | RNN + gradient descent | Trạng thái ẩn là một model được học khi đọc | The hidden state is a model trained while reading
+MEMIT | 2022 | hoc-lien-tuc | 2210.07229 | ROME | Sửa hàng nghìn sự thật cùng lúc | Edit thousands of facts at once
+TOFU | 2024 | hoc-lien-tuc | 2401.06121 | | Benchmark xóa tri thức trên tác giả hư cấu | An unlearning benchmark with fictitious authors
+NPO | 2024 | hoc-lien-tuc | 2404.05868 | DPO | Quên ổn định hơn tăng loss trực tiếp | Steadier forgetting than plain gradient ascent
+WMDP / RMU | 2024 | hoc-lien-tuc | 2403.03218 | | Xóa kiến thức nguy hiểm bằng làm nhiễu biểu diễn | Remove hazardous knowledge by scrambling representations
+O-LoRA | 2023 | hoc-lien-tuc | 2310.14152 | LoRA | Mỗi việc một LoRA trực giao với việc trước | Each task gets a LoRA orthogonal to earlier ones
+### RL cho agent / RL for agents
+GAE | 2015 | rl-agent | 1506.02438 | TD learning | Gán công cân bằng nhiễu và lệch | Credit assignment that trades variance for bias
+SWE-Gym | 2024 | rl-agent | 2412.21139 | SWE-bench | Môi trường huấn luyện từ kho code thật | Training environments from real repositories
+Rubrics as rewards | 2025 | rl-agent | 2507.17746 | RLVR | Thưởng theo danh sách tiêu chí | Reward from a checklist of criteria
+SWE-smith | 2025 | rl-agent | 2504.21798 | SWE-Gym | Tạo lỗi nhân tạo hàng loạt để luyện agent | Mass-produce synthetic bugs to train agents
+Agentic RL survey | 2025 | rl-agent | 2509.02547 | RLVR | Phân loại RL cho agent theo POMDP | A taxonomy of agent RL as POMDPs
+### Harness và bộ nhớ / Harnesses and memory
+ADAS | 2024 | harness | 2408.08435 | meta-learning | Agent viết ra agent tốt hơn | An agent that programs better agents
+Darwin Gödel Machine | 2025 | harness | 2505.22954 | ADAS | Agent tự sửa code của mình và giữ bản tốt | An agent rewrites its own code and keeps what works
+Mem0 | 2025 | harness | 2504.19413 | MemGPT | Rút sự thật, thêm sửa xóa theo thời gian | Extract facts, then add, update or delete them
+Zep | 2025 | harness | 2501.13956 | knowledge graphs | Đồ thị tri thức có thời gian | A knowledge graph with time
+LoCoMo | 2024 | harness | 2402.17753 | | Đo trí nhớ hội thoại rất dài | Measures memory over very long conversations
+LongMemEval | 2024 | harness | 2410.10813 | LoCoMo | Năm năng lực nhớ của trợ lý | Five memory abilities of assistants
+HSI | 2026 | harness | 2608.08466 | Darwin Gödel Machine | Tiến hóa harness riêng cho từng nhóm việc | Evolve a separate harness per task family

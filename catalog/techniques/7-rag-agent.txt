@@ -1,0 +1,74 @@
+## Truy hồi, RAG và agent / Retrieval, RAG and agents
+### Embedding và rerank / Embeddings and reranking
+Sentence-BERT | 2019 | dense-retrieval | 1908.10084 | BERT | Hai tháp cho vector câu so được bằng cosine | Twin towers giving sentence vectors comparable by cosine
+DPR | 2020 | dense-retrieval | 2004.04906 | BERT | Hai encoder cho câu hỏi và đoạn văn | Two encoders for question and passage
+ColBERT | 2020 | dense-retrieval | 2004.12832 | BERT | Tương tác muộn bằng MaxSim | Late interaction through MaxSim
+ANCE | 2020 | dense-retrieval | 2007.00808 | DPR | Mẫu âm khó lấy từ chính chỉ mục | Hard negatives mined from the index itself
+SimCSE | 2021 | dense-retrieval | 2104.08821 | Sentence-BERT | Dropout tạo cặp dương | Dropout creates positive pairs
+SPLADE | 2021 | dense-retrieval | 2107.05720 | BERT + BM25 | Vector thưa trên từ vựng, có mở rộng từ | Sparse vocabulary vectors with term expansion
+ColBERTv2 | 2021 | dense-retrieval | 2112.01488 | ColBERT | Nén phần dư để chỉ mục nhỏ đi | Residual compression shrinks the index
+Contriever | 2021 | dense-retrieval | 2112.09118 | contrastive learning | Truy hồi không cần nhãn | Retrieval without labels
+Matryoshka embedding | 2022 | dense-retrieval | 2205.13147 | | Cắt ngắn vector vẫn dùng được | Truncated vectors still work
+E5 | 2022 | dense-retrieval | 2212.03533 | contrastive learning | Pretrain đối lập trên cặp văn bản web | Contrastive pretraining on web text pairs
+BGE-M3 | 2024 | dense-retrieval | 2402.03216 | E5, ColBERT, SPLADE | Một model cho dense, sparse và đa vector | One model for dense, sparse and multi-vector
+E5-Mistral | 2024 | dense-retrieval | 2401.00368 | E5 + LLM | Embedding từ LLM bằng dữ liệu tổng hợp | LLM embeddings from synthetic data
+ColPali | 2024 | dense-retrieval | 2407.01449 | ColBERT + VLM | Tìm trên ảnh trang, không cần OCR | Search page images without OCR
+Qwen3 Embedding | 2025 | dense-retrieval | 2506.05176 | LLM embeddings | Embedding và rerank mở, đa ngữ | Open multilingual embeddings and rerankers
+Embedding limits (LIMIT) | 2025 | dense-retrieval | 2508.21038 | | Một vector không biểu diễn hết mọi tập kết quả | One vector cannot represent every set of results
+monoBERT | 2019 | dense-retrieval | 1901.04085 | BERT | Cross-encoder chấm lại từng cặp | A cross-encoder rescores each pair
+doc2query | 2019 | dense-retrieval | 1904.08375 | query expansion | Gắn thêm câu hỏi dự đoán vào tài liệu | Append predicted queries to documents
+RankGPT | 2023 | dense-retrieval | 2304.09542 | LLM | LLM xếp cả danh sách | An LLM orders the whole list
+LambdaMART | 2010 | dense-retrieval | | RankNet | Cây tăng cường tối ưu nDCG | Boosted trees that optimize nDCG
+### Tìm láng giềng gần / Nearest-neighbour search
+LSH | 1998 | ann | | hashing | Băm để điểm gần rơi cùng ô | Hash so that near points share a bucket
+Product quantization | 2011 | ann | https://doi.org/10.1109/TPAMI.2010.57 | k-means | Nén từng đoạn vector thành một mã | Compress each piece of a vector to a code
+HNSW | 2016 | ann | 1603.09320 | small-world graphs | Đồ thị nhiều tầng, đi tham lam | A layered graph searched greedily
+FAISS | 2017 | ann | 1702.08734 | product quantization | Tìm tỷ vector trên GPU | Billion-scale search on GPUs
+ScaNN | 2019 | ann | 1908.10396 | product quantization | Lượng tử hóa ưu tiên sai số theo hướng quan trọng | Quantization that weighs error along the direction that matters
+DiskANN | 2019 | ann | | HNSW | Đồ thị trên SSD cho tỷ vector | A graph on SSD for billions of vectors
+RaBitQ | 2024 | ann | 2405.12497 | binary codes | Mã 1 bit có cận sai số | 1-bit codes with error bounds
+### RAG / RAG
+kNN-LM | 2019 | rag-nang-cao | 1911.00172 | language models | Trộn LM với láng giềng gần trong kho | Mix the LM with nearest neighbours from a datastore
+REALM | 2020 | rag-nang-cao | 2002.08909 | BERT + retrieval | Pretrain cùng bộ tìm kiếm | Pretrain together with a retriever
+RAG | 2020 | rag | 2005.11401 | DPR + BART | Tìm tài liệu rồi sinh câu trả lời | Retrieve documents, then generate the answer
+FiD | 2020 | rag | 2007.01282 | RAG + T5 | Mã hóa từng đoạn riêng, gộp ở decoder | Encode passages separately, fuse in the decoder
+RETRO | 2021 | rag-nang-cao | 2112.04426 | kNN-LM | Tìm kiếm nghìn tỷ token ngay trong kiến trúc | Retrieval from trillions of tokens inside the architecture
+Atlas | 2022 | rag-nang-cao | 2208.03299 | FiD | Học ít mẫu nhờ tìm kiếm | Few-shot learning through retrieval
+RRF | 2009 | rag | https://doi.org/10.1145/1571941.1572114 | rank aggregation | Gộp danh sách chỉ bằng thứ hạng | Merge lists using ranks only
+HyDE | 2022 | rag | 2212.10496 | query expansion | Tìm bằng câu trả lời giả định | Search with a hypothetical answer
+IRCoT | 2022 | rag-nang-cao | 2212.10509 | CoT + RAG | Xen kẽ suy luận và tìm kiếm | Interleave reasoning and retrieval
+FLARE | 2023 | rag-nang-cao | 2305.06983 | RAG | Tìm khi model sắp viết điều không chắc | Retrieve when about to write something uncertain
+Self-RAG | 2023 | rag-nang-cao | 2310.11511 | RAG | Token phản tư quyết định tìm và kiểm | Reflection tokens decide when to search and check
+CRAG (Corrective RAG) | 2024 | rag-nang-cao | 2401.15884 | RAG | Chấm bằng chứng, xấu thì tìm web | Grade evidence and fall back to the web
+RAPTOR | 2024 | rag-nang-cao | 2401.18059 | RAG | Cây tóm tắt nhiều cấp | A tree of summaries at several levels
+Adaptive-RAG | 2024 | rag-nang-cao | 2403.14403 | RAG | Chọn số bước tìm theo độ khó | Choose retrieval steps by difficulty
+GraphRAG | 2024 | rag-nang-cao | 2404.16130 | knowledge graphs | Tóm tắt cộng đồng cho câu hỏi toàn cục | Community summaries for global questions
+HippoRAG | 2024 | rag-nang-cao | 2405.14831 | PageRank | PageRank cá nhân hóa trên đồ thị tri thức | Personalized PageRank over a knowledge graph
+LightRAG | 2024 | rag-nang-cao | 2410.05779 | GraphRAG | Đồ thị nhẹ, cập nhật từng phần | A lighter graph with incremental updates
+Late chunking | 2024 | rag | 2409.04701 | chunking | Mã hóa cả tài liệu trước khi cắt | Encode the whole document before cutting
+Contextual retrieval | 2024 | rag | https://www.anthropic.com/news/contextual-retrieval | chunking | Thêm bối cảnh cho từng đoạn trước khi lập chỉ mục | Add context to each chunk before indexing
+CAG | 2024 | rag | 2412.15605 | long context | Nạp sẵn cả kho nhỏ vào KV cache | Preload a small corpus into the KV cache
+Search-R1 | 2025 | rag-nang-cao | 2503.09516 | R1 + RAG | Học cách tìm kiếm bằng RL | Learn to search with RL
+### Prompt / Prompting
+Contextual calibration | 2021 | prompt | 2102.09690 | few-shot | Trừ thiên lệch đo bằng đầu vào rỗng | Subtract the bias measured on an empty input
+Least-to-most | 2022 | prompt | 2205.10625 | CoT | Giải bài con dễ trước | Solve easy subproblems first
+PAL | 2022 | prompt | 2211.10435 | CoT | Viết code để tính thay vì tự tính | Write code instead of computing by hand
+APE | 2022 | prompt | 2211.01910 | | LLM tự viết và chọn prompt | An LLM writes and selects prompts
+OPRO | 2023 | prompt | 2309.03409 | APE | Dùng LLM làm bộ tối ưu | Use an LLM as the optimizer
+DSPy | 2023 | prompt | 2310.03714 | | Lập trình bằng khai báo, tự tối ưu prompt | Declarative programs with optimized prompts
+Lost in the middle | 2023 | prompt | 2307.03172 | long context | Thông tin ở giữa ngữ cảnh dễ bị bỏ sót | Information in the middle is easily missed
+Many-shot ICL | 2024 | prompt | 2404.11018 | few-shot | Hàng trăm ví dụ trong ngữ cảnh dài | Hundreds of examples in a long context
+GEPA | 2025 | prompt | 2507.19457 | DSPy | Tiến hóa prompt bằng phản tư | Evolve prompts through reflection
+### Agent / Agents
+WebGPT | 2021 | agent | 2112.09332 | GPT-3 | Duyệt web và trích nguồn | Browse the web and cite sources
+ReAct | 2022 | agent | 2210.03629 | CoT + tools | Xen kẽ suy nghĩ và hành động | Interleave thoughts and actions
+Toolformer | 2023 | agent | 2302.04761 | | Tự học khi nào gọi công cụ | Self-taught tool use
+Reflexion | 2023 | agent | 2303.11366 | ReAct | Rút kinh nghiệm bằng lời giữa các lần thử | Verbal lessons between attempts
+Generative Agents | 2023 | agent | 2304.03442 | | Bộ nhớ theo độ mới, quan trọng, liên quan | Memory scored by recency, importance and relevance
+Voyager | 2023 | agent | 2305.16291 | | Tích lũy thư viện kỹ năng bằng code | Builds a library of code skills
+MemGPT | 2023 | agent | 2310.08560 | virtual memory | LLM tự quản bộ nhớ như hệ điều hành | The LLM manages memory like an operating system
+AutoGen | 2023 | agent | 2308.08155 | multi-agent | Nhiều agent trò chuyện để giải việc | Several agents converse to solve tasks
+LATS | 2023 | agent | 2310.04406 | tree search + ReAct | Tìm kiếm cây Monte Carlo cho agent | Monte Carlo tree search for agents
+CodeAct | 2024 | agent | 2402.01030 | ReAct | Hành động là đoạn code | Actions are code
+SWE-agent | 2024 | agent | 2405.15793 | ReAct | Giao diện máy tính thiết kế cho agent | A computer interface designed for agents
+MCP | 2024 | agent | https://modelcontextprotocol.io | tool use | Chuẩn nối công cụ và dữ liệu với LLM | A standard for connecting tools and data to LLMs

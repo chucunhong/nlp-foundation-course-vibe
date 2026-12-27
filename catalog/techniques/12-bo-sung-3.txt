@@ -1,0 +1,455 @@
+## Bổ sung vòng 3 / Additions, round 3
+### Lịch sử / History
+Turing test | 1950 | lich-su | https://doi.org/10.1093/mind/LIX.236.433 | | Đánh giá bằng hành vi: người chấm có phân biệt được không | Evaluation by behaviour: can the judge tell the difference
+Georgetown-IBM demo | 1954 | lich-su | https://aclanthology.org/www.mt-archive.info/00/AMTA-2004-Hutchins.pdf | | Dịch máy với 250 từ và 6 luật | Machine translation with 250 words and 6 rules
+Brown clustering | 1992 | thong-ke-tu | https://aclanthology.org/J92-4003/ | n-gram | Gom từ thành cây cụm theo ngữ cảnh kế bên | Merge words into a tree of clusters by neighbouring context
+### Bộ nhớ dài / Long memory
+Neural Turing Machine | 2014 | tri-nho-dai | 1410.5401 | RNN | Mạng đọc và ghi bảng nhớ theo địa chỉ mềm | A network that reads and writes a memory table with soft addresses
+Memory Networks | 2014 | tri-nho-dai | 1410.3916 | | Lưu câu vào ô nhớ, đọc nhiều vòng | Store sentences in slots and read in several hops
+End-to-End MemN2N | 2015 | tri-nho-dai | 1503.08895 | Memory Networks | Memory Networks huấn luyện trọn bằng attention mềm | Memory Networks trained end to end with soft attention
+Compressive Transformer | 2019 | tri-nho-dai | 1911.05507 | Transformer-XL | Nén trạng thái cũ thay vì vứt đi | Compress old states instead of discarding them
+Recurrent Memory Transformer | 2022 | tri-nho-dai | 2207.06881 | Transformer-XL | Vài token nhớ truyền từ đoạn này sang đoạn sau | A few memory tokens passed from segment to segment
+Landmark Attention | 2023 | tri-nho-dai | 2305.16300 | sparse attention | Một token mốc cho mỗi khối để chọn khối cần đọc | One landmark token per block chooses which blocks to read
+InfLLM | 2024 | tri-nho-dai | 2402.04617 | StreamingLLM | Cất khối cũ ở RAM, lấy về khi cần, không huấn luyện lại | Keep old blocks in RAM and fetch them on demand, no retraining
+Infini-attention | 2024 | tri-nho-dai | 2404.07143 | linear attention | Cửa sổ cộng ma trận nhớ tuyến tính kích thước cố định | A window plus a fixed-size linear memory matrix
+### Nén prompt / Prompt compression
+LLMLingua | 2023 | tri-nho-dai | 2310.05736 | | Model nhỏ bỏ token dễ đoán | A small model drops predictable tokens
+LLMLingua-2 | 2024 | tri-nho-dai | 2403.12968 | LLMLingua | Phân loại từng token giữ hay bỏ | Classify each token as keep or drop
+Gist tokens | 2023 | tri-nho-dai | 2304.08467 | prefix tuning | Học vài token ảo thay cho cả prompt | Learn a few virtual tokens that replace a prompt
+AutoCompressor | 2023 | tri-nho-dai | 2305.14788 | Recurrent Memory Transformer | Nén ngữ cảnh dài thành vector tóm tắt | Compress long contexts into summary vectors
+### Attention và mô hình chuỗi / Attention and sequence models
+Talking-Heads Attention | 2020 | attention-hieu-qua | 2003.02436 | MHA | Trộn các đầu trước và sau softmax | Mix heads before and after the softmax
+Forgetting Transformer (FoX) | 2025 | attention-hieu-qua | 2503.02130 | LSTM | Cổng quên phụ thuộc nội dung cộng vào điểm attention | A content-dependent forget gate added to attention scores
+TransMLA | 2025 | attention-hieu-qua | 2502.07864 | MLA | Đổi model GQA có sẵn sang MLA | Convert an existing GQA model to MLA
+SeerAttention | 2024 | sparse-attention | 2410.13276 | | Mạng nhỏ học đoán khối KV nào cần đọc | A small network learns to predict which KV blocks to read
+TidalDecode | 2024 | sparse-attention | 2410.05076 | | Các lớp dùng chung vị trí được chọn | Layers share the selected positions
+HashAttention | 2024 | sparse-attention | 2412.14468 | LSH | Tìm token quan trọng bằng mã nhị phân học được | Find key tokens with learned binary codes
+DeltaProduct | 2025 | tuyen-tinh | 2502.10297 | DeltaNet | Tích nhiều phép phản xạ mỗi token; bản có cổng ở Mistral 5 | Several reflections per token; Mistral 5 uses a gated version
+Log-linear attention | 2025 | tuyen-tinh | 2506.04761 | linear attention | Số trạng thái tăng theo log độ dài | The number of states grows with the log of length
+### Khác / Others
+Skip-Thought | 2015 | dense-retrieval | 1506.06726 | word2vec | Vector câu: đoán câu trước và câu sau | Sentence vectors: predict the previous and next sentence
+monoT5 | 2020 | dense-retrieval | 2003.06713 | T5 | Rerank bằng xác suất của từ "true" | Rerank by the probability of the word "true"
+Multimodal RAG | 2025 | rag-nang-cao | 2504.08748 | RAG | Tìm và đọc cả ảnh, bảng, âm thanh, video | Retrieve and read images, tables, audio and video too
+RefinedWeb | 2023 | pretrain | 2306.01116 | Common Crawl | Chỉ cần dữ liệu web lọc kỹ và khử trùng lặp | Web data alone suffices when filtered and deduplicated
+Dolma | 2024 | pretrain | 2402.00159 | | Kho 3 nghìn tỷ token công khai cùng công cụ tạo ra nó | An open 3-trillion-token corpus with its toolkit
+SpQR | 2023 | luong-tu | 2306.03078 | GPTQ | Giữ riêng trọng số ngoại lệ ở độ chính xác cao | Keep outlier weights separately at high precision
+Attention rollout | 2020 | giai-thich | 2005.00928 | | Nhân attention qua các lớp để truy ngược về đầu vào | Multiply attention across layers to trace back to the input
+RealToxicityPrompts | 2020 | an-toan | 2009.11462 | | Đo xác suất viết ra lời độc hại từ prompt thường | Measure how often ordinary prompts lead to toxic text
+SPICE | 2016 | do-do-sinh | 1607.08822 | CIDEr | Chấm chú thích ảnh theo đồ thị vật thể và quan hệ | Score captions by graphs of objects and relations
+
+### Attention và kiến trúc 2026 / Attention and architecture, 2026
+CSA, HCA (DeepSeek-V4) | 2026 | sparse-attention | 2606.19348 | DSA | Nén 4 token thành một mục rồi chọn; xen lớp nén 128 lần nhìn tất cả | Merge 4 tokens per entry, then select; alternate with 128× compressed layers that see everything
+Causal encoder-decoder, CSA2 | 2026 | attention-hieu-qua | 2609.19969 | CSA, HCA | Nửa sau dùng chung KV chiếu từ đầu ra nửa đầu | The second half shares KV projected from the output of the first half
+IndexCache | 2026 | sparse-attention | 2603.12201 | DSA | Vài lớp dùng chung danh sách top-k | Layers share one top-k list
+SnapKV | 2024 | sparse-attention | 2404.14469 | H2O | Giữ KV mà cuối prompt chú ý tới | Keep the KV that the end of the prompt attends to
+PyramidKV | 2024 | sparse-attention | 2406.02069 | SnapKV | Lớp sâu giữ ít KV hơn | Deeper layers keep less KV
+HGRN | 2023 | tuyen-tinh | 2311.04823 | gated RNN | Cổng quên có cận dưới tăng theo độ sâu | Forget gates with a lower bound that grows with depth
+TTT layers | 2024 | tuyen-tinh | 2407.04620 | fast weights | Trạng thái ẩn là một mạng nhỏ học lúc chạy | The hidden state is a small network trained while running
+M-RoPE (Qwen2-VL) | 2024 | vi-tri | 2409.12191 | RoPE | Chia RoPE cho thời gian, cao, rộng | Split RoPE across time, height and width
+FoPE | 2024 | vi-tri | 2412.17739 | RoPE | Mở rộng RoPE bằng chuỗi Fourier | Extend RoPE with Fourier series
+PaTH | 2025 | vi-tri | 2505.16381 | RoPE | Vị trí là tích các phép phản xạ phụ thuộc nội dung | Position as a product of content-dependent reflections
+ReZero | 2020 | khoi-transformer | 2003.04887 | residual | Nhân nhánh với hệ số khởi tạo bằng 0 | Scale each branch by a factor initialized at 0
+LayerScale | 2021 | khoi-transformer | 2103.17239 | ReZero | Hệ số học được cho từng kênh của nhánh | A learned per-channel scale on each branch
+DeepStack | 2024 | da-phuong-thuc | 2406.04334 | LLaVA | Đưa token ảnh vào nhiều lớp của LLM | Feed visual tokens into several LLM layers
+
+### Mô hình chuỗi và họ BERT / Sequence models and the BERT family
+Tree-LSTM | 2015 | lstm | 1503.00075 | LSTM | LSTM chạy trên cây cú pháp | An LSTM over syntax trees
+ConvLSTM | 2015 | lstm | 1506.04214 | LSTM | Tích chập trong các cổng | Convolutions inside the gates
+ByteNet | 2016 | seq2seq | 1610.10099 | dilated convolution | Dịch bằng tích chập giãn cách | Translation with dilated convolutions
+SpanBERT | 2019 | ho-model | 1907.10529 | BERT | Che cả đoạn thay vì từng từ | Mask spans instead of single words
+TinyBERT | 2019 | ho-model | 1909.10351 | BERT, distillation | Chưng cất cả tầng ẩn và attention | Distill hidden states and attention too
+MiniLM | 2020 | ho-model | 2002.10957 | BERT, distillation | Chỉ chưng cất attention của lớp cuối | Distill only the last layer's attention
+NeoBERT | 2025 | ho-model | 2502.19587 | ModernBERT | BERT với kiến trúc và dữ liệu mới | BERT with modern architecture and data
+mmBERT | 2025 | ho-model | 2509.06888 | ModernBERT | ModernBERT cho hơn 1800 ngôn ngữ | ModernBERT for more than 1800 languages
+SpaceByte | 2024 | tokenization | 2404.14408 | byte-level | Khối lớn chỉ chạy sau dấu cách | Large blocks run only after spaces
+MambaByte | 2024 | tokenization | 2401.13660 | Mamba | Mamba trên byte, không tokenizer | Mamba on bytes, no tokenizer
+Infini-gram | 2024 | ngram | 2401.17377 | n-gram | N-gram độ dài bất kỳ bằng mảng hậu tố | N-grams of any length through suffix arrays
+ProdLDA | 2017 | chu-de | 1703.01488 | LDA, VAE | LDA huấn luyện bằng VAE | LDA trained as a VAE
+TopicGPT | 2023 | chu-de | 2311.01449 | LLM | LLM đặt tên và gán chủ đề | An LLM names and assigns topics
+
+### Diffusion / Diffusion
+SSD-LM | 2022 | diffusion-lm | 2210.17432 | Diffusion-LM | Khuếch tán theo khối trên không gian xác suất | Blockwise diffusion on the probability simplex
+MD4 | 2024 | diffusion-lm | 2406.04329 | D3PM | Mục tiêu che token đơn giản hóa | A simplified masked-diffusion objective
+Fast-dLLM | 2025 | diffusion-lm | 2505.22618 | LLaDA | KV cache và giải mã song song cho khuếch tán | KV cache and parallel decoding for diffusion
+Mercury | 2025 | diffusion-lm | 2506.17298 | masked diffusion | Mô hình khuếch tán thương mại, trên 1.000 token/giây | A commercial diffusion model above 1,000 tokens/s
+
+### Tinh chỉnh / Fine-tuning
+rsLoRA | 2023 | peft | 2312.03732 | LoRA | Chia cho căn bậc hai của hạng | Divide by the square root of the rank
+AdaLoRA | 2023 | peft | 2303.10512 | LoRA | Chia hạng theo độ quan trọng của lớp | Allocate rank by layer importance
+PiSSA | 2024 | peft | 2404.02948 | LoRA, SVD | Khởi tạo LoRA từ thành phần chính của W | Initialize LoRA from the principal components of W
+MiLoRA | 2024 | peft | 2406.09044 | LoRA, SVD | Khởi tạo từ thành phần nhỏ, giữ phần chính | Start from minor components, keep the principal ones
+LoRA-XS | 2024 | peft | 2405.17604 | LoRA | Chỉ học ma trận r×r ở giữa | Learn only the r×r matrix in the middle
+P-Tuning | 2021 | peft | 2103.10385 | prompt tuning | Prompt mềm sinh từ một mạng nhỏ | Soft prompts produced by a small network
+NEFTune | 2023 | can-chinh | 2310.05914 | SFT | Thêm nhiễu vào embedding khi SFT | Add noise to embeddings during SFT
+Self-Rewarding LM | 2024 | can-chinh | 2401.10020 | DPO, LLM judge | Model tự chấm để tạo cặp DPO | The model judges itself to create DPO pairs
+RRHF | 2023 | can-chinh | 2304.05302 | RLHF | Xếp hạng nhiều câu trả lời bằng loss lề | Rank several answers with a margin loss
+SLiC-HF | 2023 | can-chinh | 2305.10425 | RLHF | Hiệu chỉnh xác suất chuỗi theo sở thích | Calibrate sequence likelihood to preferences
+CPO | 2024 | can-chinh | 2401.08417 | DPO | DPO bỏ reference, dùng cho dịch máy | DPO without a reference, for translation
+Step-DPO | 2024 | can-chinh | 2406.18629 | DPO | So sánh từng bước suy luận | Compare individual reasoning steps
+ReMax | 2023 | can-chinh | 2310.10505 | REINFORCE | Baseline là điểm của câu trả lời tham lam | The baseline is the reward of the greedy answer
+
+### RL cho suy luận / RL for reasoning
+VinePPO | 2024 | rl-suy-luan | 2410.01679 | PPO | Ước lượng giá trị bằng mẫu Monte Carlo giữa chừng | Estimate values with Monte Carlo rollouts from midway
+VAPO | 2025 | rl-suy-luan | 2504.05118 | PPO, DAPO | PPO có mạng value, chỉnh cho chuỗi dài | PPO with a value network tuned for long chains
+CISPO (MiniMax-M1) | 2025 | rl-suy-luan | 2506.13585 | GRPO | Cắt trọng số mẫu mà không mất gradient | Clip importance weights without dropping gradients
+GVPO | 2025 | rl-suy-luan | 2504.19599 | GRPO | Tối ưu theo phương sai trong nhóm | Optimize variance within the group
+Self-Refine | 2023 | rl-suy-luan | 2303.17651 | CoT | Tự phê bình rồi sửa, không huấn luyện | Critique and revise without training
+
+### Sinh chữ và suy luận / Generation and inference
+DoLa | 2023 | giai-ma | 2309.03883 | contrastive decoding | So lớp sâu với lớp nông để bớt bịa | Contrast late and early layers to reduce made-up facts
+Mirostat | 2020 | giai-ma | 2007.14966 | top-k | Giữ độ bất ngờ ở mức đặt trước | Hold surprise at a target level
+Sequoia | 2024 | speculative | 2402.12374 | SpecInfer | Chọn cây nháp tối ưu theo phần cứng | Choose the best draft tree for the hardware
+AQLM | 2024 | luong-tu | 2401.06118 | PQ | Cộng nhiều bảng mã, mạnh ở 2 bit | Add several codebooks, strong at 2 bits
+
+### Truy hồi và agent / Retrieval and agents
+DeepImpact | 2021 | bm25 | 2104.12016 | doc2query | Học trọng số từ cho chỉ mục ngược | Learn term weights for inverted indexes
+RAG-Fusion | 2024 | rag | 2402.03367 | RRF | Sinh nhiều câu hỏi, gộp bằng RRF | Generate several queries and fuse with RRF
+Leiden | 2018 | rag-nang-cao | 1810.08473 | Louvain | Phân cộng đồng trên đồ thị, dùng trong GraphRAG | Community detection on graphs, used in GraphRAG
+ReWOO | 2023 | agent | 2305.18323 | ReAct | Lập hết kế hoạch rồi mới gọi công cụ | Plan everything before calling tools
+FRAMES | 2024 | rag-eval | 2409.12941 | HotpotQA | Câu hỏi RAG nhiều bước, đo trọn đường ống | Multi-hop RAG questions, end to end
+BRIGHT | 2024 | rag-eval | 2407.12883 | BEIR | Truy hồi cần suy luận, không chỉ giống chữ | Retrieval that needs reasoning, not just similarity
+
+### Đánh giá và an toàn / Evaluation and safety
+ARC-AGI-2 | 2025 | benchmark | 2505.11831 | ARC | Câu đố trừu tượng, người dễ máy khó | Abstract puzzles, easy for people and hard for machines
+JumpReLU SAE | 2024 | giai-thich | 2407.14435 | SAE | Mỗi đặc trưng có ngưỡng riêng | Each feature has its own threshold
+
+### Hình thái, ngữ nghĩa, ngữ dụng, cây / Morphology, meaning, pragmatics, trees
+Soundex | 1918 | tien-xu-ly | https://patents.google.com/patent/US1261167A/en | | Băm tên theo âm đọc | Hash names by how they sound
+RSA (Rational Speech Acts) | 2012 | y-nghia | https://doi.org/10.1126/science.1218633 | | Hiểu hàm ý bằng suy luận Bayes về người nói | Read implicature by Bayesian reasoning about the speaker
+TransE | 2013 | y-nghia | https://papers.nips.cc/paper_files/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html | word2vec | Quan hệ là phép tịnh tiến | A relation is a translation
+RotatE | 2019 | y-nghia | 1902.10197 | TransE | Quan hệ là phép quay trong mặt phẳng phức | A relation is a rotation in the complex plane
+Random forest | 2001 | cay | https://doi.org/10.1023/A:1010933404324 | bagging | Trung bình nhiều cây sâu ít tương quan | Average many deep, weakly correlated trees
+AdaBoost | 1997 | cay | https://doi.org/10.1006/jcss.1997.1504 | | Tăng trọng số mẫu vừa sai | Raise the weight of examples just missed
+Gradient boosting | 2001 | cay | https://doi.org/10.1214/aos/1013203451 | AdaBoost | Mỗi cây khớp gradient âm của loss | Each tree fits the negative gradient of the loss
+XGBoost | 2016 | cay | 1603.02754 | gradient boosting | Boosting bậc hai có phạt | Regularized second-order boosting
+CatBoost | 2017 | cay | 1706.09516 | gradient boosting | Mã hóa đặc trưng phân loại không rò nhãn | Encode categories without label leakage
+Team-draft interleaving | 2008 | do-do-truy-hoi | https://doi.org/10.1145/1458082.1458092 | A/B test | Trộn hai hệ trong một danh sách rồi đếm click | Mix two systems in one list and count clicks
+TextFooler | 2019 | an-toan | 1907.11932 | HotFlip | Thay từ đồng nghĩa để lật nhãn | Swap synonyms to flip a label
+
+### KV cache cho agent, chưng cất / KV cache for agents, distillation
+Leyline | 2026 | kv-cache | 2606.01065 | prefix caching, RoPE | Agent ra lệnh cắt ghép KV cache, xoay lại vị trí | Agents issue directives to splice the KV cache and re-rotate positions
+Callo | 2026 | kv-cache | 2611.18459 | speculative decoding | Dùng cache đã hỏng để viết nháp trong lúc prefill | Draft from the invalidated cache while the prefill runs
+DFlare | 2026 | speculative | 2606.02091 | DFlash | Mỗi lớp nháp tự trộn đặc trưng nhiều lớp của model lớn | Each draft layer mixes its own set of target-layer features
+
+### SSM và kiến trúc lai / SSMs and hybrids
+SLA (Softmax Linear Attention) | 2026 | tuyen-tinh | 2602.01744 | linear attention | Cổng theo token giữa các đầu | Token-dependent gates across heads
+HiPPO | 2020 | tuyen-tinh | 2008.07669 |  | Nén lịch sử vào hệ số đa thức | Compress history into polynomial coefficients
+S4D | 2022 | tuyen-tinh | 2206.11893 | S4 | S4 với ma trận chuyển chéo | S4 with a diagonal transition
+S5 | 2022 | tuyen-tinh | 2208.04933 | S4 | Nhiều vào nhiều ra, quét song song | Multi-input multi-output, parallel scan
+H3 | 2022 | tuyen-tinh | 2212.14052 | S4 | Thêm cổng nhân để SSM nhớ liên kết | Multiplicative gates give SSMs associative recall
+MuonSSM | 2026 | tuyen-tinh | 2606.30461 | Mamba | Trực giao hóa phần ghi vào trạng thái | Orthogonalize what is written into the state
+Attamba | 2024 | tuyen-tinh | 2411.17685 | Mamba | SSM nén mỗi khối token thành một K, V | An SSM turns each token block into one K, V
+DART | 2026 | tuyen-tinh | 2608.02032 | Mamba-2 | Tra lại trạng thái theo khối của SSM | Query the SSM's stored block states
+Samba | 2024 | tuyen-tinh | 2406.07522 | Mamba | Xen Mamba với cửa sổ trượt | Alternate Mamba with sliding-window attention
+Griffin | 2024 | tuyen-tinh | 2402.19427 | gated RNN | 2 lớp RNN tuyến tính : 1 attention cục bộ | 2 linear-recurrence layers : 1 local attention
+Zamba | 2024 | tuyen-tinh | 2405.16712 | Mamba | Một khối attention dùng chung nhiều lớp | One attention block shared across depth
+Hymba | 2024 | tuyen-tinh | 2411.13676 | Mamba | Đầu attention và đầu SSM trong cùng lớp | Attention heads and SSM heads in one layer
+Falcon-H1 | 2025 | tuyen-tinh | 2507.22448 | Mamba-2 | Lai theo đầu, nghiêng về SSM | Head-level hybrid, SSM-heavy
+Jet-Nemotron / PostNAS | 2025 | tuyen-tinh | 2508.15884 | linear attention | Tìm lớp nào của model có sẵn nên giữ attention | Search which layers of a trained model keep attention
+LightTransfer | 2024 | sparse-attention | 2410.13846 | StreamingLLM | Đổi các lớp ít nhìn xa sang cửa sổ | Convert layers that rarely look far to a window
+KL-guided layer selection | 2025 | tuyen-tinh | 2512.20569 | distillation | Giữ lớp attention làm KL với thầy giảm nhiều nhất | Keep the attention layers that cut teacher KL most
+Priming | 2026 | tuyen-tinh | 2605.08301 | SSM | Đổi Transformer sẵn có thành bản lai SSM | Turn a trained Transformer into an SSM hybrid
+DuoAttention | 2024 | sparse-attention | 2410.10819 | StreamingLLM | Chỉ đầu truy hồi giữ KV đầy đủ | Only retrieval heads keep the full KV cache
+HydraHead | 2026 | tuyen-tinh | 2606.20097 | DuoAttention | Đầu không truy hồi đổi sang Gated DeltaNet | Non-retrieval heads become Gated DeltaNet
+Elastic Attention | 2026 | sparse-attention | 2601.17367 | DuoAttention | Bộ định tuyến chọn đầu thưa theo từng đầu vào | A router picks sparse heads per input
+Block-Recurrent Transformer | 2022 | tri-nho-dai | 2203.07852 | Transformer-XL | Vector trạng thái hồi quy theo khối | Recurrent state vectors updated per block
+LoLCATs | 2024 | tuyen-tinh | 2410.10254 | linear attention, LoRA | Tuyến tính hóa LLM có sẵn, giữ cửa sổ thật | Linearize a trained LLM, keep a real window
+Native Hybrid Attention | 2025 | tuyen-tinh | 2510.07019 | linear attention | Một softmax trên KV gần và ô nhớ dài hạn | One softmax over recent KV and long-term slots
+LoLA | 2025 | tuyen-tinh | 2505.23666 | LoLCATs | Token khó nhớ lại được giữ riêng | Tokens that are hard to recall are kept explicitly
+STILL | 2026 | tuyen-tinh | 2602.02180 | LoLCATs | Token nổi bật giữ KV, còn lại vào trạng thái | Salient tokens keep KV, the rest go into the state
+HySparse | 2026 | sparse-attention | 2602.03560 | sparse attention | Lớp thưa mượn KV và chỉ số của lớp đầy đủ | Sparse layers reuse KV and indices of full layers
+HySparse2 | 2026 | sparse-attention | 2609.26368 | HySparse | Chia nửa tự giải mã và nửa đọc chéo | Split into a self-decoder and a cross-decoder
+
+### Họ mô hình sinh, giám sát mở rộng / Generative families, scalable oversight
+VAE | 2013 | mo-hinh-sinh | 1312.6114 |  | Tối ưu cận dưới của log p(x) với biến ẩn | Optimize a lower bound on log p(x) with a latent variable
+Gumbel-softmax | 2016 | mo-hinh-sinh | 1611.01144 | VAE | Lấy mẫu rời rạc có gradient | Differentiable discrete sampling
+GAN | 2014 | mo-hinh-sinh | 1406.2661 |  | Người vẽ đấu với người soi | A generator against a critic
+SeqGAN | 2016 | mo-hinh-sinh | 1609.05473 | GAN, REINFORCE | GAN cho chữ bằng policy gradient | GANs for text through policy gradients
+Normalizing flows | 2015 | mo-hinh-sinh | 1505.05770 | VAE | Biến đổi khả nghịch, tính được xác suất | Invertible maps with exact likelihood
+Flow matching | 2022 | mo-hinh-sinh | 2210.02747 | diffusion | Học vận tốc trên đường nối nhiễu với dữ liệu | Learn the velocity along paths from noise to data
+Weak-to-strong generalization | 2023 | giam-sat | 2312.09390 | distillation | Dạy model mạnh bằng nhãn của model yếu | Train a strong model on a weak model's labels
+AI safety via debate | 2018 | giam-sat | 1805.00899 |  | Hai model tranh luận, người phán | Two models argue, a person judges
+Debate with persuasive LLMs | 2024 | giam-sat | 2402.06782 | debate | Đo tranh luận khi người phán không đọc được nguồn | Tests debate when judges cannot read the source
+Prover-verifier games | 2024 | giam-sat | 2407.13692 | debate | Lời giải phải để model yếu kiểm được | Solutions must be checkable by a weak model
+AI control | 2023 | giam-sat | 2312.06942 |  | An toàn cả khi model cố phá | Stay safe even if the model tries to sabotage
+CoT monitoring | 2025 | giam-sat | 2503.11926 | chain-of-thought | Theo dõi suy nghĩ; đừng phạt nó | Monitor the thoughts; do not penalize them
+Sandbagging | 2024 | giam-sat | 2406.07358 |  | Model cố làm kém khi bị đo | The model underperforms on purpose when tested
+Random-label test | 2016 | khai-quat | 1611.03530 | VC dimension | Mạng học thuộc được cả nhãn ngẫu nhiên | Networks can memorize even random labels
+Consistency models | 2023 | mo-hinh-sinh | 2303.01469 | diffusion | Sinh trong 1–4 bước | Generate in 1–4 steps
+CoT unfaithfulness | 2023 | giam-sat | 2305.04388 | chain-of-thought | Lời giải thích không nêu lý do thật | Explanations omit the real reason
+
+### Cuối 2026 / Late 2026
+Looped Transformer study (Saunshi) | 2025 | residual-loop | 2502.17416 | Universal Transformer | Lặp lớp giúp suy luận hơn là nhớ | Looping helps reasoning more than recall
+Nemotron-Cascade | 2025 | rl-suy-luan | 2512.13607 | GRPO | RL lần lượt từng mảng | RL one domain at a time
+VAIR | 2026 | llm-judge | 2606.01462 | LLM judge | Đáp số đúng, suy luận sai: giám khảo hay bị lừa | Right answer, wrong reasoning: judges are often fooled
+Sparse Transformer lower bound | 2026 | sparse-attention | 2611.39147 | circuit complexity | Có hàm mà top-k thưa không tính được | There is a function sparse top-k cannot compute
+Log-likelihood ratio (Dunning) | 1993 | thong-ke-tu | https://aclanthology.org/J93-1003/ | chi-square test | So số đếm với giả thuyết độc lập | Compare counts with independence
+Fightin' Words (log-odds) | 2008 | thong-ke-tu | | Dirichlet prior | Từ nào phân biệt hai nhóm | Which words separate two groups
+N-gram language identification | 1994 | thong-ke-tu | | character n-grams | Hồ sơ n-gram ký tự của từng ngôn ngữ | Character n-gram profile per language
+NRC emotion lexicon (EmoLex) | 2013 | thong-ke-tu | 1308.6297 | sentiment lexicons | Từ điển 8 cảm xúc | Lexicon of 8 emotions
+Probability ranking principle | 1977 | may-tim-kiem | | decision theory | Xếp theo xác suất liên quan là tối ưu | Ranking by probability of relevance is optimal
+Binary Independence Model | 1976 | may-tim-kiem | | probability ranking principle | Gốc của IDF trong BM25 | Origin of BM25's IDF
+HITS | 1999 | may-tim-kiem | | link analysis | Tách trang trung tâm và trang uy tín | Separate hubs and authorities
+Position-based click model | 2007 | may-tim-kiem | | click logs | Tách thiên lệch vị trí khỏi độ liên quan | Separate position bias from relevance
+RAKE | 2010 | tac-vu | | stopword lists | Rút từ khóa không cần huấn luyện | Keyphrases without training
+SARI | 2016 | tac-vu | https://aclanthology.org/Q16-1029/ | BLEU | Chấm đơn giản hóa: thêm, giữ, bỏ | Grades simplification: add, keep, delete
+MultiWOZ | 2018 | tac-vu | 1810.00278 | dialogue state tracking | Hội thoại đặt chỗ nhiều lĩnh vực | Multi-domain booking dialogues
+Influence functions | 2017 | quy-nguon | 1703.04730 | robust statistics | Bỏ một mẫu thì lỗi đổi bao nhiêu | How loss changes if one example is removed
+Data Shapley | 2019 | quy-nguon | 1904.02868 | Shapley values | Chia công cho từng mẫu dữ liệu | Share credit among training examples
+TracIn | 2020 | quy-nguon | 2002.08484 | Influence functions | Cộng tích gradient qua các checkpoint | Sum gradient products over checkpoints
+Datamodels | 2022 | quy-nguon | 2202.00622 | leave-one-out | Hồi quy đầu ra theo tập con dữ liệu | Regress outputs on data subsets
+TRAK | 2023 | quy-nguon | 2303.14186 | Datamodels | Truy nguồn bằng chiếu gradient | Attribution with projected gradients
+EK-FAC influence for LLMs | 2023 | quy-nguon | 2308.03296 | Influence functions | Hàm ảnh hưởng tới 52 tỷ tham số | Influence functions up to 52B parameters
+CKA | 2019 | quy-nguon | 1905.00414 | kernel methods | So biểu diễn của hai mạng | Compare two networks' representations
+Mode connectivity | 2018 | quy-nguon | 1802.10026 | loss landscapes | Nối hai cực tiểu bằng đường loss thấp | Join two minima by a low-loss curve
+Poincaré embeddings | 2017 | quy-nguon | 1705.08039 | word2vec | Chứa cây trong không gian cong | Fit trees into curved space
+Retrofitting | 2015 | quy-nguon | 1411.4166 | WordNet | Kéo vector về gần từ đồng nghĩa | Pull vectors towards synonyms
+Embedding whitening | 2021 | quy-nguon | 2103.15316 | anisotropy | Làm trắng embedding câu | Whiten sentence embeddings
+Function vectors | 2023 | quy-nguon | 2310.15213 | in-context learning | Tác vụ là một vector cộng được | A task as an addable vector
+Persona vectors | 2025 | quy-nguon | 2507.21509 | steering vectors | Theo dõi và chỉnh tính cách model | Monitor and adjust model traits
+Platonic representation hypothesis | 2024 | quy-nguon | 2405.07987 | CKA | Model lớn hội tụ về biểu diễn giống nhau | Larger models converge to similar representations
+Path patching | 2023 | quy-nguon | 2304.05969 | activation patching | Can thiệp trên một đường của mạch | Intervene on one path of a circuit
+Crescendo | 2024 | an-toan | 2404.01833 | jailbreak | Leo thang dần qua nhiều lượt | Escalate over several turns
+Model stealing (projection layer) | 2024 | an-toan | 2403.06634 | model extraction | Lấy ma trận chiếu ra qua API | Recover the output projection through an API
+C2PA content credentials | 2021 | an-toan | https://c2pa.org | digital signatures | Ký số chứng minh nguồn gốc | Signed proof of origin
+Surprisal theory | 2008 | ngon-ngu-hoc | https://doi.org/10.1016/j.cognition.2007.05.006 | information theory | Công sức đọc tỉ lệ với độ bất ngờ của từ | Reading effort grows with how unexpected a word is
+BLiMP minimal pairs | 2019 | ngon-ngu-hoc | 1912.00582 | subject–verb agreement tests | So xác suất hai câu chỉ khác một chỗ | Compare two sentences differing in one place
+Agreement attraction test | 2016 | ngon-ngu-hoc | 1611.01368 | psycholinguistics | Danh từ gây nhiễu lộ ra luật sai | Attractor nouns expose the wrong rule
+FANToM | 2023 | ngon-ngu-hoc | 2310.15421 | Sally–Anne test | Đo hiểu niềm tin người khác trong hội thoại | Tests beliefs of others inside conversations
+CogBench | 2024 | ngon-ngu-hoc | 2402.18225 | cognitive psychology | Đo hành vi model bằng thí nghiệm tâm lý | Measures model behaviour with psychology experiments
+Impossible languages test | 2024 | ngon-ngu-hoc | 2401.06416 | learnability theory | Tiếng phi tự nhiên có khó học hơn không | Are unnatural languages harder to learn?
+STEER (entropy change) | 2025 | rl-suy-luan | 2510.10150 | DAPO | Đặt trọng số token theo mức đổi entropy | Reweight tokens by their entropy change
+Curvature-Conditioned Query (CCQ) | 2026 | tuyen-tinh | 2606.01294 | Gated DeltaNet | Co câu truy vấn theo hiệp phương sai của khóa trước khi đọc | Contract the query by the key covariance before reading
+Text-to-LoRA | 2025 | peft | 2506.06105 | hypernetworks | Sinh adapter từ mô tả tác vụ | Generate an adapter from a task description
+Neologism learning | 2025 | peft | 2510.08506 | prompt tuning | Học một từ mới để điều khiển model | Learn one new word to steer the model
+CALM (confident adaptive LM) | 2022 | residual-loop | 2207.07061 | adaptive computation | Token dễ dừng ở lớp giữa | Easy tokens stop at a middle layer
+Inside–outside algorithm | 1979 | cu-phap | https://en.wikipedia.org/wiki/Inside%E2%80%93outside_algorithm | forward–backward | EM cho văn phạm xác suất | EM for probabilistic grammars
+CCNet | 2019 | du-lieu | 1911.00359 | Common Crawl | Giữ trang giống Wikipedia theo mô hình n-gram | Keep pages that look like Wikipedia to an n-gram model
+RedPajama | 2023 | du-lieu | 2411.12372 | LLaMA data recipe | Bản mở của dữ liệu LLaMA, kèm tín hiệu chất lượng | Open copy of the LLaMA data, with quality signals
+DCLM | 2024 | du-lieu | 2406.11794 | DataComp | Cuộc thi chọn dữ liệu: cố định model, thay dữ liệu | A data contest: fix the model, change the data
+Nemotron-CC | 2024 | du-lieu | 2412.02595 | DCLM | Lọc nhẹ tay hơn để đủ chữ cho lần huấn luyện dài | Gentler filtering to have enough text for long runs
+The Stack | 2022 | du-lieu | 2211.15533 | GitHub code corpora | Mã nguồn giấy phép thoáng | Permissively licensed source code
+Common Pile | 2025 | du-lieu | 2506.05209 | The Pile | Chỉ dữ liệu công cộng hoặc giấy phép mở | Only public-domain or openly licensed text
+FineWeb2 | 2025 | du-lieu | 2506.20920 | FineWeb | Một quy trình cho hơn 1.000 ngôn ngữ | One pipeline for over 1,000 languages
+UniMax | 2023 | du-lieu | 2304.09151 | temperature sampling | Chia đều nhưng chặn số vòng của nguồn nhỏ | Uniform split with an epoch cap for small sources
+RegMix | 2024 | du-lieu | 2407.01492 | DoReMi | Khớp tỉ lệ trộn từ nhiều model tí hon | Fit the mixture from many tiny models
+OpenAssistant Conversations | 2023 | du-lieu | 2304.07327 | InstructGPT data | Hội thoại do tình nguyện viên viết và chấm | Conversations written and rated by volunteers
+WildChat | 2024 | du-lieu | 2405.01470 | ShareGPT | 1 triệu hội thoại thật với ChatGPT | 1 million real conversations with ChatGPT
+UltraFeedback | 2023 | du-lieu | 2310.01377 | RLAIF | Dữ liệu sở thích do GPT-4 chấm | Preference data graded by GPT-4
+HelpSteer2 | 2024 | du-lieu | 2406.08673 | HelpSteer | 10 nghìn cặp cho reward model | 10 thousand pairs for reward models
+OpenThoughts | 2025 | du-lieu | 2506.04178 | R1 distillation | Công thức dữ liệu suy luận mở | Open data recipe for reasoning
+SWE-ZERO / SWE-HERO | 2026 | du-lieu | 2604.01496 | SWE-smith | Học từ vết không cần chạy, rồi rèn bằng vết có chạy | Learn from unexecuted traces, then refine with executed ones
+Neural collapse | 2020 | khai-quat | 2008.08186 | terminal phase of training | Đặc trưng mỗi nhãn dồn về một điểm, tản đều | Class features shrink to evenly spread points
+Information bottleneck | 1999 | khai-quat | https://arxiv.org/abs/physics/0004057 | rate–distortion theory | Nén đầu vào nhưng giữ điều cần cho đầu ra | Compress the input, keep what predicts the output
+LoHa / FedPara | 2021 | peft | 2108.06098 | LoRA | Nhân từng phần tử hai tích hạng thấp để được hạng tới r² | Elementwise product of two low-rank products, rank up to r²
+LoKr / LyCORIS | 2023 | peft | 2309.14859 | LoHa | Dựng cập nhật bằng tích Kronecker | Build the update as a Kronecker product
+FourierFT | 2024 | peft | 2405.03003 | LoRA | Chỉ học vài hệ số Fourier của cập nhật | Learn only a few Fourier coefficients of the update
+C³A | 2024 | peft | 2407.19342 | LoRA | Cập nhật hạng cao bằng nhân chập vòng | High-rank updates through circular convolution
+WaveFT | 2025 | peft | 2505.12532 | FourierFT | Học hệ số thưa trong miền wavelet | Learn sparse coefficients in the wavelet domain
+RandLoRA | 2025 | peft | 2502.00987 | VeRA | Tổ hợp nhiều ma trận ngẫu nhiên đóng băng, đủ hạng | Combine many frozen random matrices into a full-rank update
+GraLoRA | 2025 | peft | 2505.20355 | LoRA | Chia lớp thành lưới, mỗi ô một LoRA nhỏ | Split the layer into a grid with a small LoRA per cell
+DeLoRA | 2025 | peft | 2503.18225 | LoRA | Tách hướng khỏi độ lớn và chặn chuẩn của cập nhật | Decouple direction from strength and bound the update norm
+VB-LoRA | 2024 | peft | 2405.15179 | LoRA | Mọi lớp dùng chung một ngân hàng vector | All layers share one bank of vectors
+Lily | 2024 | peft | 2407.09946 | LoRA | Chia sẻ A, B giữa các lớp, bộ định tuyến chọn cách ghép | Share A and B across layers; a router picks the pairing
+X-LoRA | 2024 | peft | 2402.07148 | Mixture of experts | Cổng trộn nhiều LoRA có sẵn theo token và lớp | A gate mixes existing LoRAs per token and layer
+TinyLoRA | 2026 | peft | 2602.04118 | LoRA-XS | RL dạy suy luận với chỉ 13 tham số | RL teaches reasoning with only 13 parameters
+SHiRA | 2024 | peft | 2406.13175 | sparse fine-tuning | Chỉ mở khóa vài phần trăm trọng số, hạng cao | Unfreeze a few percent of weights, high rank
+Super-Tuning | 2026 | peft | 2607.09287 | Wanda | Mượn điểm của tỉa trọng số để chọn chỗ tinh chỉnh | Reuse pruning scores to choose which weights to tune
+Cartridges | 2025 | peft | 2506.06266 | Prefix tuning | Huấn luyện sẵn KV cache nhỏ cho một kho tài liệu | Train a small KV cache for a document collection
+LN tuning | 2023 | peft | 2312.11420 | BitFit | Chỉ học tham số LayerNorm | Train only the LayerNorm parameters
+IW-OPD | 2026 | chung-cat | 2606.22600 | On-policy distillation | Token đầu nặng hơn, token sau khi trôi xa thì nhẹ | Weight early tokens more, drifted later ones less
+Prodigy | 2023 | toi-uu | 2306.06101 | D-Adaptation | Tự ước lượng learning rate | Estimate the learning rate automatically
+AdaBelief | 2020 | toi-uu | 2010.07468 | Adam | Bước theo độ tin vào gradient so với dự đoán | Step size by belief in the gradient versus its prediction
+APOLLO | 2024 | toi-uu | 2412.05270 | GaLore | Như AdamW với bộ nhớ gần SGD, nhờ chiếu ngẫu nhiên | AdamW-like with near-SGD memory via random projection
+Grokfast | 2024 | toi-uu | 2405.20233 | Grokking | Khuếch đại gradient chậm để hiểu sớm hơn | Amplify slow gradients to generalize sooner
+PCGrad | 2020 | toi-uu | 2001.06782 | Multi-task learning | Chiếu bỏ phần gradient xung đột giữa các việc | Project away conflicting gradients between tasks
+AutoRound / SignRound | 2023 | luong-tu | 2309.05516 | AdaRound | Học cách làm tròn bằng dấu gradient | Learn the rounding with signed gradients
+VPTQ | 2024 | luong-tu | 2409.17066 | GPTQ | Bảng mã vector tối ưu bậc hai cho mức 2 bit | Vector codebooks with second-order optimization at 2 bits
+HIGGS | 2024 | luong-tu | 2411.17525 | QuaRot | Xoay Hadamard và lưới tối ưu, không cần dữ liệu | Hadamard rotation and optimal grids, data-free
+Model Stock | 2024 | ghep-model | 2403.19522 | Model soups | Kéo trung bình về model gốc theo góc giữa các bản | Pull the average toward the base using angles between models
+Karcher mean merging | 2026 | ghep-model | 2603.04972 | SLERP | Trung bình nhiều model theo mặt cong | Average many models along a curved surface
+Batch-invariant kernels | 2025 | giai-ma | https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/ | greedy decoding | Kết quả không đổi theo kích thước lô | Outputs do not change with batch size
+XNLI | 2018 | da-ngu | 1809.05053 | MultiNLI | Suy luận câu ở 15 ngôn ngữ | Sentence inference in 15 languages
+MLQA | 2019 | da-ngu | 1910.07475 | SQuAD | Đọc hiểu trích đoạn ở 7 ngôn ngữ | Extractive QA in 7 languages
+XQuAD | 2019 | da-ngu | 1910.11856 | SQuAD | SQuAD dịch tay để đo chuyển giao | SQuAD translated by hand to measure transfer
+TyDi QA | 2020 | da-ngu | 2003.05002 | SQuAD | Câu hỏi viết trực tiếp ở 11 ngôn ngữ | Questions written natively in 11 languages
+XCOPA | 2020 | da-ngu | 2005.00333 | COPA | Nhân quả đời thường ở 11 ngôn ngữ | Everyday causality in 11 languages
+MGSM | 2022 | da-ngu | 2210.03057 | GSM8K | 250 bài toán dịch tay ra 10 ngôn ngữ | 250 maths problems hand-translated into 10 languages
+Belebele | 2023 | da-ngu | 2308.16884 | FLORES | Đọc hiểu song song ở 122 biến thể | Parallel reading comprehension in 122 variants
+MultiBLiMP | 2025 | ngon-ngu-hoc | 2504.02768 | BLiMP | Cặp tối thiểu tự sinh cho nhiều ngôn ngữ | Generated minimal pairs for many languages
+ACORN | 2024 | tim-kiem-thuc-chien | 2403.04871 | HNSW | Bước qua láng giềng bị lọc để đồ thị không đứt | Step over filtered neighbours so the graph stays connected
+Filterable HNSW | 2019 | tim-kiem-thuc-chien | https://qdrant.tech/articles/filterable-hnsw/ | HNSW | Thêm cạnh giữa các điểm cùng thuộc tính khi lập chỉ mục | Add links between points sharing an attribute at indexing time
+MUVERA | 2024 | tim-kiem-thuc-chien | 2405.19504 | ColBERT | Đổi nhiều vector thành một vector xấp xỉ MaxSim | Turn many vectors into one that approximates MaxSim
+Dartboard | 2024 | tim-kiem-thuc-chien | 2407.12101 | MMR | Chọn tập đoạn theo lượng thông tin liên quan thu được | Choose passages by relevant information gain
+Proposition retrieval | 2023 | tim-kiem-thuc-chien | 2312.06648 | Dense retrieval | Lập chỉ mục từng sự thật đứng một mình | Index self-contained atomic facts
+MemoRAG | 2024 | rag-nang-cao | 2409.05591 | RAG | Bộ nhớ toàn cục gợi manh mối để tìm | A global memory drafts clues for retrieval
+miniCOIL | 2025 | tim-kiem-thuc-chien | https://qdrant.tech/articles/minicoil/ | BM25 | BM25 cộng vector nhỏ phân biệt nghĩa của từ | BM25 plus a tiny vector separating word senses
+BM42 | 2024 | tim-kiem-thuc-chien | https://qdrant.tech/articles/bm42/ | BM25 | Thay tần suất bằng attention; đã đính chính là không hơn BM25 | Attention replaces term frequency; later corrected: not better than BM25
+Jev | 2026 | phan-tich-loi | https://magazine.sebastianraschka.com/p/classifier-history-and-jev | text classification | Decision model: trả xác suất cho lựa chọn viết bằng lời | Decision model: probabilities for options described in words
+RLCR | 2025 | phan-tich-loi | 2507.16806 | GRPO | Thưởng kèm phạt Brier để model nói thật độ chắc chắn | Adds a Brier penalty so models state honest confidence
+Tool search | 2025 | agent-chay-dai | https://www.anthropic.com/engineering/advanced-tool-use | function calling | Chỉ nạp định nghĩa công cụ khi cần | Load tool definitions only when needed
+Programmatic tool calling | 2025 | agent-chay-dai | https://www.anthropic.com/engineering/code-execution-with-mcp | CodeAct | Model viết code gọi nhiều công cụ, chỉ đọc kết luận | The model writes code calling many tools and reads only the conclusion
+Agentic Context Engineering (ACE) | 2025 | agent-chay-dai | 2510.04618 | Reflexion | Sổ tay ngữ cảnh gồm mục có mã số, sửa từng mục | A context playbook of numbered items edited one by one
+Generated knowledge prompting | 2021 | prompt | 2110.08387 | Few-shot prompting | Sinh sự thật liên quan rồi mới trả lời | Generate relevant facts before answering
+Directional stimulus prompting | 2023 | prompt | 2302.11520 | Few-shot prompting | Model nhỏ sinh gợi ý cho model lớn | A small model writes hints for the large one
+Active-Prompt | 2023 | prompt | 2302.12246 | Active learning | Gán nhãn ví dụ mà model phân vân nhất | Label the examples the model is least sure about
+ART | 2023 | prompt | 2303.09014 | Chain-of-thought | Lấy mẫu suy luận và dùng công cụ từ thư viện | Fetch reasoning and tool-use demonstrations from a library
+Self-Discover | 2024 | prompt | 2402.03620 | Chain-of-thought | Model tự ghép cấu trúc suy luận cho từng việc | The model composes a reasoning structure per task
+Skeleton-of-Thought | 2023 | prompt | 2307.15337 | Chain-of-thought | Viết dàn ý rồi triển khai song song | Write an outline, then expand in parallel
+Rephrase and Respond | 2023 | prompt | 2311.04205 | Zero-shot prompting | Diễn đạt lại câu hỏi trước khi trả lời | Restate the question before answering
+Meta prompting | 2023 | prompt | 2311.11482 | Prompt engineering | Prompt theo cấu trúc, dùng để viết và sửa prompt | Structured prompts used to write and fix prompts
+Pointer-head decision model (Kev) | 2026 | phan-tich-loi | https://cameronrwolfe.substack.com/p/decision-models | Pointer network | Chấm mọi lựa chọn trong một lần đọc bằng tích query–key | Score all options in one pass with a query–key product
+Decision Score | 2026 | phan-tich-loi | https://cameronrwolfe.substack.com/p/decision-models | Brier score | 50 × (1 + độ đúng − Brier) | 50 × (1 + accuracy − Brier)
+UCB1 | 2002 | bandit | https://doi.org/10.1023/A:1013689704352 | Lai–Robbins | Chọn cần có trung bình cộng phần thưởng cho sự chưa chắc | Pick the arm with the best average plus an uncertainty bonus
+Thompson sampling | 1933 | bandit | 1707.02038 | Bayes | Rút từ hậu nghiệm rồi chọn cái lớn nhất | Sample from the posterior and pick the largest
+LinUCB | 2010 | bandit | 1003.0146 | UCB1 | Bandit tuyến tính có ngữ cảnh | Contextual linear bandit
+Inverse propensity scoring | 1952 | bandit | https://doi.org/10.1080/01621459.1952.10483446 | Importance sampling | Đánh giá chính sách mới từ nhật ký cũ | Evaluate a new policy from old logs
+Hyperband | 2016 | bandit | 1603.06560 | Successive halving | Dò siêu tham số, bỏ sớm cấu hình kém | Hyperparameter search that drops weak configurations early
+Recursive Language Model | 2025 | nhieu-agent | 2512.24601 | CodeAct | Ngữ cảnh là biến; model viết code và tự gọi mình trên từng mảnh | The context is a variable; the model writes code and calls itself on pieces
+SmolSwarm | 2026 | nhieu-agent | https://huggingface.co/blog/smolswarm | Self-distillation | Tự chưng cất trên các lượt hợp tác thành công | Self-distillation on successful collaborations
+CTDE for LLM swarms | 2026 | nhieu-agent | https://huggingface.co/blog/training-swarms | Multi-agent RL | Huấn luyện tập trung, thi hành phân tán, thưởng chung | Centralized training, decentralized execution, shared reward
+Commitment tuning (GARL) | 2026 | rl-suy-luan | https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/ | GRPO, SFT | Hệ số p^(−q) nối RL với SFT | A p^(−q) factor linking RL and SFT
+Sleep framework | 2026 | hoc-lien-tuc | https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/ | Rehearsal, MoE | Pha ngủ: chưng cất trí nhớ ngắn hạn vào chuyên gia mới | A sleep phase that distils short-term memory into new experts
+Harness adapter | 2026 | rl-agent | https://huggingface.co/blog/harness-adapters-for-all | LoRA, GRPO | LoRA huấn luyện ngay trong một harness cụ thể | A LoRA trained inside one specific harness
+Quantization-Aware Healing | 2026 | luong-tu | https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing | QAT, distillation | Thầy là model gốc trước khi cắt | The teacher is the original model before the cut
+Cov-EPLB | 2026 | moe | https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing | EPLB | Tách các chuyên gia hay được gọi cùng lúc | Separate experts that fire together
+Suffix decoding | 2024 | speculative | 2411.04975 | Prompt lookup | Nháp bằng đoạn đuôi dài nhất từng xuất hiện | Draft from the longest suffix seen before
+E/P/D disaggregation | 2025 | phuc-vu | https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd | P/D disaggregation | Tách bộ mã hóa đa phương thức thành cụm riêng | A separate pool for multimodal encoders
+PiPNN | 2026 | ann | https://qdrant.tech/articles/faster-indexing-at-scale-with-pipnn/ | HNSW, HCNNG | Xây đồ thị bằng so mọi cặp trong nhóm chồng nhau | Build the graph from all-pairs inside overlapping groups
+SPANN | 2021 | ann | 2111.08566 | IVF | Tâm cụm trong RAM, cụm trên đĩa | Centroids in RAM, clusters on disk
+SPFresh | 2024 | ann | 2410.14452 | SPANN | Cập nhật tại chỗ, không xây lại | In-place updates without rebuilding
+Reference z-score fusion | 2026 | rag-thuc-te | https://weaviate.io/blog/migrating-embeddings-in-place | RRF | Gộp hai model embedding khi đang chuyển đổi | Merge two embedding models during a migration
+PathSeer | 2026 | tim-kiem-thuc-chien | https://weaviate.io/blog/pathseer-filtered-vector-search | ACORN | Chọn lọc trước hay tính trước tại từng nút | Filter-first or distance-first, decided per node
+SEISMIC | 2024 | tim-kiem-thuc-chien | 2404.18812 | SPLADE | Tìm gần đúng trên vector thưa | Approximate search over sparse vectors
+Pooling-aware training | 2026 | dense-retrieval | https://huggingface.co/blog/token-pooling | Matryoshka, ColBERT | Tính loss trên cả bản đã gộp token | Compute the loss on token-pooled versions too
+Manifold Muon | 2025 | toi-uu | https://thinkingmachines.ai/blog/modular-manifolds/ | Muon | Giữ ma trận trọng số có mọi giá trị kỳ dị bằng 1 | Keep every singular value of the weight matrix at 1
+BenchMIRT | 2026 | benchmark | https://huggingface.co/blog/allenai/benchmirt | IRT | IRT đa chiều tách các năng lực trộn trong benchmark | Multidimensional IRT separating abilities mixed in a benchmark
+Vocabulary trimming | 2020 | tokenization | 2010.05609 | mBERT | Bỏ hàng embedding của token không dùng | Drop embedding rows of unused tokens
+Safety case | 2024 | giam-sat | 2403.10462 | Safety engineering | Lập luận có bằng chứng rằng hệ thống đủ an toàn | An evidence-based argument that a system is safe enough
+CoT-Control | 2026 | giam-sat | https://openai.com/index/reasoning-models-chain-of-thought-controllability/ | CoT monitoring | Đo khả năng model điều khiển chuỗi suy luận của mình | Measures how well a model can control its own chain of thought
+ECHO | 2026 | rl-agent | 2605.24517 | GRPO, world model | Thêm loss dự đoán đầu ra công cụ vào RL | Adds a tool-output prediction loss to RL
+PaW co-training | 2026 | rl-agent | 2606.02388 | ECHO | Đồng huấn luyện chính sách và mô hình thế giới, loss có chặn | Policy and world-model co-training with a bounded loss
+ScaleRL | 2025 | rl-suy-luan | 2510.13786 | GRPO, scaling laws | Đường chữ S dự đoán kết quả RL khi thêm compute | An S-curve predicting RL results at larger compute
+IsoCompute Playbook | 2026 | rl-suy-luan | 2603.12151 | ScaleRL | Chia ngân sách giữa số mẫu mỗi câu, số câu, số bước | Split the budget between rollouts per prompt, prompts and steps
+Agent dreaming | 2026 | agent | https://www.anthropic.com/engineering/components-of-agent-memory | Sleep-time compute | Lượt chạy nền đọc lại nhật ký để sửa và gộp trí nhớ | A background pass that rereads logs to fix and merge memory
+Layered misalignment monitoring | 2026 | giam-sat | https://openai.com/index/how-we-detect-frontier-model-misalignment/ | Probing, CoT monitoring | Phễu: đầu dò, model đọc, agent điều tra, người trực | A funnel: probes, reader model, investigating agent, person on call
+Truncated Importance Sampling (TIS) | 2025 | rl-agent | https://fengyao.notion.site/off-policy-rl | Importance sampling | Bù lệch giữa máy sinh và máy học bằng tỉ số chặn trên | Corrects sampler–learner mismatch with a capped ratio
+Prototypical Networks | 2017 | it-nhan | 1703.05175 | Matching Networks | Lớp là trung bình các ví dụ trong không gian đã học | A class is the mean of its examples in a learned space
+Matching Networks | 2016 | it-nhan | 1606.04080 | Metric learning | Phân loại few-shot bằng attention trên tập ví dụ | Few-shot classification by attention over the example set
+Reptile | 2018 | it-nhan | 1803.02999 | MAML | Meta-learning bậc nhất: kéo điểm khởi đầu về nghiệm từng việc | First-order meta-learning: pull the start toward each task's solution
+Clustered standard errors | 1986 | llm-judge | 2411.00640 | Standard error | Sai số đúng khi câu hỏi đi theo cụm | Correct error bars when questions come in clusters
+Evolution Strategies (ES) | 2017 | hoc-lien-tuc | 1703.03864 | Zeroth-order optimization | Tối ưu không gradient: thêm nhiễu vào trọng số, dịch về phía nhiễu cho điểm cao | Gradient-free: perturb the weights, move toward the noise that scored well
+ES at Scale (LLM) | 2025 | hoc-lien-tuc | 2509.24372 | Evolution Strategies | Fine-tune LLM bằng ES, chỉ cần chạy xuôi | Fine-tuning LLMs with ES, forward passes only
+Anchored Weight Decay (ES) | 2026 | hoc-lien-tuc | 2605.30148 | ES at Scale | Kéo nhẹ trọng số về bản gốc sau mỗi lần cập nhật để bớt quên | Pull the weights slightly back to the start after each update to reduce forgetting
+Population serving | 2026 | hoc-lien-tuc | https://bair.berkeley.edu/blog/2026/12/21/population-serving/ | ES at Scale | Phục vụ nhiều bản hơi khác nhau, học từ phản hồi, gộp định kỳ | Serve slightly different copies, learn from feedback, merge periodically
+Gumbel-max watermark | 2023 | an-toan | 2307.15593 | Gumbel-max trick | Thay số ngẫu nhiên khi rút token bằng số tính từ khóa bí mật | Replace sampling randomness by numbers computed from a secret key
+Keyrings / TextOrca | 2026 | an-toan | https://mistral.ai/news/keyrings-textorca-watermark/ | Gumbel-max watermark | Nhiều chùm khóa ẩn để giữ đa dạng, p-value có công thức | Many hidden keyrings to keep diversity, closed-form p-value
+Computerized adaptive testing for LLMs | 2025 | benchmark | https://crfm.stanford.edu/2025/06/04/reliable-and-efficient-evaluation.html | IRT | Chọn câu có độ khó gần năng lực đang ước lượng | Ask the question whose difficulty is closest to the current ability estimate
+FrontierCS 2 | 2026 | benchmark | https://bair.berkeley.edu/blog/2026/12/03/fcs2/ | Research benchmarks | Xóa đóng góp của bài báo, agent phải viết lại tốt hơn tác giả | Delete a paper's contribution; the agent must write a better one
+FantasticML | 2026 | benchmark | https://bair.berkeley.edu/blog/2026/12/05/fantasticml/ | Research benchmarks | Đề là câu hỏi nghiên cứu với nhiều phương pháp dựng lại | Tasks are research questions with many reproduced methods
+DR-Anything | 2026 | rl-agent | https://allenai.org/blog/dr-tulu2 | Deep research agents | Tự dựng môi trường tìm kiếm mô phỏng để huấn luyện agent | Builds simulated search environments for training agents
+SPECTER / SPECTER3 | 2020 | dense-retrieval | 2004.07180 | SciBERT | Embedding bài báo khoa học, học từ trích dẫn; bản 3 (2026) thêm lọc âm giả | Paper embeddings learned from citations; version 3 (2026) adds false-negative filtering
+Rosetta neurons | 2023 | giai-thich | 2306.09346 | Representation similarity | Neuron phản ứng giống nhau ở các model huấn luyện độc lập | Neurons that respond alike across independently trained models
+SMC steering | 2023 | giai-ma | 2306.03081 | Constrained decoding | Giải mã có ràng buộc bằng nhiều hạt song song, giữ đúng phân phối có điều kiện | Constrained decoding with parallel particles that keeps the right conditional distribution
+cpWER | 2020 | tieng-noi | 2004.09249 | WER | WER thấp nhất trên mọi cách ghép nhãn người nói | The lowest WER over all matchings of speaker labels
+Context biasing (ASR) | 2018 | tieng-noi | 1808.02480 | Seq2seq ASR | Mớm danh sách từ khóa để viết đúng tên riêng, thuật ngữ | Supply a word list so names and terms are spelled right
+Token Superposition Training (TST) | 2026 | pretrain | 2605.06546 | Bag of words | Giai đoạn đầu gom nhiều token thành túi để đọc nhiều chữ hơn | Early training on bags of tokens, reading more text per unit of compute
+Contrastive Neuron Attribution (CNA) | 2026 | giai-thich | https://nousresearch.com/neuron-steering | Activation steering | Tìm và chỉnh vài trăm neuron gắn với một hành vi | Find and adjust a few hundred neurons tied to a behaviour
+IPO mask (prime-rl) | 2026 | rl-agent | https://www.primeintellect.ai/blog/prime-rl-0-10-verifiers-0-4 | IcePop | Bỏ token khi hiệu xác suất giữa máy học và máy sinh quá lớn | Drop tokens whose probability differs too much between trainer and engine
+recall-eval | 2026 | agent | https://huggingface.co/blog/recall-eval | LongMemEval | Đo công cụ trí nhớ trên nhật ký thật của agent viết code | Measures memory tools on real coding-agent transcripts
+Parcae | 2026 | residual-loop | https://www.together.ai/blog/parcae | Looped transformer | Ràng buộc trị riêng dưới 1 để model lặp huấn luyện ổn định | Keeps eigenvalues below 1 so looped models train stably
+CDLM (consistency diffusion LM) | 2026 | diffusion-lm | https://www.together.ai/blog/consistency-diffusion-language-models | Block diffusion, consistency models | Mặt nạ nhân quả theo khối và chưng cất nhất quán để bớt bước | Block-causal mask plus consistency distillation for fewer steps
+DAS (distribution-aware speculative decoding) | 2026 | speculative | https://www.together.ai/blog/distribution-aware-speculative-decoding | Suffix decoding | Nháp cho RL bằng cây hậu tố của các bài gần nhất, ưu tiên bài dài | Drafts for RL from a suffix tree of recent rollouts, favouring long ones
+CPD (cache-aware prefill–decode) | 2026 | phuc-vu | https://www.together.ai/blog/cache-aware-disaggregated-inference | Prefill–decode disaggregation | Máy riêng cho prompt ít trúng cache | Separate machines for prompts with few cache hits
+FlashAttention-4 | 2026 | phan-cung | https://www.together.ai/blog/flashattention-4 | FlashAttention-3 | Attention cho chip mà softmax mới là nút thắt | Attention for chips where softmax is the bottleneck
+LLM×MapReduce / Divide and conquer | 2024 | rag-nang-cao | 2410.09342 | MapReduce | Chia văn bản dài cho nhiều lượt đọc rồi gộp | Split long text among readers, then combine
+FlashAttention-3 | 2024 | phan-cung | 2407.08608 | FlashAttention-2 | Chồng lấp phép nhân và softmax trên Hopper, dùng FP8 | Overlaps matrix and softmax work on Hopper, uses FP8
+vec2text (embedding inversion) | 2023 | an-toan | 2310.06816 | Model inversion | Khôi phục văn bản từ vector embedding bằng cách đoán, nhúng lại, sửa | Recovers text from an embedding by guessing, re-embedding and correcting
+Graph Cutlery (multi-agent RL) | 2026 | nhieu-agent | https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate | Multi-agent RL | Dạy phối hợp bằng trò chia tài nguyên, trừ điểm theo số chữ nhắn | Teaches coordination with a resource game and a price on messages
+Conformal Social Choice | 2026 | do-do-phan-loai | 2604.07667 | Conformal prediction | Gộp xác suất nhiều agent rồi quyết định làm hay chuyển cho người | Pools agent probabilities, then decides to act or escalate
+CROP | 2026 | do-do-phan-loai | 2605.30085 | Conformal prediction | Giữ đoạn đầu dài nhất của chuỗi suy luận với rủi ro lỗi được khống chế | Keeps the longest reasoning prefix with a controlled error risk
+CFGzip | 2026 | giai-ma | 2605.29986 | XGrammar | Gom token thay thế được cho nhau để kiểm văn phạm nhanh hơn, không đổi kết quả | Groups interchangeable tokens so grammar checks run faster with identical output
+CC-OPD | 2026 | chung-cat | 2609.27421 | On-policy distillation | Bỏ từng ràng buộc khỏi đề của thầy để biết token nào do nó quyết định | Drops each constraint from the teacher prompt to find the tokens it decides
+OptiMer | 2026 | ghep-model | 2603.28858 | Task arithmetic | Chọn tỉ lệ dữ liệu sau khi train bằng cách tìm trọng số gộp | Picks the data mix after training by searching merge weights
+Omnilingual MT | 2026 | dich-may | 2603.16309 | NLLB | Dịch hơn 1.600 ngôn ngữ bằng model 1–8B chuyên dịch | Translates 1,600+ languages with specialized 1–8B models
+In-Place Feedback | 2026 | prompt | 2510.00777 | Multi-turn feedback | Sửa thẳng vào câu trả lời rồi cho model viết tiếp | Edit the answer itself and let the model continue
+HyLaT | 2026 | nhieu-agent | 2605.25421 | Latent communication | Agent nhắn phần nghĩ bằng vector, phần kết luận bằng chữ | Agents send reasoning as vectors and conclusions as text
+HarnessForge | 2026 | harness | 2606.01779 | Harness optimization | Sửa harness và train model xen kẽ cho khớp nhau | Alternates harness repair and model training so they fit
+SWE-MeM | 2026 | harness | 2606.28434 | Context compaction | Dùng RL dạy agent tự quyết khi nào nén và nén gì | RL teaches the agent when and what to compress
+SkillHarm | 2026 | an-toan | 2606.02540 | Prompt injection | Đo tấn công qua skill, gồm skill tự sửa mình sau lần chạy đầu | Benchmarks skill attacks, including skills that rewrite themselves
+InterPol | 2026 | benchmark | 2603.15220 | Stylometry | Nhận ra model ẩn danh trên bảng bình chọn qua văn phong | Identifies anonymous arena models by their style
+XYBench | 2026 | benchmark | 2609.06842 | Pragmatics | Đo việc phát hiện hiểu lầm và hướng tới điều người hỏi cần | Tests spotting misconceptions and steering to the real need
+Tampered ML | 2026 | llm-judge | 2610.32114 | LLM-as-a-judge | Cài lỗi vào đề cương thí nghiệm để thử giám khảo | Plants flaws in experiment plans to test judges
+DiscoTrace | 2026 | ngon-ngu-hoc | 2604.15140 | RST | Biểu diễn câu trả lời thành chuỗi hành động diễn ngôn | Represents answers as sequences of discourse acts
+ModelLog | 2026 | llm-judge | 2609.13520 | Semantic loss | Viết yêu cầu đánh giá thành ràng buộc logic trên xác suất token | States evaluation targets as logical constraints on token probabilities
+MolmoPoint | 2026 | da-phuong-thuc | 2603.28069 | Molmo pointing | Chỉ điểm bằng cách chọn token ảnh: mảnh, mảnh con, vị trí | Points by selecting image tokens: patch, subpatch, location
+Taskset × harness × runtime (verifiers v1) | 2026 | rl-agent | https://www.primeintellect.ai/blog/verifiers-v1 | RL environments | Tách môi trường thành đề, vòng lặp và nơi chạy; máy chủ đứng giữa ghi token | Splits an environment into tasks, loop and runtime; a server in the middle records tokens
+Smith–Waterman | 1981 | tien-xu-ly | | Needleman–Wunsch | Căn chỉnh cục bộ: tìm hai đoạn con giống nhau nhất | Local alignment: finds the two most similar substrings
+Aho–Corasick | 1975 | tien-xu-ly | | Trie | Tìm cùng lúc cả nghìn từ khóa trong một lượt đọc | Finds thousands of keywords in one pass over the text
+Bloom filter | 1970 | du-lieu | | Hashing | Hỏi "đã thấy chưa?" với rất ít bộ nhớ, có thể báo nhầm là rồi | Asks "seen before?" in tiny memory; may wrongly say yes
+Yarowsky bootstrapping | 1995 | it-nhan | | Word sense disambiguation | Vài ví dụ mồi rồi tự gán nhãn lan dần | A few seeds, then labels spread by self-training
+Tri-training | 2005 | it-nhan | | Co-training | Hai model đồng ý thì dạy model thứ ba | When two models agree, they teach the third
+VerbNet | 2005 | y-nghia | | Levin verb classes | Nhóm động từ theo cách chúng nhận đối số | Groups verbs by how they take arguments
+BabelNet | 2010 | y-nghia | | WordNet + Wikipedia | Mạng nghĩa đa ngữ ghép từ WordNet và Wikipedia | A multilingual sense network built from WordNet and Wikipedia
+Discourse Representation Theory | 1981 | y-nghia | | Montague semantics | Logic theo dõi đại từ qua nhiều câu | Logic that tracks pronouns across sentences
+Open Information Extraction | 2007 | trich-xuat | | Relation extraction | Rút bộ ba (chủ thể, quan hệ, đối tượng) mà không định trước loại quan hệ | Extracts triples without a fixed list of relations
+SpERT | 2019 | trich-xuat | 1909.07755 | BERT | Phân loại mọi cụm từ rồi mọi cặp cụm để ra thực thể và quan hệ | Classifies spans, then span pairs, into entities and relations
+Flair embeddings | 2018 | word-embedding | https://aclanthology.org/C18-1139/ | Character LM | Vector ngữ cảnh lấy từ LM ký tự hai chiều | Contextual vectors from bidirectional character LMs
+Universal Sentence Encoder | 2018 | dense-retrieval | 1803.11175 | InferSent | Vector câu học từ nhiều tác vụ cùng lúc | Sentence vectors trained on several tasks at once
+DSSM | 2013 | dense-retrieval | | Latent semantic models | Hai tháp học từ lượt bấm, tổ tiên của dense retrieval | Two towers trained on clicks: ancestor of dense retrieval
+DRMM | 2016 | dense-retrieval | 1711.08611 | DSSM | Đếm phân bố độ khớp giữa từng từ truy vấn và tài liệu | Histograms of match strength per query word
+K-NRM | 2017 | dense-retrieval | 1706.06613 | DRMM | Gom độ khớp mềm bằng các nhân Gauss, học đầu cuối | Pools soft matches with Gaussian kernels, end to end
+TAS-B | 2021 | dense-retrieval | 2104.06967 | DPR | Lấy batch theo chủ đề và chưng cất để huấn luyện trên một GPU | Topic-aware batches plus distillation, on a single GPU
+INSTRUCTOR | 2022 | dense-retrieval | 2212.09741 | GTR | Thêm câu chỉ dẫn vào embedding để hợp từng tác vụ | Adds an instruction to the embedding for each task
+ListNet | 2007 | may-tim-kiem | | RankNet | Hàm mất mát trên cả danh sách thay vì từng cặp | A loss over the whole list instead of pairs
+Annoy | 2015 | ann | https://github.com/spotify/annoy | Random projection trees | Rừng cây chia không gian ngẫu nhiên, đọc thẳng từ đĩa | A forest of random splits, memory-mapped from disk
+NSG | 2017 | ann | 1707.00143 | Proximity graphs | Đồ thị thưa một tầng, đi từ một điểm giữa | A sparse one-layer graph searched from a central node
+DPCNN | 2017 | phan-loai | https://aclanthology.org/P17-1052/ | TextCNN | CNN sâu cho văn bản, mỗi khối giảm nửa độ dài | A deep text CNN that halves the length at each block
+BiDAF | 2016 | hoi-dap | 1611.01603 | Attention | Attention hai chiều giữa câu hỏi và đoạn văn | Attention in both directions between question and passage
+R-Net | 2017 | hoi-dap | https://aclanthology.org/P17-1018/ | BiDAF | Đoạn văn tự đối chiếu với chính nó: tiền thân self-attention trong đọc hiểu | The passage matches itself: an early self-attention for reading
+QANet | 2018 | hoi-dap | 1804.09541 | BiDAF | Bỏ RNN, chỉ dùng tích chập và self-attention để đọc hiểu nhanh | Drops RNNs for convolution and self-attention, much faster
+CopyNet | 2016 | seq2seq | 1603.06393 | Seq2seq + attention | Decoder chọn giữa sinh từ mới và chép từ đầu vào | The decoder chooses between generating and copying
+Differentiable Neural Computer | 2016 | lstm | | Neural Turing Machine | Mạng có bộ nhớ ngoài biết cấp phát và nhớ thứ tự ghi | A network with external memory that allocates and tracks write order
+RNN Grammar (RNNG) | 2016 | cay | 1602.07776 | Shift-reduce parsing | Vừa sinh câu vừa dựng cây cú pháp | Generates a sentence and its tree together
+ON-LSTM | 2018 | cay | 1810.09536 | LSTM | Xếp thứ tự ô nhớ để cây cú pháp tự hiện ra | Orders memory cells so syntax trees emerge
+MaskGAN | 2018 | mo-hinh-sinh | 1801.07736 | SeqGAN | GAN học điền chỗ trống trong câu | A GAN that learns to fill blanks in text
+Mask-Predict | 2019 | dich-may | 1904.09324 | Non-autoregressive translation | Đoán cả câu một lượt rồi che chỗ kém chắc và đoán lại | Predicts the whole sentence, then re-masks the least certain words
+Insertion Transformer | 2019 | dich-may | 1902.03249 | Transformer | Sinh câu bằng cách chèn từ vào giữa, số bước cỡ log độ dài | Generates by inserting words; about log-length steps
+Levenshtein Transformer | 2019 | dich-may | 1905.11006 | Insertion Transformer | Sinh và sửa câu bằng chèn và xóa | Generates and edits by insertion and deletion
+Dual learning | 2016 | dich-may | 1611.00179 | Back-translation | Hai chiều dịch chấm điểm lẫn nhau trên văn bản đơn ngữ | Two translation directions score each other on monolingual text
+Wait-k | 2018 | dich-may | 1810.08398 | Simultaneous translation | Đợi k từ rồi dịch, cứ nghe một từ viết một từ | Waits for k words, then reads one and writes one
+Machine translation quality estimation | 2009 | dich-may | | MT evaluation | Chấm bản dịch khi không có bản tham chiếu | Scores a translation without a reference
+kNN-MT | 2020 | dich-may | 2010.00710 | kNN-LM | Tra ví dụ dịch gần giống ở từng bước sinh | Looks up similar translation examples at each step
+VecMap | 2018 | da-ngu | 1805.06297 | Procrustes alignment | Ghép hai không gian từ mà không cần từ điển, tự học lặp | Aligns two word spaces without a dictionary by self-learning
+T-Fixup | 2020 | residual-loop | https://proceedings.mlr.press/v119/huang20f.html | Fixup | Khởi tạo để train Transformer sâu không cần LayerNorm và warmup | Initialization that trains Transformers without LayerNorm or warmup
+Fixup | 2019 | residual-loop | 1901.09321 | Residual networks | Khởi tạo nhỏ dần theo độ sâu, train ResNet không cần chuẩn hóa | Scales init by depth to train ResNets without normalization
+Stochastic depth | 2016 | khai-quat | 1603.09382 | Dropout | Bỏ ngẫu nhiên cả lớp khi train | Randomly skips whole layers in training
+LayerDrop | 2019 | khai-quat | 1909.11556 | Stochastic depth | Bỏ lớp khi train để sau này cắt bớt lớp mà không train lại | Drops layers in training so layers can be pruned later for free
+DropConnect | 2013 | khai-quat | https://proceedings.mlr.press/v28/wan13.html | Dropout | Bỏ ngẫu nhiên từng trọng số thay vì từng nơ-ron | Drops single weights instead of neurons
+R-Drop | 2021 | khai-quat | 2106.14448 | Dropout | Chạy hai lần với dropout khác nhau, ép hai phân phối giống nhau | Runs twice with different dropout and pulls the outputs together
+Zoneout | 2016 | rnn | 1606.01305 | Dropout | Giữ nguyên ngẫu nhiên trạng thái cũ thay vì xóa về 0 | Randomly keeps the previous state instead of zeroing it
+KERPLE | 2022 | vi-tri | 2205.09921 | ALiBi | Phạt khoảng cách bằng hàm nhân học được | Penalizes distance with a learned kernel
+PipeDream | 2018 | phan-tan | 1806.03377 | GPipe | Chạy ống dẫn không phải chờ, chấp nhận trọng số hơi cũ | Pipelines without waiting, accepting slightly stale weights
+LoftQ | 2023 | peft | 2310.08659 | QLoRA | Khởi tạo LoRA để bù ngay phần sai do lượng tử hóa | Initializes LoRA to cancel the quantization error
+Compacter | 2021 | peft | 2106.04647 | Adapters | Adapter dựng từ tích Kronecker, chưa tới 0,1% tham số | Adapters from Kronecker products, under 0.1% of parameters
+LISA (fine-tuning) | 2024 | peft | 2403.17919 | LoRA | Mỗi lúc chỉ mở khóa ngẫu nhiên vài lớp | Unfreezes a few random layers at a time
+V-STaR | 2024 | rl-suy-luan | 2402.06457 | STaR | Dùng cả lời giải sai để dạy bộ kiểm chứng | Uses wrong solutions too, to train a verifier
+Auto-CoT | 2022 | prompt | 2210.03493 | Chain-of-thought | Tự chọn ví dụ đa dạng và tự viết lời giải mẫu | Picks diverse examples and writes the reasoning itself
+Analogical prompting | 2023 | prompt | 2310.01714 | Few-shot CoT | Bảo model tự nhớ lại bài tương tự trước khi giải | Asks the model to recall similar problems first
+Promptbreeder | 2023 | prompt | 2309.16797 | APE | Tiến hóa cả prompt lẫn cách đột biến prompt | Evolves prompts and the way prompts mutate
+REPLUG | 2023 | rag | 2301.12652 | REALM | Chỉnh bộ tìm kiếm theo LLM hộp đen | Tunes the retriever to suit a black-box LLM
+SqueezeLLM | 2023 | luong-tu | 2306.07629 | GPTQ | Bảng mã không đều, giữ riêng các trọng số ngoại lai | Non-uniform codes with outliers stored separately
+OmniQuant | 2023 | luong-tu | 2308.13137 | SmoothQuant | Học các tham số lượng tử hóa bằng gradient theo từng khối | Learns quantization parameters block by block with gradients
+SliceGPT | 2024 | luong-tu | 2401.15024 | Pruning | Xoay rồi cắt bớt chiều của cả mạng | Rotates, then cuts dimensions of the whole network
+LLM-Pruner | 2023 | luong-tu | 2305.11627 | Structured pruning | Cắt nhóm trọng số phụ thuộc nhau rồi hồi phục bằng LoRA | Removes coupled groups, then recovers with LoRA
+ShortGPT | 2024 | luong-tu | 2403.03853 | Layer pruning | Bỏ hẳn các lớp gần như không đổi đầu vào | Removes layers that barely change their input
+Movement pruning | 2020 | luong-tu | 2005.07683 | Magnitude pruning | Cắt trọng số đang tiến về 0 khi fine-tune | Prunes weights that move toward zero in fine-tuning
+Top-nσ sampling | 2024 | giai-ma | 2411.07641 | Top-p | Giữ token có logit trong vòng n độ lệch chuẩn tính từ đỉnh | Keeps tokens whose logit is within n standard deviations of the top
+Cube pruning | 2007 | dich-may | https://aclanthology.org/J07-2003/ | Hierarchical phrase-based | Chỉ xét góc tốt nhất của bảng tổ hợp khi giải mã | Explores only the best corner of the combination grid
+Forward–backward | 1970 | hmm-crf | | Viterbi | Cộng thay vì lấy max để có xác suất từng trạng thái | Sums instead of maximizing, giving per-state probabilities
+Dirichlet process | 1973 | chu-de | | Dirichlet distribution | Prior cho số cụm chưa biết trước, gốc của HDP | A prior for an unknown number of clusters; the root of HDP
+Flesch–Kincaid grade | 1975 | tac-vu | | Flesch reading ease | Ước lượng lớp học cần có để đọc, từ độ dài câu và từ | Estimates the school grade needed, from sentence and word length
+Spearman and Kendall rank correlation | 1904 | do-do-sinh | | Pearson correlation | Đo hai bảng xếp hạng giống nhau tới đâu, dùng để kiểm độ đo | Measures how alike two rankings are; used to validate metrics
+CNN/DailyMail | 2015 | tac-vu | 1506.03340 | Summarization | Tóm tắt tin dài, đáp án là gạch đầu dòng của báo | News summarization with the paper's bullet points as answers
+XSum | 2018 | tac-vu | 1808.08745 | CNN/DailyMail | Tóm tắt tin thành đúng một câu, khó chép nguyên văn | One-sentence news summaries that cannot simply be copied
+WikiText-103 | 2016 | ngram | 1609.07843 | Penn Treebank | Bộ đo perplexity: 103 triệu token Wikipedia | A perplexity benchmark: 103 million Wikipedia tokens

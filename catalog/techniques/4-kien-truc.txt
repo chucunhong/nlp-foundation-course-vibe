@@ -1,0 +1,76 @@
+## Kiến trúc hiện đại / Modern architectures
+### Chia sẻ và nén khóa–giá trị / Sharing and compressing keys and values
+MQA | 2019 | attention-hieu-qua | 1911.02150 | multi-head attention | Mọi đầu dùng chung một cặp K, V | All heads share one K and V
+GQA | 2023 | attention-hieu-qua | 2305.13245 | MQA | Mỗi nhóm đầu dùng chung K, V | Each group of heads shares K and V
+MLA | 2024 | attention-hieu-qua | 2405.04434 | GQA | Nén K, V vào vector ẩn nhỏ rồi giải nén | Compress K and V into a small latent, then expand
+Cross-layer attention | 2024 | attention-hieu-qua | 2405.12981 | MQA | Các lớp kề nhau dùng chung K, V | Neighbouring layers share K and V
+### Attention thưa / Sparse attention
+Sparse Transformer | 2019 | sparse-attention | 1904.10509 | attention | Mẫu cửa sổ và bước nhảy cố định | Fixed windowed and strided patterns
+Reformer | 2020 | sparse-attention | 2001.04451 | attention | Gom q và k giống nhau bằng LSH | Group similar q and k with LSH
+Longformer | 2020 | sparse-attention | 2004.05150 | Sparse Transformer | Cửa sổ trượt cộng vài token toàn cục | Sliding window plus a few global tokens
+BigBird | 2020 | sparse-attention | 2007.14062 | Longformer | Thêm liên kết ngẫu nhiên | Adds random links
+StreamingLLM | 2023 | sparse-attention | 2309.17453 | sliding window | Giữ vài token đầu làm chỗ hút attention | Keep the first tokens as attention sinks
+MoBA | 2025 | sparse-attention | 2502.13189 | MoE + attention | Chọn khối để nhìn như chọn chuyên gia | Pick blocks to attend to, like picking experts
+NSA | 2025 | sparse-attention | 2502.11089 | sparse attention | Nén, chọn và cửa sổ, huấn luyện từ đầu | Compress, select and window, trained from scratch
+DSA | 2025 | sparse-attention | 2512.02556 | NSA, MLA | Bộ chỉ mục nhẹ chọn top-k token | A light indexer picks the top-k tokens
+### Attention tuyến tính và SSM / Linear attention and SSMs
+Linear attention | 2020 | tuyen-tinh | 2006.16236 | attention | Bỏ softmax để đổi thứ tự nhân, O(n) | Drop softmax to reorder products, O(n)
+Performer | 2020 | tuyen-tinh | 2009.14794 | linear attention | Xấp xỉ softmax bằng đặc trưng ngẫu nhiên | Approximate softmax with random features
+Linformer | 2020 | tuyen-tinh | 2006.04768 | attention | Chiếu K, V xuống độ dài cố định | Project K and V to a fixed length
+Fast weights / DeltaNet | 2021 | tuyen-tinh | 2102.11174 | linear attention | Ghi đè thay vì chỉ cộng dồn | Overwrite instead of only accumulating
+S4 | 2021 | tuyen-tinh | 2111.00396 | state-space models | SSM với khởi tạo HiPPO, tính bằng tích chập | An SSM with HiPPO initialization, computed as convolution
+RWKV | 2023 | tuyen-tinh | 2305.13048 | RNN + attention | RNN huấn luyện song song như Transformer | An RNN trained in parallel like a Transformer
+RetNet | 2023 | tuyen-tinh | 2307.08621 | linear attention | Suy giảm mũ, ba cách tính tương đương | Exponential decay with three equivalent forms
+Hyena | 2023 | tuyen-tinh | 2302.10866 | long convolution | Tích chập dài có cổng thay attention | Gated long convolutions instead of attention
+Mamba | 2023 | tuyen-tinh | 2312.00752 | S4 | Tham số SSM phụ thuộc đầu vào | SSM parameters that depend on the input
+Jamba | 2024 | tuyen-tinh | 2403.19887 | Mamba + attention | Lai Mamba, attention và MoE | A hybrid of Mamba, attention and MoE
+Mamba-2 | 2024 | tuyen-tinh | 2405.21060 | Mamba | SSM và attention tuyến tính là một | SSMs and linear attention are the same thing
+Parallel DeltaNet | 2024 | tuyen-tinh | 2406.06484 | DeltaNet | Huấn luyện song song bằng tích Householder | Parallel training through Householder products
+Gated DeltaNet | 2024 | tuyen-tinh | 2412.06464 | DeltaNet + Mamba-2 | Vừa quên dần vừa ghi đè | Both decays and overwrites
+Titans | 2025 | tuyen-tinh | 2501.00663 | test-time training | Bộ nhớ học ngay lúc chạy | A memory that learns while running
+Kimi Delta Attention | 2025 | tuyen-tinh | 2510.26692 | Gated DeltaNet | Cổng quên theo từng kênh, lai với MLA | Per-channel forgetting, hybridized with MLA
+Mamba-3 | 2026 | tuyen-tinh | 2603.15569 | Mamba-2 | Trạng thái phức, nhiều đầu vào đầu ra, tối ưu cho suy luận | Complex state and multi-input multi-output, designed for inference
+### Hỗn hợp chuyên gia / Mixture of experts
+Mixture of experts | 1991 | moe | https://doi.org/10.1162/neco.1991.3.1.79 | | Mạng cổng chọn chuyên gia | A gating network picks experts
+Sparsely-gated MoE | 2017 | moe | 1701.06538 | MoE | Hàng nghìn chuyên gia, chỉ chạy vài | Thousands of experts, only a few run
+GShard | 2020 | moe | 2006.16668 | sparse MoE | MoE trong Transformer, chia trên nhiều máy | MoE in Transformers, sharded over machines
+Switch Transformer | 2021 | moe | 2101.03961 | GShard | Mỗi token một chuyên gia | One expert per token
+Expert Choice | 2022 | moe | 2202.09368 | Switch | Chuyên gia chọn token nên luôn cân bằng | Experts pick tokens, so load is always balanced
+Sparse upcycling | 2022 | moe | 2212.05055 | Switch | Biến model đặc có sẵn thành MoE | Turn a trained dense model into an MoE
+DeepSeekMoE | 2024 | moe | 2401.06066 | Switch | Nhiều chuyên gia nhỏ và chuyên gia dùng chung | Many small experts plus shared ones
+Mixtral | 2024 | moe | 2401.04088 | Switch | MoE trọng số mở 8 chuyên gia | An open-weight MoE with 8 experts
+Auxiliary-loss-free balancing | 2024 | moe | 2408.15664 | DeepSeekMoE | Cân bằng bằng độ lệch, không cần loss phụ | Balance with biases, no extra loss
+### Residual, độ sâu và bộ nhớ / Residuals, depth and memory
+Universal Transformer | 2018 | residual-loop | 1807.03819 | Transformer | Lặp lại một lớp nhiều lần | Repeat one layer many times
+Adaptive Computation Time | 2016 | residual-loop | 1603.08983 | RNN | Mạng tự quyết định nghĩ bao lâu | The network decides how long to think
+Deep equilibrium model | 2019 | residual-loop | 1909.01377 | weight sharing | Tìm thẳng điểm cố định của vô hạn lớp | Solve directly for the fixed point of infinite layers
+LayerSkip / early exit | 2024 | residual-loop | 2404.16710 | adaptive computation | Thoát sớm ở token dễ | Exit early on easy tokens
+Mixture-of-Depths | 2024 | residual-loop | 2404.02258 | MoE | Chọn token nào được đi qua lớp | Choose which tokens pass through a layer
+Hyper-connections | 2024 | residual-loop | 2409.19606 | ResNet | Nhiều luồng residual có trộn | Several mixed residual streams
+Recurrent depth (Huginn) | 2025 | residual-loop | 2502.05171 | Universal Transformer | Nghĩ lâu hơn bằng cách lặp khối ẩn | Think longer by looping a latent block
+Mixture-of-Recursions | 2025 | residual-loop | 2507.10524 | Mixture-of-Depths | Mỗi token lặp số lần khác nhau | Each token loops a different number of times
+Ouro (LoopLM) | 2025 | residual-loop | 2510.25741 | Universal Transformer | Model lặp có cơ chế dừng sớm | A looped LM with early exit
+mHC | 2025 | residual-loop | 2512.24880 | hyper-connections | Ép ma trận trộn thành doubly stochastic | Constrain the mixing matrix to be doubly stochastic
+Attention residuals | 2026 | residual-loop | 2603.15031 | ResNet | Chọn lớp trước bằng attention thay vì cộng hết | Attend over earlier layers instead of summing them all
+Engram | 2026 | residual-loop | 2601.07372 | n-gram memory | Bảng tra n-gram cho tri thức tĩnh | An n-gram lookup table for static knowledge
+### Diffusion cho văn bản / Text diffusion
+D3PM | 2021 | diffusion-lm | 2107.03006 | diffusion | Khuếch tán trên ký hiệu rời rạc | Diffusion over discrete symbols
+Diffusion-LM | 2022 | diffusion-lm | 2205.14217 | diffusion | Khuếch tán trên embedding liên tục | Diffusion over continuous embeddings
+SEDD | 2023 | diffusion-lm | 2310.16834 | score matching | Học tỉ số xác suất giữa các chuỗi | Learn probability ratios between sequences
+MDLM | 2024 | diffusion-lm | 2406.07524 | D3PM | Chỉ dùng mặt nạ, loss đơn giản | Masking only, with a simple loss
+LLaDA | 2025 | diffusion-lm | 2502.09992 | MDLM | LLM 8B hoàn toàn bằng khuếch tán mặt nạ | An 8B LLM trained purely by masked diffusion
+Block Diffusion | 2025 | diffusion-lm | 2503.09573 | MDLM | Khuếch tán trong khối, tự hồi quy giữa khối | Diffuse inside blocks, autoregress between them
+Dream 7B | 2025 | diffusion-lm | 2508.15487 | LLaDA | Khởi tạo từ model tự hồi quy | Initialized from an autoregressive model
+### Đa phương thức / Multimodal
+ViT | 2020 | da-phuong-thuc | 2010.11929 | Transformer | Ảnh là chuỗi mảnh 16×16 | An image is a sequence of 16×16 patches
+CLIP | 2021 | da-phuong-thuc | 2103.00020 | contrastive learning | Ghép ảnh với chú thích bằng học đối lập | Match images and captions contrastively
+Flamingo | 2022 | da-phuong-thuc | 2204.14198 | CLIP + LLM | Cross-attention có cổng nối ảnh vào LLM | Gated cross-attention brings images into an LLM
+Whisper | 2022 | da-phuong-thuc | 2212.04356 | seq2seq | Nhận dạng tiếng nói từ 680 nghìn giờ web | Speech recognition from 680,000 hours of web audio
+wav2vec 2.0 | 2020 | da-phuong-thuc | 2006.11477 | BERT | Học tiếng nói không nhãn bằng đoạn bị che | Self-supervised speech from masked spans
+BLIP-2 | 2023 | da-phuong-thuc | 2301.12597 | Flamingo | Q-Former nén ảnh thành vài token | A Q-Former compresses images into a few tokens
+LLaVA | 2023 | da-phuong-thuc | 2304.08485 | CLIP + LLaMA | Chỉ một lớp chiếu và dữ liệu chỉ dẫn | Just a projection layer and instruction data
+SigLIP | 2023 | da-phuong-thuc | 2303.15343 | CLIP | Thay softmax bằng sigmoid từng cặp | Replace softmax with pairwise sigmoids
+VQ-VAE | 2017 | da-phuong-thuc | 1711.00937 | autoencoder | Biến ảnh và âm thanh thành mã rời rạc | Turn images and audio into discrete codes
+Chameleon | 2024 | da-phuong-thuc | 2405.09818 | VQ-VAE | Ảnh và chữ chung một chuỗi token ngay từ đầu | Images and text share one token stream from the start
+### Vision-language-action / Vision-language-action
+RT-2 | 2023 | da-phuong-thuc | 2307.15818 | vision-language models | Hành động robot là token văn bản | Robot actions are text tokens

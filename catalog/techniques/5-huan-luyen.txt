@@ -1,0 +1,75 @@
+## Huấn luyện LLM / Training LLMs
+### Pretrain và dữ liệu / Pretraining and data
+Scaling laws (Kaplan) | 2020 | pretrain | 2001.08361 | | Loss giảm theo luật lũy thừa với tham số, dữ liệu, phép tính | Loss falls as a power law in parameters, data and compute
+GPT-3 / in-context learning | 2020 | pretrain | 2005.14165 | GPT-2 | Phóng to 175 tỷ tham số, học từ ví dụ trong prompt | Scale to 175B parameters and learn from examples in the prompt
+Chinchilla | 2022 | pretrain | 2203.15556 | Kaplan scaling | Khoảng 20 token cho mỗi tham số | About 20 tokens per parameter
+Emergent abilities | 2022 | pretrain | 2206.07682 | scaling | Năng lực xuất hiện đột ngột theo quy mô | Abilities that appear suddenly with scale
+Emergence as a mirage | 2023 | pretrain | 2304.15004 | emergent abilities | Nhảy vọt phần lớn do cách chọn độ đo | The jumps largely come from the choice of metric
+Data-constrained scaling | 2023 | pretrain | 2305.16264 | Chinchilla | Lặp dữ liệu đến khoảng 4 lần vẫn tốt | Repeating data up to about 4 times still works
+Deduplication | 2021 | pretrain | 2107.06499 | MinHash | Bỏ trùng lặp để bớt học vẹt | Remove duplicates to reduce memorization
+The Pile | 2020 | pretrain | 2101.00027 | | Tập dữ liệu mở 800 GB nhiều nguồn | An open 800 GB multi-source corpus
+Phi / textbook data | 2023 | pretrain | 2306.11644 | synthetic data | Ít dữ liệu nhưng chất lượng như sách giáo khoa | Less data, but textbook quality
+DoReMi | 2023 | pretrain | 2305.10429 | | Tự chọn tỉ lệ trộn các nguồn dữ liệu | Learn how to mix data sources
+FineWeb | 2024 | pretrain | 2406.17557 | Common Crawl | Lọc web công khai, có bản giáo dục | Openly filtered web data, with an educational subset
+Multi-token prediction | 2024 | pretrain | 2404.19737 | next-token prediction | Đoán nhiều token kế tiếp cùng lúc | Predict several next tokens at once
+Fill-in-the-middle | 2022 | pretrain | 2207.14255 | GPT | Đảo thứ tự để model điền được đoạn giữa | Reorder text so the model can fill gaps
+Model collapse | 2023 | pretrain | 2305.17493 | synthetic data | Học mãi trên dữ liệu tự sinh làm mất phần đuôi phân phối | Repeated training on generated data loses the tails
+### Phân tán / Distributed training
+Gradient checkpointing | 2016 | phan-tan | 1604.06174 | backpropagation | Tính lại kích hoạt thay vì lưu | Recompute activations instead of storing them
+GPipe | 2018 | phan-tan | 1811.06965 | model parallelism | Mỗi máy vài lớp, chạy như dây chuyền | Each device holds a few layers, run as a pipeline
+Megatron-LM | 2019 | phan-tan | 1909.08053 | model parallelism | Cắt ma trận theo cột và hàng giữa các GPU | Split matrices by columns and rows across GPUs
+ZeRO | 2019 | phan-tan | 1910.02054 | data parallelism | Chia optimizer, gradient, trọng số giữa các máy | Shard optimizer, gradients and weights
+FlashAttention | 2022 | phan-tan | 2205.14135 | attention | Tính attention theo khối, không ghi ma trận n×n | Compute attention in tiles without storing the n×n matrix
+FSDP | 2023 | phan-tan | 2304.11277 | ZeRO | ZeRO-3 có sẵn trong PyTorch | ZeRO-3 built into PyTorch
+Ring Attention | 2023 | phan-tan | 2310.01889 | sequence parallelism | Chuyền K, V theo vòng giữa các máy | Pass K and V around a ring of devices
+DiLoCo | 2023 | phan-tan | 2311.08105 | federated averaging | Các cụm chỉ đồng bộ sau hàng trăm bước | Clusters synchronize only every few hundred steps
+### Fine-tune hiệu quả / Efficient fine-tuning
+Adapter | 2019 | peft | 1902.00751 | fine-tuning | Chèn lớp nhỏ vào model đóng băng | Insert small layers into a frozen model
+Prefix tuning | 2021 | peft | 2101.00190 | prompting | Học các vector K, V đứng đầu | Learn K and V vectors placed in front
+Prompt tuning | 2021 | peft | 2104.08691 | prefix tuning | Chỉ học vài embedding ở đầu vào | Learn only a few input embeddings
+LoRA | 2021 | peft | 2106.09685 | adapter, low rank | Cập nhật bằng tích hai ma trận mỏng | Update through the product of two thin matrices
+BitFit | 2021 | peft | 2106.10199 | fine-tuning | Chỉ huấn luyện bias | Train only the biases
+IA3 | 2022 | peft | 2205.05638 | adapter | Chỉ học hệ số nhân từng kênh | Learn only per-channel scales
+QLoRA | 2023 | peft | 2305.14314 | LoRA + quantization | LoRA trên model nền 4 bit | LoRA on a 4-bit base model
+DoRA | 2024 | peft | 2402.09353 | LoRA | Tách độ lớn và hướng của trọng số | Split weights into magnitude and direction
+GaLore | 2024 | peft | 2403.03507 | low rank | Chiếu gradient xuống hạng thấp thay vì trọng số | Project gradients, not weights, to low rank
+Model soups | 2022 | ghep-model | 2203.05482 | averaging | Lấy trung bình trọng số của nhiều bản fine-tune | Average the weights of several fine-tunes
+Task arithmetic | 2022 | ghep-model | 2212.04089 | model soups | Cộng trừ kỹ năng dưới dạng vector trọng số | Add and subtract skills as weight vectors
+TIES merging | 2023 | ghep-model | 2306.01708 | task arithmetic | Bỏ thay đổi nhỏ và xử lý xung đột dấu | Drop small changes and resolve sign conflicts
+### Căn chỉnh / Alignment
+RLHF (Christiano) | 2017 | can-chinh | 1706.03741 | RL | Học hàm thưởng từ so sánh của người | Learn a reward function from human comparisons
+PPO | 2017 | can-chinh | 1707.06347 | TRPO | Chặn mỗi bước cập nhật policy | Clip each policy update
+FLAN | 2021 | can-chinh | 2109.01652 | instruction tuning | Fine-tune trên nhiều tác vụ viết thành chỉ dẫn | Fine-tune on many tasks phrased as instructions
+InstructGPT | 2022 | can-chinh | 2203.02155 | RLHF | SFT, reward model rồi PPO | SFT, reward model, then PPO
+Constitutional AI | 2022 | can-chinh | 2212.08073 | RLHF | AI tự phê bình theo bộ nguyên tắc | AI critiques itself against written principles
+Self-Instruct | 2022 | can-chinh | 2212.10560 | instruction tuning | Model tự sinh dữ liệu chỉ dẫn | The model generates its own instruction data
+LIMA | 2023 | can-chinh | 2305.11206 | SFT | 1000 ví dụ chọn kỹ là đủ dạy phong cách | 1,000 careful examples suffice for style
+Reward over-optimization | 2022 | can-chinh | 2210.10760 | Goodhart's law | Ép reward model quá mức làm chất lượng thật giảm | Pushing a reward model too far lowers true quality
+DPO | 2023 | can-chinh | 2305.18290 | RLHF | Tối ưu trực tiếp trên cặp thích hơn, không cần RL | Optimize directly on preference pairs, no RL
+IPO | 2023 | can-chinh | 2310.12036 | DPO | Loss bình phương để không quá khớp | A squared loss to avoid overfitting
+RLAIF | 2023 | can-chinh | 2309.00267 | RLHF | Thay người bằng AI khi so sánh | Replace human comparisons with AI
+KTO | 2024 | can-chinh | 2402.01306 | DPO | Chỉ cần nhãn thích hoặc không thích | Needs only like or dislike labels
+ORPO | 2024 | can-chinh | 2403.07691 | DPO | Gộp SFT và ưu tiên trong một loss | Merge SFT and preferences into one loss
+SimPO | 2024 | can-chinh | 2405.14734 | DPO | Bỏ model tham chiếu, chuẩn hóa độ dài | No reference model, length-normalized
+### Suy luận và RL có kiểm chứng / Reasoning and verifiable RL
+REINFORCE | 1992 | rl-suy-luan | https://doi.org/10.1007/BF00992696 | | Tăng xác suất hành động được thưởng | Raise the probability of rewarded actions
+Chain-of-thought | 2022 | rl-suy-luan | 2201.11903 | few-shot prompting | Viết các bước trước khi trả lời | Write the steps before answering
+Zero-shot CoT | 2022 | rl-suy-luan | 2205.11916 | chain-of-thought | Chỉ thêm câu "hãy nghĩ từng bước" | Just add "let's think step by step"
+Self-consistency | 2022 | rl-suy-luan | 2203.11171 | chain-of-thought | Lấy nhiều lời giải rồi bỏ phiếu | Sample many solutions and vote
+STaR | 2022 | rl-suy-luan | 2203.14465 | chain-of-thought | Học lại từ lời giải tự viết mà đúng | Learn from self-written solutions that were right
+Tree of Thoughts | 2023 | rl-suy-luan | 2305.10601 | chain-of-thought | Tìm kiếm trên cây ý tưởng | Search over a tree of thoughts
+Process reward models | 2023 | rl-suy-luan | 2305.20050 | verifiers | Chấm từng bước thay vì chỉ kết quả | Grade each step, not just the result
+GRPO | 2024 | rl-suy-luan | 2402.03300 | PPO | So điểm trong nhóm nên bỏ được mạng value | Compare within a group, so no value network
+Test-time compute scaling | 2024 | rl-suy-luan | 2408.03314 | best-of-N | Nghĩ lâu hơn có thể hơn model to hơn | Thinking longer can beat a larger model
+RLVR (Tülu 3) | 2024 | rl-suy-luan | 2411.15124 | RLHF | Thưởng bằng bộ kiểm tra tự động | Reward with automatic checkers
+DeepSeek-R1 | 2025 | rl-suy-luan | 2501.12948 | GRPO | Suy luận dài tự nổi lên từ RL | Long reasoning emerges from RL
+s1 | 2025 | rl-suy-luan | 2501.19393 | R1 | 1000 ví dụ và ép nghĩ thêm bằng chữ "Wait" | 1,000 examples, and forcing more thought with "Wait"
+DAPO | 2025 | rl-suy-luan | 2503.14476 | GRPO | Bỏ câu hỏi không có tín hiệu, cắt bất đối xứng | Drop signal-free questions and clip asymmetrically
+Dr. GRPO | 2025 | rl-suy-luan | 2503.20783 | GRPO | Bỏ chia độ lệch chuẩn và độ dài vì gây lệch | Remove std and length normalization, which bias training
+GSPO | 2025 | rl-suy-luan | 2507.18071 | GRPO | Tỉ số quan trọng tính trên cả chuỗi | Importance ratio over whole sequences
+### Chưng cất / Distillation
+Knowledge distillation | 2015 | chung-cat | 1503.02531 | model compression | Trò học phân phối mềm của thầy | The student learns the teacher's soft distribution
+Sequence-level KD | 2016 | chung-cat | 1606.07947 | knowledge distillation | Trò học câu do thầy viết | The student learns from sentences the teacher writes
+GKD (on-policy) | 2023 | chung-cat | 2306.13649 | KD + imitation learning | Thầy chấm trên câu do trò viết | The teacher grades the student's own outputs
+MiniLLM | 2023 | chung-cat | 2306.08543 | KD | KL ngược để trò bám đỉnh chính | Reverse KL so the student follows the main mode
+Distilling step-by-step | 2023 | chung-cat | 2305.02301 | KD + CoT | Trò học cả lời giải thích | The student also learns the rationale

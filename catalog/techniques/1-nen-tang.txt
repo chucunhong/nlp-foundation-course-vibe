@@ -1,0 +1,39 @@
+## Nền tảng và huấn luyện / Foundations and training
+### Lý thuyết thông tin / Information theory
+Entropy | 1948 | xac-suat | https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | | Số bit trung bình cần để mã hóa một nguồn | Average bits needed to encode a source
+KL divergence | 1951 | xac-suat | https://doi.org/10.1214/aoms/1177729694 | entropy | Số bit thừa khi dùng sai phân phối | Extra bits paid for using the wrong distribution
+Perplexity | 1977 | xac-suat | | entropy | Số lựa chọn tương đương mà mô hình phân vân | Effective number of choices the model hesitates between
+### Mạng nơ-ron / Neural networks
+Perceptron | 1958 | mang-noron | https://doi.org/10.1037/h0042519 | | Nơ-ron tuyến tính học bằng sửa sai | A linear unit that learns from its mistakes
+Backpropagation | 1986 | mang-noron | https://doi.org/10.1038/323533a0 | chain rule | Tính mọi đạo hàm trong một lượt đi ngược | Compute all derivatives in one backward pass
+Xavier initialization | 2010 | mang-noron | https://proceedings.mlr.press/v9/glorot10a.html | | Chọn phương sai trọng số để tín hiệu không phình hay teo | Choose weight variance so signals neither grow nor shrink
+ReLU | 2010 | mang-noron | | sigmoid | Giữ phần dương, gradient không bão hòa | Keep the positive part; gradients do not saturate
+Dropout | 2012 | mang-noron | 1207.0580 | bagging | Tắt ngẫu nhiên nơ-ron để chống học vẹt | Randomly silence units to prevent co-adaptation
+He initialization | 2015 | mang-noron | 1502.01852 | Xavier | Khởi tạo đúng cho ReLU | The right initialization for ReLU
+BatchNorm | 2015 | mang-noron | 1502.03167 | | Chuẩn hóa theo lô để huấn luyện nhanh hơn | Normalize over the batch to train faster
+Label smoothing | 2015 | mang-noron | 1512.00567 | cross-entropy | Không ép mô hình tự tin 100% | Do not force 100% confidence
+ResNet | 2015 | khoi-transformer | 1512.03385 | highway network | Cộng tắt đầu vào để gradient đi thẳng | Add a shortcut so gradients flow straight through
+LayerNorm | 2016 | khoi-transformer | 1607.06450 | BatchNorm | Chuẩn hóa theo đặc trưng của từng mẫu, không phụ thuộc lô | Normalize features of each sample, independent of the batch
+GELU | 2016 | khoi-transformer | 1606.08415 | ReLU | Kích hoạt trơn, dùng trong BERT và GPT | A smooth activation used in BERT and GPT
+Swish / SiLU | 2017 | khoi-transformer | 1710.05941 | ReLU | x nhân sigmoid(x), nền của SwiGLU | x times sigmoid(x), the basis of SwiGLU
+### Tối ưu / Optimization
+Momentum | 1964 | toi-uu | | SGD | Tích lũy vận tốc để bớt dao động | Accumulate velocity to damp oscillation
+AdaGrad | 2011 | toi-uu | https://jmlr.org/papers/v12/duchi11a.html | SGD | Tốc độ học riêng cho từng tham số | A separate learning rate per parameter
+RMSProp | 2012 | toi-uu | | AdaGrad | Trung bình trượt bình phương gradient để không cạn bước | Moving average of squared gradients so steps do not vanish
+Gradient clipping | 2012 | rnn | 1211.5063 | | Giới hạn chuẩn gradient để không nổ | Cap the gradient norm to avoid explosions
+Adam | 2014 | toi-uu | 1412.6980 | RMSProp + momentum | Momentum cộng tốc độ học thích nghi | Momentum plus adaptive learning rates
+Cosine schedule (SGDR) | 2016 | toi-uu | 1608.03983 | | Giảm tốc độ học theo đường cosine | Decay the learning rate along a cosine
+AdamW | 2017 | toi-uu | 1711.05101 | Adam | Tách weight decay khỏi gradient | Decouple weight decay from the gradient
+Mixed precision | 2017 | phan-tan | 1710.03740 | | Tính bằng 16 bit, giữ bản gốc 32 bit | Compute in 16 bits, keep a 32-bit master copy
+Adafactor | 2018 | toi-uu | 1804.04235 | Adam | Lưu moment dạng hạng 1 để tiết kiệm bộ nhớ | Store second moments in factored form to save memory
+Shampoo | 2018 | toi-uu | 1802.09568 | second-order methods | Tiền điều kiện theo hàng và cột của ma trận | Precondition rows and columns of each matrix
+muP | 2022 | toi-uu | 2203.03466 | | Tinh chỉnh siêu tham số trên model nhỏ rồi chuyển sang model lớn | Tune hyperparameters on small models and transfer to large ones
+Lion | 2023 | toi-uu | 2302.06675 | Adam | Chỉ dùng dấu của momentum, tìm ra bằng máy | Uses only the sign of momentum; found by program search
+Sophia | 2023 | toi-uu | 2305.14342 | Adam | Ước lượng đường chéo Hessian rồi cắt | Clipped diagonal Hessian estimate
+Schedule-Free | 2024 | toi-uu | 2405.15682 | averaging | Bỏ lịch giảm tốc độ học nhờ lấy trung bình | Averaging replaces the learning-rate schedule
+SOAP | 2024 | toi-uu | 2409.11321 | Shampoo + Adam | Chạy Adam trong hệ trục của Shampoo | Run Adam in Shampoo's eigenbasis
+Muon | 2024 | toi-uu | 2502.16982 | Shampoo | Trực giao hóa ma trận cập nhật bằng lặp Newton–Schulz | Orthogonalize the update matrix with Newton–Schulz iterations
+### Đại số / Linear algebra
+SVD (Eckart–Young) | 1936 | dai-so | https://doi.org/10.1007/BF02288367 | | Xấp xỉ hạng thấp tốt nhất của một ma trận | The best low-rank approximation of a matrix
+PCA | 1901 | dai-so | | | Tìm các hướng có phương sai lớn nhất | Find the directions of greatest variance
+Johnson–Lindenstrauss | 1984 | dai-so | | | Chiếu ngẫu nhiên gần như giữ nguyên khoảng cách | Random projections nearly preserve distances

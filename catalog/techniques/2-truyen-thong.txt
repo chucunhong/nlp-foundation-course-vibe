@@ -1,0 +1,83 @@
+## NLP truyền thống / Classical NLP
+### Tiền xử lý và chuỗi / Preprocessing and strings
+Levenshtein distance | 1966 | tien-xu-ly | | | Số lần thêm, xóa, thay ít nhất để biến chuỗi này thành chuỗi kia | Fewest insertions, deletions and substitutions between strings
+Needleman–Wunsch | 1970 | tien-xu-ly | https://doi.org/10.1016/0022-2836(70)90057-4 | Levenshtein | Căn chỉnh toàn cục bằng quy hoạch động | Global alignment by dynamic programming
+Porter stemmer | 1980 | tien-xu-ly | | | Cắt hậu tố bằng luật | Strip suffixes with rules
+Noisy-channel spelling correction | 1990 | thong-ke-tu | | Bayes rule | Chọn từ đúng có xác suất gõ nhầm và xuất hiện cao nhất | Pick the word most likely both to occur and to be mistyped
+MinHash | 1997 | tien-xu-ly | | hashing | Ước lượng độ giống Jaccard bằng băm nhỏ nhất | Estimate Jaccard similarity from minimum hashes
+SimHash | 2002 | tien-xu-ly | | hashing | Băm giữ độ giống cosine | Hashing that preserves cosine similarity
+### Tokenization / Tokenization
+BPE | 2015 | tokenization | 1508.07909 | data compression 1994 | Gộp dần cặp ký hiệu hay gặp nhất | Repeatedly merge the most frequent pair
+WordPiece | 2012 | tokenization | | BPE | Gộp cặp làm tăng likelihood nhiều nhất | Merge the pair that raises likelihood most
+Unigram LM | 2018 | tokenization | 1804.10959 | | Bắt đầu với nhiều mảnh rồi bỏ dần mảnh ít cần | Start with many pieces and prune the least useful
+SentencePiece | 2018 | tokenization | 1808.06226 | BPE, Unigram | Coi dấu cách là ký tự nên không cần tách từ trước | Treat spaces as characters; no pre-tokenization
+Byte-level BPE | 2019 | tokenization | | BPE | Bắt đầu từ 256 byte nên không có từ lạ | Start from 256 bytes, so nothing is out of vocabulary
+BPE-dropout | 2019 | tokenization | 1910.13267 | BPE | Bỏ ngẫu nhiên vài lần gộp để model quen nhiều cách tách | Randomly skip merges so the model sees many segmentations
+ByT5 | 2021 | tokenization | 2105.13626 | T5 | Đọc thẳng byte, không cần tokenizer | Reads raw bytes with no tokenizer
+CANINE | 2021 | tokenization | 2103.06874 | BERT | Encoder trên ký tự có giảm mẫu | A character-level encoder with downsampling
+MEGABYTE | 2023 | tokenization | 2305.07185 | byte models | Gom byte thành khối, hai Transformer lồng nhau | Group bytes into patches with two nested Transformers
+Byte Latent Transformer | 2024 | tokenization | 2412.09871 | MEGABYTE | Khối byte dài ngắn theo entropy | Byte patches whose length follows entropy
+SuperBPE | 2025 | tokenization | 2503.13423 | BPE | Cho token vượt qua dấu cách | Lets tokens span spaces
+H-Net | 2025 | tokenization | 2507.07955 | BLT | Học cách chia đoạn ngay trong mạng | Learns the segmentation inside the network
+### Truy hồi cổ điển / Classical retrieval
+Inverted index | 1958 | bm25 | | | Mỗi từ trỏ tới các tài liệu chứa nó | Each word points to the documents containing it
+IDF | 1972 | bm25 | https://doi.org/10.1108/eb026526 | | Từ càng hiếm càng nặng ký | Rarer words weigh more
+Vector space model | 1975 | bm25 | https://doi.org/10.1145/361219.361220 | bag-of-words | Tài liệu và câu hỏi là vector, so bằng cosine | Documents and queries are vectors compared by cosine
+Rocchio / PRF | 1971 | bm25 | | vector space model | Mở rộng câu hỏi bằng từ trong tài liệu đầu bảng | Expand the query with words from top documents
+BM25 | 1994 | bm25 | | probabilistic retrieval | Tần suất bão hòa và chuẩn hóa độ dài | Saturating term frequency with length normalization
+Query likelihood (Dirichlet) | 2001 | bm25 | | language models | Xếp hạng theo xác suất tài liệu sinh ra câu hỏi | Rank by the chance that the document generates the query
+BM25F | 2004 | bm25 | | BM25 | BM25 có trọng số cho từng trường | BM25 with per-field weights
+PageRank | 1998 | may-tim-kiem | | Markov chains | Trang quan trọng khi được trang quan trọng trỏ tới | A page matters if important pages link to it
+### Phân loại / Classification
+Naive Bayes | 1961 | phan-loai | | Bayes rule | Giả định các từ độc lập khi biết lớp | Assumes words are independent given the class
+Logistic regression / MaxEnt | 1996 | phan-loai | | | Tổ hợp tuyến tính các đặc trưng qua softmax | A linear combination of features through softmax
+SVM | 1995 | phan-loai | https://doi.org/10.1007/BF00994018 | perceptron | Tìm đường ranh có lề rộng nhất | Find the boundary with the widest margin
+fastText classifier | 2016 | phan-loai | 1607.01759 | word2vec | Trung bình vector n-gram rồi phân loại tuyến tính | Average n-gram vectors, then classify linearly
+TextCNN | 2014 | phan-loai | 1408.5882 | CNN | Bộ lọc trượt như máy dò n-gram | Sliding filters act as n-gram detectors
+SetFit | 2022 | phan-loai | 2209.11055 | Sentence-BERT | Phân loại với rất ít nhãn nhờ học đối lập | Few-label classification through contrastive tuning
+### Mô hình ngôn ngữ n-gram / N-gram language models
+N-gram LM | 1948 | ngram | | Markov chains | Đoán từ kế tiếp từ n−1 từ trước | Predict the next word from the previous n−1
+Good–Turing | 1953 | ngram | | | Dùng số thứ gặp một lần để ước lượng thứ chưa gặp | Use things seen once to estimate things never seen
+Jelinek–Mercer | 1980 | ngram | | n-gram | Trộn n-gram bậc cao và bậc thấp | Interpolate high and low order n-grams
+Katz backoff | 1987 | ngram | | Good–Turing | Lùi về bậc thấp khi chưa gặp | Back off to lower order when unseen
+Kneser–Ney | 1995 | ngram | | absolute discounting | Bậc thấp đếm số ngữ cảnh khác nhau thay vì số lần | Lower orders count distinct contexts, not occurrences
+Neural probabilistic LM | 2003 | word-embedding | https://jmlr.org/papers/v3/bengio03a.html | n-gram | Mạng nơ-ron học luôn vector từ | A neural network that learns word vectors along the way
+### Vector từ / Word vectors
+PMI / PPMI | 1990 | word-embedding | | co-occurrence | Hai từ đi cùng nhau nhiều hơn ngẫu nhiên bao nhiêu | How much more often two words co-occur than by chance
+LSA | 1990 | word-embedding | | SVD | SVD trên ma trận từ–tài liệu | SVD of the term–document matrix
+word2vec | 2013 | word-embedding | 1301.3781 | NPLM | Đoán từ xung quanh để học vector | Learn vectors by predicting neighbours
+Negative sampling | 2013 | word-embedding | 1310.4546 | NCE | Phân biệt cặp thật với cặp ngẫu nhiên | Tell real pairs from random ones
+GloVe | 2014 | word-embedding | https://aclanthology.org/D14-1162/ | LSA + word2vec | Khớp log số lần đồng xuất hiện | Fit the log of co-occurrence counts
+fastText | 2016 | word-embedding | 1607.04606 | word2vec | Vector từ bằng tổng vector n-gram ký tự | A word is the sum of its character n-gram vectors
+Doc2vec | 2014 | word-embedding | 1405.4053 | word2vec | Học thêm một vector cho cả đoạn | Learn an extra vector per paragraph
+CoVe | 2017 | ho-model | 1708.00107 | seq2seq | Vector theo ngữ cảnh từ encoder dịch máy | Contextual vectors from a translation encoder
+ELMo | 2018 | ho-model | 1802.05365 | BiLSTM LM | Vector từ thay đổi theo ngữ cảnh | Word vectors that change with context
+### Gán nhãn chuỗi / Sequence labelling
+HMM | 1966 | hmm-crf | | Markov chains | Trạng thái ẩn sinh ra từ quan sát được | Hidden states generate the observed words
+Viterbi | 1967 | hmm-crf | https://doi.org/10.1109/TIT.1967.1054010 | dynamic programming | Tìm chuỗi nhãn tốt nhất trong O(TK²) | Find the best tag sequence in O(TK²)
+Baum–Welch | 1970 | hmm-crf | | EM | EM cho HMM bằng forward–backward | EM for HMMs through forward–backward
+MEMM | 2000 | hmm-crf | | MaxEnt | Phân loại từng bước có nhãn trước; bị label bias | Step-wise classifier using the previous tag; suffers label bias
+CRF | 2001 | hmm-crf | | MEMM | Chuẩn hóa trên cả chuỗi nên hết label bias | Normalize over whole sequences, removing label bias
+BiLSTM-CRF | 2015 | hmm-crf | 1508.01991 | CRF + LSTM | LSTM cho đặc trưng, CRF cho nhãn nhất quán | LSTM supplies features, CRF keeps tags consistent
+CTC | 2006 | hmm-crf | | HMM | Căn chỉnh âm thanh với chữ bằng ký hiệu trống | Align audio to text using a blank symbol
+### Chủ đề / Topic models
+pLSA | 1999 | chu-de | | LSA | Mỗi từ sinh từ hỗn hợp chủ đề | Each word comes from a mixture of topics
+NMF | 1999 | chu-de | https://doi.org/10.1038/44565 | SVD | Phân rã ma trận không âm thành các phần dễ hiểu | Factor a matrix into non-negative, readable parts
+LDA | 2003 | chu-de | https://jmlr.org/papers/v3/blei03a.html | pLSA | Thêm tiên nghiệm Dirichlet cho chủ đề | Adds Dirichlet priors to topics
+Top2Vec | 2020 | chu-de | 2008.09470 | embeddings + clustering | Chủ đề là cụm trong không gian vector | Topics are clusters in vector space
+BERTopic | 2022 | chu-de | 2203.05794 | BERT + clustering | Gom cụm embedding rồi đặt tên bằng c-TF-IDF | Cluster embeddings, then name them with c-TF-IDF
+### Cú pháp và ngữ nghĩa / Syntax and semantics
+CFG | 1956 | cu-phap | | | Văn phạm phi ngữ cảnh mô tả cây câu | Context-free rules describing sentence trees
+CKY | 1965 | cu-phap | | dynamic programming | Phân tích văn phạm trong O(n³) | Parse a grammar in O(n³)
+Earley parser | 1970 | cu-phap | | CFG | Phân tích mọi CFG từ trái sang phải | Parse any CFG left to right
+PCFG | 1990 | cu-phap | | CFG | Gắn xác suất cho từng luật | Attach probabilities to rules
+Arc-standard parsing | 2003 | cu-phap | | | Dựng cây phụ thuộc bằng thao tác shift và reduce | Build dependency trees with shift and reduce
+MST parser | 2005 | cu-phap | | Chu–Liu/Edmonds | Cây phụ thuộc là cây khung lớn nhất | A dependency tree is a maximum spanning tree
+Biaffine parser | 2016 | cu-phap | 1611.01734 | MST parser | Chấm cung bằng phép song tuyến trên BiLSTM | Score arcs with a biaffine form over a BiLSTM
+End-to-end coreference | 2017 | cu-phap | 1707.07045 | | Xét mọi cụm và chọn cụm đứng trước | Consider every span and pick its antecedent
+WordNet | 1995 | cu-phap | | | Từ điển nối các nhóm từ đồng nghĩa | A dictionary linking sets of synonyms
+### Dịch máy thống kê / Statistical MT
+EM | 1977 | dich-may | | maximum likelihood | Luân phiên đoán biến ẩn và cập nhật tham số | Alternate guessing hidden variables and updating parameters
+IBM Models | 1993 | dich-may | https://aclanthology.org/J93-2003/ | noisy channel | Học căn chỉnh từ bằng EM | Learn word alignment with EM
+Phrase-based MT | 2003 | dich-may | | IBM Models | Dịch theo cụm từ thay vì từng từ | Translate phrases instead of words
+MERT | 2003 | dich-may | | | Chỉnh trọng số trực tiếp theo BLEU | Tune weights directly on BLEU

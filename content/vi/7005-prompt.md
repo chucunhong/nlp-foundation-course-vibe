@@ -1,0 +1,99 @@
+---
+id: prompt
+title: Prompt, học trong ngữ cảnh và context engineering
+part: 7
+level: 1
+minutes: 35
+prereq: ho-model
+---
+Prompt là cách lập trình rẻ nhất: không huấn luyện, đổi trong vài giây. Từ 2025 trọng tâm chuyển từ "câu chữ thần kỳ" sang **đưa đúng thông tin vào ngữ cảnh**.
+
+## Học trong ngữ cảnh
+
+Đưa vài ví dụ, model làm theo mà **không đổi trọng số**. Giải thích hiện có: induction head tìm và chép mẫu ([[giai-thich]]); suy luận Bayes ẩn; attention mô phỏng vài bước gradient descent.
+
+Điều thực nghiệm cho thấy: định dạng nhất quán rất quan trọng; **thứ tự** ví dụ ảnh hưởng nhiều, ví dụ cuối nặng ký; phân bố nhãn lệch gây thiên lệch; chọn ví dụ **giống câu hỏi** (kNN) tốt hơn ví dụ cố định. Many-shot (hàng trăm ví dụ) dùng được khi ngữ cảnh dài.
+
+## Kỹ thuật theo nhóm
+
+| Nhóm | Kỹ thuật |
+|---|---|
+| Cơ bản | zero-shot, few-shot, vai trò, chỉ dẫn rõ + định dạng đầu ra |
+| Suy luận | **CoT**, zero-shot CoT, self-consistency, least-to-most, step-back, plan-and-solve |
+| Tìm kiếm | Tree/Graph of Thoughts |
+| Dùng code | PAL, Program of Thoughts: viết code để tính |
+| Chuẩn bị trước khi trả lời | **generated knowledge** (viết ra sự thật liên quan rồi mới đáp), **rephrase-and-respond** (diễn đạt lại câu hỏi), **self-discover** (tự chọn và ghép các bước suy luận) |
+| Gợi ý, chọn ví dụ | **directional stimulus** (model nhỏ sinh từ khóa gợi ý), **active-prompt** (gán nhãn đúng những câu model phân vân nhất), **ART** (lấy mẫu dùng công cụ từ thư viện) |
+| Tốc độ | **skeleton-of-thought**: viết dàn ý, rồi viết các ý song song |
+| Prompt viết prompt | **meta-prompting**: nhờ model soạn, soát, sửa prompt theo cấu trúc |
+| Tự kiểm | self-refine, Chain-of-Verification |
+| Tối ưu tự động | APE, OPRO, **DSPy** (MIPRO), TextGrad, **GEPA** |
+
+Với model suy luận (o1, R1 trở đi): nói rõ mục tiêu và ràng buộc, **đừng** bắt "nghĩ từng bước"; nó đã tự làm.
+
+## Bộ khung prompt tốt
+
+```text
+Mục tiêu:    một câu, kết quả mong muốn là gì
+Bối cảnh:    ai dùng, dữ liệu là gì
+Quy tắc:     điều phải làm, kèm LÝ DO
+Ví dụ:       2-5 ví dụ, gồm cả trường hợp khó
+Dữ liệu:     <tai_lieu> ... </tai_lieu>
+Đầu ra:      lược đồ JSON hoặc mẫu; làm gì khi không chắc
+```
+
+## Thiên lệch nhãn và hiệu chỉnh
+
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+# A model whose few-shot prompt ends with "positive" leans to positive: add a constant bias to its logits.
+y = rng.integers(0, 2, 2000); logit = (2 * y - 1) * 1.0 + rng.normal(0, 1, 2000) + 1.5
+print("raw accuracy       ", (y == (logit > 0)).mean().round(3), " predicted positive", (logit > 0).mean().round(2))
+null = 1.5                                       # logit measured on a content-free input such as "N/A"
+print("contextual calib.  ", (y == (logit > null)).mean().round(3), " predicted positive", (logit > null).mean().round(2))
+```
+
+**Contextual calibration** (Zhao 2021): đo thiên lệch bằng đầu vào rỗng rồi trừ đi.
+
+::play fewshot::
+
+## Context engineering
+
+Ngữ cảnh là bộ nhớ làm việc hữu hạn. Nhiều hơn không phải tốt hơn: **context rot**, độ chính xác giảm dần khi ngữ cảnh dài ra. Bốn thao tác:
+
+- **Ghi ra ngoài**: ghi chú, file, bộ nhớ.
+- **Chọn vào**: tìm đúng thứ cần, đúng lúc.
+- **Nén**: tóm tắt lịch sử, xóa kết quả công cụ cũ.
+- **Cách ly**: agent con có ngữ cảnh riêng, chỉ trả về kết luận.
+
+Giữ phần đầu **ổn định** để trúng prompt cache ([[kv-cache]]).
+
+::more Sửa thẳng vào câu trả lời thay vì nhắn thêm::
+
+Bản nháp sai một chỗ, bạn thường nhắn "chỗ này sai, sửa lại". [In-Place Feedback](https://arxiv.org/abs/2510.00777) (giải Outstanding EMNLP) cho thấy có cách tốt hơn: **sửa ngay trong câu trả lời của model**, cắt phần sau chỗ sửa, rồi để model viết tiếp. Cách này đúng hơn trên năm bộ suy luận và tốn ít token hơn, vì model không phải vừa đọc bản sai vừa đọc lời chê. Trong thử nghiệm với chuyên gia, kết hợp cả hai kiểu là tốt nhất. Lưu ý: cần API cho phép viết tiếp từ câu trả lời có sẵn, mà một số nhà cung cấp đã bỏ tính năng này.
+
+::end::
+
+## Làm việc như kỹ sư
+
+1. Viết 20–50 ca kiểm thử trước. 2. Đổi một thứ mỗi lần. 3. Chạy nhiều lần, so có thống kê ([[llm-judge]]). 4. Lưu phiên bản prompt cùng code.
+
+```python
+from math import comb
+def sign_test(better, worse): n = better + worse; return min(1., 2 * sum(comb(n, k) for k in range(max(better, worse), n + 1)) / 2 ** n)
+for b, w in ((6, 3), (20, 10), (60, 30)): print(f"prompt B fixes {b} cases, breaks {w}: p = {sign_test(b, w):.3f}")
+```
+
+Sửa được 6 ca, làm hỏng 3 ca: chưa kết luận được gì.
+
+```quiz
+Q: Học trong ngữ cảnh có cập nhật trọng số không?
+A: Không. Ví dụ chỉ thay đổi trạng thái ẩn và attention trong lần chạy đó.
+Q: Vì sao few-shot có thể thiên về một nhãn?
+A: Do phân bố nhãn, thứ tự ví dụ (nhất là ví dụ cuối) và tần suất từ. Có thể đo bằng đầu vào rỗng để hiệu chỉnh.
+Q: Nêu bốn thao tác của context engineering.
+A: Ghi ra ngoài, chọn vào, nén, cách ly.
+Q: DSPy khác viết prompt tay thế nào?
+A: Bạn khai báo đầu vào/đầu ra và độ đo; bộ tối ưu tự tìm chỉ dẫn và ví dụ tốt nhất.
+```

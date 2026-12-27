@@ -1,0 +1,70 @@
+---
+title: Sequence labelling: HMM, Viterbi, CRF
+---
+Part-of-speech tagging, named entity recognition (NER), word segmentation: each token needs a label, and labels depend on their neighbours. This lesson teaches dynamic programming over sequences, which returns in CTC, Unigram tokenization and beam search.
+
+## BIO labels
+
+Turn "find spans" into "label each word": **B** begin, **I** inside, **O** outside.
+
+`Nguyễn/B-PER Trãi/I-PER sinh/O ở/O Hà/B-LOC Nội/I-LOC` (Nguyễn Trãi was born in Hà Nội)
+
+There are constraints: `I-LOC` cannot directly follow `B-PER`. Labelling each word independently can violate them; a sequence model will not.
+
+## HMM: hidden labels generate words
+
+$$P(x,y)=\prod_t \underbrace{P(y_t\mid y_{t-1})}_{\text{transition}}\;\underbrace{P(x_t\mid y_t)}_{\text{emission}}$$
+
+Both tables can be counted from labelled data. Three classic questions:
+
+| Question | Algorithm |
+|---|---|
+| Probability of the observed sequence? | Forward (sum over all paths) |
+| Best label sequence? | **Viterbi** (max over all paths) |
+| Learning without labels? | Baum–Welch (EM + forward–backward) |
+
+## Viterbi
+
+There are $K^T$ label sequences, but you only need to remember "the best path ending in label $k$ at time $t$":
+
+$$\delta_t(k)=\max_{j}\ \delta_{t-1}(j)\,P(k\mid j)\,P(x_t\mid k)$$
+
+The cost is $O(TK^2)$. Replace max with a sum and you get the forward algorithm.
+
+::play viterbi::
+
+::code 1::
+
+## From HMM to CRF
+
+An HMM must generate $x$, which makes overlapping features awkward: "is capitalized", "ends in -tion", "previous word is *Mr*".
+
+- **MEMM** models $P(y_t\mid y_{t-1},x)$ and normalizes **at each step**. It suffers from **label bias**: states with few exits ignore the observation.
+- **CRF** normalizes **over the whole sequence**, which removes label bias:
+
+$$P(y\mid x)=\frac{\exp\left(\sum_t A_{y_{t-1},y_t}+\phi(x,t,y_t)\right)}{Z(x)}$$
+
+$Z(x)$ sums over all label sequences and is computed with forward. The loss is $\log Z(x)-\text{score}(x,y^*)$. Train with forward, predict with Viterbi: exactly the two functions above.
+
+::code 2::
+
+**Two relatives.** *Maximum entropy* (MaxEnt) is NLP's old name for softmax regression: among all distributions that match the feature counts, choose the one that **assumes least**. The **structured perceptron** (Collins 2002) drops probabilities altogether: run Viterbi, and if the predicted sequence is wrong, add the features of the correct one and subtract those of the prediction. Very short, no $Z(x)$, and with averaged weights often close to a CRF.
+
+## What came later
+
+- **BiLSTM-CRF** (2015): a network supplies the emission scores $\phi$, the CRF keeps the transitions. The NER standard for years.
+- **BERT + softmax** is usually enough; a CRF adds little accuracy but guarantees valid labels.
+- **Span-based models, GLiNER**: score whole spans instead of tokens; handle nested entities.
+- **LLM + constrained decoding** ([[giai-ma]]): the same idea of forbidding invalid paths.
+- NER is scored with **entity-level** F1: one wrong token makes the whole entity wrong ([[do-do-phan-loai]]).
+
+```quiz
+Q: Which operation separates Viterbi from forward?
+A: Viterbi takes the max over previous states, forward takes the sum (log-sum-exp).
+Q: What is label bias and how does a CRF avoid it?
+A: MEMMs normalize at each step, so states with few exits ignore the observation. A CRF normalizes once over the whole sequence.
+Q: How is the CRF loss computed?
+A: $\log Z(x)$ (forward over all sequences) minus the score of the correct label sequence.
+Q: Why does Viterbi need only $O(TK^2)$ when there are $K^T$ sequences?
+A: The Markov property: only the best path into each state at each step matters; the more distant past has no effect.
+```

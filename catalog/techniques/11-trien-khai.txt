@@ -1,0 +1,10 @@
+## Ứng dụng và triển khai / Applications and deployment
+### Phục vụ / Serving
+Little's law | 1961 | phuc-vu | https://doi.org/10.1287/opre.9.3.383 | queueing theory | Số câu trong máy = tốc độ đến × thời gian ở lại | Requests inside = arrival rate × time inside
+Splitwise | 2023 | phuc-vu | 2311.18677 | disaggregation | Mỗi pha chạy trên loại máy phù hợp | Each phase on the hardware that suits it
+### Fine-tune và ứng dụng / Fine-tuning and applications
+LoRA serving (S-LoRA) | 2023 | fine-tune-thuc-te | 2311.03285 | LoRA | Phục vụ hàng nghìn adapter trên một model nền | Serve thousands of adapters on one base model
+New facts and hallucination | 2024 | fine-tune-thuc-te | 2405.05904 | SFT | Fine-tune sự thật mới làm model bịa nhiều hơn | Fine-tuning on new facts raises hallucination
+Agentic RAG budgets | 2026 | rag-thuc-te | 2610.05034 | RAG evaluation | Thêm câu hỏi đáng tiền hơn thêm lần chạy | More questions beat more trajectories per question
+Sequential testing (SPRT) | 1945 | van-hanh | https://doi.org/10.1214/aoms/1177731118 | hypothesis testing | Kiểm định được phép nhìn nhiều lần | Tests that allow repeated looks
+Exponential backoff with jitter | 2015 | van-hanh | https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/ | | Thử lại lùi dần có ngẫu nhiên | Retry with growing, randomized delays

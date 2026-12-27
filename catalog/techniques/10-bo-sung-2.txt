@@ -1,0 +1,70 @@
+## Bổ sung vòng 2 / Additions, round 2
+### Ít nhãn / Few labels
+Uncertainty sampling | 1994 | it-nhan | https://arxiv.org/abs/cmp-lg/9407020 | | Hỏi nhãn cho câu model phân vân nhất | Ask labels for the least certain examples
+MAML | 2017 | it-nhan | 1703.03400 | meta-learning | Học điểm khởi đầu dễ thích nghi | Learn a starting point that adapts quickly
+Snorkel | 2017 | it-nhan | 1711.10160 | distant supervision | Gộp nhiều hàm gán nhãn nhiễu | Combine many noisy labeling functions
+EDA | 2019 | it-nhan | 1901.11196 | | Tăng dữ liệu bằng thay, chèn, đổi, xóa từ | Augment text by replacing, inserting, swapping, deleting
+MT-DNN | 2019 | it-nhan | 1901.11504 | BERT + multi-task | Học nhiều việc chung một thân | Many tasks sharing one body
+UDA | 2019 | it-nhan | 1904.12848 | consistency training | Câu gốc và bản viết lại phải cùng dự đoán | Originals and paraphrases must agree
+PET | 2020 | it-nhan | 2001.07676 | BERT | Biến phân loại thành điền chỗ trống | Classification as filling a blank
+BADGE | 2019 | it-nhan | 1906.03671 | uncertainty sampling | Chọn mẫu vừa phân vân vừa đa dạng | Pick examples both uncertain and diverse
+### Khái quát hóa / Generalization
+Neural tangent kernel | 2018 | khai-quat | 1806.07572 | kernel methods | Mạng rộng vô hạn là hồi quy kernel | Infinitely wide networks are kernel regression
+Double descent | 2018 | khai-quat | 1812.11118 | bias–variance | Sai số giảm lần hai sau điểm vừa khít | Error falls again past the exact-fit point
+Deep double descent | 2019 | khai-quat | 1912.02292 | double descent | Hiện tượng này ở mạng sâu, theo cỡ và thời gian | The same in deep nets, over size and time
+Grokking | 2022 | khai-quat | 2201.02177 | | Khái quát rất muộn sau khi đã học vẹt | Generalizing long after memorizing
+Grokking circuits | 2023 | khai-quat | 2301.05217 | grokking | Mạch lượng giác hình thành dần bên trong | A trigonometric circuit forms gradually inside
+ICL as Bayesian inference | 2021 | khai-quat | 2111.02080 | in-context learning | Ngữ cảnh giúp suy ra đang làm việc gì | Context reveals which task is being done
+ICL as gradient descent | 2022 | khai-quat | 2212.07677 | in-context learning | Lượt tiến mô phỏng gradient descent | The forward pass mimics gradient descent
+### Khả năng biểu đạt / Expressivity
+Hopfield network | 1982 | bieu-dat | https://doi.org/10.1073/pnas.79.8.2554 | | Bộ nhớ liên kết trong ma trận trọng số | Associative memory in a weight matrix
+Modern Hopfield | 2020 | bieu-dat | 2008.02217 | Hopfield + attention | Attention là một bước truy hồi bộ nhớ | Attention is one memory-retrieval step
+RNN counting | 2018 | bieu-dat | 1805.04908 | LSTM, GRU | LSTM đếm được, GRU thì không | LSTMs can count, GRUs cannot
+Turing completeness | 2019 | bieu-dat | 1901.03429 | Transformer | Đầy đủ Turing nếu số thực chính xác vô hạn | Turing complete given unlimited precision
+Limits of self-attention | 2019 | bieu-dat | 1906.06755 | Transformer | Attention cứng không làm được chẵn/lẻ và Dyck-2 | Hard attention cannot do parity or Dyck-2
+RASP | 2021 | bieu-dat | 2106.06981 | Transformer | Ngôn ngữ lập trình cho Transformer | A programming language for Transformers
+Neural nets and Chomsky | 2022 | bieu-dat | 2207.02098 | formal languages | Đo khái quát theo bậc văn phạm | Measures generalization by grammar level
+Parallelism tradeoff | 2022 | bieu-dat | 2207.00729 | circuit complexity | Transformer nằm trong mạch độ sâu hằng | Transformers sit in constant-depth circuits
+Expressive power of CoT | 2023 | bieu-dat | 2310.07923 | parallelism tradeoff | Viết bước trung gian làm model mạnh lên thật | Written steps add real computing power
+### Ghép model / Combining models
+Deep ensembles | 2016 | ghep-model | 1612.01474 | bagging | Trung bình nhiều mạng để ước lượng độ chắc | Average networks to estimate confidence
+Fisher merging | 2021 | ghep-model | 2111.09832 | model averaging | Gộp có trọng số theo độ quan trọng | Merge weighted by parameter importance
+Git Re-Basin | 2022 | ghep-model | 2209.04836 | permutation symmetry | Hoán vị nơ-ron cho khớp rồi mới gộp | Permute neurons to match before merging
+FrugalGPT | 2023 | ghep-model | 2305.05176 | cascades | Model rẻ trước, đắt sau | Cheap model first, expensive one if needed
+LLM-Blender | 2023 | ghep-model | 2306.02561 | ensemble | Xếp hạng rồi hợp nhất câu trả lời | Rank answers, then fuse them
+DARE | 2023 | ghep-model | 2311.03099 | task arithmetic | Xóa ngẫu nhiên phần lớn thay đổi rồi gộp | Drop most of the delta at random, then merge
+Evolutionary merge | 2024 | ghep-model | 2403.13187 | model merging | Tiến hóa để tìm công thức gộp | Evolve the merging recipe
+Mixture-of-Agents | 2024 | ghep-model | 2406.04692 | LLM ensembles | Nhiều model trả lời, một model tổng hợp | Many models answer, one aggregates
+RouteLLM | 2024 | ghep-model | 2406.18665 | FrugalGPT | Học bộ chọn model từ dữ liệu sở thích | Learn a router from preference data
+### Suy luận hiệu quả / Efficient reasoning
+Adaptive consistency | 2023 | suy-luan-hieu-qua | 2305.11860 | self-consistency | Ngừng lấy mẫu khi đã đủ chắc | Stop sampling once confident
+Pause tokens | 2023 | suy-luan-hieu-qua | 2310.02226 | | Thêm token trống để có thêm lượt tính | Blank tokens buy extra computation
+Quiet-STaR | 2024 | suy-luan-hieu-qua | 2403.09629 | STaR | Nghĩ thầm trước mỗi token | Think silently before each token
+Coconut | 2024 | suy-luan-hieu-qua | 2412.06769 | chain-of-thought | Suy luận bằng trạng thái ẩn liên tục | Reason in continuous hidden states
+Overthinking analysis | 2024 | suy-luan-hieu-qua | 2412.21187 | reasoning models | Đo mức nghĩ thừa ở câu dễ | Measures wasted thought on easy questions
+Chain of Draft | 2025 | suy-luan-hieu-qua | 2502.18600 | chain-of-thought | Nháp vài chữ cho mỗi bước | A few words per step
+L1 | 2025 | suy-luan-hieu-qua | 2503.04697 | RL + length control | Điều khiển độ dài suy nghĩ bằng RL | Control reasoning length with RL
+### Miền khác / Other domains
+Codex / HumanEval | 2021 | mien-khac | 2107.03374 | GPT-3 | GPT cho code, chấm bằng chạy test | GPT for code, graded by running tests
+AlphaCode | 2022 | mien-khac | 2203.07814 | Codex | Sinh hàng loạt lời giải rồi lọc | Sample massively, then filter
+CodeT | 2022 | mien-khac | 2207.10397 | Codex | Chọn lời giải theo đồng thuận với test tự sinh | Choose by agreement with self-written tests
+LeanDojo | 2023 | mien-khac | 2306.15626 | retrieval + proving | Chứng minh Lean có truy hồi tiền đề | Lean proving with premise retrieval
+DeepSeek-Prover-V2 | 2025 | mien-khac | 2504.21801 | RL + Lean | Chia định lý thành bổ đề rồi học tăng cường | Split theorems into lemmas, then RL
+AlphaEvolve | 2025 | mien-khac | 2506.13131 | FunSearch | Tiến hóa thuật toán với LLM và bộ chấm | Evolve algorithms with LLMs and a scorer
+TaPas | 2020 | mien-khac | 2004.02349 | BERT | Hỏi đáp trên bảng | Question answering over tables
+TabPFN | 2022 | mien-khac | 2207.01848 | in-context learning | Phân loại bảng trong một lượt tiến | Table classification in one forward pass
+TimesFM | 2023 | mien-khac | 2310.10688 | decoder-only | Dự báo chuỗi thời gian không cần huấn luyện lại | Zero-shot time-series forecasting
+Chronos | 2024 | mien-khac | 2403.07815 | T5 | Biến giá trị số thành token | Turn numeric values into tokens
+TIGER | 2023 | mien-khac | 2305.05065 | RQ-VAE + T5 | Gợi ý bằng cách sinh mã nghĩa | Recommend by generating semantic ids
+HSTU | 2024 | mien-khac | 2402.17152 | Transformer | Hành động người dùng là ngôn ngữ, theo định luật tỉ lệ | User actions as language, with scaling laws
+OpenVLA | 2024 | mien-khac | 2406.09246 | RT-2 | VLA mở 7 tỷ tham số | An open 7B vision-language-action model
+π0 | 2024 | mien-khac | 2410.24164 | VLM + flow matching | Sinh đoạn hành động liên tục | Generates continuous action chunks
+Genie | 2024 | mien-khac | 2402.15391 | world models | Thế giới tương tác học từ video | Interactive worlds learned from video
+### Phần cứng / Hardware
+Roofline | 2009 | phan-cung | https://doi.org/10.1145/1498765.1498785 | | Tốc độ là nhỏ hơn giữa đỉnh tính và băng thông × cường độ | Speed is the lesser of peak compute and bandwidth × intensity
+### Giải mã và an toàn / Decoding and safety
+Contrastive search | 2022 | giai-ma | 2202.06417 | top-k | Phạt token giống ngữ cảnh đã có | Penalize tokens similar to the context
+Diverse beam search | 2016 | giai-ma | 1610.02424 | beam search | Các nhóm beam phải khác nhau | Beam groups must differ
+Sycophancy | 2023 | an-toan | 2310.13548 | RLHF | Model chiều theo ý người dùng | Models agree with the user
+Sleeper agents | 2024 | an-toan | 2401.05566 | backdoors | Cửa hậu sống sót qua huấn luyện an toàn | Backdoors that survive safety training
+Alignment faking | 2024 | an-toan | 2412.14093 | RLHF | Tỏ ra tuân thủ khi nghĩ đang bị huấn luyện | Complying when it believes it is being trained

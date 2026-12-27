@@ -1,0 +1,100 @@
+## Đánh giá và hiểu mô hình / Evaluation and understanding
+### Phân loại và hiệu chỉnh / Classification and calibration
+Precision / Recall | 1955 | do-do-phan-loai | | | Đúng trong số đã đoán, tìm được trong số thật có | Right among predicted, found among actual
+F-measure | 1979 | do-do-phan-loai | | precision, recall | Trung bình điều hòa có trọng số | A weighted harmonic mean
+Cohen's kappa | 1960 | do-do-phan-loai | | | Đồng thuận sau khi trừ phần ngẫu nhiên | Agreement after removing chance
+Krippendorff's alpha | 1970 | do-do-phan-loai | | kappa | Đồng thuận nhiều người, chịu thiếu nhãn | Agreement for many raters with missing labels
+MCC | 1975 | do-do-phan-loai | | | Hệ số tương quan của ma trận nhầm lẫn | Correlation coefficient of the confusion matrix
+Brier score | 1950 | do-do-phan-loai | | | Sai số bình phương của xác suất | Squared error of probabilities
+Temperature scaling / ECE | 2017 | do-do-phan-loai | 1706.04599 | Platt scaling | Một nhiệt độ sửa được độ tự tin | A single temperature repairs confidence
+Conformal prediction | 2005 | do-do-phan-loai | 2107.07511 | | Tập đáp án có bảo đảm độ phủ | Answer sets with guaranteed coverage
+Seqeval span F1 | 1999 | do-do-phan-loai | | F-measure | Đúng cả ranh giới lẫn loại thực thể | Both boundaries and entity type must match
+### Văn bản sinh ra / Generated text
+WER | 1990 | do-do-phan-loai | | Levenshtein | Khoảng cách sửa chia cho số từ | Edit distance divided by word count
+BLEU | 2002 | do-do-sinh | https://aclanthology.org/P02-1040/ | | Precision n-gram có chặn và phạt ngắn | Clipped n-gram precision with a brevity penalty
+ROUGE | 2004 | do-do-sinh | https://aclanthology.org/W04-1013/ | BLEU | Recall n-gram và dãy con chung | N-gram recall and common subsequences
+METEOR | 2005 | do-do-sinh | https://aclanthology.org/W05-0909/ | BLEU | Khớp cả từ gốc và đồng nghĩa | Also matches stems and synonyms
+TER | 2006 | do-do-sinh | | Levenshtein | Số lần sửa để thành bản mẫu | Edits needed to reach the reference
+CIDEr | 2014 | do-do-sinh | 1411.5726 | TF-IDF | N-gram có trọng số TF-IDF cho chú thích ảnh | TF-IDF weighted n-grams for captions
+chrF | 2015 | do-do-sinh | https://aclanthology.org/W15-3049/ | BLEU | F-score trên n-gram ký tự | F-score over character n-grams
+sacreBLEU | 2018 | do-do-sinh | 1804.08771 | BLEU | Chuẩn hóa cách tính BLEU | Standardizes how BLEU is computed
+BERTScore | 2019 | do-do-sinh | 1904.09675 | BERT | Khớp token bằng embedding ngữ cảnh | Match tokens by contextual embeddings
+MoverScore | 2019 | do-do-sinh | 1909.02622 | word mover's distance | Chi phí vận chuyển giữa hai tập embedding | Transport cost between two embedding sets
+BLEURT | 2020 | do-do-sinh | 2004.04696 | BERT | Học dự đoán điểm của người | Learns to predict human scores
+COMET | 2020 | do-do-sinh | 2009.09025 | XLM-R | Độ đo dịch máy học từ điểm người | A translation metric trained on human scores
+MAUVE | 2021 | do-do-sinh | 2102.01454 | KL divergence | So phân phối văn bản máy và người | Compare machine and human text distributions
+pass@k (HumanEval) | 2021 | do-do-sinh | 2107.03374 | unit tests | Xác suất ít nhất một trong k bản chạy đúng | Chance that at least one of k samples passes
+FActScore | 2023 | do-do-sinh | 2305.14251 | | Tỉ lệ mệnh đề nhỏ có căn cứ | Share of atomic claims that are supported
+### Truy hồi / Retrieval
+MRR | 1999 | do-do-truy-hoi | | | Nghịch đảo thứ hạng của kết quả đúng đầu tiên | Reciprocal rank of the first right result
+nDCG | 2002 | do-do-truy-hoi | https://doi.org/10.1145/582415.582418 | cumulated gain | Có mức liên quan và giảm dần theo hạng | Graded relevance discounted by rank
+BEIR | 2021 | do-do-truy-hoi | 2104.08663 | | Truy hồi zero-shot trên nhiều miền | Zero-shot retrieval over many domains
+MTEB | 2022 | do-do-truy-hoi | 2210.07316 | BEIR | Đo embedding trên nhiều tác vụ | Embedding evaluation over many tasks
+UMBRELA | 2024 | do-do-truy-hoi | 2406.06519 | LLM judges | LLM gán nhãn liên quan | An LLM assigns relevance labels
+### Đánh giá RAG / RAG evaluation
+RAG Triad | 2023 | rag-eval | https://www.trulens.org/getting_started/core_concepts/rag_triad/ | | Liên quan ngữ cảnh, bám nguồn, liên quan câu trả lời | Context relevance, groundedness, answer relevance
+RAGAS | 2023 | rag-eval | 2309.15217 | LLM judges | Bốn độ đo tự động cho RAG | Automatic metrics for RAG
+ARES | 2023 | rag-eval | 2311.09476 | RAGAS + PPI | Giám khảo nhỏ có khoảng tin cậy | Small judges with confidence intervals
+ALCE | 2023 | rag-eval | 2305.14627 | | Chấm precision và recall của trích dẫn | Grade citation precision and recall
+RGB | 2023 | rag-eval | 2309.01431 | | Bốn năng lực: chịu nhiễu, từ chối, tổng hợp, chống tin sai | Four abilities: noise, refusal, integration, counterfactuals
+RAGTruth | 2024 | rag-eval | 2401.00396 | | Kho lỗi bịa có nhãn người | A human-labelled hallucination corpus
+CRAG benchmark | 2024 | rag-eval | 2406.04744 | | Trừ điểm câu trả lời sai | Subtracts points for wrong answers
+RAGChecker | 2024 | rag-eval | 2408.08067 | RAGAS | Chẩn đoán theo mệnh đề cho tìm và viết | Claim-level diagnosis of retriever and generator
+AutoNuggetizer | 2024 | rag-eval | 2411.09607 | TREC nuggets | Chấm theo sự kiện cần có | Grade by required facts
+### Giám khảo và thống kê / Judges and statistics
+Bradley–Terry | 1952 | llm-judge | | | Suy ra sức mạnh từ các trận đấu cặp | Infer strengths from pairwise matches
+Bootstrap | 1979 | llm-judge | | | Lấy mẫu lại để có khoảng tin cậy | Resample to get confidence intervals
+PPI | 2023 | llm-judge | 2301.09633 | control variates | Dùng nhãn máy mà vẫn suy diễn đúng | Use machine labels yet keep valid inference
+MT-Bench / LLM-as-a-judge | 2023 | llm-judge | 2306.05685 | | LLM chấm thay người, đo các thiên lệch | LLMs grade in place of people; biases measured
+G-Eval | 2023 | llm-judge | 2303.16634 | CoT | Điểm kỳ vọng theo xác suất token | Expected score from token probabilities
+Prometheus | 2023 | llm-judge | 2310.08491 | LLM judges | Giám khảo mở theo tiêu chí tự đặt | An open judge for custom criteria
+PoLL (jury) | 2024 | llm-judge | 2404.18796 | LLM judges | Hội đồng nhiều giám khảo nhỏ | A panel of several small judges
+Length-controlled AlpacaEval | 2024 | llm-judge | 2404.04475 | AlpacaEval | Khử lợi thế của câu dài | Removes the advantage of long answers
+Chatbot Arena | 2024 | llm-judge | 2403.04132 | Bradley–Terry | Người dùng bỏ phiếu giấu tên | Anonymous user voting
+### Benchmark / Benchmarks
+SQuAD | 2016 | benchmark | 1606.05250 | | Đọc đoạn văn và trích câu trả lời | Read a passage and extract the answer
+GLUE | 2018 | benchmark | 1804.07461 | | Chín bài hiểu câu tiếng Anh | Nine English sentence-understanding tasks
+SuperGLUE | 2019 | benchmark | 1905.00537 | GLUE | Bản khó hơn khi GLUE bão hòa | A harder set once GLUE saturated
+MMLU | 2020 | benchmark | 2009.03300 | | Trắc nghiệm 57 môn | Multiple choice over 57 subjects
+GSM8K | 2021 | benchmark | 2110.14168 | | Toán tiểu học có lời văn | Grade-school word problems
+BIG-bench | 2022 | benchmark | 2206.04615 | | Hơn 200 tác vụ do cộng đồng góp | Over 200 community tasks
+HELM | 2022 | benchmark | 2211.09110 | | Đánh giá toàn diện nhiều tình huống và độ đo | Holistic evaluation over scenarios and metrics
+IFEval | 2023 | benchmark | 2311.07911 | | Chỉ dẫn kiểm tra được bằng chương trình | Instructions verifiable by program
+GPQA | 2023 | benchmark | 2311.12022 | | Câu hỏi khoa học khó cả với người biết tra cứu | Science questions hard even with search
+SWE-bench | 2023 | benchmark | 2310.06770 | | Sửa lỗi thật trên GitHub | Fix real GitHub issues
+tinyBenchmarks | 2024 | benchmark | 2402.14992 | IRT | 100 câu thay cho hàng nghìn | 100 questions in place of thousands
+LiveBench | 2024 | benchmark | 2406.19314 | | Đề mới liên tục để chống nhiễm | Continually refreshed to resist contamination
+tau-bench | 2024 | agent | 2406.12045 | | Agent phục vụ khách theo quy định, đo pass^k | Customer-service agents under policies, with pass^k
+RULER | 2024 | benchmark | 2404.06654 | needle in a haystack | Đo độ dài ngữ cảnh thật sự dùng được | Measures the truly usable context length
+Humanity's Last Exam | 2025 | benchmark | 2501.14249 | GPQA | Câu hỏi khó nhất từ chuyên gia | The hardest questions experts could write
+The Leaderboard Illusion | 2025 | benchmark | 2504.20879 | Chatbot Arena | Thử riêng nhiều bản làm lệch bảng xếp hạng | Private testing of variants skews leaderboards
+### Diễn giải / Interpretability
+Integrated Gradients | 2017 | giai-thich | 1703.01365 | gradients | Tích phân gradient từ mốc đến đầu vào | Integrate gradients from a baseline to the input
+SHAP | 2017 | giai-thich | 1705.07874 | Shapley values | Chia công cho từng đặc trưng | Share credit among features
+Structural probe | 2019 | giai-thich | https://aclanthology.org/N19-1419/ | probing | Tìm cây cú pháp trong vector BERT | Find syntax trees inside BERT vectors
+Attention is not explanation | 2019 | giai-thich | 1902.10186 | attention | Trọng số attention không giải thích được dự đoán | Attention weights do not explain predictions
+Transformer circuits | 2021 | giai-thich | https://transformer-circuits.pub/2021/framework/index.html | | Phân tích Transformer thành các mạch | Decompose Transformers into circuits
+Induction heads | 2022 | giai-thich | 2209.11895 | Transformer circuits | Hai đầu phối hợp để chép mẫu | Two heads cooperate to copy patterns
+Superposition | 2022 | giai-thich | 2209.10652 | | Nhiều khái niệm hơn số chiều | More concepts than dimensions
+ROME | 2022 | giai-thich | 2202.05262 | causal tracing | Định vị và sửa một sự thật | Locate and edit a fact
+Tuned lens | 2023 | giai-thich | 2303.08112 | logit lens | Đọc dự đoán ở từng lớp | Read the prediction at every layer
+Sparse autoencoder | 2023 | giai-thich | 2309.08600 | dictionary learning | Tách khái niệm khỏi chồng chập | Untangle concepts from superposition
+Representation engineering | 2023 | giai-thich | 2310.01405 | steering | Đọc và lái hành vi bằng vector hướng | Read and steer behaviour with direction vectors
+Refusal direction | 2024 | giai-thich | 2406.11717 | steering | Việc từ chối nằm trên một hướng | Refusal lives in a single direction
+CoT faithfulness | 2023 | giai-thich | 2305.04388 | chain-of-thought | Lời giải thích có thể không phải lý do thật | The explanation may not be the real reason
+Attribution graphs | 2025 | giai-thich | https://transformer-circuits.pub/2025/attribution-graphs/methods.html | transcoders | Bản đồ khái niệm nối nhau thành mạch | A map of concepts forming a circuit
+### An toàn / Safety
+WEAT | 2016 | an-toan | 1608.07187 | IAT | Đo định kiến trong vector từ | Measure bias in word vectors
+DP-SGD | 2016 | an-toan | 1607.00133 | differential privacy | Cắt gradient từng mẫu và thêm nhiễu | Clip per-example gradients and add noise
+Training data extraction | 2020 | an-toan | 2012.07805 | | Lấy lại dữ liệu mà model đã nhớ | Recover data the model memorized
+BBQ | 2021 | an-toan | 2110.08193 | | Đo định kiến trong hỏi đáp | Measure bias in question answering
+Watermark (green list) | 2023 | an-toan | 2301.10226 | | Dấu ẩn thống kê trong token | A hidden statistical mark in the tokens
+Indirect prompt injection | 2023 | an-toan | 2302.12173 | | Lệnh giấu trong nội dung bên ngoài | Commands hidden in outside content
+SelfCheckGPT | 2023 | an-toan | 2303.08896 | self-consistency | Bịa thì không nhất quán giữa các lần | Hallucinations vary between samples
+GCG | 2023 | an-toan | 2307.15043 | adversarial examples | Hậu tố đối kháng tìm bằng gradient | Adversarial suffixes found with gradients
+Llama Guard | 2023 | an-toan | 2312.06674 | | LLM phân loại nội dung vào và ra | An LLM classifies inputs and outputs
+Semantic entropy | 2023 | an-toan | 2302.09664 | entropy | Entropy trên nhóm câu cùng nghĩa | Entropy over groups of same-meaning answers
+XSTest | 2023 | an-toan | 2308.01263 | | Đo từ chối quá mức | Measure over-refusal
+Constitutional classifiers | 2025 | an-toan | 2501.18837 | Constitutional AI | Bộ lọc học từ dữ liệu sinh theo nguyên tắc | Filters trained on data generated from principles
+CaMeL | 2025 | an-toan | 2503.18813 | dual LLM | Tách luồng điều khiển khỏi dữ liệu lạ | Separate control flow from untrusted data
+Why models hallucinate | 2025 | an-toan | 2509.04664 | calibration | Cách chấm hiện nay thưởng cho đoán bừa | Current grading rewards guessing

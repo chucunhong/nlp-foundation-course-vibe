@@ -1,0 +1,332 @@
+# tên | hãng | ngày | quy mô | loại | cơ chế | ghi chú VI | ghi chú EN
+ELIZA | MIT | 1966-01 | pattern rules | Rule-based | Pattern matching | Chatbot đầu tiên, chỉ đảo câu người dùng | The first chatbot; it merely reflects the user's sentences
+SHRDLU | MIT | 1971 | rules | Rule-based | Parsing + planning | Hiểu lệnh trong thế giới khối gỗ | Understood commands in a blocks world
+IBM Models 1–5 | IBM | 1993-06 | word tables | Statistical | EM word alignment | Khởi đầu dịch máy thống kê | The start of statistical translation
+NPLM (Bengio) | Université de Montréal | 2003-02 | ~millions | Neural LM | Feed-forward window | LM nơ-ron đầu tiên có vector từ học được | First neural LM with learned word vectors
+RNNLM (Mikolov) | Brno University of Technology | 2010-09 | ~millions | Recurrent | Elman RNN | Vượt n-gram trong nhận dạng tiếng nói | Beat n-grams in speech recognition
+word2vec | Google | 2013-01 | 300-d vectors | Embedding | Skip-gram / CBOW | Vector từ học trên hàng tỷ từ | Word vectors from billions of words
+GloVe | Stanford | 2014-10 | 300-d vectors | Embedding | Co-occurrence factorization | Khớp thống kê đồng xuất hiện toàn cục | Fits global co-occurrence statistics
+Seq2seq LSTM | Google | 2014-09 | 384M | Recurrent | 4-layer LSTM encoder-decoder | Dịch máy đầu cuối, đảo ngược câu nguồn | End-to-end translation, source reversed
+RNNsearch | Université de Montréal | 2014-09 | ~tens of M | Recurrent | Additive attention | Attention ra đời | Attention is born
+GNMT | Google | 2016-09 | 8+8 layers | Recurrent | LSTM + attention | Đưa dịch nơ-ron vào Google Translate | Brought neural translation to Google Translate
+Transformer (big) | Google | 2017-06 | 213M | Encoder-decoder | Multi-head attention | Bỏ hồi quy, huấn luyện song song | No recurrence, parallel training
+ELMo | AI2 | 2018-02 | 93.6M | Recurrent | BiLSTM + char CNN | Vector từ theo ngữ cảnh | Contextual word vectors
+GPT-1 | OpenAI | 2018-06 | 117M | Dense decoder | MHA, learned positions | Pretrain sinh rồi fine-tune | Generative pretraining, then fine-tuning
+BERT-large | Google | 2018-10 | 340M | Encoder | MHA, learned positions | Che từ hai chiều; thống trị bài toán hiểu | Bidirectional masking; dominated understanding tasks
+Transformer-XL | Google / CMU | 2019-01 | 257M | Dense decoder | Relative positions + segment memory | Nhớ qua ranh giới đoạn | Remembers across segment borders
+GPT-2 XL | OpenAI | 2019-02-14 | 1.5B | Dense decoder | MHA, pre-norm | Zero-shot, viết văn mạch lạc | Zero-shot tasks, coherent prose
+XLNet-large | Google / CMU | 2019-06 | ~340M | Dense decoder | Two-stream attention, permutation | Tự hồi quy theo mọi thứ tự | Autoregressive over all orders
+RoBERTa-large | Meta | 2019-07 | 355M | Encoder | MHA | BERT huấn luyện kỹ hơn | BERT trained more carefully
+Megatron-LM | NVIDIA | 2019-09 | 8.3B | Dense decoder | MHA | Song song tensor đầu tiên ở quy mô tỷ | Tensor parallelism at billions of parameters
+T5-11B | Google | 2019-10 | 11B | Encoder-decoder | MHA, relative bias | Mọi tác vụ là văn bản sang văn bản | Every task is text to text
+BART-large | Meta | 2019-10 | 406M | Encoder-decoder | MHA | Mạnh về tóm tắt | Strong at summarization
+Turing-NLG | Microsoft | 2020-02 | 17B | Dense decoder | MHA | Ra mắt cùng DeepSpeed, ZeRO | Launched with DeepSpeed and ZeRO
+PhoBERT | VinAI | 2020-03 | 135M / 370M | Encoder | MHA | Encoder phổ biến cho tiếng Việt | Popular encoder for Vietnamese
+GPT-3 | OpenAI | 2020-05-28 | 175B | Dense decoder | MHA, alternating sparse | Học trong ngữ cảnh | In-context learning
+GShard | Google | 2020-06 | 600B | Sparse MoE | MHA, top-2 routing | MoE dịch 100 ngôn ngữ | MoE translating 100 languages
+Switch Transformer | Google | 2021-01 | up to 1.6T | Sparse MoE | MHA, top-1 routing | Mỗi token một chuyên gia | One expert per token
+GPT-J | EleutherAI | 2021-06 | 6B | Dense decoder | MHA + RoPE | LLM mở sớm dùng RoPE | An early open LLM with RoPE
+Codex | OpenAI | 2021-07 | 12B | Dense decoder | MHA | Viết code, khai sinh Copilot và HumanEval | Writes code; gave us Copilot and HumanEval
+FLAN | Google | 2021-09 | 137B | Dense decoder | MHA | Instruction tuning | Instruction tuning
+Gopher | DeepMind | 2021-12 | 280B | Dense decoder | MHA, relative positions | Phân tích quy mô trên 152 tác vụ | Scaling analysis over 152 tasks
+GLaM | Google | 2021-12 | 1.2T, 97B active | Sparse MoE | MHA, top-2 routing | Rẻ hơn GPT-3 khi huấn luyện | Cheaper to train than GPT-3
+InstructGPT | OpenAI | 2022-01 | 1.3B–175B | Dense decoder | MHA + RLHF | 1,3B được thích hơn GPT-3 175B | 1.3B preferred over the 175B GPT-3
+Chinchilla | DeepMind | 2022-03 | 70B | Dense decoder | MHA | Nhỏ hơn nhưng nhiều dữ liệu hơn | Smaller, but with more data
+PaLM | Google | 2022-04 | 540B | Dense decoder | MQA, SwiGLU, RoPE | Suy luận tốt nhờ chain-of-thought | Strong reasoning with chain-of-thought
+OPT-175B | Meta | 2022-05 | 175B | Dense decoder | MHA | Công khai cả nhật ký huấn luyện | Released its training logbook too
+BLOOM | BigScience | 2022-07 | 176B | Dense decoder | MHA + ALiBi | 46 ngôn ngữ, cộng đồng làm chung | 46 languages, a community effort
+GLM-130B | Tsinghua | 2022-08 | 130B | Dense prefix-LM | MHA, RoPE | Song ngữ Anh–Trung | Bilingual English–Chinese
+Flan-T5 | Google | 2022-10 | up to 11B | Encoder-decoder | MHA | T5 học 1800 tác vụ chỉ dẫn | T5 tuned on 1,800 instruction tasks
+ChatGPT (GPT-3.5) | OpenAI | 2022-11-30 | undisclosed | Proprietary | RLHF | Đưa LLM tới đại chúng | Brought LLMs to the public
+LLaMA | Meta | 2023-02-24 | 7B–65B | Dense decoder | MHA, RoPE, SwiGLU, RMSNorm | Công thức chuẩn cho model mở | The standard recipe for open models
+GPT-4 | OpenAI | 2023-03-14 | undisclosed | Proprietary | multimodal | Bước nhảy về suy luận, nhận ảnh | A leap in reasoning; accepts images
+Claude | Anthropic | 2023-03-14 | undisclosed | Proprietary | Constitutional AI | Trợ lý căn chỉnh theo nguyên tắc | An assistant aligned with principles
+Pythia | EleutherAI | 2023-04 | 70M–12B | Dense decoder | MHA, RoPE | 154 mốc lưu để nghiên cứu quá trình học | 154 checkpoints to study learning
+RWKV-4 | RWKV | 2023-05 | up to 14B | Linear RNN | Token shift + linear attention | RNN mở quy mô LLM | An open LLM-scale RNN
+Falcon 40B | TII | 2023-05 | 40B | Dense decoder | MQA-style grouped | Huấn luyện chủ yếu trên web đã lọc | Trained mostly on filtered web data
+Llama 2 70B | Meta | 2023-07-18 | 70B | Dense decoder | GQA (8 KV heads) | Dùng thương mại được, có bản chat | Commercial use allowed, chat version
+Code Llama | Meta | 2023-08 | 7B–34B (70B later) | Dense decoder | RoPE θ=1M, 16k context | Llama 2 cho code | Llama 2 for code
+Qwen | Alibaba | 2023-09 | 1.8B–72B | Dense decoder | MHA, RoPE | Khởi đầu dòng Qwen | The start of the Qwen line
+Mistral 7B | Mistral AI | 2023-09-27 | 7B | Dense decoder | GQA + sliding window 4k | 7B vượt Llama 2 13B | A 7B beating Llama 2 13B
+Yi-34B | 01.AI | 2023-11 | 34B | Dense decoder | GQA | Có bản ngữ cảnh 200k | Has a 200k-context version
+Mamba 2.8B | CMU / Princeton | 2023-12 | 2.8B | State space | Selective SSM | LLM không attention | An attention-free LLM
+Gemini 1.0 | Google | 2023-12-06 | undisclosed | Proprietary | natively multimodal | Đa phương thức từ gốc | Multimodal from the start
+Mixtral 8x7B | Mistral AI | 2023-12-11 | 46.7B, 12.9B active | Sparse MoE | GQA, top-2 of 8 | MoE mở được dùng rộng rãi | The first widely used open MoE
+Phi-2 | Microsoft | 2023-12 | 2.7B | Dense decoder | MHA | Dữ liệu tổng hợp chất lượng cao | High-quality synthetic data
+DeepSeekMoE 16B | DeepSeek | 2024-01 | 16.4B, 2.8B active | Sparse MoE | MHA, fine-grained + shared experts | Chuyên gia nhỏ và dùng chung | Fine-grained and shared experts
+OLMo | AI2 | 2024-02 | 1B, 7B | Dense decoder | MHA | Mở toàn bộ dữ liệu và mã | Fully open data and code
+Gemini 1.5 Pro | Google | 2024-02-15 | undisclosed | Proprietary | Sparse MoE, 1M context | Ngữ cảnh một triệu token | One-million-token context
+Gemma | Google | 2024-02-21 | 2B, 7B | Dense decoder | MQA (2B), MHA (7B) | Bản mở từ công nghệ Gemini | Open models from Gemini technology
+Claude 3 | Anthropic | 2024-03-04 | undisclosed | Proprietary | vision, 200k context | Ba cỡ Haiku, Sonnet, Opus | Three sizes: Haiku, Sonnet, Opus
+Command R | Cohere | 2024-03 | 35B | Dense decoder | MHA, RAG with citations | Thiết kế cho RAG có trích dẫn | Built for RAG with citations
+DBRX | Databricks | 2024-03-27 | 132B, 36B active | Sparse MoE | GQA, top-4 of 16 | Chuyên gia nhỏ hơn Mixtral | Finer experts than Mixtral
+Jamba | AI21 | 2024-03 | 52B, 12B active | Hybrid MoE | 7:1 Mamba and attention | Lai SSM–attention đầu tiên ở quy mô lớn | The first large SSM–attention hybrid
+Llama 3 8B / 70B | Meta | 2024-04-18 | 8B, 70B | Dense decoder | GQA, 128k vocabulary | 15 nghìn tỷ token dữ liệu | 15 trillion training tokens
+DeepSeek-V2 | DeepSeek | 2024-05 | 236B, 21B active | Sparse MoE | MLA | MLA giảm mạnh KV cache | MLA slashes the KV cache
+GPT-4o | OpenAI | 2024-05-13 | undisclosed | Proprietary | end-to-end audio, vision, text | Nói chuyện thời gian thực | Real-time voice
+Qwen2 | Alibaba | 2024-06 | 0.5B–72B, 57B MoE | Dense decoder | GQA | GQA cho mọi cỡ | GQA at every size
+Claude 3.5 Sonnet | Anthropic | 2024-06-20 | undisclosed | Proprietary | computer use (Oct 2024) | Mạnh về code; sau thêm điều khiển máy tính | Strong at code; later gained computer use
+Gemma 2 | Google | 2024-06-27 | 2B–27B | Dense decoder | GQA, alternating sliding window | Xen kẽ cục bộ và toàn cục | Alternates local and global attention
+Llama 3.1 405B | Meta | 2024-07-23 | 405B | Dense decoder | GQA, 128k context | Model đặc mở lớn nhất thời đó | The largest open dense model of its time
+Qwen2.5 | Alibaba | 2024-09 | 0.5B–72B | Dense decoder | GQA | Nền phổ biến cho fine-tune và RL | A popular base for fine-tuning and RL
+o1-preview | OpenAI | 2024-09-12 | undisclosed | Proprietary | long reasoning via RL | Mở kỷ nguyên model suy luận | Opened the era of reasoning models
+Llama 3.2 Vision | Meta | 2024-09-25 | 11B, 90B | Dense decoder | cross-attention vision adapter | Thêm ảnh qua cross-attention | Adds images through cross-attention
+OLMo 2 | AI2 | 2024-11 | 7B, 13B | Dense decoder | MHA, QK-norm, post-norm | Chuẩn hóa sau nhánh cho ổn định | Normalizes after the branch for stability
+DeepSeek-V3 | DeepSeek | 2024-12-26 | 671B, 37B active | Sparse MoE | MLA, MTP | Huấn luyện FP8, cân bằng không loss phụ | FP8 training, loss-free balancing
+Phi-4 | Microsoft | 2024-12 | 14B | Dense decoder | GQA (10 KV heads) | Dữ liệu tổng hợp cho suy luận | Synthetic data for reasoning
+DeepSeek-R1 | DeepSeek | 2025-01-20 | 671B, 37B active | Sparse MoE | MLA, GRPO | Model suy luận mở, công bố cách làm | An open reasoning model with a published recipe
+MiniMax-01 | MiniMax | 2025-01-14 | 456B, 46B active | Hybrid MoE | 7:1 lightning (linear) and full attention | Attention tuyến tính ở quy mô lớn | Linear attention at large scale
+Mistral Small 3 | Mistral AI | 2025-01-30 | 24B | Dense decoder | GQA | Ít lớp hơn để trễ thấp | Fewer layers for low latency
+LLaDA 8B | Renmin University | 2025-02 | 8B | Diffusion | Bidirectional MHA | LLM khuếch tán mặt nạ | A masked-diffusion LLM
+Claude 3.7 Sonnet | Anthropic | 2025-02-24 | undisclosed | Proprietary | hybrid reasoning | Chọn được mức suy nghĩ | Adjustable thinking budget
+Gemma 3 | Google | 2025-03-12 | 1B–27B | Dense decoder | GQA, 5:1 sliding window | Phần lớn lớp là cục bộ | Most layers are local
+Gemini 2.5 Pro | Google | 2025-03-25 | undisclosed | Proprietary | thinking, 1M context | Suy luận với ngữ cảnh rất dài | Reasoning over very long context
+Llama 4 Maverick | Meta | 2025-04-05 | 400B, 17B active | Sparse MoE | GQA, early-fusion vision | Đa phương thức hợp nhất sớm | Early-fusion multimodality
+Qwen3 235B | Alibaba | 2025-04-28 | 235B, 22B active | Sparse MoE | GQA, QK-norm | Bật tắt chế độ suy nghĩ | Switchable thinking mode
+Claude 4 | Anthropic | 2025-05-22 | undisclosed | Proprietary | extended thinking with tools | Agent lập trình chạy lâu | Long-running coding agents
+SmolLM3 | Hugging Face | 2025-07-08 | 3B | Dense decoder | GQA, NoPE every 4th layer | Bỏ RoPE ở mỗi lớp thứ tư | Drops RoPE in every fourth layer
+Kimi K2 | Moonshot AI | 2025-07-11 | 1T, 32B active | Sparse MoE | MLA, Muon optimizer | Nghìn tỷ tham số, mạnh về agent | A trillion parameters, strong at agents
+GLM-4.5 | Zhipu AI | 2025-07-28 | 355B, 32B active | Sparse MoE | GQA, QK-norm | Gộp suy luận, code và agent | Combines reasoning, coding and agents
+gpt-oss-120b | OpenAI | 2025-08-05 | 117B, 5.1B active | Sparse MoE | GQA, alternating sliding window, MXFP4 | Trọng số mở, sẵn 4 bit | Open weights, natively 4-bit
+GPT-5 | OpenAI | 2025-08-07 | undisclosed | Proprietary | router between fast and thinking modes | Tự chọn nghĩ nhanh hay lâu | Chooses fast or long thinking
+Qwen3-Next 80B | Alibaba | 2025-09-11 | 80B, 3.9B active | Hybrid MoE | 3:1 Gated DeltaNet and gated attention | Lai tuyến tính, đoán nhiều token | A linear hybrid with multi-token prediction
+Claude Sonnet 4.5 | Anthropic | 2025-09-29 | undisclosed | Proprietary | context editing, memory tool | Agent chạy nhiều giờ | Agents that run for hours
+DeepSeek-V3.2-Exp | DeepSeek | 2025-09-29 | 685B, 37B active | Sparse MoE | DSA on MLA | Attention thưa học được | Learned sparse attention
+MiniMax-M2 | MiniMax | 2025-10-27 | 230B, 10B active | Sparse MoE | full attention | Quay lại attention đầy đủ | Returned to full attention
+Kimi Linear 48B | Moonshot AI | 2025-10-30 | 48B, 3B active | Hybrid MoE | 3:1 KDA and MLA | Attention tuyến tính thay phần lớn MLA | Linear attention replaces most MLA
+Kimi K2 Thinking | Moonshot AI | 2025-11-06 | 1T, 32B active | Sparse MoE | MLA, INT4 QAT | Suy luận xen kẽ hàng trăm lần gọi công cụ | Reasoning interleaved with hundreds of tool calls
+Gemini 3 Pro | Google | 2025-11-18 | undisclosed | Proprietary | sparse MoE, 1M context | Thế hệ Gemini cuối 2025 | The late-2025 Gemini generation
+OLMo 3 | AI2 | 2025-11-20 | 7B, 32B | Dense decoder | GQA (32B), sliding window | Mở cả chuỗi huấn luyện suy luận | A fully open reasoning pipeline
+Claude Opus 4.5 | Anthropic | 2025-11-24 | undisclosed | Proprietary | effort control | Chỉnh được mức công sức | Adjustable effort
+DeepSeek-V3.2 | DeepSeek | 2025-12-01 | 685B, 37B active | Sparse MoE | DSA on MLA | Bản chính thức, suy nghĩ khi dùng công cụ | The final release, thinking while using tools
+Mistral Large 3 | Mistral AI | 2025-12-02 | 675B, 41B active | Sparse MoE | MLA | Theo kiến trúc DeepSeek-V3 | Follows the DeepSeek-V3 architecture
+Nemotron 3 Nano | NVIDIA | 2025-12-15 | 31.6B, 3.2B active | Hybrid MoE | Mamba-2 and GQA | Lai Mamba, dữ liệu mở | A Mamba hybrid with open data
+# Model đóng 2026. Ngày = lúc lên OpenRouter (có thể trễ 1-2 ngày so với công bố). Giá niêm yết ngày 27/12/2026, USD cho 1 triệu token vào / ra.
+GPT-5.4 | OpenAI | 2026-03-06 | undisclosed | Proprietary | context 1.1M | Giá $2.5 vào, $15 ra mỗi triệu token (27/12/2026) | $2.5 in, $15 out per million tokens (27 Dec 2026)
+Claude Opus 4.6 | Anthropic | 2026-02-04 | undisclosed | Proprietary | context 1M | Giá $5 vào, $25 ra mỗi triệu token (27/12/2026) | $5 in, $25 out per million tokens (27 Dec 2026)
+Gemini 3.1 Pro (preview) | Google | 2026-02-19 | undisclosed | Proprietary | context 1M | Giá $2 vào, $12 ra mỗi triệu token (27/12/2026) | $2 in, $12 out per million tokens (27 Dec 2026)
+GPT-5.5 | OpenAI | 2026-04-25 | undisclosed | Proprietary | context 1.1M | Giá $5 vào, $30 ra mỗi triệu token (27/12/2026) | $5 in, $30 out per million tokens (27 Dec 2026)
+Grok 4.3 | xAI | 2026-05-01 | undisclosed | Proprietary | context 1M | Giá $1.25 vào, $2.5 ra mỗi triệu token (27/12/2026) | $1.25 in, $2.5 out per million tokens (27 Dec 2026)
+Gemini 3.5 Flash | Google | 2026-05-19 | undisclosed | Proprietary | context 1M | Giá $1.5 vào, $9 ra mỗi triệu token (27/12/2026) | $1.5 in, $9 out per million tokens (27 Dec 2026)
+Claude Fable 5 | Anthropic | 2026-06-09 | undisclosed | Proprietary | context 1M | Giá $10 vào, $50 ra mỗi triệu token (27/12/2026) | $10 in, $50 out per million tokens (27 Dec 2026)
+Claude Sonnet 5 | Anthropic | 2026-07-01 | undisclosed | Proprietary | context 1M | Giá $2 vào, $10 ra mỗi triệu token (27/12/2026) | $2 in, $10 out per million tokens (27 Dec 2026)
+GPT-5.6 Sol | OpenAI | 2026-07-09 | undisclosed | Proprietary | context 1.1M | Từ đây OpenAI đặt tên theo cỡ: Astra, Sol, Terra, Luna. Giá $5.5 vào, $33 ra mỗi triệu token (27/12/2026) | OpenAI names sizes from here on: Astra, Sol, Terra, Luna. $5.5 in, $33 out per million tokens (27 Dec 2026)
+Claude Opus 5 | Anthropic | 2026-07-25 | undisclosed | Proprietary | context 1M | Giá $5 vào, $25 ra mỗi triệu token (27/12/2026) | $5 in, $25 out per million tokens (27 Dec 2026)
+GPT-6 Astra | OpenAI | 2026-09-05 | undisclosed | Proprietary | context 1.1M | Giá $10 vào, $50 ra mỗi triệu token (27/12/2026) | $10 in, $50 out per million tokens (27 Dec 2026)
+GPT-6 Sol | OpenAI | 2026-09-23 | undisclosed | Proprietary | context 1.1M | Giá $2 vào, $10 ra mỗi triệu token (27/12/2026) | $2 in, $10 out per million tokens (27 Dec 2026)
+GPT-6 Luna | OpenAI | 2026-09-23 | undisclosed | Proprietary | context 1.1M | Cỡ nhỏ, giá rất thấp. Giá $0.1 vào, $0.5 ra mỗi triệu token (27/12/2026) | The small, very cheap size. $0.1 in, $0.5 out per million tokens (27 Dec 2026)
+Claude Opus 5.5 | Anthropic | 2026-09-22 | undisclosed | Proprietary | context 1M | Giá $4 vào, $20 ra mỗi triệu token (27/12/2026) | $4 in, $20 out per million tokens (27 Dec 2026)
+Claude Haiku 5.5 | Anthropic | 2026-10-08 | undisclosed | Proprietary | context 1M | Cỡ nhỏ cho phân loại, trích xuất, định tuyến. Giá $0.1 vào, $0.5 ra mỗi triệu token (27/12/2026); prompt trên 100 nghìn token: $0.5 và $2.5 | The small size for classification, extraction, routing. $0.1 in, $0.5 out per million tokens (27 Dec 2026); prompts above 100K tokens: $0.5 and $2.5
+Grok 4.7 | xAI | 2026-09-21 | undisclosed | Proprietary | context 0.5M | Giá $2 vào, $6 ra mỗi triệu token (27/12/2026) | $2 in, $6 out per million tokens (27 Dec 2026)
+Muse Wonder | Meta | 2026-10-12 | undisclosed | Proprietary | context 1M | Giá $4 vào, $20 ra mỗi triệu token (27/12/2026) | $4 in, $20 out per million tokens (27 Dec 2026)
+Claude Fable 5.2 | Anthropic | 2026-11-10 | undisclosed | Proprietary | context 1M | Cho suy luận khó và việc dài hơi. Giá $8 vào, $40 ra mỗi triệu token (27/12/2026) | For demanding reasoning and long-horizon work. $8 in, $40 out per million tokens (27 Dec 2026)
+Gemini 4 Carbon | Google | 2026-11-10 | undisclosed | Proprietary | context 1M | Giá $4 vào, $20 ra mỗi triệu token (27/12/2026) | $4 in, $20 out per million tokens (27 Dec 2026)
+Gemini 4 Neon | Google | 2026-11-18 | undisclosed | Proprietary | context 1M | Giá $3 vào, $15 ra mỗi triệu token (27/12/2026) | $3 in, $15 out per million tokens (27 Dec 2026)
+Gemini Helium | Google | 2026-12-18 | undisclosed | Proprietary | context 1M | Kế nhiệm Gemini 4 Hydrogen. Giá $1.5 vào, $7.5 ra mỗi triệu token (27/12/2026) | Successor to Gemini 4 Hydrogen. $1.5 in, $7.5 out per million tokens (27 Dec 2026)
+GPT-6.2 Sol | OpenAI | 2026-11-18 | undisclosed | Proprietary | context 1.1M | Giá $2 vào, $10 ra mỗi triệu token (27/12/2026) | $2 in, $10 out per million tokens (27 Dec 2026)
+GPT-6.3 Astra | OpenAI | 2026-12-11 | undisclosed | Proprietary | context 1.1M | Giá $8 vào, $40 ra mỗi triệu token (27/12/2026) | $8 in, $40 out per million tokens (27 Dec 2026)
+Ergo 1.0 | Amazon | 2026-12-02 | undisclosed | Proprietary | context 1M | Giá $1 vào, $3 ra mỗi triệu token (27/12/2026) | $1 in, $3 out per million tokens (27 Dec 2026)
+Claude Sonnet 5.6 | Anthropic | 2026-12-22 | undisclosed | Proprietary | context 1M | Giá $2 vào, $10 ra mỗi triệu token (27/12/2026) | $2 in, $10 out per million tokens (27 Dec 2026)
+Claude Opus 5.6 | Anthropic | 2026-12-22 | undisclosed | Proprietary | context 1M | Giá $4 vào, $20 ra mỗi triệu token (27/12/2026) | $4 in, $20 out per million tokens (27 Dec 2026)
+# Model trọng số mở quý 4/2026 bổ sung. Số liệu theo https://nlp.com.ai/models/ (trang tổng hợp), đã kiểm là có trên Hugging Face.
+Jais 3 | MBZUAI | 2026-10-15 | 0.9B–375B | Dense decoder | dense sizes plus MoE variants | Dòng model Ả Rập–Anh, có bản đặc và MoE | Arabic–English family with dense and MoE sizes
+Nemotron 3.5 Bolt 74B | NVIDIA | 2026-10-15 | 74B, 9B active | Hybrid MoE | Mamba-2 and attention, LatentMoE | Lai Mamba cỡ vừa, có thị giác | A mid-size Mamba hybrid with vision
+Comet 60B | Multiverse Computing | 2026-10-15 | 61.1B, 12.3B active | Hybrid MoE | compressed Nemotron, Mamba-2 and attention | Nén từ model Nemotron lớn hơn | Compressed from a larger Nemotron
+Carbon-X | Hugging Face Bio | 2026-10-22 | 14.8B | Dense decoder | GQA, DNA tokens | Qwen3-14B thêm token DNA | Qwen3-14B extended with DNA tokens
+SenseNova-Loop 9B | SenseTime | 2026-11-17 | ~9B stored, ~14.6B applied | Dense decoder | shared-weight looped layers | Lặp lớp dùng chung trọng số | Repeats layers with shared weights
+RWKV-7 G1m | RWKV | 2026-11-30 | 1.5B–13.3B | Linear RNN | RWKV-7, no attention | RNN thuần, bộ nhớ không đổi khi sinh | A pure RNN with constant memory while generating
+MobileLLM-R2 2.5B | Meta | 2026-12-01 | 2.5B | Dense decoder | 32 layers | Model suy luận nhỏ cho thiết bị | A small reasoning model for devices
+MiniCPM5 15B | OpenBMB | 2026-12-03 | 15B, 2.5B active | Sparse MoE | small MoE | MoE nhỏ cho máy cá nhân | A small MoE for personal machines
+Hydra 1 Flash | Perplexity | 2026-12-16 | 321B, 18B active | Hybrid MoE | linear and sparse attention | Lai attention tuyến tính và thưa, 45 lớp | A 45-layer hybrid of linear and sparse attention
+# Bổ sung 27/12/2026: các họ 2018–2025 đối chiếu với danh sách kiến trúc của thư viện Transformers; ngày theo bản đầu trên arXiv hoặc trang Hugging Face.
+BioBERT | Korea University | 2019-01 | BERT-base size | Encoder | MHA | BERT học tiếp trên bài báo y sinh; mở đầu dòng model theo miền | BERT trained further on biomedical papers; started the domain-model line
+SciBERT | AI2 | 2019-03 | BERT-base size | Encoder | MHA | Học trên bài báo khoa học với bộ từ vựng riêng | Trained on scientific papers with its own vocabulary
+SpanBERT | UW, Facebook | 2019-07 | 110M / 340M | Encoder | MHA; masked spans | Che cả đoạn thay vì từng token; mạnh ở hỏi đáp, đồng sở chỉ | Masks whole spans, not tokens; strong at QA and coreference
+VisualBERT | UCLA | 2019-08 | BERT-base size | Vision-language | Joint attention over words and image regions | Đặt vùng ảnh cạnh từ trong cùng một BERT | Puts image regions next to words in one BERT
+LXMERT | UNC Chapel Hill | 2019-08 | two encoders + cross encoder | Vision-language | Cross-attention between two streams | Hai luồng ảnh và chữ gặp nhau bằng cross-attention | Image and text streams meet through cross-attention
+ALBERT | Google | 2019-09 | 12M–235M | Encoder | MHA; shared layers | Dùng chung trọng số giữa các lớp, tách nhỏ embedding | Shares weights across layers and factorizes the embedding
+CamemBERT | Inria, Facebook | 2019-11 | 110M / 335M | Encoder | MHA | RoBERTa cho tiếng Pháp; cho thấy web thô đủ thay Wikipedia | RoBERTa for French; showed raw web text can replace Wikipedia
+ProphetNet | Microsoft | 2020-01 | BERT-large size | Encoder-decoder | Multi-stream attention | Đoán vài token tới cùng lúc: tiền thân của MTP | Predicts several future tokens at once: a forerunner of MTP
+MobileBERT | Google, CMU | 2020-04 | 25M | Encoder | MHA with bottlenecks | BERT nén cho điện thoại bằng chưng cất từng lớp | BERT compressed for phones by layer-wise distillation
+MPNet | Nanjing Univ. of S&T, Microsoft | 2020-04 | BERT-base size | Encoder | MHA; permuted masking | Ghép MLM với hoán vị của XLNet; nền của all-mpnet-base-v2 | Combines MLM with XLNet's permutation; the base of all-mpnet-base-v2
+Funnel-Transformer | CMU, Google | 2020-06 | several sizes | Encoder | MHA with pooling | Rút ngắn dần chuỗi qua các lớp | Shortens the sequence layer by layer
+wav2vec 2.0 | Facebook | 2020-06 | 95M / 317M | Speech | CNN + Transformer; contrastive | Học từ âm thanh không nhãn, vài phút nhãn là dùng được | Learns from unlabelled audio; minutes of labels suffice
+ConvBERT | Yitu, NUS | 2020-08 | small / medium / base | Encoder | Span-based dynamic convolution + attention | Thay một phần đầu attention bằng tích chập | Replaces some attention heads with convolution
+LUKE | RIKEN, Studio Ousia | 2020-10 | 483M (large) | Encoder | Entity-aware attention | Coi thực thể là token riêng | Treats entities as tokens of their own
+CANINE | Google | 2021-03 | BERT-base size | Encoder | Character-level, downsampled | Đọc thẳng ký tự, không cần tokenizer | Reads characters directly, no tokenizer
+PanGu-α | Huawei | 2021-04 | up to 200B | Dense decoder | MHA | Một trong những model trăm tỷ đầu tiên cho tiếng Trung | One of the first hundred-billion models for Chinese
+FNet | Google | 2021-05 | BERT-base size | Encoder | Fourier transform, no attention | Thay attention bằng biến đổi Fourier: nhanh, kém hơn một chút | Replaces attention with a Fourier transform: fast, slightly weaker
+HuBERT | Facebook | 2021-06 | up to 1B | Speech | Masked prediction of clustered units | Đoán "từ giả" gom cụm từ âm thanh | Predicts pseudo-words clustered from audio
+BARTpho | VinAI | 2021-09 | base / large | Encoder-decoder | MHA | BART cho tiếng Việt, bản theo tiếng và theo từ | BART for Vietnamese, in syllable and word versions
+TrOCR | Microsoft | 2021-09 | 334M / 558M | Vision-language | ViT encoder + text decoder | Đọc chữ trong ảnh chỉ bằng Transformer | Reads text images using Transformers only
+WavLM | Microsoft | 2021-10 | 95M / 317M | Speech | Masked prediction + denoising | Mạnh ở nhận dạng người nói và tách giọng | Strong at speaker recognition and separation
+XLS-R | Meta | 2021-11 | 300M–2B | Speech | wav2vec 2.0 | 128 ngôn ngữ, nửa triệu giờ âm thanh | 128 languages, half a million hours of audio
+DeBERTaV3 | Microsoft | 2021-11 | 22M–304M (backbone) | Encoder | Disentangled attention; ELECTRA-style | Một trong các encoder mạnh nhất nhiều năm cho phân loại, NLI | Among the strongest encoders for years on classification and NLI
+LongT5 | Google | 2021-12 | up to 3B | Encoder-decoder | Local + transient-global attention | T5 đọc tài liệu dài | T5 for long documents
+XGLM | Meta | 2021-12 | up to 7.5B | Dense decoder | MHA | GPT đa ngữ, chia đều dữ liệu cho tiếng ít tài nguyên | Multilingual GPT with balanced data for low-resource languages
+ST-MoE | Google | 2022-02 | 269B | Sparse MoE | Top-2 routing; router z-loss | Cách làm MoE huấn luyện ổn định | How to train an MoE stably
+CodeGen | Salesforce | 2022-03 | up to 16.1B | Dense decoder | MHA, RoPE | Viết code qua nhiều lượt trao đổi | Writes code over several turns
+Flamingo | DeepMind | 2022-04 | up to 80B | Vision-language | Gated cross-attention into a frozen LM | Học ảnh mới từ vài ví dụ trong prompt | Learns new visual tasks from a few examples in the prompt
+LayoutLMv3 | Microsoft | 2022-04 | 133M / 368M | Vision-language | MHA with layout position | Đọc biểu mẫu: chữ, vị trí và ảnh cùng lúc | Reads forms: text, position and image together
+mGPT | Sber AI | 2022-04 | 1.3B / 13B | Dense decoder | Sparse / dense GPT-3 style | GPT cho 60 ngôn ngữ | GPT for 60 languages
+UL2 | Google | 2022-05 | 20B | Encoder-decoder | MHA; mixture of denoisers | Trộn nhiều kiểu che để giỏi cả hiểu lẫn sinh | Mixes masking styles to be good at both understanding and generation
+ViT5 | VietAI | 2022-05 | base / large | Encoder-decoder | MHA | T5 cho tiếng Việt, mạnh ở tóm tắt | T5 for Vietnamese, strong at summarization
+NLLB-200 | Meta | 2022-07 | 600M–54.5B MoE | Encoder-decoder | Dense and sparse MoE | Dịch 200 ngôn ngữ | Translates 200 languages
+AlexaTM 20B | Amazon | 2022-08 | 20B | Encoder-decoder | MHA | Seq2seq đa ngữ học được từ vài ví dụ | A multilingual seq2seq that learns from few examples
+Galactica | Meta | 2022-11 | up to 120B | Dense decoder | MHA; citation and reasoning tokens | LLM khoa học; bản thử công khai bị gỡ sau vài ngày vì bịa | A science LLM; its public demo was taken down within days over fabrications
+Whisper large | OpenAI | 2022-12 | 1.55B | Speech | Encoder-decoder on mel spectrogram | 680.000 giờ âm thanh nhãn yếu từ web | 680,000 hours of weakly labelled web audio
+SantaCoder | BigCode | 2023-01 | 1.1B | Dense decoder | MQA; fill-in-the-middle | Bản nhỏ mở đường cho StarCoder | The small precursor of StarCoder
+BLIP-2 | Salesforce | 2023-01 | frozen encoder + LM | Vision-language | Q-Former bridge | Cầu nối nhỏ giữa encoder ảnh và LLM đóng băng | A small bridge between a frozen image encoder and a frozen LLM
+KOSMOS-1 | Microsoft | 2023-02 | 1.6B | Vision-language | Decoder over interleaved image and text | Ảnh và chữ xen kẽ trong một decoder | Interleaved images and text in one decoder
+LLaVA | UW–Madison, Microsoft | 2023-04 | 7B / 13B | Vision-language | CLIP + projection + Vicuna | Một lớp chiếu và dữ liệu do GPT-4 viết là đủ có trợ lý biết nhìn | One projection and GPT-4-written data give an assistant that sees
+InstructBLIP | Salesforce | 2023-05 | BLIP-2 + 7B–13B LM | Vision-language | Instruction-aware Q-Former | Q-Former đọc cả câu lệnh khi nhìn ảnh | The Q-Former reads the instruction while looking
+StarCoder | BigCode | 2023-05 | 15.5B | Dense decoder | MQA; 8K context | Code từ hơn 80 ngôn ngữ lập trình, dữ liệu có giấy phép | Code in 80+ languages from permissively licensed data
+SeamlessM4T | Meta | 2023-08 | 2.3B (large) | Speech | UnitY; w2v-BERT 2.0 encoder | Dịch chữ và tiếng nói cho gần 100 ngôn ngữ trong một model | Text and speech translation for nearly 100 languages in one model
+Nougat | Meta | 2023-08 | 250M / 350M | Vision-language | Swin encoder + mBART decoder | Ảnh trang bài báo → Markdown kèm công thức | Paper page images → Markdown with formulas
+Baichuan 2 | Baichuan | 2023-09 | 7B / 13B | Dense decoder | RoPE (7B), ALiBi (13B) | Song ngữ Trung–Anh từ 2,6 nghìn tỷ token | Chinese–English, trained on 2.6 trillion tokens
+MADLAD-400 MT | Google | 2023-09 | up to 10.7B | Encoder-decoder | T5 style | Dịch hơn 400 ngôn ngữ | Translates over 400 languages
+PhoGPT-4B | VinAI | 2023-11 | 3.7B | Dense decoder | MHA, ALiBi | GPT huấn luyện từ đầu cho tiếng Việt | A GPT trained from scratch for Vietnamese
+Falcon 180B | TII | 2023-09 | 180B | Dense decoder | MQA / GQA | Model mở lớn nhất lúc ra mắt | The largest open model at release
+SeaLLM | Alibaba DAMO | 2023-12 | 7B / 13B | Dense decoder | GQA / MHA (Llama 2 based) | Cho các tiếng Đông Nam Á, có tiếng Việt | For Southeast Asian languages, Vietnamese included
+InternVL | Shanghai AI Lab | 2023-12 | 6B vision encoder + LM | Vision-language | ViT-6B + LLM | Phóng to encoder ảnh ngang cỡ LLM | Scales the vision encoder up to LLM size
+DeepSeek LLM 67B | DeepSeek | 2024-01 | 7B / 67B | Dense decoder | GQA | Model đầu của DeepSeek, trước khi chuyển sang MoE | DeepSeek's first LLM, before its move to MoE
+DeepSeek-Coder | DeepSeek | 2024-01 | 1.3B–33B | Dense decoder | MHA, RoPE | Học code theo cả kho, giữ thứ tự phụ thuộc giữa tệp | Learns code at repository level, ordered by file dependencies
+Stable LM 2 1.6B | Stability AI | 2024-02 | 1.6B | Dense decoder | MHA, partial RoPE | Model nhỏ, công bố kỹ công thức huấn luyện | A small model with a detailed training recipe
+StarCoder2 | BigCode, NVIDIA | 2024-02 | 3B / 7B / 15B | Dense decoder | GQA, sliding window | Học trên The Stack v2 | Trained on The Stack v2
+InternLM2 | Shanghai AI Lab | 2024-03 | 1.8B–20B | Dense decoder | GQA | Ngữ cảnh 200K, công bố cách làm dữ liệu dài | 200K context, with its long-data recipe published
+JetMoE-8B | MIT, Princeton, MyShell | 2024-04 | 8B total, 2.2B active | Sparse MoE | Mixture of attention heads + MoE FFN | Dưới 100 nghìn đô la mà vượt Llama 2 7B | Beat Llama 2 7B for under $100,000
+Sailor | Sea AI Lab, SUTD | 2024-04 | 0.5B–7B | Dense decoder | Qwen1.5 based | Học tiếp cho Việt, Thái, Indonesia, Mã Lai, Lào | Continued training for Vietnamese, Thai, Indonesian, Malay, Lao
+MiniCPM | ModelBest, Tsinghua | 2024-04 | 1.2B / 2.4B | Dense decoder | GQA / MHA; WSD schedule | Lịch học WSD: giữ tốc độ cao rồi giảm nhanh ở cuối | The WSD schedule: hold the learning rate, then decay fast at the end
+RecurrentGemma | Google | 2024-04 | 2B / 9B | Linear RNN | RG-LRU + local attention (Griffin) | Hồi quy tuyến tính xen attention cục bộ | Linear recurrence interleaved with local attention
+Phi-3-mini | Microsoft | 2024-04 | 3.8B | Dense decoder | MHA; blocksparse in small | Ngang GPT-3.5 trên điện thoại nhờ dữ liệu chọn lọc | GPT-3.5 level on a phone through curated data
+Chameleon | Meta | 2024-05 | 7B / 34B | Vision-language | Early fusion; image tokens | Ảnh thành token rời rạc, trộn chung với chữ từ đầu | Images become discrete tokens, mixed with text from the start
+PaliGemma | Google | 2024-07 | 3B | Vision-language | SigLIP + Gemma 2B; prefix-LM | Model nền nhỏ để tinh chỉnh cho từng việc nhìn | A small base to fine-tune for each vision task
+LLaVA-OneVision | ByteDance, NTU | 2024-08 | 0.5B–72B | Vision-language | SigLIP + Qwen2 | Một model cho ảnh đơn, nhiều ảnh và video | One model for single images, many images and video
+OLMoE-1B-7B | AI2 | 2024-09 | 7B total, 1B active | Sparse MoE | 64 experts, top-8 | MoE mở hoàn toàn: dữ liệu, mã, nhật ký | A fully open MoE: data, code and logs
+Molmo | AI2 | 2024-09 | up to 72B | Vision-language | CLIP + open LM | Dữ liệu mô tả ảnh do người **nói**, không chưng cất từ model đóng | Captions **spoken** by people, not distilled from closed models
+Emu3 | BAAI | 2024-09 | 8B | Vision-language | Next-token over image, video, text tokens | Chỉ đoán token kế tiếp mà vẽ, xem, viết được | Draws, sees and writes by next-token prediction alone
+Falcon Mamba 7B | TII | 2024-10 | 7B | State space | Mamba, no attention | Model thuần không attention đầu tiên ngang hàng ở cỡ 7B | The first pure attention-free model competitive at 7B
+Hunyuan-Large | Tencent | 2024-11 | 389B total, 52B active | Sparse MoE | GQA with cross-layer KV sharing | MoE mở lớn nhất lúc ra mắt | The largest open MoE at release
+ModernBERT | Answer.AI, LightOn | 2024-12 | 149M / 395M | Encoder | RoPE, GeGLU, local/global attention; 8K context | BERT làm lại với mọi cải tiến từ 2018 | BERT rebuilt with everything learned since 2018
+BLT | Meta | 2024-12 | up to 8B | Dense decoder | Entropy-based byte patches | Bỏ tokenizer, gom byte theo độ khó đoán | No tokenizer; groups bytes by how hard they are to predict
+Qwen2.5-VL | Alibaba | 2025-02 | 3B–72B | Vision-language | Window-attention ViT + M-RoPE | Đọc tài liệu, định vị vật, xem video dài | Reads documents, locates objects, watches long video
+Sailor2 | Sea AI Lab | 2025-02 | 1B / 8B / 20B | Dense decoder | Qwen2.5 based | Bản mở rộng cho 13 tiếng Đông Nam Á | Extended to 13 Southeast Asian languages
+SmolVLM | Hugging Face | 2025-04 | 256M–2.2B | Vision-language | SigLIP + SmolLM2; pixel shuffle | Bản 256M chạy với dưới 1 GB bộ nhớ | The 256M version runs in under 1 GB of memory
+dots.llm1 | Xiaohongshu | 2025-06 | 142B total, 14B active | Sparse MoE | MHA with QK-Norm | MoE mở, công bố cả điểm lưu giữa chừng | An open MoE with intermediate checkpoints
+ERNIE 4.5 300B | Baidu | 2025-06-28 | 300B total, 47B active | Sparse MoE | GQA | Lần đầu Baidu mở trọng số dòng ERNIE lớn | Baidu's first open weights for a large ERNIE
+LFM2 1.2B | Liquid AI | 2025-07-10 | 1.2B | Hybrid | Short convolution + GQA | Cho thiết bị biên | For edge devices
+FlexOlmo | AI2 | 2025-07 | up to 37B, 20B active | Sparse MoE | Experts trained separately on private data | Mỗi bên góp một chuyên gia mà không đưa dữ liệu ra | Each party contributes an expert without sharing its data
+EXAONE 4.0 | LG AI Research | 2025-07 | 1.2B / 32B | Dense decoder | GQA; hybrid local/global | Gộp chế độ thường và chế độ suy luận | Merges the plain and the reasoning mode
+Voxtral | Mistral AI | 2025-07 | 3B / 24B | Speech | Whisper-style encoder + Mistral LM | Hiểu tiếng nói rồi trả lời, gọi công cụ | Understands speech, then answers or calls tools
+Seed-OSS 36B | ByteDance | 2025-08-20 | 36B | Dense decoder | GQA; 512K context | Đặt được ngân sách suy nghĩ | Thinking budget can be set
+Apertus 70B | EPFL, ETH Zurich, CSCS | 2025-09 | 8B / 70B | Dense decoder | GQA; xIELU, Goldfish loss | Mở toàn bộ, tôn trọng robots.txt, hơn 1.800 ngôn ngữ | Fully open, respects robots.txt, over 1,800 languages
+GLM-4.6 | Z.ai | 2025-09-29 | 357B total | Sparse MoE | GQA with partial RoPE | Ngữ cảnh 200K, mạnh về code | 200K context, strong at code
+Granite 4.0 H-Small | IBM | 2025-10 | 32B total, 9B active | Hybrid MoE | Mamba-2 + GQA (9:1) | Model doanh nghiệp tiết kiệm bộ nhớ | A memory-saving enterprise model
+VaultGemma 1B | Google | 2025-10 | 1B | Dense decoder | MQA; trained with DP-SGD | Huấn luyện trọn vẹn với riêng tư vi phân | Trained entirely with differential privacy
+PaddleOCR-VL | Baidu | 2025-10 | 0.9B | Vision-language | NaViT-style encoder + ERNIE-4.5-0.3B | Đọc tài liệu 109 ngôn ngữ với model rất nhỏ | Parses documents in 109 languages with a tiny model
+Ministral 3 | Mistral AI | 2025-12-02 | 3B / 8B / 14B | Dense decoder | GQA | Model biên có nhìn ảnh, cùng đợt Mistral Large 3 | Edge models with vision, released with Mistral Large 3
+GLM-4.7 | Z.ai | 2025-12-22 | 358B total | Sparse MoE | GQA with partial RoPE | Bản cuối của dòng 4, trước GLM-5 | The last of the 4 series, before GLM-5
+# Bổ sung vòng 20 (27/12/2026): tên bài và ngày kiểm qua arXiv, tham số và số đầu KV qua Hugging Face, ngày model đóng qua OpenRouter khi có. | | | | | | |
+ULMFiT | fast.ai | 2018-01 | 3-layer AWD-LSTM | Recurrent | LSTM, no attention | Pretrain một LM rồi fine-tune cho phân loại: đi trước BERT vài tháng | Pretrain an LM, then fine-tune for classification: months before BERT
+fastText | Facebook | 2016-07 | 300-d vectors | Embedding | Character n-grams | Vector từ ghép từ mảnh chữ, nên có vector cho cả từ chưa gặp | Word vectors built from character pieces, so unseen words get one too
+XLM | Facebook | 2019-01 | ~570M | Encoder | MHA | Mở rộng BERT cho nhiều ngôn ngữ, thêm che từ trên cặp câu song ngữ | Extends BERT to many languages, masking over parallel sentence pairs
+ERNIE 1.0 | Baidu | 2019-04 | BERT-base size | Encoder | MHA; masks whole entities | Che cả cụm từ và thực thể thay vì từng token | Masks phrases and entities rather than single tokens
+MASS | Microsoft | 2019-05 | 6+6 layers | Encoder-decoder | MHA | Che một đoạn rồi cho decoder sinh lại đúng đoạn đó | Masks a span and has the decoder regenerate it
+UniLM | Microsoft | 2019-05 | 340M | Encoder | MHA with three mask types | Một mạng vừa hiểu vừa sinh nhờ đổi mặt nạ attention | One network that understands and generates by switching attention masks
+DistilBERT | Hugging Face | 2019-10 | 66M | Encoder | MHA | Chưng cất BERT: nhỏ hơn 40%, giữ 97% điểm GLUE theo tác giả | Distilled BERT: 40% smaller, keeping 97% of its GLUE performance per the authors
+XLM-R | Facebook | 2019-11 | 270M / 550M | Encoder | MHA | Encoder 100 ngôn ngữ, gốc của rất nhiều model tiếng Việt | A 100-language encoder; the base of many Vietnamese models
+PEGASUS | Google | 2019-12 | 568M | Encoder-decoder | MHA | Che cả câu quan trọng rồi sinh lại, hợp cho tóm tắt | Masks whole important sentences and regenerates them: made for summarization
+Reformer | Google | 2020-01 | several sizes | Encoder-decoder | LSH attention, reversible layers | Băm để chỉ so các token giống nhau; lớp đảo ngược được để tiết kiệm bộ nhớ | Hashes tokens so only similar ones are compared; reversible layers save memory
+CodeBERT | Microsoft | 2020-02 | 125M | Encoder | MHA | Encoder chung cho mã nguồn và mô tả bằng lời | One encoder for code and its natural-language description
+ELECTRA | Google, Stanford | 2020-03 | 14M–335M | Encoder | MHA | Học phân biệt token thật với token bị thay, tận dụng mọi vị trí | Learns to tell real tokens from replaced ones, using every position
+Longformer | AI2 | 2020-04 | 149M / 435M | Encoder | Sliding window + global tokens | Cửa sổ trượt cộng vài token toàn cục, đọc 4.096 token | Sliding window plus a few global tokens; reads 4,096 tokens
+BigBird | Google | 2020-07 | BERT-base / large size | Encoder | Window + random + global | Attention thưa vẫn giữ được khả năng biểu diễn của attention đầy đủ | Sparse attention that keeps the expressive power of full attention
+mT5 | Google | 2020-10 | 300M–13B | Encoder-decoder | MHA | T5 cho 101 ngôn ngữ | T5 for 101 languages
+M2M-100 | Facebook | 2020-10 | 418M–15.4B | Encoder-decoder | MHA | Dịch thẳng giữa 100 ngôn ngữ, không đi vòng qua tiếng Anh | Translates directly between 100 languages without going through English
+CLIP | OpenAI | 2021-02 | up to ~430M | Vision-language | ViT + text Transformer | Học chung không gian ảnh và chữ từ 400 triệu cặp | Learns a shared image–text space from 400 million pairs
+GPT-Neo | EleutherAI | 2021-03 | 125M–2.7B | Dense decoder | Alternating local and global attention | Nỗ lực mở đầu tiên tái tạo GPT-3 | The first open attempt to replicate GPT-3
+CodeT5 | Salesforce | 2021-09 | 60M–770M | Encoder-decoder | MHA | T5 cho mã, chú ý tới tên biến | T5 for code, aware of identifiers
+T0 | BigScience | 2021-10 | 11B | Encoder-decoder | MHA | T5 học nhiều prompt nên làm được việc chưa gặp | T5 trained on many prompts, so it handles unseen tasks
+HyperCLOVA | NAVER | 2021-09 | 82B | Dense decoder | MHA | GPT-3 cho tiếng Hàn | GPT-3 for Korean
+Jurassic-1 | AI21 | 2021-08 | 178B | Dense decoder | MHA, 250k vocabulary | Đối thủ thương mại sớm của GPT-3, từ vựng rất lớn | An early commercial rival of GPT-3 with a very large vocabulary
+ERNIE 3.0 | Baidu | 2021-07 | 10B | Dense decoder | Shared trunk with understanding and generation heads | Trộn văn bản với đồ thị tri thức khi pretrain | Mixes text with a knowledge graph in pretraining
+WebGPT | OpenAI | 2021-12 | up to 175B | Dense decoder | GPT-3 + browser | GPT-3 biết tìm web và trích nguồn, học bằng phản hồi của người | GPT-3 that searches the web and cites sources, trained on human feedback
+LaMDA | Google | 2022-01 | 137B | Dense decoder | MHA, relative positions | Model hội thoại, tinh chỉnh cho an toàn và dựa vào nguồn | A dialogue model tuned for safety and groundedness
+AlphaCode | DeepMind | 2022-02 | 41B | Encoder-decoder | Multi-query decoder | Sinh hàng loạt lời giải rồi lọc: mức trung bình thi lập trình | Generates many solutions and filters them: median level in coding contests
+GPT-NeoX-20B | EleutherAI | 2022-04 | 20B | Dense decoder | MHA, RoPE, parallel blocks | Model mở lớn nhất lúc ra mắt | The largest open dense model at release
+InCoder | Meta | 2022-04 | 1.3B / 6.7B | Dense decoder | MHA; infilling | Điền mã vào giữa chứ không chỉ viết tiếp | Fills in code in the middle, not only at the end
+Minerva | Google | 2022-06 | 8B–540B | Dense decoder | PaLM + maths data | PaLM học thêm toán và bài báo khoa học | PaLM trained further on maths and scientific papers
+Sparrow | DeepMind | 2022-09 | 70B | Dense decoder | Chinchilla + RLHF rules | Hội thoại theo bộ quy tắc, có trích bằng chứng | Dialogue that follows written rules and cites evidence
+Med-PaLM | Google | 2022-12 | 540B | Dense decoder | Flan-PaLM + prompt tuning | LLM đầu tiên vượt ngưỡng đỗ kiểu thi y khoa Mỹ | The first LLM to pass US medical-licence style questions
+Toolformer | Meta | 2023-02 | 6.7B | Dense decoder | GPT-J + API calls | Tự học lúc nào nên gọi công cụ | Teaches itself when to call tools
+Alpaca 7B | Stanford | 2023-03 | 7B | Dense decoder | LLaMA + 52k instructions | Fine-tune LLaMA bằng dữ liệu do model khác sinh, chi phí dưới 600 đô la | LLaMA tuned on model-written data for under $600
+ChatGLM-6B | Tsinghua, Zhipu | 2023-03 | 6.2B | Dense decoder | MHA, RoPE | Chat song ngữ Trung–Anh chạy trên GPU gia đình | Chinese–English chat on a home GPU
+Vicuna | LMSYS | 2023-03 | 7B / 13B | Dense decoder | LLaMA + ShareGPT | LLaMA học hội thoại thật; mở đầu cách dùng GPT-4 làm giám khảo | LLaMA on real chats; popularized GPT-4 as a judge
+BloombergGPT | Bloomberg | 2023-03 | 50B | Dense decoder | MHA, ALiBi | LLM cho tài chính, train từ đầu với nửa dữ liệu chuyên ngành | A finance LLM trained from scratch, half on domain data
+Cerebras-GPT | Cerebras | 2023-03 | 111M–13B | Dense decoder | MHA | Bảy cỡ train đúng theo luật Chinchilla | Seven sizes trained exactly by the Chinchilla rule
+WizardLM | Microsoft | 2023-04 | 7B–70B | Dense decoder | LLaMA + Evol-Instruct | Dùng LLM viết lại đề cho khó dần | Uses an LLM to rewrite instructions into harder ones
+PaLM 2 | Google | 2023-05 | undisclosed | Proprietary | mixture of objectives | Nhỏ hơn PaLM nhưng nhiều dữ liệu và ngôn ngữ hơn | Smaller than PaLM but with more data and languages
+MPT-7B | MosaicML | 2023-05 | 7B | Dense decoder | MHA, ALiBi, FlashAttention | Model mở cho dùng thương mại, có bản 65k token | Open for commercial use, with a 65k-token version
+RedPajama-INCITE | Together AI | 2023-05 | 3B / 7B | Dense decoder | MHA, RoPE | Tái tạo dữ liệu của LLaMA một cách công khai | Openly recreated LLaMA's training data
+Orca | Microsoft | 2023-06 | 13B | Dense decoder | LLaMA + GPT-4 explanations | Học cả lời giải thích của GPT-4, không chỉ đáp án | Learns GPT-4's explanations, not just its answers
+Phi-1 | Microsoft | 2023-06 | 1.3B | Dense decoder | MHA, RoPE | Dữ liệu chất lượng "như sách giáo khoa" thắng số lượng | "Textbook quality" data beats quantity
+Claude 2 | Anthropic | 2023-07-11 | undisclosed | Proprietary | 100k context | Đọc được tài liệu dài 100 nghìn token | Reads documents of 100,000 tokens
+Qwen-VL | Alibaba | 2023-08 | 7B + ViT | Vision-language | Cross-attention resampler | Qwen biết nhìn, đọc chữ và khoanh vật thể | Qwen that sees, reads text and boxes objects
+Persimmon-8B | Adept | 2023-09 | 8B | Dense decoder | MHA, QK-norm, squared ReLU | Một trong các LLM mở sớm dùng QK-norm | One of the early open LLMs with QK-norm
+Fuyu-8B | Adept | 2023-10 | 9.4B | Vision-language | Image patches straight into the decoder | Không có encoder ảnh: mảnh ảnh đi thẳng vào LLM | No image encoder: patches go straight into the LLM
+Zephyr 7B | Hugging Face | 2023-10 | 7B | Dense decoder | Mistral 7B + DPO | Cho thấy DPO với dữ liệu do model chấm là đủ tốt | Showed that DPO on model-rated data is good enough
+Llemma | EleutherAI | 2023-10 | 7B / 34B | Dense decoder | Code Llama + maths data | LLM toán mở hoàn toàn | A fully open maths LLM
+Grok-1 | xAI | 2023-11-03 | 314B, top-2 of 8 | Sparse MoE | MHA, RoPE | MoE 314 tỷ tham số, mở trọng số tháng 3/2024 | A 314B MoE; weights opened in March 2024
+GPT-4 Turbo | OpenAI | 2023-11-06 | undisclosed | Proprietary | 128k context | Ngữ cảnh 128k, rẻ hơn GPT-4 | 128k context, cheaper than GPT-4
+TinyLlama | SUTD | 2024-01 | 1.1B | Dense decoder | GQA | Llama 1,1B train trên khoảng 3 nghìn tỷ token | A 1.1B Llama trained on up to 3 trillion tokens
+Aya 101 | Cohere | 2024-02 | 13B | Encoder-decoder | mT5 based | Theo chỉ dẫn ở 101 ngôn ngữ, dữ liệu do cộng đồng viết | Follows instructions in 101 languages with community-written data
+DeepSeekMath 7B | DeepSeek | 2024-02 | 7B | Dense decoder | MHA | Nơi thuật toán GRPO ra đời | Where the GRPO algorithm was introduced
+MobileLLM | Meta | 2024-02 | 125M–1B | Dense decoder | GQA, shared layers | Model dưới 1 tỷ: sâu và hẹp tốt hơn nông và rộng | Under a billion parameters, deep and thin beats shallow and wide
+Command R+ | Cohere | 2024-04 | 104B | Dense decoder | GQA | Bản lớn của Command R, mạnh về RAG và công cụ | The large Command R, strong at RAG and tools
+Mixtral 8x22B | Mistral AI | 2024-04 | 141B, 39B active | Sparse MoE | GQA, top-2 of 8 | Bản lớn của Mixtral | The larger Mixtral
+OpenELM | Apple | 2024-04 | 270M–3B | Dense decoder | GQA; width varies by layer | Chia tham số không đều giữa các lớp | Spreads parameters unevenly across layers
+Snowflake Arctic | Snowflake | 2024-04 | 480B, 17B active | Sparse MoE | MHA; dense model + 128 experts | Ghép một model đặc với MoE bên cạnh | A dense model with an MoE beside it
+xLSTM | JKU Linz | 2024-05 | several sizes | Recurrent | Exponential gates, matrix memory | Tác giả LSTM làm lại LSTM cho thời LLM | The LSTM author rebuilds LSTM for the LLM era
+Zamba 7B | Zyphra | 2024-05 | 7B | Hybrid | Mamba + one shared attention block | Cả mạng Mamba dùng chung một khối attention | A Mamba network sharing a single attention block
+Nemotron-4 340B | NVIDIA | 2024-06 | 340B | Dense decoder | GQA | Kèm reward model, chuyên sinh dữ liệu tổng hợp | Comes with a reward model; made to generate synthetic data
+Samba | Microsoft | 2024-06 | 3.8B | Hybrid | Mamba + sliding window | Xen Mamba với attention cửa sổ | Interleaves Mamba with windowed attention
+Codestral | Mistral AI | 2024-05 | 22B | Dense decoder | GQA | Model viết mã, điền vào giữa | A code model with fill-in-the-middle
+GPT-4o mini | OpenAI | 2024-07-18 | undisclosed | Proprietary | 128k context | Bản nhỏ giá rẻ thay GPT-3.5 | The cheap small model that replaced GPT-3.5
+Mistral Large 2 | Mistral AI | 2024-07-24 | 123B | Dense decoder | 128k context | Đặc, vừa một máy 8 GPU | Dense, sized to fit one 8-GPU machine
+Grok 2 | xAI | 2024-08-13 | undisclosed at launch | Proprietary | vision | Mở trọng số tháng 8/2025 | Weights opened in August 2025
+Qwen2-VL | Alibaba | 2024-09 | 2B–72B | Vision-language | M-RoPE, native resolution | Ảnh mọi kích thước; vị trí ba chiều M-RoPE | Images of any size; three-dimensional M-RoPE positions
+Pixtral 12B | Mistral AI | 2024-09 | 12B + 400M ViT | Vision-language | 2D RoPE ViT + Mistral Nemo | Encoder ảnh train từ đầu cho mọi tỉ lệ khung hình | An image encoder trained from scratch for any aspect ratio
+Claude 3.5 Haiku | Anthropic | 2024-10-22 | undisclosed | Proprietary | 200k context | Cỡ nhỏ, nhanh của thế hệ 3.5 | The small, fast size of the 3.5 generation
+Hymba 1.5B | NVIDIA | 2024-11 | 1.5B | Hybrid | Attention and Mamba heads in parallel | Trong một lớp, attention và Mamba chạy song song | Attention and Mamba run side by side inside one layer
+QwQ-32B | Alibaba | 2025-03-06 | 32B | Dense decoder | GQA; long reasoning via RL | Suy luận dài ở cỡ 32B, được dùng làm thầy nhiều nơi (bản thử: 11/2024) | Long reasoning at 32B, widely used as a teacher (preview: Nov 2024)
+Llama 3.3 70B | Meta | 2024-12-06 | 70B | Dense decoder | GQA | Cỡ 70B gần bằng bản 405B nhờ tinh chỉnh tốt hơn | A 70B close to the 405B through better post-training
+o1 | OpenAI | 2024-12-05 | undisclosed | Proprietary | long reasoning, vision | Bản chính thức của o1 | The full release of o1
+Gemini 2.0 Flash | Google | 2024-12-11 | undisclosed | Proprietary | multimodal output, 1M context | Nhanh, hướng tới agent | Fast, aimed at agents
+s1-32B | Stanford | 2025-01 | 32B | Dense decoder | Qwen2.5 + 1,000 samples | 1.000 ví dụ và mẹo "Wait" để ép nghĩ lâu hơn | 1,000 examples plus the "Wait" trick to force longer thinking
+Kimi k1.5 | Moonshot AI | 2025-01 | undisclosed | Proprietary | long-context RL, vision | Công thức RL suy luận công bố cùng ngày với R1 | An RL reasoning recipe published the same day as R1
+SmolLM2 | Hugging Face | 2025-02 | 135M–1.7B | Dense decoder | GQA (small), MHA (1.7B) | Model nhỏ, công bố trọn dữ liệu và công thức | Small models with data and recipe fully published
+Grok 3 | xAI | 2025-02-17 | undisclosed | Proprietary | thinking mode | Train trên cụm Colossus | Trained on the Colossus cluster
+GPT-4.5 | OpenAI | 2025-02-27 | undisclosed | Proprietary | larger pretraining, no long reasoning | Đẩy pretrain lớn hơn thay vì suy luận dài | Scaled pretraining instead of long reasoning
+Mercury | Inception Labs | 2025-02 | undisclosed | Diffusion | Transformer denoiser | Diffusion LM thương mại đầu tiên, rất nhanh khi viết mã | The first commercial diffusion LM, very fast at code
+Command A | Cohere | 2025-03 | 111B | Dense decoder | GQA; local and global attention | Cho doanh nghiệp, chạy trên hai GPU | For companies; runs on two GPUs
+DeepSeek-V3-0324 | DeepSeek | 2025-03-24 | 671B, 37B active | Sparse MoE | MLA, MTP | Bản cập nhật V3, học thêm từ kỹ thuật RL của R1 | A V3 update borrowing RL techniques from R1
+Dream 7B | HKU, Huawei | 2025-04 | 7B | Diffusion | Qwen2.5 weights, bidirectional | Diffusion LM khởi tạo từ LLM tự hồi quy | A diffusion LM initialized from an autoregressive one
+GPT-4.1 | OpenAI | 2025-04-14 | undisclosed | Proprietary | 1M context | Một triệu token, mạnh về mã; ba cỡ | One million tokens, strong at code; three sizes
+o3 and o4-mini | OpenAI | 2025-04-16 | undisclosed | Proprietary | tools inside reasoning | Dùng công cụ và ảnh ngay trong lúc nghĩ | Use tools and images while thinking
+Gemini 2.5 Flash | Google | 2025-04-17 | undisclosed | Proprietary | thinking budget | Đặt được ngân sách suy nghĩ | The thinking budget can be set
+MiMo-7B | Xiaomi | 2025-05 | 7B | Dense decoder | GQA, MTP | Pretrain nhắm sẵn cho suy luận | Pretraining aimed at reasoning from the start
+Mistral Medium 3 | Mistral AI | 2025-05-07 | undisclosed | Proprietary | vision | Rẻ hơn nhiều so với hạng trên | Much cheaper than the tier above
+INTELLECT-2 | Prime Intellect | 2025-05 | 32B | Dense decoder | QwQ-32B + distributed RL | RL trên các máy rải khắp thế giới | RL across machines scattered around the world
+Magistral | Mistral AI | 2025-06 | 24B (Small) | Dense decoder | GQA; GRPO | Model suy luận của Mistral, công bố chi tiết RL | Mistral's reasoning model with detailed RL notes
+MiniMax-M1 | MiniMax | 2025-06 | 456B, 46B active | Hybrid | 7:1 lightning (linear) and full attention | Model suy luận mở đầu tiên dùng attention lai cỡ lớn | The first large open reasoning model with hybrid attention
+Hunyuan-A13B | Tencent | 2025-06-27 | 80B, 13B active | Sparse MoE | GQA; fast and slow thinking | MoE vừa phải, đổi được chế độ nghĩ | A mid-size MoE with switchable thinking
+Gemma 3n | Google | 2025-06-26 | 2B / 4B effective | Vision-language | MatFormer, per-layer embeddings | Cho điện thoại: để embedding từng lớp ngoài bộ nhớ nhanh | For phones: keeps per-layer embeddings outside fast memory
+Qwen3-Coder 480B | Alibaba | 2025-07-22 | 480B, 35B active | Sparse MoE | GQA, 256k context | Bản viết mã cho agent của Qwen3 | The agentic coding version of Qwen3
+Step-3 | StepFun | 2025-07 | 321B, 38B active | Sparse MoE | Multi-matrix factorization attention | Thiết kế attention để giảm chi phí giải mã | Attention designed to cut decoding cost
+Claude Opus 4.1 | Anthropic | 2025-08-05 | undisclosed | Proprietary | extended thinking with tools | Bản nâng của Opus 4 cho mã và agent | An Opus 4 upgrade for code and agents
+DeepSeek-V3.1 | DeepSeek | 2025-08-21 | 671B, 37B active | Sparse MoE | MLA; hybrid thinking | Gộp chế độ nghĩ và không nghĩ vào một model | Merges thinking and non-thinking modes in one model
+Qwen3-Omni | Alibaba | 2025-09-22 | 30B, 3B active | Vision-language | Thinker–Talker MoE | Nghe, nhìn, nói; phần nói tách khỏi phần nghĩ | Hears, sees and speaks; the talker is separate from the thinker
+Qwen3-VL | Alibaba | 2025-09-23 | 2B–235B MoE | Vision-language | DeepStack, interleaved M-RoPE | Ngữ cảnh 256k xen ảnh và video | 256k context mixing images and video
+Claude Haiku 4.5 | Anthropic | 2025-10-15 | undisclosed | Proprietary | extended thinking | Cỡ nhỏ ngang Sonnet 4 về mã theo hãng | The small size, matching Sonnet 4 at code per the vendor
+GPT-5.1 | OpenAI | 2025-11-12 | undisclosed | Proprietary | adaptive thinking time | Nghĩ lâu hay nhanh tùy độ khó | Thinks longer or shorter depending on difficulty
+GPT-5.2 | OpenAI | 2025-12-11 | undisclosed | Proprietary | three variants | Bản cuối năm 2025 của dòng GPT-5 | The late-2025 GPT-5 model
