@@ -107,6 +107,17 @@ true = .70; scores = rng.binomial(500, true, (10000, 20)) / 500                 
 print(f"every variant is truly {true:.2f}; the best of 20 reports {scores.max(1).mean():.3f}")
 ```
 
+::more Nghịch lý Simpson: thắng ở mọi nhóm mà vẫn thua chung cuộc::
+
+| | Câu dễ | Câu khó | Tổng |
+|---|---|---|---|
+| Model A | 95/100 = **95%** | 160/400 = **40%** | 255/500 = 51% |
+| Model B | 360/400 = 90% | 30/100 = 30% | 390/500 = **78%** |
+
+A giỏi hơn ở **cả hai** nhóm nhưng tổng lại thua xa, chỉ vì A bị giao toàn câu khó. Độ khó là **biến gây nhiễu**: nó ảnh hưởng cả tới việc ai được giao câu nào lẫn điểm số. Chuyện này xảy ra khi so model bằng nhật ký sản phẩm ([[bandit]]), hoặc khi mỗi model bỏ qua một số câu khác nhau. Cách sửa: cho cả hai làm **cùng bộ câu hỏi**, hoặc so theo từng nhóm rồi gộp với trọng số giống nhau. Ở đây, trọng số đều cho A 67,5% và B 60%.
+
+::end::
+
 ::more Ẩn danh có thật ẩn danh?::
 
 Bảng xếp hạng bằng bình chọn dựa vào việc người chấm không biết câu trả lời của model nào. **InterPol** ([Cho & Kim 2026](https://arxiv.org/abs/2603.15220)) train một bộ nhận diện văn phong, phân biệt được cả các model cùng họ. Ai nhận ra được model thì có thể bỏ phiếu hàng loạt để đẩy hạng nó. Vì vậy hãy xem thứ hạng bình chọn là một tín hiệu, đừng dùng làm bằng chứng duy nhất.

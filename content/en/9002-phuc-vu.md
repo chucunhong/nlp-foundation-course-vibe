@@ -43,7 +43,7 @@ Look at chunk 16,384: its p99 looks **better** than 4,096, yet the longest freez
 
 ```text
 uv pip install vllm
-# --max-model-len: ngắn hơn = nhiều câu đồng thời hơn / shorter = more concurrency
+# --max-model-len: shorter = more concurrency
 vllm serve Qwen/Qwen3-8B \
     --max-model-len 32768 \
     --max-num-seqs 128 \

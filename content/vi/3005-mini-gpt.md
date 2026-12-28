@@ -3,7 +3,7 @@ id: mini-gpt
 title: Ghép lại: một GPT nhỏ tự học trong trình duyệt
 part: 3
 level: 3
-minutes: 50
+minutes: 55
 prereq: khoi-transformer toi-uu
 ---
 Mọi mảnh đã có. Bài này ghép thành một GPT hoàn chỉnh **kèm gradient viết tay**, chỉ dùng NumPy, chạy ngay trên trang này. Mục tiêu là nhìn thấy toàn bộ, không phải tốc độ.
@@ -128,6 +128,33 @@ assert loss.d < 0.6
 ```
 
 Nó thuộc lòng hai câu Kiều. Đó là **học vẹt**, đúng như mong đợi với 134 ký tự lặp lại: mô hình hoạt động, nhưng muốn khái quát phải có nhiều dữ liệu khác nhau.
+
+## Ba phép thử trước khi chạy lâu
+
+Mạng nơ-ron hỏng rất **im lặng**: code sai vẫn chạy, loss vẫn giảm, chỉ là kém hơn đáng lẽ. Ba phép thử dưới đây (theo [công thức của Karpathy](https://karpathy.github.io/2019/04/25/recipe/)) chỉ tốn vài giây:
+
+1. **Loss đầu tiên** phải gần $\ln V$: chưa học gì thì đoán đều mọi token. Cao hơn nhiều là khởi tạo sai.
+2. **Không nhìn trộm**: đổi token cuối thì dự đoán ở các vị trí trước phải y nguyên.
+3. **Học thuộc một batch nhỏ**: loss phải về gần 0. Không về được thì đừng chạy cả bộ dữ liệu, vì chắc chắn còn lỗi.
+
+```python
+fresh = GPT(len(chars)); x, y = data[None, :32].repeat(2, 0), data[None, 1:33].repeat(2, 0)
+print("1. first loss", round(float(fresh(x).xent(y).d), 2), " should be near ln V =", round(float(np.log(len(chars))), 2))
+
+def leaks(model, n=16):                                # change ONLY the last token: predictions at earlier positions must not move
+    a = data[None, :n].copy(); b = a.copy(); b[0, -1] = (b[0, -1] + 1) % len(chars)
+    return float(abs(model(a).d - model(b).d)[0, :-1].max())
+peeking = lambda ids: T(fresh(ids).d + fresh(ids[:, ::-1]).d)               # a bug on purpose: also reads the text backwards
+print("2. change at earlier positions: correct model", leaks(fresh), " buggy model", round(leaks(peeking), 3))
+
+M = [np.zeros_like(p.d) for p in fresh.params]; S = [np.zeros_like(p.d) for p in fresh.params]
+for step in range(1, 151):                             # the same tiny batch over and over
+    loss = fresh(x).xent(y)
+    for p in fresh.params: p.g = np.zeros_like(p.d)
+    loss.backward()
+    for p, m, s in zip(fresh.params, M, S): m += .1 * (p.g - m); s += .001 * (p.g ** 2 - s); p.d -= 3e-3 * (m / (1 - .9 ** step)) / (np.sqrt(s / (1 - .999 ** step)) + 1e-8)
+print("3. loss on one tiny batch after 150 steps", round(float(loss.d), 4)); assert loss.d < .05 and leaks(fresh) == 0
+```
 
 ## Thử nghiệm nên làm
 

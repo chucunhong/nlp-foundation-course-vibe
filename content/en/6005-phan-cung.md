@@ -48,7 +48,7 @@ This is an **upper bound**: it ignores the KV cache (read separately per request
 | 400 Gb/s network | 0.05 TB/s | the whole cluster |
 | NVMe SSD | ~0.01 TB/s | tens of TB |
 
-Each step down is roughly 3–50 times slower. Every systems trick exists to avoid stepping down: tensor parallelism stays on NVLink, pipeline parallelism tolerates the network, only cold KV cache is pushed to RAM.
+From HBM down to SSD, speed falls by hundreds to thousands of times. The steepest drop for LLM work is from NVLink to PCIe: about 14–47 times; PCIe and a 400 Gb/s network are nearly equal. Every systems trick exists to avoid stepping down: tensor parallelism stays on NVLink, pipeline parallelism tolerates the network, only cold KV cache is pushed to RAM.
 
 ## Kinds of chips
 

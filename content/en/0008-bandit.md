@@ -68,6 +68,26 @@ The naive average is below the truth: the large model was handed all the hard qu
 
 Further reading: [Lilian Weng, The Multi-Armed Bandit Problem](https://lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/).
 
+::more Adding states: MDPs, the Bellman equation, Q-learning::
+
+A bandit has a single step. When today's action changes tomorrow's situation we have an **MDP** (Markov decision process): states $s$, actions $a$, rewards $r$, and a discount factor $\gamma$ (later rewards are worth less). If the state is only partly visible, as for an agent that has read just part of a codebase, it is called a **POMDP**.
+
+The **value** $V(s)$ is the total reward expected from $s$ onwards under the best play. The **Bellman equation** says: value today = immediate reward + discounted value of where you land.
+
+$$V(s)=\max_a\big[r+\gamma V(s')\big]$$
+
+**By hand**, a corridor of 6 cells with a prize of 1 in the last one, $\gamma=0.9$: the cell next to the prize is worth 1; the one before it $0.9$; then $0.81$; $0.73$; $0.66$. If the rules are unknown, use **Q-learning**: learn $Q(s,a)$ by trying, each time pulling the estimate towards $r+\gamma\max Q(s',\cdot)$.
+
+::code 4::
+
+| Family | Learns | In LLMs |
+|---|---|---|
+| **Value-based** (Q-learning, DQN) | $Q(s,a)$, then takes the largest | rarely used: there are tens of thousands of tokens to choose from |
+| **Policy-based** (REINFORCE, GRPO) | the action probabilities directly | [[rl-suy-luan]] |
+| **Actor–critic** (PPO) | both: a critic predicts $V$ to reduce the actor's noise | [[can-chinh]] |
+
+::end::
+
 ```quiz
 Q: Why can pure greedy fail forever?
 A: If the best arm is unlucky in its first few turns, its average is low and it is never tried again to correct the estimate.

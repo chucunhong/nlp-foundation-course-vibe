@@ -71,6 +71,22 @@ The authors report reaching the same loss 2–3 times faster in wall-clock time,
 
 **Midtraining / continued pretraining**: keep training on a specific domain (medicine, law, Vietnamese). The risk is **catastrophic forgetting**; mix back 10–30% of the original data.
 
+::more When the loss spikes: how to read the curve::
+
+Every large run has moments when the loss jumps. [Stas Bekman's handbook](https://github.com/stas00/ml-engineering/blob/master/training/instabilities/training-loss-patterns.md), written from the experience of training BLOOM and IDEFICS, names three kinds:
+
+| Curve | Usual response |
+|---|---|
+| Spikes and **returns at once** | keep going |
+| Spikes and **returns slowly** | watch it; look at the data around that point |
+| Spikes and **never fully returns**, or drifts upwards | stop, go back to an earlier checkpoint, skip that stretch of data, lower the learning rate |
+
+- Common culprits: a pocket of junk data or uneven shuffling. But the batch just before the spike often looks normal, because the problem had been building for many steps.
+- **An unusually low loss after a restart** is a bug too: the data loader is feeding the model text it has already seen.
+- Save checkpoints often enough, log every intervention, and read other people's public logbooks before starting your own run.
+
+::end::
+
 ```quiz
 Q: Which conclusion of Kaplan did Chinchilla correct?
 A: Kaplan favoured growing the model; Chinchilla showed data must grow in proportion, about 20 tokens per parameter.

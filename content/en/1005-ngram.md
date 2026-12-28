@@ -47,6 +47,7 @@ with $\lambda(v)=\frac{D}{c(v)}\,|\{w:c(v,w)>0\}|$ so that everything sums to 1.
 ## N-grams today
 
 - **KenLM** is still used to filter data quality (high perplexity means junk) and to rescore speech recognition.
+- **Cache**: a word that just appeared is likely to appear again, so mix in probabilities counted over the last few hundred words. The neural version (Grave 2016) compares the current hidden state with stored ones.
 - **Infini-gram** counts arbitrary n-grams over trillions of tokens with suffix arrays.
 - **Prompt lookup decoding** uses n-grams as drafts ([[speculative]]).
 - DeepSeek's **Engram** and Qwen's n-gram embeddings bring n-gram tables back inside the LLM ([[moe]]).

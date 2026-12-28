@@ -36,6 +36,14 @@ Look at the fraction in the E-step: it is a **normalization over the other sente
 
 **EM** also appears in: unsupervised HMMs (Baum–Welch), Gaussian mixtures, pLSA, and Unigram tokenizer training.
 
+::more Before statistics: rules and examples::
+
+- **Rule-based** (RBMT): dictionaries and rules written by experts. There are three levels: translate word by word and reorder; **transfer** the source syntax tree into a target tree; or go through an **interlingua** that holds only meaning. The deeper the level, the fewer rules each language pair needs, but the harder the analysis. Still used for some closely related languages or very scarce data (Apertium).
+- **Example-based** (EBMT, Nagao 1984): find the most similar sentence already translated and replace the part that differs. Putting a few similar translations into an LLM prompt is the same idea.
+- **Translation memory**: a store of translated sentences that translators search with fuzzy matching ([[tien-xu-ly]]). It is still an everyday tool of the profession.
+
+::end::
+
 ::more Two questions of 2026::
 
 **Two questions of 2026**

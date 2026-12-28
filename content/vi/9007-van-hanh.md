@@ -79,6 +79,17 @@ for a, b, same in pairs: print(f"similarity {cos(a, b):.2f}   {'same answer' if 
 
 Hai câu **khác đáp án** lại giống nhau hơn câu cùng ý khác chữ. Embedding thật đỡ hơn đếm từ, nhưng phủ định, con số và tên riêng vẫn là điểm yếu. Nếu dùng: chỉ cho câu hỏi chung, tách theo khách hàng và quyền, đo tỉ lệ trả nhầm.
 
+::more Con người trong vòng lặp: bốn cái bẫy::
+
+**Human-in-the-loop** là để người duyệt những ca rủi ro hoặc model không chắc. Nó không tự động an toàn:
+
+- **Thiên lệch tin máy** (automation bias): duyệt 200 ca đúng liên tiếp thì ca 201 được bấm "đồng ý" mà không đọc. Hãy trộn vào vài ca sai đã biết để đo xem người duyệt còn tỉnh không, và bắt nêu lý do ở ca quan trọng.
+- **Vòng phản hồi**: gợi ý của model trở thành dữ liệu huấn luyện lần sau, nên lỗi tự củng cố. Đánh dấu câu nào do máy viết, và giữ một phần do người làm từ đầu.
+- **Chỉ số thay thế** (proxy): đo "số lượt thích" thay cho "giải quyết được việc" thì tối ưu ra câu trả lời dễ chịu ([[an-toan]]). Định kỳ đối chiếu với kết quả thật.
+- **Lệch giữa huấn luyện và phục vụ** (training–serving skew): lúc chạy thật, chữ được làm sạch khác, thiếu một trường, hoặc sai khuôn chat. Dùng **chung một đoạn code** tiền xử lý cho cả hai bên, và so đầu vào đã tokenize.
+
+::end::
+
 ## Hàng rào và bảo mật
 
 **Vào**: giới hạn độ dài, phát hiện dữ liệu cá nhân, tấn công. **Ra**: đúng định dạng, có căn cứ, không lộ bí mật, liên kết an toàn. Hàng rào phải **nhanh** và có số đo báo nhầm. Danh sách kiểm: OWASP Top 10 cho LLM; nổi bật là prompt injection, lộ dữ liệu, chuỗi cung ứng, tin đầu ra quá mức, quyền quá rộng, và **chi tiêu không giới hạn** (đặt trần theo người dùng).

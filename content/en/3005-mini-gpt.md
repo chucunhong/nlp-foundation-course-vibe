@@ -35,6 +35,16 @@ The training text is the opening of *The Tale of Kiều*, the best-known Vietnam
 
 It has memorized two sentences of the poem. That is **rote learning**, exactly as expected from 134 characters repeated: the model works, but generalizing takes much more varied data.
 
+## Three tests before a long run
+
+Neural networks fail **silently**: wrong code still runs and the loss still falls, just less than it should. The three tests below (from [Karpathy's recipe](https://karpathy.github.io/2019/04/25/recipe/)) take seconds:
+
+1. **The first loss** should be near $\ln V$: with nothing learned, every token is equally likely. Much higher means bad initialization.
+2. **No peeking**: change the last token, and predictions at earlier positions must stay exactly the same.
+3. **Memorize one tiny batch**: the loss must go near 0. If it cannot, do not start on the full dataset, because there is certainly a bug.
+
+::code 4::
+
 ## Experiments to try
 
 1. Remove `+ causal`. The loss drops suspiciously fast but the output is nonsense: the model is peeking at the answer.

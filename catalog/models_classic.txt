@@ -330,3 +330,7 @@ Qwen3-VL | Alibaba | 2025-09-23 | 2B–235B MoE | Vision-language | DeepStack, i
 Claude Haiku 4.5 | Anthropic | 2025-10-15 | undisclosed | Proprietary | extended thinking | Cỡ nhỏ ngang Sonnet 4 về mã theo hãng | The small size, matching Sonnet 4 at code per the vendor
 GPT-5.1 | OpenAI | 2025-11-12 | undisclosed | Proprietary | adaptive thinking time | Nghĩ lâu hay nhanh tùy độ khó | Thinks longer or shorter depending on difficulty
 GPT-5.2 | OpenAI | 2025-12-11 | undisclosed | Proprietary | three variants | Bản cuối năm 2025 của dòng GPT-5 | The late-2025 GPT-5 model
+ViSoBERT | UIT | 2023-10 | encoder | Encoder | MHA | Dành cho văn bản mạng xã hội tiếng Việt | For Vietnamese social media text
+VinaLLaMA | VILM | 2023-12 | 7B | Dense decoder | MHA (Llama 2 based) | Llama 2 huấn luyện tiếp bằng tiếng Việt | Llama 2 with continued Vietnamese pretraining
+PhoWhisper | VinAI | 2024-06 | tiny → large | Speech | MHA | Whisper tinh chỉnh trên 844 giờ tiếng Việt nhiều giọng | Whisper fine-tuned on 844 hours of varied Vietnamese accents
+GreenMind-Medium-14B-R1 | GreenNode | 2025-04 | 14B | Dense decoder | GQA (Qwen2 based) | Suy luận tiếng Việt, huấn luyện bằng GRPO | Vietnamese reasoning, trained with GRPO

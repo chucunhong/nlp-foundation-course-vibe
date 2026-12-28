@@ -61,7 +61,7 @@ print("4-bit weights on H100, batch 1:", round(1 / step_time("H100", N, 1, bytes
 | Mạng 400 Gb/s | 0,05 TB/s | cả cụm |
 | SSD NVMe | ~0,01 TB/s | hàng chục TB |
 
-Mỗi bậc chậm hơn khoảng 3–50 lần. Mọi mẹo hệ thống là để tránh xuống bậc: chia tensor chỉ đi qua NVLink, chia pipeline chịu được mạng, KV cache nguội mới đẩy xuống RAM.
+Từ HBM xuống SSD, tốc độ rơi hàng trăm đến hàng nghìn lần. Bước rơi mạnh nhất với người chạy LLM là từ NVLink sang PCIe: khoảng 14–47 lần; PCIe và mạng 400 Gb/s thì gần ngang nhau. Mọi mẹo hệ thống là để tránh xuống bậc: chia tensor chỉ đi qua NVLink, chia pipeline chịu được mạng, KV cache nguội mới đẩy xuống RAM.
 
 ## Các hướng chip
 

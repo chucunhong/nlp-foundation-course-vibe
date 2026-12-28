@@ -197,6 +197,27 @@ Một chùm khóa: 12 lần hỏi ra đúng một văn bản. Tám chùm: đa d�
 
 Model card, datasheet, đánh giá trước phát hành, NIST AI RMF, ISO 42001, **OWASP Top 10 cho LLM**, EU AI Act. Giấy phép: mở trọng số ≠ mã nguồn mở; đọc điều khoản trước khi dùng thương mại.
 
+::more Hai danh sách kiểm của OWASP năm 2026::
+
+Danh sách [cho ứng dụng LLM](https://genai.owasp.org/top-10-for-llm-applications-2026/) và [cho agent](https://genai.owasp.org/top-10-for-agentic-applications-2026/). Đọc như một bảng kiểm: hệ thống của bạn chặn từng dòng ở đâu?
+
+| | Ứng dụng LLM (LLM01–10) | Agent (ASI01–10) |
+|---|---|---|
+| 1 | Prompt injection | Chiếm mục tiêu của agent |
+| 2 | Lộ thông tin nhạy cảm | Dùng sai công cụ |
+| 3 | **Quyền quá rộng** (từ hạng 6 lên) | Lạm dụng danh tính và quyền |
+| 4 | Chuỗi cung ứng | Chuỗi cung ứng của agent |
+| 5 | Đầu độc dữ liệu, model | Chạy mã ngoài ý muốn |
+| 6 | **Tiêu tốn không giới hạn** (từ hạng 10 lên) | Đầu độc bộ nhớ, ngữ cảnh |
+| 7 | Thông tin sai | Liên lạc giữa các agent không an toàn |
+| 8 | Lộ ngữ cảnh ẩn (trước gọi là lộ system prompt) | Lỗi dây chuyền |
+| 9 | Điểm yếu của vector, embedding | Lợi dụng lòng tin của người dùng |
+| 10 | Xử lý đầu ra cẩu thả | Agent làm loạn |
+
+Dòng 10 bên trái hay bị quên: chữ do LLM viết là **dữ liệu không tin cậy**. Đưa thẳng vào SQL, HTML hay shell là mở lại những lỗ hổng cũ của web. Phải lọc và escape như với chữ người dùng gõ vào.
+
+::end::
+
 ```quiz
 Q: Vì sao cách chấm đúng/sai khuyến khích bịa đặt?
 A: Đoán bừa có cơ hội được điểm còn "không biết" luôn 0 điểm, nên tối ưu điểm là luôn đoán.

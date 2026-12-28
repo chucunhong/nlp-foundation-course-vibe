@@ -54,6 +54,17 @@ Also run a **fixed set of questions** every day: if the inputs are the same and 
 
 Two questions with **different answers** look more alike than a paraphrase does. Real embeddings do better than word counts, but negation, numbers and names remain weak spots. If you use one: general questions only, separated by customer and permission, and measure the wrong-answer rate.
 
+::more Humans in the loop: four traps::
+
+**Human-in-the-loop** means people review the risky cases or those the model is unsure about. It is not automatically safe:
+
+- **Automation bias**: after 200 correct cases in a row, case 201 gets "approve" without being read. Mix in a few cases known to be wrong to measure whether reviewers are still alert, and require a reason for important ones.
+- **Feedback loops**: the model's suggestions become the next round's training data, so errors reinforce themselves. Mark what the machine wrote, and keep some work done by people from scratch.
+- **Proxy metrics**: measuring "likes" instead of "problem solved" optimizes for pleasant answers ([[an-toan]]). Check regularly against real outcomes.
+- **Training–serving skew**: in production the text is cleaned differently, a field is missing, or the chat template is wrong. Use **the same preprocessing code** on both sides, and compare the tokenized inputs.
+
+::end::
+
 ## Guardrails and security
 
 **Input**: length limits, detection of personal data and attacks. **Output**: valid format, grounded, no secrets, safe links. Guardrails must be **fast** and have a measured false-alarm rate. Checklist: the OWASP Top 10 for LLMs; notable items are prompt injection, data leakage, supply chain, over-trusting output, excessive permissions, and **unbounded consumption** (set a ceiling per user).

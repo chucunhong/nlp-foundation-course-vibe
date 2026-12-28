@@ -135,6 +135,38 @@ Khoảng "95%" kiểu ngây thơ chỉ đúng khoảng hai phần ba số lần.
 
 Cùng logic cho agent: chạy 5 lần trên một nhiệm vụ là **một cụm**, không phải 5 nhiệm vụ. Chạy lại giảm nhiễu *trong* nhiệm vụ, không thay được việc thêm nhiệm vụ mới.
 
+::more Ablation: bỏ từng phần để biết phần nào có công::
+
+Bài báo nào cũng có bảng **ablation**: hệ thống đầy đủ, rồi lần lượt bỏ từng phần xem điểm tụt bao nhiêu. Dễ đọc sai, vì các phần **chồng lên nhau**. Trong ví dụ giả định dưới đây, A và B sửa cùng một loại lỗi, còn C chỉ có ích khi đã có A.
+
+```python
+from itertools import permutations
+import numpy as np
+def score(parts):                                    # a made-up system: A and B fix the SAME errors, C only helps when A is there
+    s = 70.0
+    if "A" in parts or "B" in parts: s += 6
+    if {"A", "B"} <= set(parts): s += 1
+    if {"A", "C"} <= set(parts): s += 3
+    return s
+print("full system", score("ABC"))
+for order in ("ABC", "BAC"):
+    print("add one by one", order, {p: score(order[:i+1]) - score(order[:i]) for i, p in enumerate(order)})
+print("remove one    ", {p: score("ABC") - score("ABC".replace(p, "")) for p in "ABC"})
+orders = list(permutations("ABC"))
+print("average over all orders", {p: round(float(np.mean([score(o[:o.index(p)+1]) - score(o[:o.index(p)]) for o in orders])), 2) for p in "ABC"})
+```
+
+Cùng một hệ thống mà A đáng 6 điểm hay 1 điểm là tùy **thứ tự thêm vào**. Bỏ B chỉ mất 1 điểm, nhưng B không vô dụng: A đang làm thay nó. Trung bình trên mọi thứ tự chính là giá trị Shapley ([[quy-nguon]]).
+
+Khi đọc hoặc làm bảng ablation:
+
+1. Hỏi rõ đây là *thêm dần* hay *bỏ từng phần*. Nên có cả hai.
+2. Mỗi dòng phải được **tinh chỉnh lại** như nhau; bản cắt bỏ mà giữ siêu tham số của bản đầy đủ thì bị thiệt.
+3. Cần sai số: chênh 0,3 điểm từ một lần chạy là nhiễu.
+4. So với một bản **cùng số tham số hoặc cùng chi phí**, kẻo phần thắng chỉ do model lớn hơn.
+
+::end::
+
 ```quiz
 Q: Cách rẻ nhất để giảm thiên lệch vị trí?
 A: Chấm cả hai thứ tự AB và BA; chỉ tính thắng khi hai lần nhất quán, còn lại là hòa.

@@ -25,6 +25,25 @@ Find the hyperplane farthest from both classes, using the hinge loss $\max(0,1-y
 
 ::code 2::
 
+## Splitting data: do not show the exam in advance
+
+Before trusting any number, split the data into three:
+
+| Part | Used for | Like |
+|---|---|---|
+| **Train** (about 80%) | learning weights | homework |
+| **Validation** (10%) | choosing the model, hyperparameters, when to stop | a mock exam |
+| **Test** (10%) | measuring **once** at the end | the real exam |
+
+- **Underfitting**: even the training score is low. Use a stronger model or train longer.
+- **Overfitting**: training high, validation low. Get more data, regularize, stop earlier.
+
+With little data use **k-fold**: cut it into $k$ parts, let each part be the exam once, and average. The most common mistake is a **leak**: doing something that looks at labels on *all* the data and splitting only afterwards. Below the labels are random, so there is nothing to learn:
+
+::code 3::
+
+Choosing features before splitting gives about 91% on **meaningless** data. Done properly it falls back to around 50%, which is guessing. Text has two leaks of its own: near-duplicates on both sides ([[tien-xu-ly]]), and one author or one chat cut in half. Split **by source**, and if you predict the future, split **by time**.
+
 ## From hand-made features to learned ones
 
 - **fastText** (2016): average word and n-gram embeddings, then classify linearly. Trains in seconds on a CPU.

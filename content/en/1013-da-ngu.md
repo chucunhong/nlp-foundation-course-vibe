@@ -70,13 +70,34 @@ Yes. [Mukherjee 2026](https://arxiv.org/abs/2608.26576) trained 40 matched model
 |---|---|
 | Encoders | PhoBERT, ViSoBERT, ViDeBERTa |
 | Seq2seq | ViT5, BARTpho |
-| LLMs | PhoGPT, Vistral, SeaLLM, Sailor, VAI |
+| LLMs | PhoGPT, VinaLLaMA, Vistral, SeaLLM, Sailor, GreenMind (reasoning, GRPO), VAI |
 | Reading, NLI | UIT-ViQuAD, ViNLI, ViLegalNLI |
-| LLM evaluation | VMLU, ViLLM-Eval, VLegal-Bench |
-| Retrieval | Zalo Legal, VN-MTEB, BKAI |
+| Translation | PhoMT (3 million Vietnamese–English pairs) |
+| Speech | PhoWhisper (recognition), F5-TTS Vietnamese fine-tunes (synthesis) |
+| LLM evaluation | VMLU, ViLLM-Eval, VLegal-Bench, **V-Bench**, **THPT-Ladder** |
+| Understanding suite | VLUE |
+| Retrieval | Zalo Legal, VN-MTEB, BKAI bi-encoder, AITeamVN Vietnamese_Embedding |
 | Community | VLSP (yearly shared tasks), underthesea |
 
 Use this as a lookup list; check licences and update dates before relying on anything.
+
+::more V-Bench: reading a Vietnamese leaderboard::
+
+[V-Bench](https://vneconomy.vn/techconnect/vinuni-ra-mat-bo-cong-cu-danh-gia-nang-luc-ai-danh-cho-tieng-viet.htm) (VinUni, July 2026) has more than 40,000 questions and tasks, including implicit culture and northern, central and southern dialects, which translated benchmarks cannot measure. The first round published scores for 15 models.
+
+Read it with the questions from [[benchmark]]: who wrote the test, and whose models take part? [The press reported](https://cafef.vn/vinuni-cong-bo-xep-hang-ai-cua-ty-phu-pham-nhat-vuong-dung-tren-chatgpt-va-gemini-o-1-chi-so-188260706222217467.chn) that the top model of the first round belongs to Vingroup, the group that founded VinUni. That does not show the result is wrong, but it is a reason to check again on your own questions.
+
+::end::
+
+::more Marked like Vietnam's graduation exam: same accuracy, different score::
+
+Since 2025, Part II of the exam has four true/false statements per question. Getting 1, 2, 3 or 4 right earns 0.10, 0.25, 0.50 or 1.00 points. Three right earns only **0.50**, not 0.75. The three candidates below all get 80% of the statements right:
+
+::code 3::
+
+Scores range from 0.60 to 0.80 only because the mistakes are **spread out or clumped**. [THPT-Ladder](https://arxiv.org/abs/2608.18336) (2026) grades LLMs by exactly this rule on 632 items from 21 official exams. On the 2025 History exam, Qwen3.5-27B falls from the 90th to the 77th percentile among more than 480 thousand candidates merely by changing the marking. The general lesson: when your job needs **every part to be right**, do not report average accuracy.
+
+::end::
 
 ```quiz
 Q: Why normalize to NFC before processing Vietnamese?

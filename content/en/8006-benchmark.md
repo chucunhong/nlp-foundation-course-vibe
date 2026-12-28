@@ -85,6 +85,17 @@ Test items leak into training data. Signs: high scores on old tests that drop on
 
 ::code 3::
 
+::more Simpson's paradox: win every group, lose overall::
+
+| | Easy | Hard | Total |
+|---|---|---|---|
+| Model A | 95/100 = **95%** | 160/400 = **40%** | 255/500 = 51% |
+| Model B | 360/400 = 90% | 30/100 = 30% | 390/500 = **78%** |
+
+A is better in **both** groups yet far behind in total, only because A was handed mostly hard questions. Difficulty is a **confounder**: it affects both who gets which question and the score. This happens when comparing models from production logs ([[bandit]]), or when each model skips different questions. The fix: give both the **same questions**, or compare group by group and combine with equal weights. Here equal weights give A 67.5% and B 60%.
+
+::end::
+
 ::more Is anonymous really anonymous?::
 
 Voting leaderboards rely on raters not knowing which model wrote which answer. **InterPol** ([Cho & Kim 2026](https://arxiv.org/abs/2603.15220)) trains a style detector that can separate even models of the same family. Whoever can recognize a model can cast votes in bulk to push it up. Treat a voting rank as one signal, never as the only evidence.

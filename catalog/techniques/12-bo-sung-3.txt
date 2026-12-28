@@ -482,3 +482,46 @@ Corpus-level bias constraints | 2017 | an-toan | 1707.09457 | | Model khuếch �
 Parity-aware BPE | 2025 | tokenization | 2508.04796 | BPE | Mỗi lần gộp ưu tiên ngôn ngữ đang bị nén kém nhất | Each merge favours the currently worst-compressed language
 ImperfectiveNLI | 2026 | ngon-ngu-hoc | 2601.09373 | NLI | "Đang xây nhà" không có nghĩa là xây xong; model hay suy ra là xong | "Was building a house" does not mean it got built; models tend to conclude it did
 Reasoning vs conversational risk profiles | 2026 | ngon-ngu-hoc | 2602.15173 | | Model suy luận chọn rủi ro gần lý trí, model trò chuyện nhạy với cách diễn đạt | Reasoning models choose near-rationally under risk; chat models react to framing
+### Khái niệm cổ điển còn thiếu / Missing classics
+Rule-based MT | 1954 | dich-may | | | Từ điển và luật do người viết: từng từ, chuyển đổi, ngôn ngữ trung gian | Hand-written dictionaries and rules: direct, transfer, interlingua
+Example-based MT | 1984 | dich-may | | translation memory | Tìm câu đã dịch giống nhất rồi thay phần khác | Find the most similar translated sentence and replace what differs
+Brill tagger | 1995 | hmm-crf | https://aclanthology.org/J95-4004/ | | Học danh sách luật sửa nhãn có thứ tự | Learns an ordered list of tag-correction rules
+Continuous cache LM | 2016 | ngram | 1612.04426 | cache language model | Tăng xác suất cho từ vừa xuất hiện, so bằng trạng thái ẩn | Boosts recently seen words, matched by hidden state
+Punkt | 2006 | tien-xu-ly | https://aclanthology.org/J06-4003/ | | Tách câu không cần nhãn, nhờ nhận ra chữ viết tắt | Unsupervised sentence splitting by detecting abbreviations
+Word sense induction | 1998 | y-nghia | https://aclanthology.org/J98-1004/ | clustering | Gom ngữ cảnh thành cụm, mỗi cụm một nghĩa | Cluster contexts; each cluster is a sense
+Lexical substitution | 2007 | y-nghia | https://aclanthology.org/S07-1009/ | WSD | Chọn từ thay được trong ngữ cảnh, không cần danh sách nghĩa | Choose a replacement word in context, no sense inventory
+TextTiling | 1997 | tac-vu | https://aclanthology.org/J97-1003/ | cosine similarity | Cắt văn bản ở chỗ từ vựng đổi đột ngột | Split text where the vocabulary shifts
+WindowDiff | 2002 | tac-vu | https://aclanthology.org/J02-1002/ | Pk | So số ranh giới trong cửa sổ trượt | Compares boundary counts in a sliding window
+TempEval | 2007 | tac-vu | https://aclanthology.org/S07-1014/ | TimeML | Nhận ra sự kiện nào trước, sự kiện nào sau | Identify which event comes first
+Referring expression generation | 1995 | tac-vu | https://arxiv.org/abs/cmp-lg/9504020 | Gricean maxims | Chọn cách gọi vừa đủ để nhận ra đúng vật | Pick just enough description to identify the object
+Generative engine optimization | 2023 | may-tim-kiem | 2311.09735 | SEO | Viết để được máy trả lời trích dẫn | Writing to be cited by answer engines
+### Prompt và thí nghiệm / Prompting and experiments
+Scratchpad | 2021 | prompt | 2112.00114 | | Huấn luyện viết bước trung gian; tiền thân của CoT | Train to write intermediate steps; forerunner of CoT
+AutoPrompt | 2020 | prompt | 2010.15980 | | Dùng gradient tìm từ mồi | Gradient search for trigger words
+Role of demonstrations | 2022 | prompt | 2202.12837 | few-shot | Nhãn ngẫu nhiên trong ví dụ gần như không hại | Random labels in examples barely hurt
+Flipped-label ICL | 2023 | prompt | 2303.03846 | few-shot | Model lớn làm theo ví dụ kể cả khi nhãn bị đảo | Large models follow examples even with flipped labels
+GSM-IC | 2023 | prompt | 2302.00093 | GSM8K | Câu thừa trong đề làm điểm tụt mạnh | Irrelevant sentences sharply lower scores
+Decomposed prompting | 2022 | prompt | 2210.02406 | Least-to-most | Chia việc cho thư viện prompt con | Delegate sub-tasks to a library of prompts
+SatLM | 2023 | prompt | 2305.09656 | PAL | Dịch đề sang ràng buộc, bộ giải logic lo suy luận | Translate to constraints; a solver reasons
+Re-reading (Re2) | 2023 | prompt | 2309.06275 | | Đưa câu hỏi hai lần | Give the question twice
+Chain of density | 2023 | prompt | 2309.04269 | | Tóm tắt nhiều vòng, đặc dần mà không dài hơn | Iterative summaries that get denser, not longer
+Batch prompting | 2023 | prompt | 2301.08721 | | Gộp nhiều câu hỏi trong một lần gọi | Several questions in one call
+Multimodal CoT | 2023 | da-phuong-thuc | 2302.00923 | CoT | Sinh lý lẽ từ cả chữ và ảnh, rồi mới trả lời | Generate a rationale from text and image, then answer
+Promptagator | 2022 | dense-retrieval | 2209.11755 | | LLM sinh câu hỏi từ tối đa 8 ví dụ để huấn luyện truy hồi | LLM writes queries from up to 8 examples to train a retriever
+NoLiMa | 2025 | vi-tri | 2502.05167 | needle in a haystack | Bài thử kim không trùng chữ | Needle test without lexical overlap
+Massive activations analysis | 2026 | attention-hieu-qua | 2603.05498 | attention sink | Tách vai trò của giá trị cực lớn và attention sink | Separates the roles of massive activations and sinks
+Gated DeltaNet-2 | 2026 | tuyen-tinh | 2605.22791 | Gated DeltaNet | Hai cổng riêng cho xóa và ghi | Separate gates for erasing and writing
+Delta Attention Residuals | 2026 | residual-loop | 2605.18855 | Attention Residuals | Chú ý tới phần thay đổi của từng lớp thay vì trạng thái cộng dồn | Attend to each layer's change, not cumulative states
+Deep Delta Learning | 2026 | residual-loop | 2601.00417 | residual connection | Mỗi lớp sửa theo sai lệch thay vì chỉ cộng thêm | Each layer corrects an error instead of only adding
+### Nền học máy / Machine learning basics
+k-fold cross-validation | 1974 | phan-loai | | | Mỗi phần dữ liệu lần lượt làm đề thi | Every part of the data is the exam once
+Bellman equation | 1957 | bandit | | dynamic programming | Giá trị hôm nay = thưởng ngay + giá trị chiết khấu về sau | Value today = reward now + discounted future value
+Q-learning | 1989 | bandit | | Bellman equation | Học giá trị từng hành động bằng cách thử | Learn the value of each action by trying
+DQN | 2013 | bandit | 1312.5602 | Q-learning | Q-learning với mạng nơ-ron và bộ nhớ phát lại | Q-learning with a neural network and replay memory
+Simpson's paradox | 1951 | benchmark | | | Thắng ở mọi nhóm mà thua tổng vì biến gây nhiễu | Win every group, lose the total because of a confounder
+### Tiếng Việt / Vietnamese
+V-Bench | 2026 | da-ngu | https://vneconomy.vn/techconnect/vinuni-ra-mat-bo-cong-cu-danh-gia-nang-luc-ai-danh-cho-tieng-viet.htm | | Hơn 40.000 câu hỏi tiếng Việt, có văn hóa và phương ngữ | 40,000+ Vietnamese questions covering culture and dialects
+THPT-Ladder | 2026 | da-ngu | 2608.18336 | | Chấm LLM đúng luật thi tốt nghiệp THPT, so với thí sinh thật | Grades LLMs by the graduation-exam rules against real candidates
+VLUE | 2024 | da-ngu | 2403.15882 | GLUE | Bộ đo hiểu ngôn ngữ cho tiếng Việt | A language-understanding suite for Vietnamese
+PhoMT | 2021 | da-ngu | 2110.12199 | | 3 triệu cặp câu Việt–Anh | 3 million Vietnamese–English sentence pairs
+VN-MTEB | 2025 | da-ngu | 2507.21500 | MTEB | 41 bộ dữ liệu đo embedding tiếng Việt | 41 datasets for Vietnamese embeddings

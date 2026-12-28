@@ -30,6 +30,7 @@ The **Chomsky hierarchy** ranks power: regular (automata) ⊂ context-free (a st
 
 - **WordNet**: sets of synonyms linked by *is a kind of* (hypernym), *is a part of* (meronym) and antonym relations.
 - **Word sense disambiguation** (WSD): choose the right sense in context. A baseline that is hard to beat: always take the most frequent sense. **Lesk**: choose the sense whose definition shares the most words with the sentence.
+- **Discovering senses** (WSI): without a dictionary, cluster the contexts of a word and treat each cluster as a sense ([Schütze 1998](https://aclanthology.org/J98-1004/)). **Lexical substitution** asks which word could replace this one here, so it needs no list of senses.
 - **Semantic role labelling** (SRL): "An gave Binh a book" and "Binh was given a book by An" have the same roles: giver, recipient, thing. Data: PropBank, FrameNet.
 - **AMR**: the whole sentence becomes a graph of concepts; two sentences with the same meaning get the same graph. Measured by **Smatch** (F1 over triples).
 - **Logical forms**: `∃x. book(x) ∧ gave(An, Binh, x)`; today semantic parsing usually means text-to-SQL.

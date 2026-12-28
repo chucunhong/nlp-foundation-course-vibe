@@ -97,6 +97,22 @@ Nhóm tác giả báo cáo đạt cùng loss nhanh hơn 2–3 lần theo giờ, 
 
 **Midtraining / continued pretraining**: huấn luyện tiếp trên dữ liệu miền riêng (y, luật, tiếng Việt). Nguy cơ **quên thảm khốc**; trộn lại 10–30% dữ liệu gốc.
 
+::more Khi loss vọt lên: đọc đồ thị thế nào::
+
+Mỗi lần chạy lớn đều có lúc loss nhảy vọt. [Sổ tay của Stas Bekman](https://github.com/stas00/ml-engineering/blob/master/training/instabilities/training-loss-patterns.md), viết từ kinh nghiệm huấn luyện BLOOM và IDEFICS, chia ra ba loại:
+
+| Đồ thị | Thường làm gì |
+|---|---|
+| Vọt rồi **về ngay** | cứ chạy tiếp |
+| Vọt rồi **về chậm** | theo dõi; xem lô dữ liệu quanh đó |
+| Vọt rồi **không về hẳn**, hoặc trôi lên | dừng, quay lại checkpoint cũ, bỏ qua đoạn dữ liệu đó, hạ tốc độ học |
+
+- Thủ phạm hay gặp: cụm dữ liệu rác hoặc trộn không đều. Nhưng lô ngay trước cú vọt thường trông bình thường, vì vấn đề đã tích lại từ nhiều bước trước.
+- **Loss thấp bất thường sau khi khởi động lại** cũng là lỗi: bộ nạp dữ liệu đang cho model đọc lại phần đã học.
+- Nên lưu checkpoint đủ dày, ghi nhật ký mọi can thiệp, và đọc nhật ký công khai của người khác trước khi tự chạy.
+
+::end::
+
 ```quiz
 Q: Chinchilla sửa kết luận nào của Kaplan?
 A: Kaplan ưu tiên tăng kích thước model; Chinchilla cho thấy phải tăng dữ liệu cùng tỉ lệ, khoảng 20 token mỗi tham số.

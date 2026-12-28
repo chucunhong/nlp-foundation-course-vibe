@@ -82,7 +82,7 @@ print("same scores without ever materializing keys; cache per token:", dc, "inst
 | TPA | biểu diễn Q, K, V bằng tích tensor |
 | Exclusive self-attention (XSA) | loại thành phần trùng hướng với chính token đó khỏi đầu ra |
 
-> **Attention sink là gì?** Softmax buộc tổng bằng 1. Khi không có gì đáng nhìn, đầu attention dồn vào token đầu tiên như một thùng rác. StreamingLLM phát hiện: xóa các token đầu khỏi cache là mô hình hỏng.
+> **Attention sink là gì?** Softmax buộc tổng bằng 1. Khi không có gì đáng nhìn, đầu attention dồn vào token đầu tiên như một thùng rác. StreamingLLM phát hiện: xóa các token đầu khỏi cache là mô hình hỏng. Hiện tượng đi kèm là **massive activations**: vài kênh của vài token có giá trị cực lớn. [Sun 2026](https://arxiv.org/abs/2603.05498) cho thấy hai thứ này hay đi cùng nhau chủ yếu do cách đặt chuẩn hóa pre-norm, chứ không bắt buộc.
 
 ```quiz
 Q: GQA với $h_{kv}=h$ và $h_{kv}=1$ là gì?

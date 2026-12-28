@@ -90,6 +90,55 @@ for name, out in {"copy the source": src, "good simplification": "the doctor gav
 
 Nhìn dòng cuối: câu cụt có độ trùng từ **cao nhất** vì mọi chữ của nó đều nằm trong đáp án. SARI phạt nó ở phần giữ.
 
+::more Cắt văn bản theo chủ đề: TextTiling và độ đo Pk::
+
+Biên bản họp dài không có tiêu đề: chuyển chủ đề ở đâu? **TextTiling** ([Hearst 1997](https://aclanthology.org/J97-1003/)) dựa vào một điều đơn giản: cùng chủ đề thì từ lặp lại. Ở mỗi khe giữa hai câu, so vài câu trước với vài câu sau. Khe nào là **thung lũng sâu** (giống nhau ít hơn hẳn hai bên) thì cắt.
+
+```python
+import numpy as np
+from collections import Counter
+STOP = set("the a an and is are of in on to for it its with by at".split())
+text = """The cat sleeps on the sofa. A cat hunts mice at night. Kittens drink milk and the cat purrs. The mice fear the cat.
+The train leaves the station at noon. A ticket for the train is cheap. The station sells ticket and coffee. The train is late.
+Rice grows in wet fields. Farmers plant rice in spring. The fields need water. Farmers harvest rice in autumn."""
+sents = [s.strip() for s in text.replace("\n", " ").split(".") if s.strip()]
+bags = [Counter(w for w in s.lower().split() if w not in STOP) for s in sents]
+
+def cos(a, b): return sum(a[w] * b[w] for w in a) / (np.sqrt(sum(v * v for v in a.values()) * sum(v * v for v in b.values())) or 1)
+def gap_scores(bags, k=2):                                    # similarity of the k sentences before and after each gap
+    return [cos(sum(bags[max(0, i-k):i], Counter()), sum(bags[i:i+k], Counter())) for i in range(1, len(bags))]
+def depth(g):                                                 # how deep is the valley compared with the peaks on both sides
+    return [max(g[:i+1]) - g[i] + max(g[i:]) - g[i] for i in range(len(g))]
+
+g = gap_scores(bags); d = depth(g)
+for i, (a, b) in enumerate(zip(g, d), 1): print(f"gap {i:2d}|{i+1:<2d} similarity {a:.2f} depth {b:.2f} {'#' * int(20 * b)}")
+cuts = sorted(int(i) + 1 for i in np.argsort(d)[-2:])
+print("cut after sentences", cuts)
+
+def pk(ref, hyp, n):                                          # chance that a window's two ends are judged differently
+    k = max(1, round(n / (len(ref) + 1) / 2)); seg = lambda cuts, i: sum(c <= i for c in cuts)
+    return np.mean([(seg(ref, i) == seg(ref, i+k)) != (seg(hyp, i) == seg(hyp, i+k)) for i in range(n - k)])
+for name, h in {"TextTiling": cuts, "one sentence off": [3, 8], "no cuts": []}.items(): print(f"{name:17s} Pk = {pk([4, 8], h, len(sents)):.2f}")
+assert cuts == [4, 8]
+```
+
+Thay số đếm từ bằng embedding thì được cách "cắt theo nghĩa" trong [[rag]].
+
+Chấm bằng F1 trên vị trí cắt thì quá gắt: lệch một câu cũng tính là sai hẳn. **Pk** trượt một cửa sổ và hỏi hai đầu có cùng đoạn không; càng thấp càng tốt, lệch ít bị phạt ít. **WindowDiff** ([Pevzner & Hearst 2002](https://aclanthology.org/J02-1002/)) sửa vài chỗ thiên lệch của Pk bằng cách đếm số ranh giới trong cửa sổ.
+
+::end::
+
+::more Bốn tác vụ nữa hay bị quên::
+
+| Tác vụ | Câu hỏi | Bẫy |
+|---|---|---|
+| **Quan hệ thời gian** (TimeML, TempEval) | việc nào xảy ra trước? "thứ Ba tới" là ngày nào? | phải biết ngày viết văn bản |
+| **Tóm tắt nhiều tài liệu** | mười bài báo cùng sự kiện → một đoạn | trùng ý, nguồn mâu thuẫn nhau |
+| **Sinh cách gọi** (referring expression) | gọi "nó", "con mèo" hay "con mèo đen" để người nghe nhận ra đúng vật? | gọi thiếu thì nhầm, gọi thừa thì gây hiểu lầm |
+| **Đại từ bị lược** (zero pronoun) | "Ăn chưa? Rồi." Ai ăn? | tiếng Việt, Trung, Nhật bỏ chủ ngữ; dịch sang tiếng Anh phải đoán lại |
+
+::end::
+
 ## Theo dõi trạng thái hội thoại
 
 Trợ lý đặt chỗ phải nhớ mọi ô đã điền qua nhiều lượt: `{thành phố: Huế, ngày: mai, số người: 2}`. Đó là **dialogue state tracking** (DST). Độ đo **joint goal accuracy** (JGA): một lượt chỉ đúng khi **mọi ô** đều đúng.

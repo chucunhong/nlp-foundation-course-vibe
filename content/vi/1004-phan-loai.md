@@ -3,7 +3,7 @@ id: phan-loai
 title: Phân loại văn bản: Naive Bayes, logistic regression, SVM, TextCNN
 part: 1
 level: 1
-minutes: 35
+minutes: 45
 prereq: bm25 mang-noron
 ---
 Lọc thư rác, phân tích cảm xúc, gán chủ đề. Các mô hình ở đây nhỏ, nhanh, dễ giải thích, và là thước đo để biết một LLM có đáng tiền hay không.
@@ -62,6 +62,39 @@ def train(loss, steps=500, lr=.1, lam=1e-2):
 
 for loss in ("logistic", "hinge"): print(loss, *[np.round(v, 3) for v in train(loss)])
 ```
+
+## Chia dữ liệu: đừng cho xem đề trước
+
+Trước khi tin một con số, hãy chia dữ liệu làm ba:
+
+| Phần | Dùng để | Giống như |
+|---|---|---|
+| **Train** (khoảng 80%) | học trọng số | bài tập |
+| **Validation** (10%) | chọn model, siêu tham số, lúc dừng | thi thử |
+| **Test** (10%) | đo **một lần** ở cuối | thi thật |
+
+- **Chưa học đủ** (underfitting): điểm train cũng thấp. Cần model mạnh hơn hoặc học lâu hơn.
+- **Học vẹt** (overfitting): train cao, validation thấp. Cần thêm dữ liệu, điều chuẩn, dừng sớm.
+
+Ít dữ liệu thì dùng **k-fold**: cắt làm $k$ phần, mỗi phần lần lượt làm đề thi, rồi lấy trung bình. Lỗi hay gặp nhất là **rò rỉ**: làm một việc có nhìn nhãn trên *toàn bộ* dữ liệu rồi mới chia. Dưới đây nhãn là ngẫu nhiên, không có gì để học:
+
+```python
+rng = np.random.default_rng(0)
+n, d = 80, 3000
+X = rng.normal(size=(n, d)); y = rng.permutation([-1] * 40 + [1] * 40)        # pure noise: nothing can be learned
+def top(X, y, k=20): return np.argsort(-abs(X.T @ y))[:k]                      # keep the 20 features most related to the label
+def centroid(Xa, ya, Xb): w = Xa[ya == 1].mean(0) - Xa[ya == -1].mean(0); m = (Xa[ya == 1].mean(0) + Xa[ya == -1].mean(0)) / 2; return np.sign((Xb - m) @ w)
+def cross_val(leak, k=5):
+    parts, acc = np.array_split(rng.permutation(n), k), []
+    for te in parts:                                                         # every part is the exam exactly once
+        tr = np.setdiff1d(np.arange(n), te)
+        f = top(X, y) if leak else top(X[tr], y[tr])                          # leak = the features were chosen after seeing the exam
+        acc.append((centroid(X[tr][:, f], y[tr], X[te][:, f]) == y[te]).mean())
+    return np.mean(acc)
+for leak in (True, False): print("choose features on ALL data" if leak else "choose inside each fold    ", round(float(np.mean([cross_val(leak) for _ in range(10)])), 2))
+```
+
+Chọn đặc trưng trước khi chia cho ra khoảng 91% trên dữ liệu **vô nghĩa**. Làm đúng thì về quanh 50%, tức là đoán mò. Văn bản còn có hai kiểu rò rỉ riêng: bản gần trùng nằm ở cả hai bên ([[tien-xu-ly]]), và cùng một tác giả hay một cuộc chat bị cắt đôi. Hãy chia **theo nguồn**; nếu dự đoán tương lai thì chia **theo thời gian**.
 
 ## Từ đặc trưng thủ công đến mạng học đặc trưng
 

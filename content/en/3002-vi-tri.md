@@ -54,7 +54,7 @@ Fast-turning dimensions (many turns) encode nearby relations, so they stay as th
 
 ## Long on paper versus long in practice
 
-A 1-million-token window does not guarantee the model uses all of it. **Lost in the middle**: information in the middle is often ignored. Measure with needle-in-a-haystack, or the stricter RULER, LongBench and HELMET ([[benchmark]]).
+A 1-million-token window does not guarantee the model uses all of it. **Lost in the middle**: information in the middle is often ignored. Measure with needle-in-a-haystack, or the stricter RULER, LongBench and HELMET ([[benchmark]]). The trap in needle tests: the question usually shares words with the needle, so matching words is enough. [NoLiMa](https://arxiv.org/abs/2502.05167) removes that overlap, and at 32K tokens 11 of 13 models fall below half of their own short-text score.
 
 ```quiz
 Q: Why does RoPE give relative position although it rotates by absolute position?

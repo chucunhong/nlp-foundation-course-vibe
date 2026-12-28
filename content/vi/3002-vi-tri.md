@@ -83,7 +83,7 @@ Chiều quay nhanh (nhiều vòng) mã hóa quan hệ gần, nên giữ nguyên 
 
 ## Dài trên giấy và dài thật
 
-Cửa sổ 1 triệu token không bảo đảm dùng được cả triệu. **Lost in the middle**: thông tin ở giữa hay bị bỏ qua. Đo bằng needle-in-a-haystack, và khắt khe hơn là RULER, LongBench, HELMET ([[benchmark]]).
+Cửa sổ 1 triệu token không bảo đảm dùng được cả triệu. **Lost in the middle**: thông tin ở giữa hay bị bỏ qua. Đo bằng needle-in-a-haystack, và khắt khe hơn là RULER, LongBench, HELMET ([[benchmark]]). Bẫy của bài thử kim: câu hỏi thường trùng chữ với cây kim, nên chỉ cần dò từ. [NoLiMa](https://arxiv.org/abs/2502.05167) bỏ sự trùng chữ đó, và ở 32K token, 11 trong 13 model tụt xuống dưới một nửa điểm của chính chúng khi văn bản ngắn.
 
 ```quiz
 Q: Vì sao RoPE cho vị trí tương đối dù xoay theo vị trí tuyệt đối?

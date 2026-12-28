@@ -3,7 +3,7 @@ id: bandit
 title: Bandit: thử cái mới hay dùng cái đang tốt?
 part: 0
 level: 2
-minutes: 40
+minutes: 45
 prereq: xac-suat
 ---
 Bạn có ba prompt, chưa biết cái nào tốt. Mỗi lượt người dùng chỉ thử được một. Thử đều thì phí lượt vào prompt dở; chốt sớm thì dễ chốt nhầm. Đó là bài toán **multi-armed bandit** (máy đánh bạc nhiều cần): RL đơn giản nhất, không có trạng thái, chỉ có hành động và phần thưởng. Nó nằm bên dưới tìm kiếm cây (MCTS), A/B thích nghi, gợi ý, định tuyến model và chọn dữ liệu huấn luyện.
@@ -112,6 +112,42 @@ Trung bình thô thấp hơn sự thật: model lớn bị giao toàn câu khó.
 > **Bẫy:** phần thưởng trôi theo thời gian (model được cập nhật, mùa vụ). Bandit chuẩn tin quá nhiều vào quá khứ; dùng cửa sổ trượt hoặc giảm dần trọng số dữ liệu cũ.
 
 Đọc thêm: [Lilian Weng, The Multi-Armed Bandit Problem](https://lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/).
+
+::more Thêm trạng thái: MDP, phương trình Bellman, Q-learning::
+
+Bandit chỉ có một bước. Khi hành động hôm nay đổi hoàn cảnh ngày mai, ta có **MDP** (quá trình quyết định Markov): trạng thái $s$, hành động $a$, phần thưởng $r$, và hệ số chiết khấu $\gamma$ (phần thưởng đến muộn thì đáng giá ít hơn). Nếu không thấy hết trạng thái, chẳng hạn agent chỉ đọc được một phần kho code, thì gọi là **POMDP**.
+
+**Giá trị** $V(s)$ là tổng phần thưởng mong đợi từ $s$ về sau nếu chơi tốt nhất. **Phương trình Bellman** nói: giá trị hôm nay = phần thưởng ngay + giá trị đã chiết khấu của chỗ sắp tới.
+
+$$V(s)=\max_a\big[r+\gamma V(s')\big]$$
+
+**Tính tay**, hành lang 6 ô, giải 1 điểm ở ô cuối, $\gamma=0{,}9$: ô sát giải đáng 1; ô trước đó $0{,}9$; rồi $0{,}81$; $0{,}73$; $0{,}66$. Không biết luật chơi thì dùng **Q-learning**: học $Q(s,a)$ bằng cách thử, mỗi lần kéo ước lượng về phía $r+\gamma\max Q(s',\cdot)$.
+
+```python
+S, gamma = 6, .9                                                              # a corridor of 6 cells, the prize is in the last one
+step = lambda s, a: min(S - 1, max(0, s + (1 if a else -1)))               # a = 0: left, a = 1: right
+reward = lambda s2: 1. if s2 == S - 1 else 0.
+V = np.zeros(S)
+for _ in range(50):                                                           # Bellman, when the rules are known
+    V = np.array([0. if s == S - 1 else max(reward(step(s, a)) + gamma * V[step(s, a)] for a in (0, 1)) for s in range(S)])
+print("value of each cell ", V.round(2))
+rng = np.random.default_rng(0); Q = np.zeros((S, 2))                           # Q-learning: rules unknown, learn from tries
+for _ in range(500):
+    s = 0
+    while s != S - 1:
+        a = rng.integers(2) if rng.random() < .3 or Q[s, 0] == Q[s, 1] else int(Q[s].argmax())
+        s2 = step(s, a); Q[s, a] += .5 * (reward(s2) + gamma * Q[s2].max() - Q[s, a]); s = s2
+print("learned max Q      ", Q.max(1).round(2)); print("best action        ", ["left" if q[0] > q[1] else "right" for q in Q[:-1]])
+assert np.allclose(V, Q.max(1), atol=.01)
+```
+
+| Họ | Học gì | Trong LLM |
+|---|---|---|
+| **Dựa trên giá trị** (Q-learning, DQN) | $Q(s,a)$, rồi chọn lớn nhất | ít dùng, vì có hàng chục nghìn token để chọn |
+| **Dựa trên chính sách** (REINFORCE, GRPO) | thẳng xác suất chọn hành động | [[rl-suy-luan]] |
+| **Actor–critic** (PPO) | cả hai: critic đoán $V$ để giảm nhiễu cho actor | [[can-chinh]] |
+
+::end::
 
 ```quiz
 Q: Vì sao tham lam thuần túy có thể thất bại mãi mãi?

@@ -38,6 +38,8 @@ assert strip_accents("Đường đến trường") == "Duong den truong"
 | Bỏ stopword | bỏ "là", "của", "the" | IDF đã tự làm việc này |
 | Stemming (Porter) | cắt đuôi theo luật: *running*→*run* | Tìm kiếm tiếng Anh |
 | Lemmatization | về dạng từ điển: *better*→*good* | Phân tích ngôn ngữ |
+| Tách câu | dấu chấm trong "TP. Huế" hay "3.5" không kết thúc câu | Có, khi cắt đoạn cho RAG |
+| Truecasing | trả lại chữ hoa: *hà nội*→*Hà Nội* | Chữ từ nhận dạng giọng nói |
 | Tách từ | "học sinh" là 1 từ | Tiếng Việt, Trung, Nhật, Thái |
 
 Tiếng Việt không biến hình nên không cần stemming, nhưng **ranh giới từ** lại khó: "học sinh học sinh học" = *học sinh / học / sinh học*.

@@ -123,6 +123,27 @@ One keyring: 12 requests give exactly one text. Eight keyrings: more variety, an
 
 Model cards, datasheets, pre-release evaluation, NIST AI RMF, ISO 42001, the **OWASP Top 10 for LLMs**, the EU AI Act. Licences: open weights ≠ open source; read the terms before commercial use.
 
+::more Two OWASP checklists for 2026::
+
+One list is [for LLM applications](https://genai.owasp.org/top-10-for-llm-applications-2026/) and one [for agents](https://genai.owasp.org/top-10-for-agentic-applications-2026/). Read them as a checklist: where does your system stop each row?
+
+| | LLM applications (LLM01–10) | Agents (ASI01–10) |
+|---|---|---|
+| 1 | Prompt injection | Agent goal hijack |
+| 2 | Sensitive information disclosure | Tool misuse and exploitation |
+| 3 | **Excessive agency** (up from 6) | Identity and privilege abuse |
+| 4 | Supply chain | Agentic supply chain |
+| 5 | Data and model poisoning | Unexpected code execution |
+| 6 | **Unbounded consumption** (up from 10) | Memory and context poisoning |
+| 7 | Misinformation | Insecure inter-agent communication |
+| 8 | Hidden context exposure (formerly system prompt leakage) | Cascading failures |
+| 9 | Vector and embedding weaknesses | Human–agent trust exploitation |
+| 10 | Improper output handling | Rogue agents |
+
+Row 10 on the left is often forgotten: text written by an LLM is **untrusted data**. Feeding it straight into SQL, HTML or a shell reopens the web's oldest holes. Filter and escape it as you would text typed by a user.
+
+::end::
+
 ```quiz
 Q: Why does right/wrong grading encourage hallucination?
 A: A guess has some chance of scoring while "I don't know" always gets 0, so maximizing the score means always guessing.

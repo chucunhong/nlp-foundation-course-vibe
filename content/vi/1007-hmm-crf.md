@@ -91,6 +91,12 @@ assert all((a, b) != (2, 0) for a, b in zip(p2, p2[1:]))
 
 **Hai người họ hàng.** *Maximum entropy* (MaxEnt) là tên cũ trong NLP của hồi quy softmax: trong mọi phân phối khớp với số đếm đặc trưng, chọn phân phối **ít giả định nhất**. **Structured perceptron** (Collins 2002) bỏ luôn xác suất: chạy Viterbi, nếu chuỗi đoán sai thì cộng đặc trưng của chuỗi đúng và trừ đặc trưng của chuỗi đoán. Rất ngắn, không cần $Z(x)$, và thường gần bằng CRF khi lấy trung bình trọng số.
 
+::more Bộ gán nhãn Brill: học ra luật đọc được::
+
+**Transformation-based learning** ([Brill 1995](https://aclanthology.org/J95-4004/)) không dùng xác suất lúc dự đoán. Đầu tiên gán cho mỗi từ nhãn phổ biến nhất của nó. Rồi lặp: thử mọi luật dạng "đổi nhãn X thành Y nếu từ trước mang nhãn Z", giữ luật sửa được nhiều lỗi nhất, áp dụng, tìm luật kế tiếp. Kết quả là một danh sách ngắn các luật theo thứ tự mà người đọc hiểu và sửa được. Ý "mỗi bước sửa lỗi còn lại của bước trước" cũng là ý của boosting ([[cay]]).
+
+::end::
+
 ## Về sau
 
 - **BiLSTM-CRF** (2015): mạng cho điểm phát $\phi$, CRF giữ điểm chuyển. Chuẩn NER nhiều năm.

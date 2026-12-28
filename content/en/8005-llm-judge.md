@@ -101,6 +101,23 @@ The naive "95%" interval is right only about two thirds of the time. The cluster
 
 The same logic applies to agents: five runs of one task form **one cluster**, not five tasks. Rerunning reduces noise *within* a task; it does not replace adding new tasks.
 
+::more Ablation: remove a part to see which part deserves credit::
+
+Every paper has an **ablation** table: the full system, then the score after removing each part in turn. It is easy to misread because parts **overlap**. In the made-up example below, A and B fix the same kind of error, and C only helps once A is there.
+
+::code 4::
+
+In the same system A is worth 6 points or 1 point depending on the **order of adding**. Removing B costs only 1 point, yet B is not useless: A is covering for it. The average over all orders is exactly the Shapley value ([[quy-nguon]]).
+
+When you read or build an ablation table:
+
+1. Ask whether it *adds step by step* or *removes one part*. Ideally show both.
+2. Every row must be **tuned again** with equal care; an ablated version that keeps the full system's hyperparameters is at a disadvantage.
+3. Error bars are needed: a 0.3-point gap from a single run is noise.
+4. Compare with a version of **equal parameter count or cost**, or the win may only come from a bigger model.
+
+::end::
+
 ```quiz
 Q: What is the cheapest way to reduce position bias?
 A: Judge both AB and BA; count a win only when the two agree, otherwise a tie.

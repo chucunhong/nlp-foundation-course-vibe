@@ -2,19 +2,19 @@
 "updated": "28/12/2026",
 "items": [
 {
-"id": "2612.39766",
-"title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-"date": "2026-12-23",
-"abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code.…",
-"votes": 234,
-"lesson": "agent"
-},
-{
 "id": "2612.41291",
 "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
 "date": "2026-12-24",
 "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each…",
-"votes": 230,
+"votes": 239,
+"lesson": "agent"
+},
+{
+"id": "2612.39766",
+"title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+"date": "2026-12-23",
+"abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code.…",
+"votes": 236,
 "lesson": "agent"
 },
 {
@@ -22,7 +22,7 @@
 "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
 "date": "2026-12-22",
 "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the…",
-"votes": 218,
+"votes": 223,
 "lesson": "agent"
 },
 {
@@ -30,7 +30,7 @@
 "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
 "date": "2026-12-24",
 "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness…",
-"votes": 186,
+"votes": 189,
 "lesson": "agent"
 },
 {
@@ -38,7 +38,7 @@
 "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
 "date": "2026-12-19",
 "abstract": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared…",
-"votes": 78,
+"votes": 79,
 "lesson": "sparse-attention"
 },
 {
@@ -78,7 +78,7 @@
 "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
 "date": "2026-12-23",
 "abstract": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and…",
-"votes": 58,
+"votes": 59,
 "lesson": "agent"
 },
 {
@@ -106,6 +106,14 @@
 "lesson": "benchmark"
 },
 {
+"id": "2612.34357",
+"title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+"date": "2026-12-21",
+"abstract": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the…",
+"votes": 38,
+"lesson": "toi-uu"
+},
+{
 "id": "2612.39578",
 "title": "WorldVerse: Any Views To Compose, One World To Traverse",
 "date": "2026-12-23",
@@ -124,8 +132,8 @@
 {
 "id": "2612.34691",
 "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
-"date": "2026-12-21",
-"abstract": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations lies at the heart of genomic medicine and drug target discovery. While LLM-powered autonomous AI agents are rapidly transforming coding and research workflows, we still lack a rigorous test of whether they can conduct end-to-end scientific discovery in human genetics. We introduce LiveGeneBench, a…",
+"date": "2026-12-23",
+"abstract": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations is central to genomic medicine and drug target discovery. Autonomous AI agents powered by LLMs have advanced across coding, mathematics, and research workflows, yet we lack a rigorous test of whether they can conduct full scientific discovery in human genetics. We introduce LiveGeneBench, an extensible…",
 "votes": 33,
 "lesson": "agent"
 },
@@ -170,6 +178,22 @@
 "lesson": "da-phuong-thuc"
 },
 {
+"id": "2612.38570",
+"title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+"date": "2026-12-23",
+"abstract": "Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model's interpretation. Memory used this way remains advisory, suggesting what to do without explicitly determining action admissibility or candidate values.…",
+"votes": 19,
+"lesson": "agent"
+},
+{
+"id": "2612.37610",
+"title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+"date": "2026-12-23",
+"abstract": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising…",
+"votes": 19,
+"lesson": "agent"
+},
+{
 "id": "2612.39608",
 "title": "Polyphase Looped Language Models",
 "date": "2026-12-23",
@@ -186,6 +210,14 @@
 "lesson": "mien-khac"
 },
 {
+"id": "2612.40502",
+"title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+"date": "2026-12-24",
+"abstract": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values…",
+"votes": 15,
+"lesson": "kv-cache"
+},
+{
 "id": "2612.38446",
 "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
 "date": "2026-12-23",
@@ -200,22 +232,6 @@
 "abstract": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In…",
 "votes": 14,
 "lesson": "rl-suy-luan"
-},
-{
-"id": "2612.40502",
-"title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-"date": "2026-12-24",
-"abstract": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values…",
-"votes": 14,
-"lesson": "kv-cache"
-},
-{
-"id": "2612.38570",
-"title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
-"date": "2026-12-23",
-"abstract": "Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model's interpretation. Memory used this way remains advisory, suggesting what to do without explicitly determining action admissibility or candidate values.…",
-"votes": 14,
-"lesson": "agent"
 },
 {
 "id": "2612.40097",
@@ -239,6 +255,22 @@
 "date": "2026-12-24",
 "abstract": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use…",
 "votes": 12,
+"lesson": "agent"
+},
+{
+"id": "2612.41334",
+"title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+"date": "2026-12-24",
+"abstract": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework…",
+"votes": 11,
+"lesson": "phan-cung"
+},
+{
+"id": "2612.39241",
+"title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+"date": "2026-12-23",
+"abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often…",
+"votes": 11,
 "lesson": "agent"
 },
 {
@@ -338,6 +370,14 @@
 "lesson": "da-phuong-thuc"
 },
 {
+"id": "2612.40783",
+"title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+"date": "2026-12-24",
+"abstract": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control primitives fixed, leaving agents unable to compute 3D geometry or contact criteria across vision, tactile, and force feedback. In long-horizon manipulation, raw…",
+"votes": 6,
+"lesson": "agent"
+},
+{
 "id": "2612.37946",
 "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
 "date": "2026-12-22",
@@ -359,7 +399,7 @@
 "date": "2026-12-22",
 "abstract": "Interactive world models struggle to combine unbounded spatial persistence, faithful editing, autonomous dynamics, and drift-free observation because existing video and coupled 3D-state pipelines entangle memory, physics, and appearance inside bounded rollouts. We introduce VoxWM (Self-Evolving Voxel World Model), a decoupled paradigm centered on an unbounded, explicit Global Voxel Map as the sole cross-module and…",
 "votes": 5,
-"lesson": "harness"
+"lesson": "mien-khac"
 },
 {
 "id": "2612.40532",
@@ -368,6 +408,14 @@
 "abstract": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state report and answers with tool calls that locate points, move the arms and shape the hands. We evaluate seven models, each at its provider's high reasoning setting, on 33 tasks in 4,305 trials, and a…",
 "votes": 4,
 "lesson": "llm-judge"
+},
+{
+"id": "2612.27098",
+"title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+"date": "2026-12-21",
+"abstract": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever gradients, and…",
+"votes": 4,
+"lesson": "tieng-noi"
 },
 {
 "id": "2612.23584",
@@ -390,6 +438,14 @@
 "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
 "date": "2026-12-22",
 "abstract": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction,…",
+"votes": 3,
+"lesson": "agent"
+},
+{
+"id": "2612.37753",
+"title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
+"date": "2026-12-22",
+"abstract": "Video models can now render shots that hold up in an advertisement or a short film. A single prompt still rarely yields a film that a client would accept. Commercial work must follow the brief, keep production craft consistent across shots, and remain accountable and editable after delivery. We present UniVA-Skill, an open-source full-stack harness that equips the UniVA Plan-Act agent for this kind of production.…",
 "votes": 3,
 "lesson": "agent"
 },
@@ -448,6 +504,14 @@
 "abstract": "Popular heuristics for solving combinatorial optimization problems on graphs, such as greedy descent, simulated annealing, and Langevin-based samplers, often rely on local search and sampling methods. These methods use hand-designed rules to explore the space of feasible solutions. In contrast, neural solvers learn a distribution over the space of feasible solutions, with the goal of assigning more mass to…",
 "votes": 2,
 "lesson": "giai-ma"
+},
+{
+"id": "2612.35525",
+"title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+"date": "2026-12-21",
+"abstract": "Causal world models enable interactive video generation under camera and action control, yet their Diffusion Transformer (DiT) backbones incur prohibitive memory footprints and strict latency bottlenecks. While weight-activation quantization effectively alleviates both costs in bi-directional video diffusion models, directly applying it to causal world models causes severe visual degradation over long-horizon…",
+"votes": 2,
+"lesson": "phan-tich-loi"
 },
 {
 "id": "2612.28568",
@@ -552,14 +616,6 @@
 "abstract": "Continuous diffusion language models (CDLMs) offer a promising approach to parallel text generation through iterative denoising. At inference time, a sampler turns the model's predictions into text, typically by simulating a probability-flow ODE. However, even accurate integration can produce incompatible combinations of individually plausible tokens when the model underestimates their dependence. We introduce…",
 "votes": 0,
 "lesson": "diffusion-lm"
-},
-{
-"id": "2612.41334",
-"title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
-"date": "2026-12-24",
-"abstract": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework…",
-"votes": 0,
-"lesson": "phan-cung"
 },
 {
 "id": "2612.41320",
@@ -1186,6 +1242,14 @@
 "lesson": "phan-tich-loi"
 },
 {
+"id": "2612.40423",
+"title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+"date": "2026-12-24",
+"abstract": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model…",
+"votes": 0,
+"lesson": "agent"
+},
+{
 "id": "2612.40067",
 "title": "Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference",
 "date": "2026-12-23",
@@ -1432,14 +1496,6 @@
 "abstract": "Visual document retrieval aims to efficiently identify fine-grained query-relevant evidence from long and visually rich documents. Multi-vector retrieval models are effective at localizing such evidence through fine-grained late interaction, but storing and matching hundreds of vectors per page incurs substantial memory and computation costs. Existing compression methods reduce this overhead through pruning or…",
 "votes": 0,
 "lesson": "tim-kiem-thuc-chien"
-},
-{
-"id": "2612.39241",
-"title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-"date": "2026-12-23",
-"abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often…",
-"votes": 0,
-"lesson": "agent"
 },
 {
 "id": "2612.39218",
@@ -3482,14 +3538,6 @@
 "lesson": "llm-judge"
 },
 {
-"id": "2612.34357",
-"title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
-"date": "2026-12-21",
-"abstract": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the…",
-"votes": 0,
-"lesson": "toi-uu"
-},
-{
 "id": "2612.34353",
 "title": "ImmuneCoT: Learning Reasoning Immunity via Privileged On-Policy Self-Distillation",
 "date": "2026-12-21",
@@ -3952,30 +4000,6 @@
 "abstract": "Document extraction is usually scored on the boxes that have something in them. I score open vision-language models twice on the same synthetic Form I-9 pages: on the fields they read, and on the audit a deterministic rules oracle derives from those readings. Two studies, each registered before its test seed existed. On 240 pages under a question silent on empty boxes, three 7B to 8B readers matched 0.998 to 0.999…",
 "votes": 0,
 "lesson": "da-phuong-thuc"
-},
-{
-"id": "2612.33717",
-"title": "Automated Collection of Data on Occupational Regulation Using AI Agents",
-"date": "2026-12-20",
-"abstract": "Context: Detailed and comparable data on entry regulation in the professions are almost non-existent, particularly in the EU, and collecting them manually takes years. Data: We present a dataset on entry regulation covering 53 professions in 48 jurisdictions, a total of 2,544 profession x country pairs. For each pair, it describes the regulatory regimes, qualification tracks, reserved activities and other entry…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.33628",
-"title": "Cut Where Tokens Conflict, Keep What Will Be Read:Learned First-Stage KV Compression for Sparse Attention",
-"date": "2026-12-20",
-"abstract": "Compressed sparse attention first compresses the key-value cache into fewer entries and then reads only the entries a query needs; the second stage can only retrieve what the first preserved, yet the first stage usually pools tokens at a fixed stride. We study first-stage compression of a frozen model under an exact entry budget, applied causally while the text is read and without knowing the question. Our method…",
-"votes": 0,
-"lesson": "sparse-attention"
-},
-{
-"id": "2612.32866",
-"title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
-"date": "2026-12-20",
-"abstract": "Most 4-bit AdamW optimizers shrink optimizer states from 8.0 to 1.00 or 0.51 B/p yet keep a 4.0 B/p FP32 master copy, stalling persistent memory near 4.51-5.52 B/p. We present ZipSRAdamW (v0.1.0, Triton v3.1, Schema v2), a pure Python and Triton optimizer that deletes the FP32 master copy on dense 2D blocks while keeping full elementwise second moments, running on CUDA (SM75/SM80/SM120) and ROCm 6.4 with zero C++…",
-"votes": 0,
-"lesson": "toi-uu"
 }
 ],
 "posts": [
@@ -6656,6 +6680,11 @@
 "example": "Beyond Predictive Confidence: First-Hit Attention Paths for Answer Error Detection"
 },
 {
+"name": "RSI",
+"count": 6,
+"example": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+},
+{
 "name": "MATH-500",
 "count": 6,
 "example": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing"
@@ -6666,9 +6695,9 @@
 "example": "MARPLE: Large Language Models Are Scalable Robot Policy Learners"
 },
 {
-"name": "RSI",
-"count": 5,
-"example": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+"name": "Llama-3.2",
+"count": 6,
+"example": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling"
 },
 {
 "name": "MBPP",
@@ -6691,9 +6720,9 @@
 "example": "MARPLE: Large Language Models Are Scalable Robot Policy Learners"
 },
 {
-"name": "Llama-3.2",
-"count": 5,
-"example": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling"
+"name": "CAD",
+"count": 4,
+"example": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows"
 },
 {
 "name": "LLM-Based",
@@ -6711,11 +6740,6 @@
 "example": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps"
 },
 {
-"name": "CAD",
-"count": 3,
-"example": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows"
-},
-{
 "name": "SIDs",
 "count": 3,
 "example": "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation"
@@ -6729,11 +6753,6 @@
 "name": "MRI",
 "count": 3,
 "example": "Interpreting a multi-device brain foundation model with the Jacobian lens"
-},
-{
-"name": "PDE",
-"count": 3,
-"example": "A harness for evaluating coding agents that build surrogate models"
 },
 {
 "name": "AutomationBench",
@@ -6761,11 +6780,6 @@
 "example": "How Many Samples Does an LLM Agent Need to Play a Mixed Equilibrium?"
 },
 {
-"name": "Rank-1",
-"count": 3,
-"example": "Gated and Higher-Rank Delta Learning"
-},
-{
 "name": "ALFWorld",
 "count": 3,
 "example": "Loop or Ask? Where Decision Models Should Spend Extra Compute"
@@ -6776,17 +6790,7 @@
 "example": "Discovering Recurring Tasks in Language Model Agent Logs by Clustering Execution Traces"
 },
 {
-"name": "RoboLab",
-"count": 3,
-"example": "FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning"
-},
-{
 "name": "VLAs",
-"count": 3,
-"example": "Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs"
-},
-{
-"name": "WAMs",
 "count": 3,
 "example": "Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs"
 },
@@ -6799,11 +6803,6 @@
 "name": "Gemma-3",
 "count": 3,
 "example": "Whether a Language Model Follows a Repeated Error Depends on Its Form and Order"
-},
-{
-"name": "WAM",
-"count": 3,
-"example": "WAM Beats VLA on Most Tasks in a Controlled Comparison"
 }
 ],
 "models": [
@@ -6823,21 +6822,21 @@
 },
 {
 "id": "openai/gpt-6.2-cyber",
-"date": "2026-12-21",
+"date": "2026-12-22",
 "context": 1050000,
 "input": 40.0,
 "output": 200.0
 },
 {
 "id": "anthropic/claude-opus-5.6",
-"date": "2026-12-21",
+"date": "2026-12-22",
 "context": 1000000,
 "input": 4.0,
 "output": 20.0
 },
 {
 "id": "anthropic/claude-sonnet-5.6",
-"date": "2026-12-21",
+"date": "2026-12-22",
 "context": 1000000,
 "input": 2.0,
 "output": 10.0
@@ -6858,7 +6857,7 @@
 },
 {
 "id": "meta/muse-glimmer-1.5",
-"date": "2026-12-18",
+"date": "2026-12-19",
 "context": 1048576,
 "input": 0.29,
 "output": 1.2
@@ -6900,21 +6899,21 @@
 },
 {
 "id": "google/lyria-4",
-"date": "2026-12-15",
+"date": "2026-12-16",
 "context": 1048576,
 "input": 0.0,
 "output": 0.0
 },
 {
 "id": "juice/juice-1",
-"date": "2026-12-15",
+"date": "2026-12-16",
 "context": 32000,
 "input": 4.0,
 "output": 22.0
 },
 {
 "id": "scaledown/toolcall-fast",
-"date": "2026-12-15",
+"date": "2026-12-16",
 "context": 100000,
 "input": 0.04,
 "output": 0.0
@@ -6935,7 +6934,7 @@
 },
 {
 "id": "google/gemini-nano-banana-3",
-"date": "2026-12-08",
+"date": "2026-12-09",
 "context": 131072,
 "input": 1.5,
 "output": 7.5
@@ -6951,8 +6950,8 @@
 "id": "qwen/qwen4-35b-a3b",
 "date": "2026-12-04",
 "context": 1048576,
-"input": 0.02,
-"output": 0.15
+"input": 0.06,
+"output": 0.36
 },
 {
 "id": "minimax/minimax-m4",
@@ -6970,21 +6969,21 @@
 },
 {
 "id": "amazon/ergo-1.0",
-"date": "2026-12-01",
+"date": "2026-12-02",
 "context": 1048576,
 "input": 1.0,
 "output": 3.0
 },
 {
 "id": "~google/gemini-carbon-latest",
-"date": "2026-11-30",
+"date": "2026-12-01",
 "context": 1048576,
 "input": 4.0,
 "output": 20.0
 },
 {
 "id": "~google/gemini-neon-latest",
-"date": "2026-11-30",
+"date": "2026-12-01",
 "context": 1048576,
 "input": 3.0,
 "output": 15.0
@@ -7019,21 +7018,21 @@
 },
 {
 "id": "upstage/solar-mini-4-5",
-"date": "2026-11-24",
+"date": "2026-11-25",
 "context": 524288,
 "input": 0.03,
 "output": 0.12
 },
 {
 "id": "upstage/solar-pro-4-contributor",
-"date": "2026-11-24",
+"date": "2026-11-25",
 "context": 524288,
 "input": 0.09,
 "output": 0.36
 },
 {
 "id": "xiaomi/mimo-v2.6-flash-mopd",
-"date": "2026-11-23",
+"date": "2026-11-24",
 "context": 1048576,
 "input": 0.5,
 "output": 1.0
@@ -7068,28 +7067,28 @@
 },
 {
 "id": "openai/gpt-6.2-astra-pro",
-"date": "2026-11-17",
+"date": "2026-11-18",
 "context": 1050000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "openai/gpt-6.2-astra",
-"date": "2026-11-17",
+"date": "2026-11-18",
 "context": 1050000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "openai/gpt-6.2-sol-pro",
-"date": "2026-11-17",
+"date": "2026-11-18",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
 },
 {
 "id": "openai/gpt-6.2-sol",
-"date": "2026-11-17",
+"date": "2026-11-18",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
@@ -7110,28 +7109,28 @@
 },
 {
 "id": "inclusionai/ling-3.2-flash",
-"date": "2026-11-13",
+"date": "2026-11-14",
 "context": 262144,
 "input": 0.3,
 "output": 0.9
 },
 {
 "id": "google/gemini-4-hydrogen",
-"date": "2026-11-12",
+"date": "2026-11-13",
 "context": 1048576,
 "input": 1.5,
 "output": 7.5
 },
 {
 "id": "baidu/ernie-5.5-flash-preview",
-"date": "2026-11-10",
+"date": "2026-11-11",
 "context": 1024000,
 "input": 0.28,
 "output": 1.13
 },
 {
 "id": "baidu/ernie-light-dt-1.0-intl",
-"date": "2026-11-10",
+"date": "2026-11-11",
 "context": 1024000,
 "input": 1.13,
 "output": 3.94
@@ -7145,21 +7144,21 @@
 },
 {
 "id": "thinkingmachines/inkling-2-small",
-"date": "2026-11-09",
+"date": "2026-11-10",
 "context": 1048576,
 "input": 0.15,
 "output": 0.5
 },
 {
 "id": "anthropic/claude-fable-5.2",
-"date": "2026-11-09",
+"date": "2026-11-10",
 "context": 1000000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "meta/muse-ember",
-"date": "2026-11-09",
+"date": "2026-11-10",
 "context": 1048576,
 "input": 0.1,
 "output": 0.5
@@ -7173,14 +7172,14 @@
 },
 {
 "id": "liquid/lfm-3-1.7b",
-"date": "2026-11-06",
+"date": "2026-11-07",
 "context": 262144,
 "input": 0.08,
 "output": 0.2
 },
 {
 "id": "google/gemini-omni-1.2-flash",
-"date": "2026-11-05",
+"date": "2026-11-06",
 "context": 131072,
 "input": 1.5,
 "output": 9.0
@@ -7208,14 +7207,14 @@
 },
 {
 "id": "google/gemini-omni-1.1-flash",
-"date": "2026-11-04",
+"date": "2026-11-05",
 "context": 131072,
 "input": 1.5,
 "output": 9.0
 },
 {
 "id": "ricursiveai/ripple-65b-preview",
-"date": "2026-11-04",
+"date": "2026-11-05",
 "context": 131072,
 "input": 0.2,
 "output": 0.6
@@ -7229,7 +7228,7 @@
 },
 {
 "id": "motif-technologies/motif-3",
-"date": "2026-11-02",
+"date": "2026-11-03",
 "context": 262144,
 "input": 0.3,
 "output": 1.2
@@ -7264,28 +7263,28 @@
 },
 {
 "id": "particle-ai/particle-1",
-"date": "2026-10-28",
+"date": "2026-10-29",
 "context": 1048576,
 "input": 0.07,
 "output": 0.5
 },
 {
 "id": "openai/gpt-6.1-terra-pro",
-"date": "2026-10-26",
+"date": "2026-10-27",
 "context": 1050000,
 "input": 1.0,
 "output": 5.0
 },
 {
 "id": "openai/gpt-6.1-terra",
-"date": "2026-10-26",
+"date": "2026-10-27",
 "context": 1050000,
 "input": 1.0,
 "output": 5.0
 },
 {
 "id": "moonshotai/kimi-k3.1-pro",
-"date": "2026-10-23",
+"date": "2026-10-24",
 "context": 1048576,
 "input": 0.3,
 "output": 8.0
@@ -7327,7 +7326,7 @@
 },
 {
 "id": "meta/muse-spark-open",
-"date": "2026-10-15",
+"date": "2026-10-16",
 "context": 1048576,
 "input": 1.25,
 "output": 4.25
@@ -7341,14 +7340,14 @@
 },
 {
 "id": "~unbiased/pareto-latest",
-"date": "2026-10-13",
+"date": "2026-10-14",
 "context": 262144,
 "input": -1000000.0,
 "output": -1000000.0
 },
 {
 "id": "liquid/lfm-2.5-24b-a2b",
-"date": "2026-10-13",
+"date": "2026-10-14",
 "context": 128000,
 "input": 0.05,
 "output": 0.7
@@ -7383,7 +7382,7 @@
 },
 {
 "id": "anthropic/claude-haiku-5.5",
-"date": "2026-10-07",
+"date": "2026-10-08",
 "context": 1000000,
 "input": 0.1,
 "output": 0.5
@@ -7406,19 +7405,19 @@
 "id": "inclusionai/ling-3.1-flash",
 "date": "2026-10-02",
 "context": 1048576,
-"input": 0.075,
-"output": 0.225
+"input": 0.4,
+"output": 1.2
 },
 {
 "id": "openai/gpt-6.1-sol-pro",
-"date": "2026-09-29",
+"date": "2026-09-30",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
 },
 {
 "id": "openai/gpt-6.1-sol",
-"date": "2026-09-29",
+"date": "2026-09-30",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0

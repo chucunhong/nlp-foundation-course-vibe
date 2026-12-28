@@ -48,7 +48,7 @@ The **causal encoder–decoder** (DeepSeek-V4.1-Flash, 2026) takes this to the l
 | TPA | represent Q, K, V as tensor products |
 | Exclusive self-attention (XSA) | remove from the output the component aligned with the token itself |
 
-> **What is an attention sink?** Softmax forces weights to sum to 1. When nothing is worth looking at, a head dumps its attention on the first token like a rubbish bin. StreamingLLM found that evicting those first tokens from the cache breaks the model.
+> **What is an attention sink?** Softmax forces weights to sum to 1. When nothing is worth looking at, a head dumps its attention on the first token like a rubbish bin. StreamingLLM found that evicting those first tokens from the cache breaks the model. A companion phenomenon is **massive activations**: a few channels of a few tokens take extremely large values. [Sun 2026](https://arxiv.org/abs/2603.05498) shows that the two occur together mainly because of pre-norm placement, not out of necessity.
 
 ```quiz
 Q: What is GQA with $h_{kv}=h$ and with $h_{kv}=1$?

@@ -21,6 +21,8 @@ The letter "ế" can be stored as **one** character (precomposed, NFC) or **thre
 | Stopword removal | drops "the", "of" | IDF already does this |
 | Stemming (Porter) | chops endings by rule: *running*→*run* | English search |
 | Lemmatization | dictionary form: *better*→*good* | Linguistic analysis |
+| Sentence splitting | the dot in "Dr. Smith" or "3.5" does not end a sentence | Yes, when chunking for RAG |
+| Truecasing | restore capitals: *hà nội*→*Hà Nội* | Speech recognition output |
 | Word segmentation | "học sinh" (student) is one word | Vietnamese, Chinese, Japanese, Thai |
 
 Vietnamese has no inflection, so stemming is unnecessary, but **word boundaries** are hard: "học sinh học sinh học" = *học sinh / học / sinh học* (students / study / biology).

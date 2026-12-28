@@ -55,6 +55,7 @@ Máy đưa ra vài cách phân tích; từ điển chọn. FST từng là xươn
 
 - **WordNet**: các nhóm đồng nghĩa nối bằng quan hệ *là một loại* (hypernym), *là bộ phận* (meronym), trái nghĩa.
 - **Phân biệt nghĩa từ** (WSD): chọn đúng nghĩa trong ngữ cảnh. Đường cơ sở khó thắng: luôn lấy nghĩa phổ biến nhất. **Lesk**: chọn nghĩa có định nghĩa trùng nhiều từ nhất với câu.
+- **Tự tìm ra nghĩa** (WSI): không có từ điển thì gom các ngữ cảnh của một từ thành cụm, mỗi cụm coi là một nghĩa ([Schütze 1998](https://aclanthology.org/J98-1004/)). **Thay từ trong ngữ cảnh** (lexical substitution) hỏi từ nào thế được vào chỗ đó, nên không cần danh sách nghĩa.
 - **Gán vai nghĩa** (SRL): "An tặng Bình sách" và "Bình được An tặng sách" có cùng vai: người cho, người nhận, vật. Dữ liệu: PropBank, FrameNet.
 - **AMR**: cả câu thành một đồ thị khái niệm; hai câu cùng nghĩa ra cùng đồ thị. Đo bằng **Smatch** (F1 trên bộ ba).
 - **Dạng logic**: `∃x. sách(x) ∧ tặng(An, Bình, x)`; phân tích ngữ nghĩa ngày nay thường là text-to-SQL.

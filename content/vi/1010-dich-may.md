@@ -57,6 +57,14 @@ Hãy để ý phân số ở bước E: nó là **phép chuẩn hóa trên các 
 
 **EM** còn dùng ở: HMM không nhãn (Baum–Welch), hỗn hợp Gauss, pLSA, huấn luyện tokenizer Unigram.
 
+::more Trước thống kê: dịch theo luật và theo ví dụ::
+
+- **Theo luật** (RBMT): từ điển và luật do chuyên gia viết. Có ba mức: dịch từng từ rồi đảo chỗ; **chuyển đổi** cây cú pháp nguồn sang cây đích; hoặc đi qua một **ngôn ngữ trung gian** (interlingua) chỉ chứa nghĩa. Mức càng sâu thì càng ít luật cho mỗi cặp tiếng, nhưng phân tích càng khó. Nay còn dùng cho vài tiếng gần nhau hoặc rất ít dữ liệu (Apertium).
+- **Theo ví dụ** (EBMT, Nagao 1984): tìm câu đã dịch giống nhất, thay phần khác. Đưa vài câu dịch tương tự vào prompt của LLM là cùng ý đó.
+- **Bộ nhớ dịch** (translation memory): kho câu đã dịch mà dịch giả tra bằng khớp mờ ([[tien-xu-ly]]). Đến nay vẫn là công cụ hằng ngày của nghề dịch.
+
+::end::
+
 ::more Hai câu hỏi của năm 2026::
 
 **Hai câu hỏi của năm 2026**

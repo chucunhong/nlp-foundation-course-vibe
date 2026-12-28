@@ -63,6 +63,12 @@ Here the viewing probabilities are given; in real life they must be estimated, f
 
 **Diversity**: "jaguar" may be a car or a cat, so the top 10 should contain both. **α-nDCG** discounts documents that repeat an aspect already covered. **Cranfield-style evaluation** (since the 1960s): a fixed collection + queries + relevance labels; TREC and BEIR follow this mould ([[do-do-truy-hoi]]).
 
+::more Writing to be cited by answer engines: GEO::
+
+SEO optimizes a page's rank. When the search engine writes the answer itself, web authors want their page **cited** in that answer: **generative engine optimization** ([Aggarwal 2023](https://arxiv.org/abs/2311.09735)). The original paper reports visibility gains of up to 40% in its experiments, depending on the domain; adding source citations, quotations and statistics helped. For anyone building RAG this is a warning: web content may be written to please the model, or even carry injected commands ([[an-toan]]), so score a source's trustworthiness separately from its relevance.
+
+::end::
+
 ```quiz
 Q: What does a positional index add to an ordinary inverted index, and why?
 A: The position of every occurrence, so that exact phrases and nearby words can be found.

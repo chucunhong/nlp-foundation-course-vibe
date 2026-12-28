@@ -60,7 +60,7 @@ Use BERT's MLM head to give each document weights over the whole vocabulary, inc
 
 $$w_t=\max_{i}\log\big(1+\text{ReLU}(z_{i,t})\big)$$
 
-A penalty keeps vectors sparse, then an inverted index works as for BM25. Relatives: doc2query, DeepCT, DeepImpact, uniCOIL.
+A penalty keeps vectors sparse, then an inverted index works as for BM25. Relatives: doc2query, DeepCT, DeepImpact, uniCOIL. No labels for your own domain? Give an LLM a few examples so that it **writes questions** for each passage, filter them, and train the retriever on the result ([Promptagator](https://arxiv.org/abs/2209.11755), with at most 8 examples).
 
 ::code 2::
 

@@ -26,6 +26,27 @@ What experiments show: consistent format matters a lot; example **order** matter
 
 For reasoning models (o1, R1 onwards): state goals and constraints, and **do not** demand "think step by step"; they already do.
 
+::more More on examples, and some foundational techniques::
+
+**What do examples teach the model?** Two results that seem to disagree:
+
+- [Min 2022](https://arxiv.org/abs/2202.12837): replacing correct labels with **random** ones barely lowers scores, across 12 models. Examples mostly convey the label set, the kind of text and the format.
+- [Wei 2023](https://arxiv.org/abs/2303.03846): **flip** the labels (praise marked as blame) and small models still answer from what they already know, while large ones follow the examples. So the larger the model, the more dangerous wrong examples are.
+
+**Extra sentences hurt.** Adding one irrelevant sentence to a maths problem makes scores drop sharply ([GSM-IC](https://arxiv.org/abs/2302.00093)). Remove the surplus, or tell the model to ignore it.
+
+| Technique | Main idea |
+|---|---|
+| **Scratchpad** ([2021](https://arxiv.org/abs/2112.00114)) | train the model to write intermediate steps on "scratch paper"; the forerunner of CoT |
+| **AutoPrompt** ([2020](https://arxiv.org/abs/2010.15980)) | use gradients to find trigger words; ancestor of automatic prompt optimization and of the GCG attack ([[an-toan]]) |
+| **Decomposed prompting** ([2022](https://arxiv.org/abs/2210.02406)) | split the job among sub-prompts, any of which can be swapped for a tool |
+| **SatLM** ([2023](https://arxiv.org/abs/2305.09656)) | the model only translates the problem into logical constraints; a solver does the reasoning |
+| **Re-reading** ([2023](https://arxiv.org/abs/2309.06275)) | write the question twice, so the second reading already knows the whole question |
+| **Chain of density** ([2023](https://arxiv.org/abs/2309.04269)) | summarize in rounds, each adding missing points without getting longer |
+| **Batch prompting** ([2023](https://arxiv.org/abs/2301.08721)) | put several questions in one call to share the cost of the instructions; too many lowers quality |
+
+::end::
+
 ## A good prompt skeleton
 
 ```text

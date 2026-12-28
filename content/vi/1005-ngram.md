@@ -83,6 +83,7 @@ assert abs(sum(lm.p(w, "ăn") for w in lm.vocab) - 1) < 1e-9
 ## N-gram ngày nay
 
 - **KenLM** vẫn dùng để lọc chất lượng dữ liệu (perplexity cao là chữ rác) và chấm lại trong nhận dạng giọng nói.
+- **Cache**: một từ vừa xuất hiện thì dễ xuất hiện lại, nên trộn thêm xác suất đếm trong vài trăm từ gần nhất. Bản nơ-ron (Grave 2016) so trạng thái ẩn hiện tại với các trạng thái đã lưu.
 - **Infini-gram** đếm n-gram bất kỳ trên hàng nghìn tỷ token bằng suffix array.
 - **Prompt lookup decoding** dùng n-gram làm bản nháp ([[speculative]]).
 - **Engram** của DeepSeek và embedding n-gram của Qwen đưa bảng tra n-gram trở lại bên trong LLM ([[moe]]).

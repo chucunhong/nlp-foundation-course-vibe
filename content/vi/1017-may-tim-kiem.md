@@ -102,6 +102,12 @@ print("true relevance ", rel); print("raw click rate ", raw.round(2), "-> best:"
 
 **Đa dạng**: câu "jaguar" có thể là xe hoặc báo, nên top 10 cần cả hai. **α-nDCG** giảm điểm cho tài liệu lặp lại một ý đã có. **Đánh giá kiểu Cranfield** (từ thập niên 1960): kho cố định + câu hỏi + nhãn liên quan; mọi bộ đo như TREC, BEIR theo khuôn này ([[do-do-truy-hoi]]).
 
+::more Viết để được máy trả lời trích dẫn: GEO::
+
+SEO tối ưu thứ hạng của trang. Khi máy tìm kiếm tự viết câu trả lời, người viết web lại muốn trang của mình **được trích dẫn** trong câu trả lời ấy: **generative engine optimization** ([Aggarwal 2023](https://arxiv.org/abs/2311.09735)). Bài gốc báo cáo độ hiện diện tăng tới 40% trong thí nghiệm của họ, tùy lĩnh vực; các cách có ích là thêm trích dẫn nguồn, lời dẫn và số liệu. Với người làm RAG, đây là lời cảnh báo: nội dung web có thể được viết để chiều lòng model, thậm chí chèn lệnh ([[an-toan]]), nên cần chấm độ tin cậy của nguồn riêng với độ liên quan.
+
+::end::
+
 ```quiz
 Q: Chỉ mục vị trí thêm gì so với chỉ mục ngược thường, và để làm gì?
 A: Vị trí của từng lần xuất hiện, để tìm đúng cụm từ và các từ đứng gần nhau.

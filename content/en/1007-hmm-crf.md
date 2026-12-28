@@ -50,6 +50,12 @@ $Z(x)$ sums over all label sequences and is computed with forward. The loss is $
 
 **Two relatives.** *Maximum entropy* (MaxEnt) is NLP's old name for softmax regression: among all distributions that match the feature counts, choose the one that **assumes least**. The **structured perceptron** (Collins 2002) drops probabilities altogether: run Viterbi, and if the predicted sequence is wrong, add the features of the correct one and subtract those of the prediction. Very short, no $Z(x)$, and with averaged weights often close to a CRF.
 
+::more The Brill tagger: learning rules you can read::
+
+**Transformation-based learning** ([Brill 1995](https://aclanthology.org/J95-4004/)) uses no probabilities at prediction time. First give every word its most common tag. Then repeat: try every rule of the form "change tag X to Y if the previous word has tag Z", keep the one that fixes the most errors, apply it, and look for the next. The result is a short ordered list of rules that a person can read and edit. The idea that each step repairs what the previous one left wrong is also the idea of boosting ([[cay]]).
+
+::end::
+
 ## What came later
 
 - **BiLSTM-CRF** (2015): a network supplies the emission scores $\phi$, the CRF keeps the transitions. The NER standard for years.

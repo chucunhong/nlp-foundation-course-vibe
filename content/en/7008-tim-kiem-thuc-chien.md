@@ -101,7 +101,7 @@ In [Qdrant's experiment](https://qdrant.tech/articles/predicting-weak-retrieval/
 
 ## The BM42 story: read the correction too
 
-In 2024 Qdrant announced **BM42**, which replaces term frequency in BM25 with attention, along with a benchmark saying it was better. The evaluation script had a bug. [The article today](https://qdrant.tech/articles/bm42/) opens with a correction: BM42 does **not** beat BM25 and should be treated as an experiment. The team went on to **miniCOIL**: keep the BM25 formula, add a very small vector per word to separate meanings (a fruit "bat" and a baseball "bat").
+In 2024 Qdrant announced **BM42**, which replaces term frequency in BM25 with attention, along with a benchmark saying it was better. The evaluation script had a bug. [The article today](https://qdrant.tech/articles/bm42/) opens with a correction: BM42 does **not** beat BM25 and should be treated as an experiment. The team went on to **miniCOIL**: keep the BM25 formula, add a very small vector per word to separate meanings (the flying animal "bat" and the baseball "bat").
 
 Two lessons. Engineering blogs give you what papers do not, but **nobody reviews them before publication**. And when an old baseline like BM25 loses easily, suspect the evaluation first.
 

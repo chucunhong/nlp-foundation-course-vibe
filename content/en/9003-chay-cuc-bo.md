@@ -29,10 +29,10 @@ A common rule: a **larger model at Q4** usually beats a smaller one at Q8 of the
 ## Commands
 
 ```text
-# Ollama: đơn giản nhất / simplest
+# Ollama: simplest
 ollama run qwen3:8b
 
-# llama.cpp: kiểm soát đầy đủ / full control; cổng 8080, API kiểu OpenAI và Anthropic
+# llama.cpp: full control; port 8080, OpenAI- and Anthropic-style API
 llama-server -hf Qwen/Qwen3-8B-GGUF:Q4_K_M -c 16384 -ngl all -np 2 -ctk q8_0 -ctv q8_0
 ```
 

@@ -3,7 +3,7 @@ id: da-ngu
 title: Đa ngữ và NLP tiếng Việt
 part: 1
 level: 2
-minutes: 35
+minutes: 40
 prereq: tokenization ho-model
 ---
 Thế giới có khoảng 7.000 ngôn ngữ, nhưng phần lớn dữ liệu web là của vài chục ngôn ngữ. Bài này nói về cách chuyển năng lực sang ngôn ngữ ít dữ liệu, lấy tiếng Việt làm ví dụ.
@@ -124,13 +124,42 @@ Có. [Mukherjee 2026](https://arxiv.org/abs/2608.26576) train 40 model giống h
 |---|---|
 | Encoder | PhoBERT, ViSoBERT, ViDeBERTa |
 | Seq2seq | ViT5, BARTpho |
-| LLM | PhoGPT, Vistral, SeaLLM, Sailor, VAI |
+| LLM | PhoGPT, VinaLLaMA, Vistral, SeaLLM, Sailor, GreenMind (suy luận, GRPO), VAI |
 | Đọc hiểu, NLI | UIT-ViQuAD, ViNLI, ViLegalNLI |
-| Đánh giá LLM | VMLU, ViLLM-Eval, VLegal-Bench |
-| Truy hồi | Zalo Legal, VN-MTEB, BKAI |
+| Dịch | PhoMT (3 triệu cặp câu Việt–Anh) |
+| Tiếng nói | PhoWhisper (nhận dạng), các bản F5-TTS tinh chỉnh tiếng Việt (đọc) |
+| Đánh giá LLM | VMLU, ViLLM-Eval, VLegal-Bench, **V-Bench**, **THPT-Ladder** |
+| Bộ đo hiểu ngôn ngữ | VLUE |
+| Truy hồi | Zalo Legal, VN-MTEB, BKAI bi-encoder, AITeamVN Vietnamese_Embedding |
 | Cộng đồng | VLSP (thi hằng năm), underthesea |
 
 Danh sách này để tra cứu; kiểm tra giấy phép và ngày cập nhật trước khi dùng.
+
+::more V-Bench: đọc một bảng xếp hạng tiếng Việt::
+
+[V-Bench](https://vneconomy.vn/techconnect/vinuni-ra-mat-bo-cong-cu-danh-gia-nang-luc-ai-danh-cho-tieng-viet.htm) (VinUni, 7/2026) có hơn 40.000 câu hỏi và tác vụ, gồm cả văn hóa ngầm định và phương ngữ Bắc – Trung – Nam, thứ mà benchmark dịch không đo được. Đợt đầu công bố điểm của 15 model.
+
+Hãy đọc nó bằng đúng các câu hỏi ở [[benchmark]]: ai ra đề, và ai có model tham gia? [Báo chí đưa tin](https://cafef.vn/vinuni-cong-bo-xep-hang-ai-cua-ty-phu-pham-nhat-vuong-dung-tren-chatgpt-va-gemini-o-1-chi-so-188260706222217467.chn) model đứng đầu đợt đầu là của Vingroup, tập đoàn sáng lập VinUni. Điều đó không chứng tỏ kết quả sai, nhưng là lý do để tự kiểm lại trên bộ câu hỏi của bạn.
+
+::end::
+
+::more Chấm như thi tốt nghiệp THPT: cùng độ chính xác, khác điểm::
+
+Phần II của đề thi từ năm 2025 có bốn ý đúng/sai mỗi câu. Đúng 1, 2, 3, 4 ý được 0,10; 0,25; 0,50; 1,00 điểm. Đúng ba ý chỉ được **0,50** chứ không phải 0,75. Ba thí sinh dưới đây đều đúng 80% số ý:
+
+```python
+import numpy as np
+rng = np.random.default_rng(0); ladder = np.array([0, .10, .25, .50, 1.00])      # points for 0..4 correct statements in one question
+n = 100_000
+ways = {"mistakes at random    ": rng.binomial(4, .8, n),                       # every statement is right 80% of the time
+        "mistakes spread evenly": np.where(rng.random(n) < .8, 3, 4),            # almost always exactly one slip
+        "mistakes clumped      ": np.where(rng.random(n) < .8, 4, 0)}            # knows the topic or does not
+for name, right in ways.items(): print(f"{name} accuracy {right.mean() / 4:.2f}   exam score {ladder[right].mean():.2f}")
+```
+
+Điểm chênh từ 0,60 tới 0,80 chỉ vì lỗi **nằm rải hay dồn cục**. [THPT-Ladder](https://arxiv.org/abs/2608.18336) (2026) chấm LLM theo đúng luật này trên 632 câu từ 21 đề chính thức. Với đề Sử 2025, Qwen3.5-27B tụt từ nhóm 90% xuống nhóm 77% so với hơn 480 nghìn thí sinh, chỉ vì đổi cách chấm. Bài học chung: khi công việc của bạn cần **mọi phần cùng đúng**, đừng báo cáo độ chính xác trung bình.
+
+::end::
 
 ```quiz
 Q: Vì sao phải chuẩn hóa NFC trước khi xử lý tiếng Việt?

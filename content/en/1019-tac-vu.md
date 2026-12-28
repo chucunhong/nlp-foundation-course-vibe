@@ -56,6 +56,29 @@ BLEU compares only with the reference, so **copying the source** scores well. **
 
 Look at the last line: the truncated sentence has the **highest** word overlap because every word in it appears in the reference. SARI punishes it on the keep part.
 
+::more Splitting text by topic: TextTiling and the Pk metric::
+
+A long meeting transcript has no headings: where does the topic change? **TextTiling** ([Hearst 1997](https://aclanthology.org/J97-1003/)) relies on something simple: within one topic, words repeat. At every gap between two sentences, compare the few sentences before with the few after. Cut where there is a **deep valley** (much less similar than on both sides).
+
+::code 3::
+
+Replace word counts with embeddings and you get the "by meaning" chunking of [[rag]].
+
+F1 on cut positions is too harsh: being off by one sentence counts as completely wrong. **Pk** slides a window and asks whether its two ends belong to the same segment; lower is better, and near misses cost little. **WindowDiff** ([Pevzner & Hearst 2002](https://aclanthology.org/J02-1002/)) repairs some of Pk's biases by counting the boundaries inside the window.
+
+::end::
+
+::more Four more tasks people forget::
+
+| Task | Question | Pitfall |
+|---|---|---|
+| **Temporal relations** (TimeML, TempEval) | which event came first? what date is "next Tuesday"? | you need the date of writing |
+| **Multi-document summarization** | ten articles on one event → one paragraph | repeated points, sources that contradict each other |
+| **Referring expression generation** | say "it", "the cat" or "the black cat" so that the listener finds the right thing? | too little is ambiguous, too much misleads |
+| **Dropped pronouns** (zero pronouns) | Vietnamese "Ăn chưa? Rồi." (Eaten yet? Yes.) Who ate? | Vietnamese, Chinese and Japanese omit subjects; translating into English means guessing them |
+
+::end::
+
 ## Dialogue state tracking
 
 A booking assistant must remember every slot filled over many turns: `{city: Hue, date: tomorrow, people: 2}`. This is **dialogue state tracking** (DST). Its metric is **joint goal accuracy** (JGA): a turn counts only if **every slot** is right.

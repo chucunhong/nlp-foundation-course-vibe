@@ -31,6 +31,27 @@ Prompt là cách lập trình rẻ nhất: không huấn luyện, đổi trong v
 
 Với model suy luận (o1, R1 trở đi): nói rõ mục tiêu và ràng buộc, **đừng** bắt "nghĩ từng bước"; nó đã tự làm.
 
+::more Hiểu thêm về ví dụ mẫu và vài kỹ thuật nền::
+
+**Ví dụ mẫu dạy model điều gì?** Hai kết quả tưởng như trái nhau:
+
+- [Min 2022](https://arxiv.org/abs/2202.12837): thay nhãn đúng bằng nhãn **ngẫu nhiên** mà điểm gần như không giảm, trên 12 model. Ví dụ chủ yếu cho biết tập nhãn, kiểu văn bản và định dạng.
+- [Wei 2023](https://arxiv.org/abs/2303.03846): **đảo** nhãn (khen ghi là chê) thì model nhỏ vẫn trả lời theo điều đã biết, model lớn lại làm theo ví dụ. Vậy model càng lớn thì ví dụ sai càng nguy hiểm.
+
+**Câu thừa làm hại.** Thêm một câu không liên quan vào đề toán là điểm tụt mạnh ([GSM-IC](https://arxiv.org/abs/2302.00093)). Hãy bỏ bớt phần thừa, hoặc dặn model bỏ qua nó.
+
+| Kỹ thuật | Ý chính |
+|---|---|
+| **Scratchpad** ([2021](https://arxiv.org/abs/2112.00114)) | huấn luyện model viết bước trung gian ra "giấy nháp"; tiền thân của CoT |
+| **AutoPrompt** ([2020](https://arxiv.org/abs/2010.15980)) | dùng gradient tìm từ mồi; tổ tiên của tối ưu prompt tự động và của tấn công GCG ([[an-toan]]) |
+| **Decomposed prompting** ([2022](https://arxiv.org/abs/2210.02406)) | chia việc cho nhiều prompt con, thay được từng phần bằng công cụ |
+| **SatLM** ([2023](https://arxiv.org/abs/2305.09656)) | model chỉ dịch đề sang ràng buộc logic, bộ giải lo phần suy luận |
+| **Re-reading** ([2023](https://arxiv.org/abs/2309.06275)) | chép câu hỏi hai lần, lần đọc sau đã biết cả câu |
+| **Chain of density** ([2023](https://arxiv.org/abs/2309.04269)) | tóm tắt nhiều vòng, mỗi vòng thêm ý còn thiếu mà không dài hơn |
+| **Batch prompting** ([2023](https://arxiv.org/abs/2301.08721)) | gộp nhiều câu hỏi vào một lần gọi để chia tiền phần chỉ dẫn; gộp quá nhiều thì điểm giảm |
+
+::end::
+
 ## Bộ khung prompt tốt
 
 ```text

@@ -84,7 +84,7 @@ Dùng đầu MLM của BERT cho mỗi tài liệu một trọng số trên toàn
 
 $$w_t=\max_{i}\log\big(1+\text{ReLU}(z_{i,t})\big)$$
 
-Phạt để vector thưa, rồi dùng chỉ mục ngược như BM25. Họ hàng: doc2query, DeepCT, DeepImpact, uniCOIL.
+Phạt để vector thưa, rồi dùng chỉ mục ngược như BM25. Họ hàng: doc2query, DeepCT, DeepImpact, uniCOIL. Thiếu nhãn cho lĩnh vực riêng? Cho LLM vài ví dụ để nó **sinh câu hỏi** cho từng đoạn, lọc lại rồi huấn luyện bộ truy hồi ([Promptagator](https://arxiv.org/abs/2209.11755), chỉ cần tối đa 8 ví dụ).
 
 ```python
 def maxsim(q, d): return (q @ d.T).max(1).sum()
