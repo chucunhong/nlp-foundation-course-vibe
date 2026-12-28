@@ -53,4 +53,10 @@ canvas,svg{max-width:100%}
 .read{font-size:14px;color:var(--dim);min-height:1.7em;font-variant-numeric:tabular-nums}
 .ok{color:var(--acc);font-weight:600}.no{color:var(--warn);font-weight:600}
 .more{border:1px solid var(--line);border-radius:8px;padding:0 16px;margin:12px 0}.more>summary{cursor:pointer;padding:9px 0;color:var(--dim)}.more>summary b{color:var(--acc);font-weight:600;margin-right:6px}.more[open]{padding-bottom:10px}.more .more{border:0;padding:0}
-.path .more{font-size:15px;margin:-6px 0 14px}.path .more p{margin:2px 0}#side .opt>summary{font-weight:400;color:var(--dim);padding-left:14px}
+.path .qs{margin:4px 0 14px;padding-left:30px}.path .qs li{margin:7px 0}.path .qs span{display:block;color:var(--dim);font-size:15px}.path .more{font-size:15px;margin:-6px 0 14px}.path .more p{margin:2px 0}#side .opt>summary{font-weight:400;color:var(--dim);padding-left:14px}
+abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+#tip{position:fixed;z-index:20;max-width:min(320px,calc(100vw - 16px));background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14.5px;line-height:1.45;box-shadow:0 4px 14px #0003}
+figure{margin:20px 0;max-width:800px}.fg{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}.fg svg{display:block;margin:0 auto;height:auto;min-width:570px;font-family:"Segoe UI",system-ui,sans-serif}
+figcaption{color:var(--dim);font-size:14.5px;line-height:1.5;margin-top:8px}
+.bridge{background:var(--panel);border-radius:10px;padding:14px 18px;margin:18px 0;max-width:800px;font-size:15.5px}.bridge p{margin:6px 0}.bridge ul{margin:4px 0;padding-left:20px}.bridge summary{cursor:pointer}.bridge details{margin-top:8px}.bridge .s{color:var(--dim);font-size:14px}
+.ask{font-size:18.5px;font-weight:600;line-height:1.4}.ask small{display:block;font-size:14px;font-weight:400;color:var(--dim)}

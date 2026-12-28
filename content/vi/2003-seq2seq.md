@@ -4,7 +4,7 @@ title: Seq2seq và sự ra đời của attention
 part: 2
 level: 2
 minutes: 45
-prereq: lstm dich-may
+prereq: lstm
 ---
 Đây là bản lề của cả khóa học: attention ra đời để vá một lỗi cụ thể của seq2seq, rồi ba năm sau nuốt luôn phần còn lại.
 

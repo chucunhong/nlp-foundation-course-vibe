@@ -34,6 +34,8 @@ The toy knowledge base says: company Sao Mai was founded by Trần An; Trần An
 
 A single search misses `d2` ("Trần An married Lê Bình"), the link joining both ends, because the question mentions neither name. It may stumble on a passage about "graduated" but cannot tell whether that is the right person. The `x in text` check matters too: remove it and the agent confidently answers about "Hoa Đào", a company that is not in the collection. Try it.
 
+::more Do not give the agent only a search button::
+
 **Do not give the agent only a search button.** If a snippet comes from the right document but misses the table, searching again will not help. The usual tool set looks like a file system:
 
 | Tool | Job |
@@ -45,6 +47,8 @@ A single search misses `d2` ("Trần An married Lê Bình"), the link joining bo
 | `grep` | find a string inside the open document |
 
 [Mistral](https://mistral.ai/news/agentic-search/) measured this on FinanceBench (financial filings, about 147 pages on average): going from one-shot RAG to a loop with `search` alone raised accuracy by 47–53 points; adding navigation tools cut p90 latency from 255 to 154 seconds. These are the vendor's own numbers. Note too that 154 seconds is still very long: for simple lookups in short documents, one-shot RAG remains the right choice.
+
+::end::
 
 ## GraphRAG
 

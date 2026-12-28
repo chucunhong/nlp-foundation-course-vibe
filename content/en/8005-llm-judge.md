@@ -82,7 +82,7 @@ A ranking is really a prediction, so grade it by predicting matches **not used t
 
 ## The minimum statistics to know
 
-- **Standard error** of a proportion: $\sqrt{p(1-p)/n}$. With $p=0.7,n=100$: ±9 percentage points. A 3-point gap says nothing.
+- **Standard error** of a proportion: $\sqrt{p(1-p)/n}$. With $p=0.7,n=100$: 4.6 points, so the 95% interval is about twice that, ±9 percentage points. A 3-point gap says nothing.
 - **Paired comparison** on the same questions: McNemar, bootstrap, permutation. Far more powerful than two separate samples.
 - **Sample size** to detect a gap $\delta$ (80% power): $n\approx\frac{16\,p(1-p)}{\delta^2}$ per group. $\delta=0.05,p=0.7$: about 1,350.
 - **Clustered questions** (several per passage): use clustered standard errors.

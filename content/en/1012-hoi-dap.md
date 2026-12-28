@@ -13,7 +13,7 @@ Three of the oldest NLP applications. Modern systems still reuse the way they sp
 | **Closed-book** | answer from the weights |
 | **Conversational, multi-hop** | CoQA, HotpotQA, MuSiQue |
 
-An **extractive reader** gives each token two scores and picks the pair $\arg\max_{i\le j}\ s_i+e_j$. For unanswerable questions, compare with the `[CLS]` score.
+An **extractive reader** gives each token two scores and picks the pair $\arg\max_{i\le j}\ s_i+e_j$. For unanswerable questions, compare with the `[CLS]` score. Before BERT the reference model was **BiDAF** (2016): attention in both directions, question to passage and passage to question.
 
 ::code 1::
 

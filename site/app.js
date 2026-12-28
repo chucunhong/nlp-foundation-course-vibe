@@ -34,6 +34,7 @@ function renderMd(src) {
   src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => keep(tex(t, true)));
   src = src.replace(/\$([^$\n]+?)\$/g, (_, t) => keep(tex(t, false)));
   src = src.replace(/\[\[([\w-]+)\]\]/g, (_, id) => `[${tr(lessonById[id].title)}](#/b/${id})`);
+  src = src.replace(/^::fig ([\w-]+)::$/gm, '\n<div data-fig="$1"></div>\n');
   src = src.replace(/^::play ([\w-]+)::$/gm, '\n<div data-play="$1"></div>\n');
   src = src.replace(/^::more (.+)::$/gm, (_, t) => `<details class="more"><summary><b>${T('Đọc thêm', 'Read more')}</b> ${marked.parseInline(t)}</summary>\n`).replace(/^::end::$/gm, '\n</details>\n');
   const html = marked.parse(src).replace(/\u0001(\d+)\u0001/g, (_, i) => hold[i]);
@@ -98,10 +99,68 @@ function editor(lessonId, idx, code, eds) {
 const parseQuiz = body => body.split(/^Q:\s*/m).slice(1).map(x => { const [q, ...a] = x.split(/^A:\s*/m); return { q: q.trim(), a: a.join('').trim() }; });
 const rawFence = f => h('pre', {}, h('code', { html: f.lang === 'py' ? hl(f.body) : esc(f.body) }));
 
+// ---------- Chữ viết tắt ----------
+const gloss = new Map(D.glossary.map(g => [g.k, g])), glossRe = new RegExp(`(?<![\\w-])(${D.glossary.map(g => g.k).join('|')})(?=s?(?!\\w))`, 'g');
+const tip = h('div', { id: 'tip', role: 'tooltip', hidden: true });
+function showTip(e) {
+  const g = gloss.get(e.target.textContent), r = e.target.getBoundingClientRect();
+  tip.replaceChildren(h('b', {}, g.full), h('div', {}, tr(g.mean))); tip.hidden = false; document.body.append(tip);
+  tip.style.left = Math.max(8, Math.min(r.left, innerWidth - tip.offsetWidth - 8)) + 'px';
+  tip.style.top = (r.bottom + tip.offsetHeight + 8 > innerHeight ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + 'px';
+}
+const hideTip = () => { tip.hidden = true; };
+addEventListener('scroll', hideTip, { passive: true }); addEventListener('hashchange', hideTip);
+function markGloss(root) {                                      // chỉ đánh dấu lần xuất hiện đầu tiên trong bài
+  const seen = new Set(), w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) if (!w.currentNode.parentElement.closest('pre,code,a,h1,h2,h3,summary,.katex,.quiz')) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    const parts = []; let last = 0;
+    for (const m of n.data.matchAll(glossRe)) {
+      if (seen.has(m[0])) continue; seen.add(m[0]);
+      parts.push(n.data.slice(last, m.index), h('abbr', { tabindex: 0, 'aria-describedby': 'tip', onmouseenter: showTip, onfocus: showTip, onmouseleave: hideTip, onblur: hideTip }, m[0])); last = m.index + m[0].length;
+    }
+    if (parts.length) n.replaceWith(...parts, n.data.slice(last));
+  }
+}
+function pageGloss() {
+  const list = h('div'), box = h('input', { placeholder: T('Tìm: GRPO, KV…', 'Search: GRPO, KV…'), 'aria-label': T('Tìm chữ viết tắt', 'Search abbreviations') });
+  const draw = () => { const s = fold(box.value.trim()); list.replaceChildren(...D.glossary.filter(g => fold(`${g.k} ${g.full} ${g.mean.vi} ${g.mean.en}`).includes(s)).sort((a, b) => a.k.localeCompare(b.k)).map(g => h('div', { class: 'tech' }, h('span', { class: 't' }, g.k), h('span', { class: 's' }, ' ' + g.full), h('div', {}, tr(g.mean)), h('div', { class: 's' }, h('a', { href: '#/b/' + g.lesson }, tr(lessonById[g.lesson].title)))))); };
+  box.addEventListener('input', draw); draw();
+  return h('article', {}, h('h1', {}, T('Chữ viết tắt', 'Abbreviations')), h('p', {}, T('Trong bài học, rê chuột hoặc chạm vào chữ có gạch chấm để xem nghĩa.', 'In a lesson, hover over or tap a dotted abbreviation to see what it means.')), h('div', { class: 'row' }, box), list);
+}
+
+// ---------- Nối bài trước với bài sau ----------
+const corePath = D.lessons.filter(l => l.core);
+const to = l => h('a', { href: '#/b/' + l.id }, tr(l.title));
+function bridgeIn(l, G) {
+  const i = corePath.indexOf(l), prev = i < 0 ? lessonById[l.prereq[0]] : corePath[i - 1], out = h('section', { class: 'bridge' }, h('p', { class: 'ask' }, h('small', {}, i < 0 ? T('Bài đọc thêm này trả lời câu hỏi', 'This optional lesson answers') : T(`Bài ${i + 1}/${corePath.length} trả lời câu hỏi`, `Lesson ${i + 1} of ${corePath.length} answers`)), G.q));
+  if (!prev) return out;
+  out.append(h('p', {}, h('b', {}, i < 0 ? T('Rẽ ra từ đâu. ', 'Where it branches off. ') : T('Nối từ bài trước. ', 'From the previous lesson. ')), h('span', { html: inline(G.link) })));
+  const back = l.prereq.map(p => lessonById[p]).filter(p => (i < 0 || p !== prev) && p.guide).slice(0, 3);
+  if (back.length) out.append(h('p', {}, h('b', {}, T('Dùng lại:', 'You will reuse:'))), h('ul', {}, back.map(p => h('li', {}, to(p), ': ', h('span', { html: inline(tr(p.guide).keep[0]) })))));
+  if (i < 0) return out;
+  const P = tr(prev.guide);                                // nhớ lại đúng câu hỏi chính của bài trước, đáp án là ba điều cần nhớ
+  out.append(h('details', {}, h('summary', {}, h('b', {}, T('Tự trả lời lại câu của bài trước: ', 'Answer the previous lesson’s question again: ')), P.q), h('ul', {}, P.keep.map(k => h('li', { html: inline(k) }))), h('p', { class: 's' }, T('Chưa nhớ? Xem lại ', 'Not sure? Go back to '), to(prev), '.')));
+  return out;
+}
+function bridgeOut(l, G) {
+  const next = corePath[corePath.indexOf(l) + 1], later = corePath.filter(x => x !== next && x.prereq.includes(l.id));
+  return h('section', { class: 'bridge' }, next ? [h('p', {}, h('b', {}, T('Bài sau: ', 'Next: ')), to(next)), h('p', { html: inline(G.next) })] : h('p', { html: inline(G.next) }),
+    later.length ? h('p', { class: 's' }, T('Bạn sẽ gặp lại ý của bài này ở: ', 'This idea returns in: '), later.flatMap((x, j) => [j ? ', ' : '', to(x)]), '.') : null);
+}
+
+// Cuối bài đọc thêm: ý này dùng ở đâu, và quay về bài cốt lõi nào.
+function branchOut(l, G) {
+  const at = D.lessons.indexOf(l), next = corePath.find(x => D.lessons.indexOf(x) > at);
+  return h('section', { class: 'bridge' }, h('p', { html: inline(G.next) }), next ? [h('p', {}, h('b', {}, T('Quay về lộ trình chính: ', 'Back to the main path: ')), to(next)), h('p', {}, tr(next.guide).q)] : null);
+}
+
 // ---------- Trang bài học ----------
 function pageLesson(id) {
   const l = lessonById[id]; if (!l) return h('p', {}, T('Không có bài này.', 'No such lesson.'));
-  const { html, fences } = renderMd(tr(l.body)), art = h('article', { html }), eds = []; let n = 0;
+  const G = l.guide && tr(l.guide), src = tr(l.body), cut = src.search(/^## /m), quizAt = src.search(/^```quiz/m);
+  const full = !G ? src : `${src.slice(0, cut)}\n\n## ${T('Hiểu bằng lời thường', 'In plain words')}\n\n${G.plain}\n\n${src.slice(cut, quizAt)}\n\n## ${T('Cần nhớ', 'Remember')}\n\n${G.keep.map(k => '- ' + k).join('\n')}\n\n${src.slice(quizAt)}`;
+  const { html, fences } = renderMd(full), art = h('article', { html }), eds = []; let n = 0;
   art.querySelectorAll('[data-f]').forEach(el => {
     const f = fences[el.dataset.f];
     if (f.lang === 'python') el.replaceWith(editor(id, n++, f.body, eds));
@@ -109,6 +168,8 @@ function pageLesson(id) {
       parseQuiz(f.body).map(c => h('details', {}, h('summary', { html: inline(c.q) }), h('div', { html: renderMd(c.a).html })))));
     else el.replaceWith(rawFence(f));
   });
+  markGloss(art);
+  art.querySelectorAll('[data-fig]').forEach(el => el.replaceWith(figure(el.dataset.fig)));
   art.querySelectorAll('[data-play]').forEach(el => el.replaceWith(playground(el.dataset.play)));
   art.querySelectorAll('blockquote').forEach(b => { if (/^\s*(Bẫy|Pitfall)/.test(b.textContent)) b.classList.add('trap'); });
   art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
@@ -116,10 +177,10 @@ function pageLesson(id) {
   const tech = D.techniques.filter(t => t.lesson === id), news = [...(D.radar.posts || []).filter(p => p.lesson === id).slice(0, 4), ...(D.radar.items || []).filter(p => p.lesson === id).slice(0, 6)];
   const mark = h('button', { class: 'pri', onclick: () => { done[id] = !done[id]; store.set('done', done); mark.textContent = done[id] ? T('✓ Đã học (bấm để bỏ)', '✓ Learned (click to undo)') : T('Đánh dấu đã học', 'Mark as learned'); side(); } }, done[id] ? T('✓ Đã học (bấm để bỏ)', '✓ Learned (click to undo)') : T('Đánh dấu đã học', 'Mark as learned'));
   return h('div', {}, h('h1', {}, tr(l.title)), h('p', { class: 'meta' }, T(`${l.core ? 'Cốt lõi' : 'Đọc thêm'}. Phần ${l.part}: ${tr(D.parts[l.part].name)}. Mức ${['', 'cơ bản', 'trung cấp', 'nâng cao'][l.level]}, khoảng ${l.minutes} phút.`, `${l.core ? 'Core' : 'Optional'}. Part ${l.part}: ${tr(D.parts[l.part].name)}. ${['', 'Beginner', 'Intermediate', 'Advanced'][l.level]}, about ${l.minutes} minutes.`),
-    l.prereq.length ? h('span', { html: T(' Nên học trước: ', ' Read first: ') + l.prereq.map(p => `<a href="#/b/${p}">${esc(tr(lessonById[p].title))}</a>`).join(', ') + '.' }) : ''), art,
+    l.prereq.length ? h('span', { html: T(' Nên học trước: ', ' Read first: ') + l.prereq.map(p => `<a href="#/b/${p}">${esc(tr(lessonById[p].title))}</a>`).join(', ') + '.' }) : ''), G ? bridgeIn(l, G) : null, art,
     tech.length ? h('section', {}, h('h2', {}, T('Kỹ thuật cần nhớ', 'Techniques to remember')), techGroup(tech)) : null,
     news.length ? h('details', { class: 'more' }, h('summary', {}, h('b', {}, T('Đọc thêm', 'Read more')), T(` ${news.length} bài mới liên quan`, ` ${news.length} recent related posts and papers`)), news.map(paperRow)) : null,
-    h('p', { style: 'margin-top:32px' }, mark),
+    h('p', { style: 'margin-top:32px' }, mark), !G ? null : l.core ? bridgeOut(l, G) : branchOut(l, G),
     h('div', { class: 'pn' }, prev ? h('a', { href: '#/b/' + prev.id }, '← ' + tr(prev.title)) : h('span'), next ? h('a', { href: '#/b/' + next.id }, tr(next.title) + ' →') : h('span')));
 }
 const refUrl = r => /^\d{4}\.\d{4,5}$/.test(r) ? 'https://arxiv.org/abs/' + r : r;
@@ -142,8 +203,8 @@ function pageHome() {
     h('p', { class: 'meta' }, T(`Tổng cộng: ${D.lessons.length} bài học, ${D.techniques.length} kỹ thuật và ${D.models.length} model được phân loại, ${Object.keys(PLAY).length} playground. Bản kiến thức: ${D.built}.`, `In total: ${D.lessons.length} lessons, ${D.techniques.length} techniques and ${D.models.length} models classified, ${Object.keys(PLAY).length} playgrounds. Edition: ${D.built}.`)),
     h('progress', { max: C.length, value: n, 'aria-label': T('Tiến độ', 'Progress') }), h('p', { class: 'meta' }, T(`Bạn đã học ${n}/${C.length} bài cốt lõi.`, `You have learned ${n} of ${C.length} core lessons.`)),
     next ? h('p', {}, h('a', { href: '#/b/' + next.id }, h('button', { class: 'pri' }, (n ? T('Học tiếp: ', 'Continue: ') : T('Bắt đầu: ', 'Start: ')) + tr(next.title)))) : null,
-    h('h2', {}, T('Lộ trình', 'Roadmap')), h('div', { class: 'path' }, D.parts.flatMap((p, i) => [h('div', { class: 'n' }, String(i)), h('div', {}, h('h3', {}, tr(p.name)), h('p', {}, tr(p.why)), h('p', {}, links(C.filter(l => l.part === i))), D.lessons.some(l => l.part === i && !l.core) ? h('details', { class: 'more' }, h('summary', {}, h('b', {}, T('Đọc thêm', 'Read more')), T(` ${D.lessons.filter(l => l.part === i && !l.core).length} bài`, ` ${D.lessons.filter(l => l.part === i && !l.core).length} lessons`)), h('p', {}, links(D.lessons.filter(l => l.part === i && !l.core)))) : '')])),
-    h('h2', {}, T('Cách học mỗi bài', 'How to study a lesson')), h('ol', { html: T('<li>Đọc phần trực giác và tự tính lại ví dụ số ra giấy.</li><li>Nghịch playground: đoán kết quả trước khi kéo thanh trượt.</li><li>Sửa code trong bài rồi bấm Chạy. Hãy thử phá nó và giải thích vì sao hỏng.</li><li>Trả lời phần Tự kiểm tra, rồi quay lại mục Ôn tập theo lịch.</li>', '<li>Read the intuition and redo the worked numbers on paper.</li><li>Use the playground: predict the outcome before moving a slider.</li><li>Edit the code and press Run. Break it on purpose and explain why it broke.</li><li>Answer the self-check, then come back to Review on schedule.</li>') }));
+    h('h2', {}, T('Lộ trình', 'Roadmap')), h('p', {}, T('Mỗi bài trả lời một câu hỏi, và câu trả lời mở ra câu hỏi của bài sau. Một câu ví dụ về con mèo theo bạn từ phần 0 đến phần 5; từ phần 7 là câu chuyện một trợ lý trả lời nội quy công ty.', 'Each lesson answers one question, and the answer raises the question of the next lesson. One example sentence about a cat follows you from part 0 to part 5; from part 7 it is the story of an assistant that answers questions about company policy.')), h('div', { class: 'path' }, D.parts.flatMap((p, i) => [h('div', { class: 'n' }, String(i)), h('div', {}, h('h3', {}, tr(p.name)), h('p', {}, tr(p.why)), h('ol', { class: 'qs', start: corePath.findIndex(l => l.part === i) + 1 }, C.filter(l => l.part === i).map(l => h('li', {}, h('a', { href: '#/b/' + l.id }, (done[l.id] ? '✓ ' : '') + tr(l.title)), h('span', {}, tr(l.guide).q)))), D.lessons.some(l => l.part === i && !l.core) ? h('details', { class: 'more' }, h('summary', {}, h('b', {}, T('Đọc thêm', 'Read more')), T(` ${D.lessons.filter(l => l.part === i && !l.core).length} bài`, ` ${D.lessons.filter(l => l.part === i && !l.core).length} lessons`)), h('p', {}, links(D.lessons.filter(l => l.part === i && !l.core)))) : '')])),
+    h('h2', {}, T('Cách học mỗi bài', 'How to study a lesson')), h('ol', { html: T('<li>Trả lời câu nhớ lại ở đầu bài, rồi đọc “Hiểu bằng lời thường” cùng hình trước khi vào công thức.</li><li>Tự tính lại ví dụ số ra giấy.</li><li>Nghịch playground: đoán kết quả trước khi kéo thanh trượt.</li><li>Sửa code trong bài rồi bấm Chạy. Hãy thử phá nó và giải thích vì sao hỏng.</li><li>Trả lời phần Tự kiểm tra, rồi quay lại mục Ôn tập theo lịch.</li>', '<li>Answer the recall question at the top, then read “In plain words” and its picture before the formulas.</li><li>Redo the worked numbers on paper.</li><li>Use the playground: predict the outcome before moving a slider.</li><li>Edit the code and press Run. Break it on purpose and explain why it broke.</li><li>Answer the self-check, then come back to Review on schedule.</li>') }));
 }
 function pageTech() {
   const q = h('input', { type: 'search', placeholder: T('Tìm: RoPE, GRPO, nDCG…', 'Search: RoPE, GRPO, nDCG…'), 'aria-label': T('Tìm kỹ thuật', 'Search techniques') }), partOf = t => lessonById[t.lesson].part;
@@ -220,11 +281,11 @@ function side() {
     } else box.replaceChildren(...D.parts.map((p, i) => { const ls = D.lessons.filter(l => l.part === i); return h('details', { open: ls.some(l => cur === '#/b/' + l.id) || (cur.length < 3 && i < 2) }, h('summary', {}, `${i}. ${tr(p.name)}`), ls.filter(l => l.core).map(it), ls.some(l => !l.core) ? h('details', { class: 'opt', open: ls.some(l => !l.core && cur === '#/b/' + l.id) }, h('summary', {}, T(`Đọc thêm (${ls.filter(l => !l.core).length})`, `Read more (${ls.filter(l => !l.core).length})`)), ls.filter(l => !l.core).map(it)) : null); }));
   };
   s.addEventListener('input', () => { query = s.value; draw(); }); draw();
-  root.replaceChildren(h('h1', {}, h('a', { href: '#/' }, 'NLP Foundation')), h('button', { style: 'margin:0 6px 10px', onclick: () => { LANG = T('en', 'vi'); store.set('lang', LANG); document.documentElement.lang = LANG; route(); } }, T('English', 'Tiếng Việt')), h('nav', {}, link('#/ky-thuat', T('Bản đồ kỹ thuật', 'Technique map')), link('#/model', T('Danh mục model', 'Model catalog')), link('#/playground', 'Playground'), link('#/on-tap', T('Ôn tập', 'Review')), link('#/moi', T('Mới cập nhật', 'What is new'))), s, box);
+  root.replaceChildren(h('h1', {}, h('a', { href: '#/' }, 'NLP Foundation')), h('button', { style: 'margin:0 6px 10px', onclick: () => { LANG = T('en', 'vi'); store.set('lang', LANG); document.documentElement.lang = LANG; route(); } }, T('English', 'Tiếng Việt')), h('nav', {}, link('#/ky-thuat', T('Bản đồ kỹ thuật', 'Technique map')), link('#/model', T('Danh mục model', 'Model catalog')), link('#/playground', 'Playground'), link('#/on-tap', T('Ôn tập', 'Review')), link('#/viet-tat', T('Chữ viết tắt', 'Abbreviations')), link('#/moi', T('Mới cập nhật', 'What is new'))), s, box);
 }
 function route() {
   const [, p, id] = location.hash.split('/');
-  const pages = { b: pageLesson, 'ky-thuat': pageTech, model: pageModels, playground: pagePlay, 'on-tap': pageReview, moi: pageRadar };
+  const pages = { b: pageLesson, 'ky-thuat': pageTech, model: pageModels, playground: pagePlay, 'on-tap': pageReview, moi: pageRadar, 'viet-tat': pageGloss };
   $('#main').replaceChildren((pages[p] || pageHome)(id && decodeURIComponent(id)));
   $('#side').classList.remove('open'); side(); scrollTo(0, 0);
   document.title = ($('#main h1')?.textContent || 'NLP Foundation') + ' | NLP Foundation';

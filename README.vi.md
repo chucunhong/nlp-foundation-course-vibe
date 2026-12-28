@@ -6,11 +6,12 @@ Khóa học tương tác về NLP và LLM, từ đếm từ đến các mô hìn
 
 | Bạn muốn | Vào đâu |
 |---|---|
-| Học theo thứ tự | Trang chủ, bấm "Bắt đầu": lộ trình cốt lõi 50 bài. Các bài khác nằm trong "Đọc thêm" |
+| Học theo thứ tự | Trang chủ, bấm "Bắt đầu": lộ trình cốt lõi 52 bài. Các bài khác nằm trong "Đọc thêm" |
 | Nghịch để hiểu | Playground |
 | Tra một kỹ thuật, xem nó sinh ra từ đâu | Bản đồ kỹ thuật |
 | Tra một model | Danh mục model |
 | Nhớ lâu | Đánh dấu "đã học", rồi vào Ôn tập mỗi ngày |
+| Tra chữ viết tắt | Chạm hoặc rê chuột vào chữ có gạch chấm trong bài; danh sách đầy đủ ở mục Chữ viết tắt |
 | Biết tuần này có gì mới | Mới cập nhật |
 
 Code trong bài sửa được và chạy ngay trong trình duyệt. Lần chạy đầu cần mạng để tải Python (khoảng 15 MB); phần còn lại dùng được khi không có mạng. Tiến độ và code đã sửa lưu trong trình duyệt của bạn.
@@ -27,7 +28,7 @@ Lệnh này quét arXiv, Hugging Face và khoảng 20 blog kỹ thuật (Lilian 
 
 ## Sửa và thêm nội dung
 
-Bài học là Markdown trong `content/vi` và `content/en`; danh mục là tệp chữ trong `catalog`. Sửa xong chạy:
+Bài học là Markdown trong `content/vi` và `content/en`; phần dẫn (câu hỏi, nối bài, lời thường, điều cần nhớ) ở `content/guide`; hình ở `site/fig-lessons.js`; danh mục là tệp chữ trong `catalog`. Sửa xong chạy:
 
 ```
 python tools/build.py          # dựng lại trang
@@ -35,6 +36,7 @@ python tools/check.py          # chạy mọi đoạn code, kiểm tra liên k�
 python tools/check.py --refs   # đối chiếu mã arXiv với tiêu đề bài báo
 python tools/sources.py        # gom lại danh sách nguồn trong README.md
 node tools/test_site.mjs       # mở mọi trang và playground trong Chrome
+node tools/test_site.mjs fig   # soi mọi hình: chữ tràn khung hoặc đè nhau
 ```
 
 Cần Python 3.10+ và `numpy` để chạy `check.py`; Node 22+ và Chrome hoặc Edge để chạy `test_site.mjs`.

@@ -3,6 +3,7 @@
 //   node tools/test_site.mjs 1/3                   chỉ phần 1 trong 3 của việc trên; chạy cả ba phần cùng lúc thì đủ mọi trang
 //   node tools/test_site.mjs shot '#/b/rag' a.png [rộng] [vi|en] [dark] [cuộn tới bộ chọn CSS]
 //   node tools/test_site.mjs py [id bài | 1/4]     chạy code trong bài bằng Pyodide (cần mạng); 1/4 = phần 1 trong 4, chạy các phần cùng lúc cho nhanh
+//   node tools/test_site.mjs fig [mẫu tên] [a.png] [vi|en] [dark]   soi mọi hình: chữ tràn khung, đè nhau, bị đường kẻ cắt; có a.png thì chụp lại
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -31,7 +32,7 @@ async function tab() {
 const bad = `(() => { if ([...document.querySelectorAll('.bars > i')].some(e => !e.style.width)) return 'thanh không có độ rộng'; const t = document.querySelector('#main').innerText.replace(/NaN(?= (detector|loss))/g, ''); const m = t.match(/.{0,40}(undefined|NaN|\\[object|::play|::code|\\$\\$).{0,40}/); const k = document.querySelector('#main .katex-error'); return m ? m[0] : k ? 'KaTeX: ' + k.title : ''; })()`;
 async function all(lang, part) {
   const t = await tab(), out = []; await t.open(); await t.js(`localStorage.setItem('nlpf:lang', '"${lang}"')`); await t.reload();
-  const mine = a => part ? a.filter((_, i) => i % part[2] === part[1] - 1) : a, pages = mine(await t.js(`['', '#/ky-thuat', '#/model', '#/playground', '#/on-tap', '#/moi', ...D.lessons.map(l => '#/b/' + l.id)]`)), plays = mine(await t.js('Object.keys(PLAY)'));
+  const mine = a => part ? a.filter((_, i) => i % part[2] === part[1] - 1) : a, pages = mine(await t.js(`['', '#/ky-thuat', '#/model', '#/playground', '#/on-tap', '#/moi', '#/viet-tat', ...D.lessons.map(l => '#/b/' + l.id)]`)), plays = mine(await t.js('Object.keys(PLAY)'));
   for (const w of [1280, 390]) {
     await t.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 500 });
     for (const p of [...pages, ...plays.map(x => '#/playground/' + x)]) {
@@ -52,6 +53,19 @@ async function all(lang, part) {
   } catch (e) { out.push(`${lang} playground ${p}: ${e.message}`); }
   return [pages.length, plays.length, [...new Set([...out, ...t.errors.map(e => `${lang} ngoại lệ: ${e}`)])]];
 }
+const figLint = `(() => { const out = []; for (const f of document.querySelectorAll('[data-figure]')) {
+  const g = f.querySelector('svg'), [, , W, H] = g.getAttribute('viewBox').split(' ').map(Number), name = f.dataset.figure, say = m => out.push(name + ': ' + m);
+  const T = [...g.querySelectorAll('text')].filter(e => e.textContent.trim().length > 1).map(e => { const b = e.getBBox(), k = b.height * .18; return { s: e.textContent, x0: b.x, x1: b.x + b.width, y0: b.y + k, y1: b.y + b.height - k }; });
+  const R = [...g.querySelectorAll('rect.bx')].map(e => { const b = e.getBBox(); return { x0: b.x, x1: b.x + b.width, y0: b.y, y1: b.y + b.height, a: b.width * b.height }; });
+  if (/undefined|NaN/.test(g.outerHTML)) say('có undefined hoặc NaN');
+  for (const r of R) if (r.x0 < 0 || r.y0 < 0 || r.x1 > W || r.y1 > H) say('khung ra ngoài hình');
+  T.forEach((t, i) => { if (t.x0 < 0 || t.y0 < 0 || t.x1 > W || t.y1 > H) say('chữ ra ngoài hình: ' + t.s);
+    T.slice(i + 1).forEach(u => { if (Math.min(t.x1, u.x1) - Math.max(t.x0, u.x0) > 1 && Math.min(t.y1, u.y1) - Math.max(t.y0, u.y0) > 1) say('chữ đè nhau: ' + t.s + ' / ' + u.s); });
+    const cx = (t.x0 + t.x1) / 2, cy = (t.y0 + t.y1) / 2, r = R.filter(r => cx > r.x0 && cx < r.x1 && cy > r.y0 && cy < r.y1).sort((a, b) => a.a - b.a)[0];
+    if (r && (t.x0 < r.x0 + 1 || t.x1 > r.x1 - 1 || t.y0 < r.y0 || t.y1 > r.y1)) say('chữ tràn khung: ' + t.s);
+    if (!r) for (const q of R) if (Math.min(t.x1, q.x1) - Math.max(t.x0, q.x0) > 2 && Math.min(t.y1, q.y1) - Math.max(t.y0, q.y0) > 2) { say('chữ chạm khung khác: ' + t.s); break; }
+    for (const e of g.querySelectorAll('line,polyline,path')) { const n = e.getTotalLength(); let hit = 0; for (let d = 0; d <= n; d += 2) { const p = e.getPointAtLength(d); if (p.x > t.x0 + 1 && p.x < t.x1 - 1 && p.y > t.y0 + 1 && p.y < t.y1 - 1) hit++; } if (hit > 1) { say('đường kẻ cắt chữ: ' + t.s); break; } } });
+} return out; })()`;
 let code = 0;
 try {
   const [cmd, a, b, w = 1280, lang = 'vi', mode, sel] = process.argv.slice(2);
@@ -61,6 +75,15 @@ try {
     await t.open(); await t.js(`localStorage.setItem('nlpf:lang', '"${lang}"')`); await t.open(a); await t.reload(); await sleep(300);
     if (sel) await t.js(`document.querySelector(${JSON.stringify(sel)})?.scrollIntoView(); 0`); await sleep(200);
     writeFileSync(b, Buffer.from((await t.send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64')); console.log('đã lưu', b, t.errors);
+  } else if (cmd === 'fig') {
+    const t = await tab(), png = /png$/.test(b || ''), [lg, md] = png ? [process.argv[5] || 'vi', process.argv[6]] : [];
+    if (md === 'dark') await t.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+    await t.send('Emulation.setDeviceMetricsOverride', { width: 1480, height: 900, deviceScaleFactor: 1, mobile: false }); await t.open();
+    for (const l of png ? [lg] : ['vi', 'en']) {
+      const r = await t.js(`(() => { LANG = '${l}'; const ids = Object.keys(FIG).filter(k => new RegExp(${JSON.stringify(a || '.')}).test(k)); document.body.replaceChildren(h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:12px;align-items:start' }, ids.map(figure))); return [ids.length, ${figLint}]; })()`);
+      console.log(l, r[0], 'hình,', r[1].length, 'lỗi'); r[1].forEach(x => console.log('LỖI', l, x)); if (r[1].length) code = 1;
+    }
+    if (png) { const H = await t.js('document.documentElement.scrollHeight'); await t.send('Emulation.setDeviceMetricsOverride', { width: 1480, height: Math.min(H, 4000), deviceScaleFactor: 1, mobile: false }); await sleep(200); writeFileSync(b, Buffer.from((await t.send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64')); }
   } else if (cmd === 'py') {
     const first = await tab(); await first.open(); const every = await first.js(`D.lessons.filter(l => l.body.vi.includes('\`\`\`python')).map(l => l.id)`), part = /^(\d+)\/(\d+)$/.exec(a || '');
     const ids = part ? every.filter((_, i) => i % part[2] === part[1] - 1) : a ? [a] : every, tabs = part ? 1 : 4;
@@ -73,6 +96,7 @@ try {
     const more = await Promise.all(Array.from({ length: Math.min(tabs - 1, ids.length - 1) }, async () => { const t = await tab(); await t.open(); return t; }));      // tối đa 4 tab, 1 tab nếu chạy theo phần vì các tab có thể chung một luồng
     await Promise.all([first, ...more].map(work));
   } else {
+    // ::fig và bố cục từng hình: chạy riêng bằng lệnh fig
     const r = await Promise.all(['vi', 'en'].map(l => all(l, /^(\d+)\/(\d+)$/.exec(cmd || '')))); const e = r.flatMap(x => x[2]); console.log(`${r[0][0]} trang + ${r[0][1]} playground, 2 ngôn ngữ, 2 bề rộng: ${e.length} lỗi`); e.slice(0, 60).forEach(x => console.log('LỖI', x)); code = e.length ? 1 : 0;
   }
 } catch (e) { console.error(e); code = 1; }

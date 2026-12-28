@@ -67,12 +67,16 @@ model:  A coffee costs 25,000 dong.
 
 ::code 2::
 
+::more What to write down, what to leave out?::
+
 **What to write, what to leave out?** A note is a **prediction** that it will be needed later. Anthropic [compared two model generations](https://www.anthropic.com/engineering/components-of-agent-memory) playing Pokémon for about 10,000 steps: the older one wrote 413 files in 225 folders and earned one badge; the newer one wrote ten files and earned four. Lessons that apply to any system:
 
 - **Do not record what you can simply look up again** (money, current position): it goes stale at once. Record what had to be **worked out**: tested rules, plans, traps.
 - Note whether something is **verified or a guess**, and how you know.
 - **Dreaming**: in idle time, a separate pass rereads the original logs, fixes wrong notes, merges duplicates and looks for patterns across sessions. It matters because a wrong note is trusted in every later session.
 - Several agents editing one page overwrite each other: in one of their tests only 41 of 57 facts survived. With one writer per page, quoting word for word, all 57 did.
+
+::end::
 
 ::more Can the memory find the answer?::
 

@@ -4,17 +4,17 @@
 * xac-suat | Entropy; KL divergence; Perplexity
 * mang-noron | Backpropagation; ReLU; Dropout
 * toi-uu | Momentum; Adam; AdamW; Muon
-dai-so | SVD (Eckart–Young)
+* dai-so | SVD (Eckart–Young)
 khai-quat | Double descent; Grokking
 lich-su | Turing test
 mo-hinh-sinh | VAE; GAN; Flow matching
 bandit | UCB1; Thompson sampling
 * tien-xu-ly | Levenshtein distance; MinHash
 * tokenization | BPE; WordPiece; Byte-level BPE; Byte Latent Transformer
-* bm25 | Inverted index; IDF; BM25
-* phan-loai | Naive Bayes; Logistic regression / MaxEnt; TextCNN
+* bm25 | Inverted index; IDF; TF-IDF; BM25
+* phan-loai | Naive Bayes; Logistic regression / MaxEnt; SVM; TextCNN
 * ngram | N-gram LM; Kneser–Ney
-* word-embedding | PMI / PPMI; word2vec; GloVe; fastText
+* word-embedding | PMI / PPMI; word2vec; GloVe; fastText; ELMo
 hmm-crf | HMM; Viterbi; CRF
 chu-de | LDA; BERTopic
 cu-phap | CFG; CKY; Biaffine parser
@@ -28,30 +28,30 @@ cay | Random forest; XGBoost
 may-tim-kiem | PageRank; Position-based click model
 thong-ke-tu | Brown clustering; Noisy-channel spelling correction
 tac-vu | RAKE; SARI
-* rnn | Elman RNN; BPTT; Gradient clipping
+* rnn | Elman RNN; BPTT; Gradient clipping; Teacher forcing
 * lstm | LSTM; GRU
 * seq2seq | Seq2seq; Bahdanau attention; Pointer-generator
-* self-attention | Transformer; Multi-head attention
-* vi-tri | Relative position (Shaw); RoPE; ALiBi; YaRN
-* khoi-transformer | ResNet; LayerNorm; Pre-norm; RMSNorm; GLU / SwiGLU; QK-Norm
-* ho-model | ELMo; GPT; BERT; T5; ModernBERT
+* self-attention | Transformer; Multi-head attention; FlashAttention
+* vi-tri | Sinusoidal positions; Relative position (Shaw); RoPE; ALiBi; YaRN
+* khoi-transformer | ResNet; LayerNorm; Pre-norm; RMSNorm; GLU / SwiGLU; QK-Norm; Weight tying
+* ho-model | BERT; GPT; GPT-3 / in-context learning; T5; ModernBERT
 * mini-gpt |
 bieu-dat | RASP; Expressive power of CoT
 * attention-hieu-qua | MQA; GQA; MLA
 * sparse-attention | Longformer; NSA; DSA; CSA, HCA (DeepSeek-V4)
 * tuyen-tinh | Linear attention; Mamba; Mamba-2; Gated DeltaNet; Kimi Delta Attention
-* moe | Sparsely-gated MoE; Switch Transformer; DeepSeekMoE; Auxiliary-loss-free balancing
-residual-loop | Universal Transformer; Hyper-connections; mHC; Engram
+* moe | Sparsely-gated MoE; Switch Transformer; DeepSeekMoE; Auxiliary-loss-free balancing; Engram
+residual-loop | Universal Transformer; Hyper-connections; mHC
 diffusion-lm | MDLM; LLaDA; Block Diffusion
 * da-phuong-thuc | ViT; CLIP; LLaVA; Whisper
 * doc-kien-truc |
 tieng-noi | WaveNet; Conformer; EnCodec; VALL-E
 mien-khac | Codex / HumanEval; OpenVLA
 tri-nho-dai | Neural Turing Machine; Infini-attention; LLMLingua
-* pretrain | Scaling laws (Kaplan); Chinchilla; GPT-3 / in-context learning; Deduplication; Multi-token prediction
+* pretrain | Scaling laws (Kaplan); Chinchilla; Deduplication; Multi-token prediction
 phan-tan | Mixed precision; Megatron-LM; ZeRO; FSDP
 * peft | Adapter; LoRA; QLoRA; DoRA
-* can-chinh | InstructGPT; PPO; DPO; Constitutional AI; KTO
+* can-chinh | FLAN; InstructGPT; PPO; DPO; Constitutional AI; KTO
 * rl-suy-luan | Chain-of-thought; Self-consistency; GRPO; DeepSeek-R1; Test-time compute scaling
 * chung-cat | Knowledge distillation; GKD (on-policy); MiniLLM
 hoc-lien-tuc | Elastic weight consolidation; MEMIT; NPO
@@ -75,11 +75,11 @@ harness | Mem0; LongMemEval; Darwin Gödel Machine
 tim-kiem-thuc-chien | Filterable HNSW; MUVERA
 nhieu-agent | Recursive Language Model
 * do-do-phan-loai | Precision / Recall; F-measure; Cohen's kappa; Temperature scaling / ECE
-* do-do-sinh | BLEU; ROUGE; chrF; BERTScore; COMET; pass@k (HumanEval); FActScore
-* do-do-truy-hoi | MRR; nDCG; MTEB
+* do-do-sinh | BLEU; ROUGE; chrF; BERTScore; COMET; pass@k (HumanEval); FActScore; Exact match / token F1
+* do-do-truy-hoi | Precision@k / Recall@k; MRR; nDCG; MTEB
 * rag-eval | RAG Triad; RAGAS; RAGChecker; AutoNuggetizer
 * llm-judge | MT-Bench / LLM-as-a-judge; Bootstrap; Bradley–Terry; Chatbot Arena
-benchmark | GLUE; MMLU; GPQA; SWE-bench; Humanity's Last Exam
+* benchmark | GLUE; MMLU; GPQA; SWE-bench; Humanity's Last Exam
 giai-thich | Induction heads; Superposition; Sparse autoencoder; Attribution graphs
 * an-toan | Indirect prompt injection; GCG; Semantic entropy; Watermark (green list); Why models hallucinate
 quy-nguon | Influence functions; TRAK; CKA

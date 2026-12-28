@@ -106,7 +106,7 @@ Xếp hạng thật ra là một lời dự đoán, nên chấm nó bằng cách
 
 ## Thống kê tối thiểu phải biết
 
-- **Sai số chuẩn** của tỷ lệ: $\sqrt{p(1-p)/n}$. Với $p=0.7,n=100$: ±9 điểm %. Chênh 3 điểm chẳng nói lên gì.
+- **Sai số chuẩn** của tỷ lệ: $\sqrt{p(1-p)/n}$. Với $p=0.7,n=100$: 4,6 điểm %, nên khoảng tin cậy 95% rộng gấp đôi, ±9 điểm %. Chênh 3 điểm chẳng nói lên gì.
 - **So theo cặp** trên cùng câu hỏi: McNemar, bootstrap, permutation. Mạnh hơn nhiều so với hai mẫu rời.
 - **Cỡ mẫu** để thấy chênh $\delta$ (sức mạnh 80%): $n\approx\frac{16\,p(1-p)}{\delta^2}$ mỗi nhóm. $\delta=0.05,p=0.7$: khoảng 1.350.
 - **Câu hỏi theo cụm** (nhiều câu chung một đoạn văn): dùng sai số theo cụm.

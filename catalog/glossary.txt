@@ -1,0 +1,54 @@
+# Chữ viết tắt. Trang web gạch chân chấm ở lần xuất hiện đầu tiên trong mỗi bài và hiện nghĩa khi rê chuột hoặc chạm.
+# viết tắt | tên đầy đủ | nghĩa tiếng Việt | nghĩa tiếng Anh | bài học
+LLM | large language model | mô hình ngôn ngữ lớn, học đoán token kế tiếp từ rất nhiều văn bản | a large model trained to predict the next token | ho-model
+NLP | natural language processing | xử lý ngôn ngữ tự nhiên | making computers work with human language | ban-do
+RNN | recurrent neural network | mạng đọc từng token và mang theo một trạng thái | a network that reads token by token and carries a state | rnn
+LSTM | long short-term memory | RNN có cổng để nhớ lâu hơn | an RNN with gates that help it remember longer | lstm
+GRU | gated recurrent unit | bản LSTM gọn hơn, ít cổng hơn | a slimmer LSTM with fewer gates | lstm
+BPTT | backpropagation through time | lan truyền ngược qua từng bước thời gian của RNN | backpropagation unrolled over an RNN's time steps | rnn
+CNN | convolutional neural network | mạng trượt bộ lọc nhỏ trên chuỗi hoặc ảnh | a network that slides small filters over text or images | phan-loai
+SSM | state-space model | mô hình nén quá khứ vào một trạng thái cỡ cố định (Mamba) | a model that compresses the past into a fixed-size state (Mamba) | tuyen-tinh
+MoE | mixture of experts | nhiều mạng con, mỗi token chỉ chạy qua vài mạng | many sub-networks, each token uses only a few | moe
+FFN | feed-forward network | mạng hai lớp áp cho từng token riêng trong khối Transformer | the two-layer network applied to each token in a Transformer block | khoi-transformer
+MLP | multilayer perceptron | mạng nhiều lớp nối đầy đủ | a stack of fully connected layers | mang-noron
+MHA | multi-head attention | nhiều phép attention chạy song song | several attention operations in parallel | self-attention
+MQA | multi-query attention | mọi đầu query dùng chung một K, V | all query heads share one K and V | attention-hieu-qua
+GQA | grouped-query attention | mỗi nhóm đầu query dùng chung K, V | each group of query heads shares K and V | attention-hieu-qua
+MLA | multi-head latent attention | nén K, V vào vector nhỏ trước khi lưu | compresses K and V into a small vector before storing | attention-hieu-qua
+DSA | DeepSeek sparse attention | mỗi token chỉ nhìn một số token được chọn | each token attends only to selected tokens | sparse-attention
+KV | key–value | cặp khóa và giá trị attention đã tính, lưu lại để dùng tiếp | attention keys and values, stored for reuse | kv-cache
+RoPE | rotary position embedding | báo vị trí bằng cách xoay query và key | encodes position by rotating queries and keys | vi-tri
+MTP | multi-token prediction | học đoán nhiều token kế tiếp cùng lúc | training to predict several next tokens at once | pretrain
+BPE | byte-pair encoding | tạo từ vựng bằng cách gộp dần cặp hay đi cùng | builds a vocabulary by merging frequent pairs | tokenization
+SVD | singular value decomposition | tách ma trận thành các hướng xếp theo độ quan trọng | splits a matrix into directions ranked by importance | dai-so
+KL | Kullback–Leibler divergence | số bit trả thêm khi dùng sai phân phối | extra bits paid for using the wrong distribution | xac-suat
+PMI | pointwise mutual information | hai từ đi cùng nhau nhiều hơn ngẫu nhiên bao nhiêu | how much more often two words co-occur than by chance | word-embedding
+IDF | inverse document frequency | từ càng hiếm trong kho càng nặng | rarer words in the collection weigh more | bm25
+SGD | stochastic gradient descent | đi ngược gradient tính trên một nhóm mẫu nhỏ | steps against the gradient of a small batch | toi-uu
+SFT | supervised fine-tuning | huấn luyện tiếp trên các cặp đề và lời giải mẫu | further training on prompt and answer pairs | can-chinh
+RL | reinforcement learning | học từ phần thưởng, không cần đáp án mẫu | learning from rewards instead of model answers | rl-suy-luan
+RLHF | reinforcement learning from human feedback | học theo sở thích của người chấm | learning from human preferences | can-chinh
+PPO | proximal policy optimization | thuật toán RL giữ mỗi bước cập nhật nhỏ | an RL algorithm that keeps each update small | can-chinh
+DPO | direct preference optimization | học từ cặp câu tốt, câu kém mà không cần model chấm thưởng | learns from better/worse pairs without a reward model | can-chinh
+GRPO | group relative policy optimization | RL so mỗi lời giải với trung bình cả nhóm | RL that compares each answer with its group's average | rl-suy-luan
+CoT | chain of thought | viết ra các bước suy luận trước khi trả lời | writing out reasoning steps before answering | rl-suy-luan
+OPD | on-policy distillation | trò tự viết, thầy chấm từng token | the student writes, the teacher grades each token | chung-cat
+LoRA | low-rank adaptation | fine-tune bằng hai ma trận nhỏ cộng thêm vào trọng số | fine-tuning with two small matrices added to the weights | peft
+PEFT | parameter-efficient fine-tuning | fine-tune mà chỉ học một phần nhỏ tham số | fine-tuning while training few parameters | peft
+RAG | retrieval-augmented generation | tìm tài liệu rồi mới trả lời dựa vào đó | retrieve documents, then answer from them | rag
+ANN | approximate nearest neighbour | tìm vector gần nhất, chấp nhận sai chút để nhanh | fast vector search that accepts small errors | ann
+HNSW | hierarchical navigable small world | đồ thị nhiều tầng để tìm vector gần | a layered graph for vector search | ann
+LSH | locality-sensitive hashing | băm sao cho thứ giống nhau dễ rơi cùng ô | hashing that puts similar items in the same bucket | ann
+RRF | reciprocal rank fusion | gộp nhiều bảng xếp hạng bằng nghịch đảo thứ hạng | merges rankings by summing inverse ranks | rag
+MRR | mean reciprocal rank | trung bình của 1/thứ hạng kết quả đúng đầu tiên | mean of 1/rank of the first correct result | do-do-truy-hoi
+nDCG | normalized discounted cumulative gain | điểm xếp hạng có mức liên quan, càng xuống dưới càng nhẹ | graded ranking score, discounted by position | do-do-truy-hoi
+WER | word error rate | tỉ lệ từ sai khi nhận dạng giọng nói | share of wrong words in speech recognition | tien-xu-ly
+ECE | expected calibration error | độ lệch giữa độ tự tin và tỉ lệ đúng | gap between confidence and accuracy | do-do-phan-loai
+IRT | item response theory | ước lượng cả độ khó câu hỏi lẫn năng lực người làm | estimates question difficulty and ability together | benchmark
+MCP | Model Context Protocol | chuẩn chung để nối model với công cụ | a common standard for connecting models to tools | agent
+TTFT | time to first token | thời gian tới token đầu tiên | time until the first token | phuc-vu
+TPOT | time per output token | thời gian giữa hai token | time between output tokens | phuc-vu
+SLO | service-level objective | mức phục vụ đã cam kết, ví dụ 95% câu dưới 1 giây | the promised service level, e.g. 95% under 1 second | phuc-vu
+VLM | vision-language model | model đọc cả ảnh và chữ | a model that reads images and text | da-phuong-thuc
+OCR | optical character recognition | đọc chữ từ ảnh | reading text from images | da-phuong-thuc
+FLOPs | floating-point operations | số phép tính số thực | number of floating-point calculations | pretrain

@@ -18,7 +18,7 @@ Ba ứng dụng lâu đời nhất của NLP. Các hệ hiện đại vẫn dùn
 | **Closed-book** | trả lời từ trọng số |
 | **Trò chuyện, nhiều bước** | CoQA, HotpotQA, MuSiQue |
 
-**Đầu đọc trích đoạn** cho mỗi token hai điểm và chọn cặp $\arg\max_{i\le j}\ s_i+e_j$. Câu không có đáp án: so với điểm của `[CLS]`.
+**Đầu đọc trích đoạn** cho mỗi token hai điểm và chọn cặp $\arg\max_{i\le j}\ s_i+e_j$. Câu không có đáp án: so với điểm của `[CLS]`. Trước BERT, mẫu mực là **BiDAF** (2016): attention hai chiều, câu hỏi nhìn đoạn văn và đoạn văn nhìn câu hỏi.
 
 ```python
 import numpy as np

@@ -3,7 +3,7 @@
 An interactive course on NLP and large language models, from counting words to the models of late 2026, and on to applying and deploying them. Every lesson exists in English and Vietnamese. ([Tiếng Việt](README.vi.md))
 
 <!-- stats -->
-**50 core lessons** (about 36 hours), 43 optional lessons, 170 core techniques out of 1,033 catalogued, 440 models.
+**52 core lessons** (about 37 hours), 41 optional lessons, 186 core techniques out of 1,062 catalogued, 440 models.
 <!-- /stats -->
 
 **Start:** open `index.html` in a browser and press "English" in the sidebar. There is nothing to install. The first time you run code, the browser downloads Python (about 15 MB); everything else works offline. Progress and edited code are stored in your browser.
@@ -12,15 +12,16 @@ An interactive course on NLP and large language models, from counting words to t
 
 The field is too large to memorize, so the course has two layers:
 
-1. **Core.** The home page lists one ordered path. Each lesson shows only the techniques worth remembering.
+1. **Core.** The home page lists one ordered path. Each lesson answers one question, shows only the techniques worth remembering, and hands over to the next lesson. One example sentence runs from part 0 to part 5, and one company assistant from part 7 to part 9.
 2. **Read more.** Newer research, variants and specialist topics are folded away under "Read more". Open them when you need them; skipping them never breaks a later core lesson.
 
 For each lesson:
 
-1. Read the intuition and redo the worked numbers on paper.
-2. Open the playground and predict the result before moving a slider.
-3. Edit the Python code and run it. Break it on purpose and explain why it broke.
-4. Answer the self-check, mark the lesson as learned, and return to **Review**, which brings questions back after 1, 3, 7, 16 and 35 days.
+1. Answer the previous lesson's question again, then read "In plain words" and its picture before the formulas.
+2. Redo the worked numbers on paper.
+3. Open the playground and predict the result before moving a slider.
+4. Edit the Python code and run it. Break it on purpose and explain why it broke.
+5. Answer the self-check, mark the lesson as learned, and return to **Review**, which brings questions back after 1, 3, 7, 16 and 35 days.
 
 | Page | Use it to |
 |---|---|
@@ -29,6 +30,7 @@ For each lesson:
 | Model catalog | look up a model: landmark models first, all models on request |
 | Playground | experiment with one idea at a time |
 | Review | remember what you learned |
+| Abbreviations | look up LLM, GRPO, KV…; in lessons, hover over a dotted abbreviation |
 | What is new | see recent papers and posts, sorted by lesson |
 
 ## Learning path
@@ -51,10 +53,10 @@ The shared language of everything that follows: probability, entropy, gradients.
 - Probability, entropy, cross-entropy, perplexity, KL
 - Neural networks and backpropagation
 - Optimization: from SGD to AdamW and Muon
-
-<details><summary>Optional: 5 lessons</summary>
-
 - Linear algebra for NLP: vectors, projections, SVD, low rank
+
+<details><summary>Optional: 4 lessons</summary>
+
 - Why large networks generalize: double descent, grokking, NTK, muP
 - A history of NLP: overpromises, and the ideas that survived
 - Families of generative models: autoregressive, VAE, GAN, energy-based, diffusion
@@ -201,11 +203,11 @@ Every metric, from BLEU to the RAG Triad, and how not to fool yourself.
 - Retrieval metrics: Recall@k, MRR, MAP, nDCG
 - Evaluating RAG: the RAG Triad, RAGAS, RAGChecker, nuggets
 - LLMs as judges, and statistics to avoid fooling yourself
+- Benchmarks: a map, contamination, and reading leaderboards
 - Hallucination, safety, privacy and fairness
 
-<details><summary>Optional: 5 lessons</summary>
+<details><summary>Optional: 4 lessons</summary>
 
-- Benchmarks: a map, contamination, and reading leaderboards
 - Looking inside: from probing to circuits and SAEs
 - Data attribution and the geometry of representations
 - Do models process language like people? Surprisal, minimal pairs, other minds
@@ -237,9 +239,12 @@ Choosing a model, costing, serving, building RAG and agents, operations.
 | Path | Contents |
 |---|---|
 | `index.html`, `site/` | the website; `site/data.js` is generated |
+| `content/guide/` | for every lesson, in both languages: the question it answers, the link from the previous lesson, a plain-words explanation, three points to remember, and the lead-in to the next lesson |
+| `site/fig-lessons.js`, `site/figures.js` | the bilingual illustrations (SVG drawn in code) and the small drawing kit behind them |
 | `content/vi/`, `content/en/` | lessons in Markdown; the English files reuse the Vietnamese files' code through `::code N::` |
 | `catalog/techniques/` | one line per technique: name, year, lesson, source, ancestor, idea |
 | `catalog/models_classic.txt`, `catalog/models_2026.json` | model catalog |
+| `catalog/glossary.txt` | abbreviations and their meaning |
 | `catalog/core.txt` | which lessons, techniques and models are core |
 | `catalog/radar.json` | papers and posts found by the updater |
 | `tools/` | build, check, update and source-list scripts |
@@ -253,6 +258,7 @@ python tools/check.py          # run every snippet, check links and translations
 python tools/check.py --refs   # compare arXiv ids with paper titles
 python tools/sources.py        # regenerate the source lists in this file
 node tools/test_site.mjs       # open every page and playground in Chrome
+node tools/test_site.mjs fig   # check every illustration for cut-off or overlapping labels
 ```
 
 `update.py` files new papers and posts under lessons by keyword and lists names the course does not cover yet. It does not write lessons. After you push the repository to GitHub, `.github/workflows/update.yml` runs it every morning.
@@ -277,7 +283,7 @@ Used to decide what the course must cover:
 - [Prompt Engineering Guide](https://www.promptingguide.ai/)
 - [RAG Techniques](https://github.com/NirDiamant/RAG_Techniques), Nir Diamant
 - Surveys: [attention mechanisms](https://arxiv.org/abs/2609.39661), [on-policy distillation](https://arxiv.org/abs/2604.00626)
-- [EMNLP 2026 awards](https://2026.emnlp.org/program/awards/)
+- Awards: [ACL test of time 2026](https://www.aclweb.org/portal/content/announcement-2026-acl-test-time-paper-award), [ACL best papers since 2001](https://aclweb.org/aclwiki/Best_paper_awards), [ICLR 2026](https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/), [ICML 2026](https://blog.icml.cc/?p=1347), [COLM 2026](https://colm.cc/virtual/2026/awards_detail), [EMNLP 2026](https://2026.emnlp.org/program/awards/), [NeurIPS](https://blog.neurips.cc/)
 
 ### Model data
 
@@ -326,7 +332,7 @@ These are scanned for new posts. Being listed here does not mean every post was 
 ### Everything cited in the course
 
 <!-- sources -->
-**110 web pages and 906 papers** are linked from the lessons and the technique map. The lists below are generated from the course content by `python tools/sources.py`.
+**110 web pages and 932 papers** are linked from the lessons and the technique map. The lists below are generated from the course content by `python tools/sources.py`.
 
 ### Blogs, documentation and reports
 
@@ -557,7 +563,7 @@ These are scanned for new posts. Being listed here does not mean every post was 
 
 Each paper is listed once, under the first part that uses it.
 
-<details><summary><b>Part 0. Math and training basics</b> (56)</summary>
+<details><summary><b>Part 0. Math and training basics</b> (58)</summary>
 
 - [A Contextual-Bandit Approach to Personalized News Article Recommendation](https://arxiv.org/abs/1003.0146)
 - [A Generalization of Sampling Without Replacement from a Finite Universe](https://doi.org/10.1080/01621459.1952.10483446)
@@ -583,6 +589,7 @@ Each paper is listed once, under the first part that uses it.
 - [Gradient Surgery for Multi-Task Learning](https://arxiv.org/abs/2001.06782)
 - [Grokfast: Accelerated Grokking by Amplifying Slow Gradients](https://arxiv.org/abs/2405.20233)
 - [Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets](https://arxiv.org/abs/2201.02177)
+- [How much do language models memorize?](https://arxiv.org/abs/2505.24832)
 - [Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization](https://arxiv.org/abs/1603.06560)
 - [I.—COMPUTING MACHINERY AND INTELLIGENCE](https://doi.org/10.1093/mind/LIX.236.433)
 - [Improving neural networks by preventing co-adaptation of feature detectors](https://arxiv.org/abs/1207.0580)
@@ -608,6 +615,7 @@ Each paper is listed once, under the first part that uses it.
 - [Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer](https://arxiv.org/abs/2203.03466)
 - [The Approximation of One Matrix by Another of Lower Rank](https://doi.org/10.1007/BF02288367)
 - [The Georgetown-IBM experiment demonstrated in January 1954](https://aclanthology.org/www.mt-archive.info/00/AMTA-2004-Hutchins.pdf)
+- [The Polar Express: Optimal Matrix Sign Methods and Their Application to the Muon Algorithm](https://arxiv.org/abs/2505.16932)
 - [The Road Less Scheduled](https://arxiv.org/abs/2405.15682)
 - [The information bottleneck method](https://arxiv.org/abs/physics/0004057)
 - [The perceptron: A probabilistic model for information storage and organization in the brain.](https://doi.org/10.1037/h0042519)
@@ -617,7 +625,7 @@ Each paper is listed once, under the first part that uses it.
 - [Variational Inference with Normalizing Flows](https://arxiv.org/abs/1505.05770)
 
 </details>
-<details><summary><b>Part 1. Classical NLP</b> (118)</summary>
+<details><summary><b>Part 1. Classical NLP</b> (124)</summary>
 
 - [A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting](https://doi.org/10.1006/jcss.1997.1504)
 - [A Neural Probabilistic Language Model](https://jmlr.org/papers/v3/bengio03a.html)
@@ -650,6 +658,8 @@ Each paper is listed once, under the first part that uses it.
 - [Deep Batch Active Learning by Diverse, Uncertain Gradient Lower Bounds](https://arxiv.org/abs/1906.03671)
 - [Deep Biaffine Attention for Neural Dependency Parsing](https://arxiv.org/abs/1611.01734)
 - [Deep Pyramid Convolutional Neural Networks for Text Categorization](https://aclanthology.org/P17-1052/)
+- [Deep contextualized word representations](https://arxiv.org/abs/1802.05365)
+- [Discriminative Training Methods for Hidden Markov Models: Theory and Experiments with Perceptron Algorithms](https://aclanthology.org/W02-1001/)
 - [Distant supervision for relation extraction without labeled data](https://aclanthology.org/P09-1113/)
 - [Distributed Representations of Sentences and Documents](https://arxiv.org/abs/1405.4053)
 - [Distributed Representations of Words and Phrases and their Compositionality](https://arxiv.org/abs/1310.4546)
@@ -693,17 +703,20 @@ Each paper is listed once, under the first part that uses it.
 - [Massively Multilingual Sentence Embeddings for Zero-Shot Cross-Lingual Transfer and Beyond](https://arxiv.org/abs/1812.10464)
 - [Matching Networks for One Shot Learning](https://arxiv.org/abs/1606.04080)
 - [Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks](https://arxiv.org/abs/1703.03400)
+- [More Than Words: Compositional Tokenization for Efficient Language Models](https://arxiv.org/abs/2610.05597)
 - [Multi-Task Deep Neural Networks for Natural Language Understanding](https://arxiv.org/abs/1901.11504)
 - [MultiWOZ -- A Large-Scale Multi-Domain Wizard-of-Oz Dataset for Task-Oriented Dialogue Modelling](https://arxiv.org/abs/1810.00278)
 - [Nearest Neighbor Machine Translation](https://arxiv.org/abs/2010.00710)
 - [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909)
 - [No Language Left Behind: Scaling Human-Centered Machine Translation](https://arxiv.org/abs/2207.04672)
+- [ON THE SPECIFICATION OF TERM VALUES IN AUTOMATIC INDEXING](https://doi.org/10.1108/eb026562)
 - [Omnilingual MT: Machine Translation for 1,600 Languages](https://arxiv.org/abs/2603.16309)
 - [On First-Order Meta-Learning Algorithms](https://arxiv.org/abs/1803.02999)
 - [On the Cross-lingual Transferability of Monolingual Representations](https://arxiv.org/abs/1910.11856)
 - [Optimizing Statistical Machine Translation for Text Simplification](https://aclanthology.org/Q16-1029/)
 - [Ordered Neurons: Integrating Tree Structures into Recurrent Neural Networks](https://arxiv.org/abs/1810.09536)
 - [PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization](https://arxiv.org/abs/1912.08777)
+- [Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization](https://arxiv.org/abs/2508.04796)
 - [Pointer Sentinel Mixture Models](https://arxiv.org/abs/1609.07843)
 - [Predicting Pragmatic Reasoning in Language Games](https://doi.org/10.1126/science.1218633)
 - [Prototypical Networks for Few-shot Learning](https://arxiv.org/abs/1703.05175)
@@ -713,6 +726,7 @@ Each paper is listed once, under the first part that uses it.
 - [Recurrent Neural Network Grammars](https://arxiv.org/abs/1602.07776)
 - [RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space](https://arxiv.org/abs/1902.10197)
 - [STACL: Simultaneous Translation with Implicit Anticipation and Controllable Latency using Prefix-to-Prefix Framework](https://arxiv.org/abs/1810.08398)
+- [Semantic Role Labeling Via Integer Linear Programming Inference](https://aclanthology.org/C04-1197/)
 - [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing](https://arxiv.org/abs/1808.06226)
 - [Snorkel: Rapid Training Data Creation with Weak Supervision](https://arxiv.org/abs/1711.10160)
 - [SpaceByte: Towards Deleting Tokenization from Large Language Modeling](https://arxiv.org/abs/2404.14408)
@@ -739,8 +753,9 @@ Each paper is listed once, under the first part that uses it.
 - [mT5: A massively multilingual pre-trained text-to-text transformer](https://arxiv.org/abs/2010.11934)
 
 </details>
-<details><summary><b>Part 2. Sequence models</b> (18)</summary>
+<details><summary><b>Part 2. Sequence models</b> (20)</summary>
 
+- [A Learning Algorithm for Continually Running Fully Recurrent Neural Networks](https://doi.org/10.1162/neco.1989.1.2.270)
 - [Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting](https://arxiv.org/abs/1506.04214)
 - [Convolutional Sequence to Sequence Learning](https://arxiv.org/abs/1705.03122)
 - [Effective Approaches to Attention-based Neural Machine Translation](https://arxiv.org/abs/1508.04025)
@@ -756,12 +771,13 @@ Each paper is listed once, under the first part that uses it.
 - [Quasi-Recurrent Neural Networks](https://arxiv.org/abs/1611.01576)
 - [Regularizing and Optimizing LSTM Language Models](https://arxiv.org/abs/1708.02182)
 - [Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks](https://arxiv.org/abs/1506.03099)
+- [Self-critical Sequence Training for Image Captioning](https://arxiv.org/abs/1612.00563)
 - [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/abs/1409.3215)
 - [Zoneout: Regularizing RNNs by Randomly Preserving Hidden Activations](https://arxiv.org/abs/1606.01305)
 - [xLSTM: Extended Long Short-Term Memory](https://arxiv.org/abs/2405.04517)
 
 </details>
-<details><summary><b>Part 3. The Transformer in depth</b> (55)</summary>
+<details><summary><b>Part 3. The Transformer in depth</b> (58)</summary>
 
 - [ALBERT: A Lite BERT for Self-supervised Learning of Language Representations](https://arxiv.org/abs/1909.11942)
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
@@ -770,17 +786,18 @@ Each paper is listed once, under the first part that uses it.
 - [Contextual Position Encoding: Learning to Count What's Important](https://arxiv.org/abs/2405.18719)
 - [DeBERTa: Decoding-enhanced BERT with Disentangled Attention](https://arxiv.org/abs/2006.03654)
 - [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385)
-- [Deep contextualized word representations](https://arxiv.org/abs/1802.05365)
 - [DeepNet: Scaling Transformers to 1,000 Layers](https://arxiv.org/abs/2203.00555)
 - [ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators](https://arxiv.org/abs/2003.10555)
 - [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](https://arxiv.org/abs/1910.10683)
 - [Extending Context Window of Large Language Models via Positional Interpolation](https://arxiv.org/abs/2306.15595)
+- [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
 - [Fourier Position Embedding: Enhancing Attention's Periodic Extension for Length Generalization](https://arxiv.org/abs/2412.17739)
 - [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)
 - [Gaussian Error Linear Units (GELUs)](https://arxiv.org/abs/1606.08415)
 - [Going deeper with Image Transformers](https://arxiv.org/abs/2103.17239)
 - [Hopfield Networks is All You Need](https://arxiv.org/abs/2008.02217)
 - [KERPLE: Kernelized Relative Positional Embedding for Length Extrapolation](https://arxiv.org/abs/2205.09921)
+- [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 - [Layer Normalization](https://arxiv.org/abs/1607.06450)
 - [Learned in Translation: Contextualized Word Vectors](https://arxiv.org/abs/1708.00107)
 - [LongRoPE: Extending LLM Context Window Beyond 2 Million Tokens](https://arxiv.org/abs/2402.13753)
@@ -811,16 +828,18 @@ Each paper is listed once, under the first part that uses it.
 - [TinyBERT: Distilling BERT for Natural Language Understanding](https://arxiv.org/abs/1909.10351)
 - [Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation](https://arxiv.org/abs/2108.12409)
 - [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](https://arxiv.org/abs/1901.02860)
+- [Transformers are Inherently Succinct](https://arxiv.org/abs/2510.19315)
 - [Transformers without Normalization](https://arxiv.org/abs/2503.10622)
 - [UL2: Unifying Language Learning Paradigms](https://arxiv.org/abs/2205.05131)
 - [Universal Language Model Fine-tuning for Text Classification](https://arxiv.org/abs/1801.06146)
 - [Unsupervised Cross-lingual Representation Learning at Scale](https://arxiv.org/abs/1911.02116)
+- [Using the Output Embedding to Improve Language Models](https://arxiv.org/abs/1608.05859)
 - [XLNet: Generalized Autoregressive Pretraining for Language Understanding](https://arxiv.org/abs/1906.08237)
 - [YaRN: Efficient Context Window Extension of Large Language Models](https://arxiv.org/abs/2309.00071)
 - [mmBERT: A Modern Multilingual Encoder with Annealed Language Learning](https://arxiv.org/abs/2509.06888)
 
 </details>
-<details><summary><b>Part 4. Modern architectures</b> (167)</summary>
+<details><summary><b>Part 4. Modern architectures</b> (170)</summary>
 
 - [$π_0$: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164)
 - [A decoder-only foundation model for time-series forecasting](https://arxiv.org/abs/2310.10688)
@@ -901,6 +920,7 @@ Each paper is listed once, under the first part that uses it.
 - [Improving Transformer Optimization Through Better Initialization](https://proceedings.mlr.press/v119/huang20f.html)
 - [IndexCache: Accelerating Sparse Attention via Cross-Layer Index Reuse](https://arxiv.org/abs/2603.12201)
 - [InfLLM: Training-Free Long-Context Extrapolation for LLMs with an Efficient Context Memory](https://arxiv.org/abs/2402.04617)
+- [Introspective Diffusion Language Models](https://arxiv.org/abs/2604.11035)
 - [Jamba: A Hybrid Transformer-Mamba Language Model](https://arxiv.org/abs/2403.19887)
 - [Jet-Nemotron: Efficient Language Model with Post Neural Architecture Search](https://arxiv.org/abs/2508.15884)
 - [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692)
@@ -938,6 +958,7 @@ Each paper is listed once, under the first part that uses it.
 - [Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions](https://arxiv.org/abs/1712.05884)
 - [Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers](https://arxiv.org/abs/2301.02111)
 - [Neural Discrete Representation Learning](https://arxiv.org/abs/1711.00937)
+- [Neural Module Networks](https://arxiv.org/abs/1511.02799)
 - [Neural Turing Machines](https://arxiv.org/abs/1410.5401)
 - [On the Parameterization and Initialization of Diagonal State Space Models](https://arxiv.org/abs/2206.11893)
 - [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246)
@@ -977,6 +998,7 @@ Each paper is listed once, under the first part that uses it.
 - [Talking-Heads Attention](https://arxiv.org/abs/2003.02436)
 - [The Cost of Sounding Different: Accent Bias in Audio Language Models](https://arxiv.org/abs/2612.35377)
 - [The Evolution of Attention in Large Language Models: Mechanisms, Trade-offs, and Emerging Trends](https://arxiv.org/abs/2609.39661)
+- [The Flexibility Trap: Rethinking the Value of Arbitrary Order in Diffusion Language Models](https://arxiv.org/abs/2601.15165)
 - [TidalDecode: Fast and Accurate LLM Decoding with Position Persistent Sparse Attention](https://arxiv.org/abs/2410.05076)
 - [Titans: Learning to Memorize at Test Time](https://arxiv.org/abs/2501.00663)
 - [TransMLA: Multi-Head Latent Attention Is All You Need](https://arxiv.org/abs/2502.07864)
@@ -991,7 +1013,7 @@ Each paper is listed once, under the first part that uses it.
 - [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477)
 
 </details>
-<details><summary><b>Part 5. Training LLMs</b> (186)</summary>
+<details><summary><b>Part 5. Training LLMs</b> (189)</summary>
 
 - [A General Theoretical Paradigm to Understand Learning from Human Preferences](https://arxiv.org/abs/2310.12036)
 - [A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA](https://arxiv.org/abs/2312.03732)
@@ -1002,6 +1024,7 @@ Each paper is listed once, under the first part that uses it.
 - [AI safety via debate](https://arxiv.org/abs/1805.00899)
 - [AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning](https://arxiv.org/abs/2303.10512)
 - [Are Emergent Abilities of Large Language Models a Mirage?](https://arxiv.org/abs/2304.15004)
+- [Asynchronous Methods for Deep Reinforcement Learning](https://arxiv.org/abs/1602.01783)
 - [Better & Faster Large Language Models via Multi-token Prediction](https://arxiv.org/abs/2404.19737)
 - [BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models](https://arxiv.org/abs/2106.10199)
 - [CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data](https://arxiv.org/abs/1911.00359)
@@ -1044,7 +1067,6 @@ Each paper is listed once, under the first part that uses it.
 - [Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning](https://arxiv.org/abs/2205.05638)
 - [FineWeb2: One Pipeline to Scale Them All -- Adapting Pre-Training Data Processing to Every Language](https://arxiv.org/abs/2506.20920)
 - [Finetuned Language Models Are Zero-Shot Learners](https://arxiv.org/abs/2109.01652)
-- [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
 - [From SWE-ZERO to SWE-HERO: Execution-free to Execution-based Fine-tuning for Software Engineering Agents](https://arxiv.org/abs/2604.01496)
 - [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/abs/2305.05176)
 - [Functionality-Oriented LLM Merging on the Fisher--Rao Manifold](https://arxiv.org/abs/2603.04972)
@@ -1057,6 +1079,7 @@ Each paper is listed once, under the first part that uses it.
 - [Group Sequence Policy Optimization](https://arxiv.org/abs/2507.18071)
 - [HelpSteer2: Open-source dataset for training top-performing reward models](https://arxiv.org/abs/2406.08673)
 - [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)
+- [How Can We Synthesize High-Quality Pretraining Data? A Systematic Study of Prompt Design, Generator Model, and Source Data](https://arxiv.org/abs/2604.13977)
 - [IsoCompute Playbook: Optimally Scaling Sampling Compute for LLM RL](https://arxiv.org/abs/2603.12151)
 - [KTO: Model Alignment as Prospect Theoretic Optimization](https://arxiv.org/abs/2402.01306)
 - [L1: Controlling How Long A Reasoning Model Thinks With Reinforcement Learning](https://arxiv.org/abs/2503.04697)
@@ -1064,7 +1087,6 @@ Each paper is listed once, under the first part that uses it.
 - [LISA: Layerwise Importance Sampling for Memory-Efficient Large Language Model Fine-Tuning](https://arxiv.org/abs/2403.17919)
 - [LLM-Blender: Ensembling Large Language Models with Pairwise Ranking and Generative Fusion](https://arxiv.org/abs/2306.02561)
 - [Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting](https://arxiv.org/abs/2305.04388)
-- [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 - [Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch](https://arxiv.org/abs/2311.03099)
 - [Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916)
 - [Learning to Reason in 13 Parameters](https://arxiv.org/abs/2602.04118)
@@ -1074,9 +1096,11 @@ Each paper is listed once, under the first part that uses it.
 - [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
 - [LoftQ: LoRA-Fine-Tuning-Aware Quantization for Large Language Models](https://arxiv.org/abs/2310.08659)
 - [Low-Rank Interconnected Adaptation across Layers](https://arxiv.org/abs/2407.09946)
+- [MEMENTO: Teaching LLMs to Manage Their Own Context](https://arxiv.org/abs/2604.09852)
 - [Mass-Editing Memory in a Transformer](https://arxiv.org/abs/2210.07229)
 - [Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism](https://arxiv.org/abs/1909.08053)
 - [Merging Models with Fisher-Weighted Averaging](https://arxiv.org/abs/2111.09832)
+- [Message Passing Enables Efficient Reasoning](https://arxiv.org/abs/2607.01077)
 - [MiLoRA: Harnessing Minor Singular Components for Parameter-Efficient LLM Finetuning](https://arxiv.org/abs/2406.09044)
 - [MiniLLM: On-Policy Distillation of Large Language Models](https://arxiv.org/abs/2306.08543)
 - [MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention](https://arxiv.org/abs/2506.13585)
@@ -1151,6 +1175,7 @@ Each paper is listed once, under the first part that uses it.
 - [The Curse of Recursion: Training on Generated Data Makes Models Forget](https://arxiv.org/abs/2305.17493)
 - [The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale](https://arxiv.org/abs/2406.17557)
 - [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](https://arxiv.org/abs/2509.02547)
+- [The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes](https://arxiv.org/abs/2602.15515)
 - [The Pile: An 800GB Dataset of Diverse Text for Language Modeling](https://arxiv.org/abs/2101.00027)
 - [The Power of Scale for Parameter-Efficient Prompt Tuning](https://arxiv.org/abs/2104.08691)
 - [The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only](https://arxiv.org/abs/2306.01116)
@@ -1247,7 +1272,7 @@ Each paper is listed once, under the first part that uses it.
 - [XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models](https://arxiv.org/abs/2411.15100)
 
 </details>
-<details><summary><b>Part 7. Retrieval, RAG and agents</b> (112)</summary>
+<details><summary><b>Part 7. Retrieval, RAG and agents</b> (113)</summary>
 
 - [$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)
 - [A Deep Relevance Matching Model for Ad-hoc Retrieval](https://arxiv.org/abs/1711.08611)
@@ -1302,6 +1327,7 @@ Each paper is listed once, under the first part that uses it.
 - [Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions](https://arxiv.org/abs/2212.10509)
 - [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents](https://arxiv.org/abs/2304.09542)
 - [LLM$\times$MapReduce: Simplified Long-Sequence Processing using Large Language Models](https://arxiv.org/abs/2410.09342)
+- [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120)
 - [Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models](https://arxiv.org/abs/2310.04406)
 - [Large Language Models Are Human-Level Prompt Engineers](https://arxiv.org/abs/2211.01910)
 - [Large Language Models as Analogical Reasoners](https://arxiv.org/abs/2310.01714)
@@ -1363,10 +1389,11 @@ Each paper is listed once, under the first part that uses it.
 - [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](https://arxiv.org/abs/2501.13956)
 
 </details>
-<details><summary><b>Part 8. Evaluating and understanding models</b> (125)</summary>
+<details><summary><b>Part 8. Evaluating and understanding models</b> (131)</summary>
 
 - [A Call for Clarity in Reporting BLEU Scores](https://arxiv.org/abs/1804.08771)
 - [A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification](https://arxiv.org/abs/2107.07511)
+- [A Probabilistic Earley Parser as a Psycholinguistic Model](https://aclanthology.org/N01-1021/)
 - [A Structural Probe for Finding Syntax in Word Representations](https://aclanthology.org/N19-1419/)
 - [A Unified Approach to Interpreting Model Predictions](https://arxiv.org/abs/1705.07874)
 - [A Watermark for Large Language Models](https://arxiv.org/abs/2301.10226)
@@ -1406,6 +1433,7 @@ Each paper is listed once, under the first part that uses it.
 - [Estimating Training Data Influence by Tracing Gradient Descent](https://arxiv.org/abs/2002.08484)
 - [Expectation-based syntactic comprehension](https://doi.org/10.1016/j.cognition.2007.05.006)
 - [Extracting Training Data from Large Language Models](https://arxiv.org/abs/2012.07805)
+- [Extracting memorized pieces of (copyrighted) books from open-weight language models](https://arxiv.org/abs/2505.12546)
 - [FANToM: A Benchmark for Stress-testing Machine Theory of Mind in Interactions](https://arxiv.org/abs/2310.15421)
 - [FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation](https://arxiv.org/abs/2305.14251)
 - [Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation](https://arxiv.org/abs/2409.12941)
@@ -1437,6 +1465,8 @@ Each paper is listed once, under the first part that uses it.
 - [METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments](https://aclanthology.org/W05-0909/)
 - [MTEB: Massive Text Embedding Benchmark](https://arxiv.org/abs/2210.07316)
 - [Measuring Massive Multitask Language Understanding](https://arxiv.org/abs/2009.03300)
+- [Men Also Like Shopping: Reducing Gender Bias Amplification using Corpus-level Constraints](https://arxiv.org/abs/1707.09457)
+- [Mind the (DH) Gap! A Contrast in Risky Choices Between Reasoning and Conversational LLMs](https://arxiv.org/abs/2602.15173)
 - [Mission: Impossible Language Models](https://arxiv.org/abs/2401.06416)
 - [MoverScore: Text Generation Evaluating with Contextualized Embeddings and Earth Mover Distance](https://arxiv.org/abs/1909.02622)
 - [MultiBLiMP 1.0: A Massively Multilingual Benchmark of Linguistic Minimal Pairs](https://arxiv.org/abs/2504.02768)
@@ -1476,6 +1506,7 @@ Each paper is listed once, under the first part that uses it.
 - [TRAK: Attributing Model Behavior at Scale](https://arxiv.org/abs/2303.14186)
 - [Tampered ML: Evaluating LLM Judgment of Machine Learning Research](https://arxiv.org/abs/2610.32114)
 - [Text Embeddings Reveal (Almost) As Much As Text](https://arxiv.org/abs/2310.06816)
+- [The Imperfective Paradox in Large Language Models](https://arxiv.org/abs/2601.09373)
 - [The Leaderboard Illusion](https://arxiv.org/abs/2504.20879)
 - [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987)
 - [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548)
@@ -1484,6 +1515,7 @@ Each paper is listed once, under the first part that uses it.
 - [UMBRELA: UMbrela is the (Open-Source Reproduction of the) Bing RELevance Assessor](https://arxiv.org/abs/2406.06519)
 - [Understanding Black-box Predictions via Influence Functions](https://arxiv.org/abs/1703.04730)
 - [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043)
+- [What AI Benchmarks Actually Measure: Adapting Convergent and Discriminant Validity to Interrogate Fifty-Six AI Benchmarks](https://arxiv.org/abs/2609.08812)
 - [Whitening Sentence Representations for Better Semantics and Faster Retrieval](https://arxiv.org/abs/2103.15316)
 - [Why Language Models Hallucinate](https://arxiv.org/abs/2509.04664)
 - [XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models](https://arxiv.org/abs/2308.01263)

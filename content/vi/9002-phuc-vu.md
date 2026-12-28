@@ -4,7 +4,7 @@ title: Phục vụ LLM: vLLM, SGLang, SLO, hàng đợi và mở rộng
 part: 9
 level: 2
 minutes: 45
-prereq: kv-cache phan-cung
+prereq: kv-cache
 ---
 Chạy được model là một chuyện; phục vụ 500 người cùng lúc mà ai cũng thấy nhanh là chuyện khác. Bài này nối các kỹ thuật ở phần 6 thành một hệ thống.
 
@@ -76,8 +76,9 @@ Nhìn khúc 16.384: p99 trông **đẹp hơn** khúc 4.096, nhưng khoảng kh�
 
 ```text
 uv pip install vllm
+# --max-model-len: ngắn hơn = nhiều câu đồng thời hơn / shorter = more concurrency
 vllm serve Qwen/Qwen3-8B \
-    --max-model-len 32768 \           # ngắn hơn = nhiều câu đồng thời hơn / shorter = more concurrency
+    --max-model-len 32768 \
     --max-num-seqs 128 \
     --enable-prefix-caching \
     --enable-auto-tool-choice --tool-call-parser hermes \

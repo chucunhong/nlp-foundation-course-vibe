@@ -73,12 +73,38 @@ def core(ls, ts, ms):
     if lost := {l["id"] for l in ls} - seen: sys.exit(f"core.txt thiếu bài: {lost}")
 
 
+def glossary(ids):
+    out = []
+    for line in (ROOT / "catalog/glossary.txt").read_text("utf8").splitlines():
+        if not line.strip() or line[0] == "#": continue
+        c = [x.strip() for x in line.split("|")]
+        if len(c) != 5 or c[4] not in ids: raise SystemExit(f"glossary.txt sai: {line}")
+        out.append(dict(k=c[0], full=c[1], mean={"vi": c[2], "en": c[3]}, lesson=c[4]))
+    return out
+
+
+def guides(ls):
+    """content/guide/*.md: phần dẫn của bài cốt lõi. `=== id`, rồi `--- vi`, `--- en`; trong mỗi bản:
+    `? câu hỏi bài này trả lời`, `< nối từ bài trước`, đoạn văn thường (có thể có ::fig id::), `* điều cần nhớ`, `> dẫn sang bài sau`."""
+    by = {l["id"]: l for l in ls}
+    for f in sorted((ROOT / "content/guide").glob("*.md")):
+        for block in re.split(r"^=== ", f.read_text("utf8"), flags=re.M)[1:]:
+            id, rest = block.split("\n", 1); id = id.strip()
+            if id not in by: raise SystemExit(f"{f.name}: không có bài {id}")
+            by[id]["guide"] = {}
+            for part in re.split(r"^--- ", rest, flags=re.M)[1:]:
+                lang, body = part.split("\n", 1); take = lambda k: [x[2:].strip() for x in body.splitlines() if x.startswith(k + " ")]
+                if any(len(take(k)) != 1 for k in "?<>") or len(take("*")) != 3: raise SystemExit(f"{f.name}, {id}, {lang}: cần đúng một dòng ?, <, > và ba dòng *")
+                by[id]["guide"][lang.strip()] = dict(q=" ".join(take("?")), link=" ".join(take("<")), keep=take("*"), next=" ".join(take(">")),
+                                                     plain="\n".join(x for x in body.splitlines() if x[:2] not in ("? ", "< ", "* ", "> ")).strip())
+
+
 def load():
     parts = [dict(zip(("name", "why"), map(two, l.split("|")))) for l in (ROOT / "catalog/parts.txt").read_text("utf8").splitlines() if "|" in l]
     rf = ROOT / "catalog/radar.json"
     ls, ts, ms = lessons(), techniques(), models()
-    core(ls, ts, ms)
-    return dict(parts=parts, lessons=ls, techniques=ts, models=ms,
+    core(ls, ts, ms); guides(ls)
+    return dict(parts=parts, lessons=ls, techniques=ts, models=ms, glossary=glossary({l["id"] for l in ls}),
                 radar=json.loads(rf.read_text("utf8")) if rf.exists() else {}, built=datetime.date.today().strftime("%d/%m/%Y"))
 
 

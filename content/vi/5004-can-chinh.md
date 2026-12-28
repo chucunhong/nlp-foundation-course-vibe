@@ -16,6 +16,8 @@ Huấn luyện trên cặp (chỉ dẫn, trả lời) theo **chat template**, ch
 - Nguồn: người viết, chưng cất (Alpaca), tự sinh (Self-Instruct), tiến hóa độ khó (Evol-Instruct), Magpie.
 - **NEFTune**: thêm nhiễu vào embedding khi SFT.
 
+Hai mốc nên nhớ. **FLAN** (2021): viết lại hơn 60 tác vụ NLP thành chỉ dẫn rồi fine-tune, model làm tốt hơn cả ở tác vụ **chưa từng gặp**. **InstructGPT** (2022): SFT, mô hình phần thưởng, rồi PPO, đúng ba bước của bài này. Người chấm thích bản 1,3 tỷ tham số đã căn chỉnh hơn GPT-3 175 tỷ: căn chỉnh có thể đáng giá hơn phóng to.
+
 ## Bước 2: học từ sở thích
 
 Khó viết câu trả lời hoàn hảo, nhưng dễ nói "A hay hơn B". **Mô hình phần thưởng** học từ các cặp so sánh bằng Bradley–Terry:

@@ -72,6 +72,8 @@ The benefit: $\eta$ now has a clear meaning, the **angle turned** per step (exac
 
 ## Other variants
 
+::more Table of 12 other optimizers and techniques::
+
 | Name | Main idea |
 |---|---|
 | LAMB, LARS | normalize the step per layer to allow very large batches |
@@ -86,6 +88,8 @@ The benefit: $\eta$ now has a clear meaning, the **angle turned** per step (exac
 | Grokfast | amplify the slowly changing part of the gradient, so generalization follows memorization sooner |
 | PCGrad | when two tasks have opposing gradients, project the conflicting part away |
 | EMA/SWA | average weights for stability |
+
+::end::
 
 > **Pitfall:** a sudden loss spike usually means the lr is too high or a batch is bad. **Gradient clipping** by norm (often at 1.0) is the first line of defence.
 

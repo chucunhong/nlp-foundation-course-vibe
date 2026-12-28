@@ -10,7 +10,7 @@ Một hệ thống đúng 95% vẫn có thể gây hại ở 5% còn lại. Bài
 
 ## Bịa đặt (hallucination)
 
-- **Trái nguồn** (intrinsic): mâu thuẫn với tài liệu được cho. **Trái thế giới** (extrinsic): không có căn cứ.
+- **Trái nguồn** (intrinsic): mâu thuẫn với tài liệu được cho. **Ngoài nguồn** (extrinsic): thêm điều mà tài liệu không nói tới; có thể đúng hoặc sai, nhưng không kiểm được từ nguồn.
 - **Vì sao có:** mục tiêu huấn luyện là đoán chữ hợp lý; sự kiện hiếm không có quy luật để suy ra; cách chấm đúng/sai **thưởng cho đoán bừa** hơn là nói "không biết".
 - **Phát hiện:** hỏi nhiều lần xem có nhất quán (SelfCheckGPT); **semantic entropy**; kiểm từng mệnh đề với nguồn; probe trạng thái ẩn.
 - **Giảm:** RAG + trích dẫn, cho phép từ chối, chấm có phạt sai ([[rag-eval]]), công cụ tính toán.
@@ -38,7 +38,11 @@ Chú ý: cách này bắt được *đoán bừa*, không bắt được *sai m�
 | **Trích xuất dữ liệu** | khiến model đọc lại dữ liệu đã nhớ | khử trùng lặp, differential privacy |
 | **Suy luận thành viên** | mẫu này có trong tập huấn luyện? | DP |
 
+::more Mẫu đối kháng: đổi vài chữ để lừa bộ phân loại::
+
 **Mẫu đối kháng** có trước LLM: đổi vài chữ mà người đọc không thấy khác nhưng bộ phân loại lật nhãn (HotFlip đổi ký tự theo gradient; TextFooler thay từ đồng nghĩa). Bộ lọc an toàn chính là một bộ phân loại, nên nó cũng bị lừa kiểu này: chữ giống hình, ký tự vô hình, viết cách ra. Chuẩn hóa văn bản ([[tien-xu-ly]]) trước khi lọc, và kiểm tra **độ bền**, không chỉ độ chính xác.
+
+::end::
 
 Prompt injection **chưa có cách chặn hoàn toàn** ở mức model. Phòng ở mức hệ thống: quyền tối thiểu, xác nhận trước hành động quan trọng, tách model đọc nội dung lạ khỏi model có quyền (dual LLM, **CaMeL**), chặn đường gửi dữ liệu ra ngoài.
 
@@ -54,12 +58,16 @@ page = fetch("http://example.test"); print(call("summarize", page)); print(call(
 
 **Leo thang nhiều lượt** (Crescendo, 2024): bắt đầu bằng câu hỏi vô hại rồi mỗi lượt nhờ model đi xa hơn một chút, dựa trên chính lời nó vừa viết. Bộ lọc xét từng tin nhắn riêng lẻ sẽ không thấy gì; phải xét **cả cuộc hội thoại**.
 
+::more Nhắm vào chính model: lộ prompt, đánh cắp model, chuỗi cung ứng::
+
 **Nhắm vào chính model:**
 
 - **Lộ prompt hệ thống**: hãy coi như ai cũng đọc được nó. Đừng để khóa, mật khẩu hay luật phân quyền ở đó.
 - **Đánh cắp model**: hỏi API đủ nhiều để dựng lại một phần. Carlini 2024 lấy trọn ma trận chiếu ra từ vựng của hai model OpenAI cũ (Ada, Babbage) với chưa tới 20 đô, chỉ nhờ API trả về logit. Phòng: hạn chế logit và logit bias, giới hạn tốc độ, theo dõi mẫu truy vấn lạ.
 - **Chưng cất trái phép**: thu hàng triệu câu trả lời để huấn luyện model khác ([[chung-cat]]).
 - **Chuỗi cung ứng**: file trọng số chứa mã độc (pickle), gói phần mềm giả, máy chủ MCP bị sửa. Dùng safetensors, ghim phiên bản, kiểm mã băm.
+
+::end::
 
 ::more Skill bị đầu độc, và tự đầu độc::
 

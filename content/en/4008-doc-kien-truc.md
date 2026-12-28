@@ -11,7 +11,7 @@ Several new models appear every week. Instead of memorizing them, learn **seven 
 | 2 | What mixes tokens? | GQA, MLA, sparse (DSA/CSA), linear (KDA/Mamba), hybrid |
 | 3 | What is the FFN? | dense or MoE (how many experts, how many chosen) |
 | 4 | How is position handled? | RoPE, p-RoPE, NoPE in global layers |
-| 5 | How are layers connected? | pre-norm residual, mHC, AttnRes, looped |
+| 5 | How are layers connected? | pre-norm residual, mHC, AttnRes, looped ([[residual-loop]]) |
 | 6 | How does it generate? | autoregressive, MTP/drafts, diffusion |
 | 7 | What happened after pretraining? | base, instruct, reasoning |
 

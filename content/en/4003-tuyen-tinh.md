@@ -1,7 +1,7 @@
 ---
 title: Linear attention, SSMs, Mamba, DeltaNet and KDA
 ---
-Can we read long sequences with **fixed memory** like an RNN yet train in parallel like a Transformer? A decade of answers leads to the hybrid models of 2026.
+Can we read long sequences with **fixed memory** like an RNN yet train in parallel like a Transformer? The answers given since 2020 lead to the hybrid models of 2026.
 
 ## Drop softmax, change the order of multiplication
 
@@ -38,9 +38,13 @@ The delta rule has a lovely reading: $\beta_tk_t(v_t-S_{t-1}^\top k_t)^\top$ is 
 
 Once pairs outnumber dimensions, memory blurs. That is the **capacity limit**, and the reason hybrids keep a few true attention layers.
 
+::more Why repeat the delta step?::
+
 **Why repeat the delta step?** With $\beta=2$ and a unit vector $k$, $I-2kk^\top$ is a **reflection** (determinant $-1$). One step can only reflect once, so it cannot rotate three items $a\to b\to c\to a$ (a cyclic permutation has determinant $+1$ and is not the identity). Two reflections in a row can. This lets the model **track state** better, for example who is holding the ball.
 
 ::code 2::
+
+::end::
 
 ::more Fixing the read instead of the write (CCQ, EMNLP 2026 best paper)::
 
@@ -108,6 +112,8 @@ Mix about 3 linear layers with 1 attention layer: linear layers handle compressi
 
 The other camp (DeepSeek, GLM, MiniMax M3) chose sparse attention over linear. MiniMax used Lightning Attention in M1 and dropped it in M2.
 
+::more At what level to mix: layer, head, branch or token?::
+
 **At what level do you mix?** The survey [2609.39661](https://arxiv.org/abs/2609.39661) names four levels, from coarse to fine:
 
 | Level | How it mixes | Examples |
@@ -118,6 +124,8 @@ The other camp (DeepSeek, GLM, MiniMax M3) chose sparse attention over linear. M
 | Token | recent tokens keep their KV; old ones go into a state, except important ones | LoLCATs, LoLA, STILL |
 
 Of the 58 published architectures the survey could classify, hybrids make up 0/6 in 2022–2023, 9/25 in 2024–2025 and 17/27 in 2026 (up to 22 September). Yet all 11 of the strongest open models it examined **still have a path that looks up tokens directly**: compressed state complements attention but has not replaced it.
+
+::end::
 
 ```quiz
 Q: Why does dropping softmax reduce the cost from $O(n^2)$ to $O(n)$?

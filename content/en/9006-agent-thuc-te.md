@@ -48,6 +48,8 @@ An agent that runs for 2 hours will be interrupted at some point. Save after **e
 - Cost, steps, how often a human was asked, and **forbidden actions** (must be 0).
 - Read 20 failure logs before editing the prompt. Turn every real failure into a test.
 
+::more Component metrics: where did it break?::
+
 **When the outcome is wrong, where did it break?** The outcome says *that* it failed; component metrics say *where*. The names below follow [DeepEval](https://deepeval.com/docs/metrics-introduction):
 
 | Metric | Question | How it is computed |
@@ -61,6 +63,8 @@ An agent that runs for 2 hours will be interrupted at some point. Save after **e
 | Conversation completeness | were the customer's intentions met? | satisfied intentions / all intentions |
 
 Use them to **diagnose**, not as a substitute target for the outcome: an agent can follow its plan, call the right tools and still refund the wrong person.
+
+::end::
 
 **User simulation.** A conversational agent cannot be graded with fixed questions, because the customer's next message depends on the agent's last one. τ-bench has an LLM **play the customer** with a private goal (change a ticket, return an item), then compares the final **database state** with the correct one. The trap: simulated customers are too cooperative, too articulate, or reveal everything in the first message. The fix: let the customer reveal information piece by piece, add impatient or vague personas, and read a sample of conversations to separate **the simulator's mistakes** from the agent's.
 

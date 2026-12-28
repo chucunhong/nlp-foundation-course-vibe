@@ -6,7 +6,7 @@ level: 3
 minutes: 60
 prereq: lstm attention-hieu-qua
 ---
-Có thể đọc chuỗi dài với **bộ nhớ cố định** như RNN mà vẫn huấn luyện song song như Transformer không? Mười năm trả lời câu này dẫn tới các mô hình lai năm 2026.
+Có thể đọc chuỗi dài với **bộ nhớ cố định** như RNN mà vẫn huấn luyện song song như Transformer không? Các câu trả lời từ 2020 đến nay dẫn tới các mô hình lai năm 2026.
 
 ## Bỏ softmax, đổi thứ tự nhân
 
@@ -61,6 +61,8 @@ for n in (8, 32, 64, 256):
 
 Khi số cặp vượt số chiều, trí nhớ nhòe đi. Đó là **giới hạn dung lượng**, và là lý do mô hình lai vẫn giữ vài lớp attention thật.
 
+::more Vì sao lặp phép delta?::
+
 **Vì sao lặp phép delta?** Với $\beta=2$ và $k$ đơn vị, $I-2kk^\top$ là một phép **phản xạ** (định thức $-1$). Một bước chỉ phản xạ được một lần nên không thể xoay vòng ba món đồ $a\to b\to c\to a$ (hoán vị vòng có định thức $+1$ và khác đơn vị). Hai phản xạ nối tiếp thì được. Nhờ đó mô hình **theo dõi trạng thái** tốt hơn, ví dụ ai đang giữ quả bóng.
 
 ```python
@@ -70,6 +72,8 @@ cycle = swap(0, 1) @ swap(1, 2); print("two reflections make a 3-cycle:\n", cycl
 best = min(np.linalg.norm(np.eye(3) - b * np.outer(k, k) - cycle) for k in (lambda z: z / np.linalg.norm(z, axis=1, keepdims=True))(rng.normal(size=(4000, 3))) for b in (.5, 1., 1.5, 2.))
 print(f"closest single delta step is still {best:.2f} away"); assert np.allclose(np.linalg.matrix_power(cycle.round().astype(int), 3), np.eye(3)) and best > .5
 ```
+
+::end::
 
 ::more Sửa lúc đọc thay vì lúc ghi (CCQ, giải bài báo hay nhất EMNLP 2026)::
 
@@ -185,6 +189,8 @@ Trộn khoảng 3 lớp tuyến tính với 1 lớp attention: lớp tuyến tí
 
 Phe còn lại (DeepSeek, GLM, MiniMax M3) chọn attention thưa thay vì tuyến tính. MiniMax từng dùng Lightning Attention ở M1 rồi bỏ ở M2.
 
+::more Trộn ở mức nào: lớp, đầu, nhánh hay token?::
+
 **Trộn ở mức nào?** Khảo sát [2609.39661](https://arxiv.org/abs/2609.39661) chia bốn mức, từ thô tới mịn:
 
 | Mức | Cách trộn | Ví dụ |
@@ -195,6 +201,8 @@ Phe còn lại (DeepSeek, GLM, MiniMax M3) chọn attention thưa thay vì tuy�
 | Token | token gần giữ KV; token cũ vào trạng thái, trừ token quan trọng | LoLCATs, LoLA, STILL |
 
 Trong 58 kiến trúc công bố mà khảo sát phân loại được, bản lai chiếm 0/6 ở 2022–2023, 9/25 ở 2024–2025 và 17/27 năm 2026 (tới 22/9). Nhưng cả 11 model mở mạnh nhất họ xét **đều còn một đường tra token trực tiếp**: trạng thái nén bổ sung cho attention, chưa thay được nó.
+
+::end::
 
 ```quiz
 Q: Vì sao bỏ softmax thì chi phí giảm từ $O(n^2)$ xuống $O(n)$?

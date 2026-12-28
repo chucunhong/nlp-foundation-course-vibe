@@ -82,6 +82,8 @@ Không cần thầy lớn: **chính model đó khi được xem thêm thông tin
 - **Tín hiệu một chiều.** Chỉ chấm token đã viết thì biết *đừng viết thế*, không biết *nên viết gì*. Thêm top-k xác suất của thầy.
 - **Nhiều thầy**: mỗi mảng một chuyên gia (**MOPD**). Bẫy: chia đều câu hỏi không phải chia đều token; mảng trả lời ngắn gần như không được học.
 
+::more Đo OPD thế nào cho khỏi tự lừa mình::
+
 **Đo OPD thế nào cho khỏi tự lừa mình** (tổng hợp từ khảo sát dẫn ở dưới):
 
 - **Đo cả pass@k, đừng chỉ pass@1.** Trò có thể đúng ngang ở lần thử đầu nhưng kém hẳn khi được thử 16 lần: nó đã bỏ mất những lối giải khác. Hiện tượng này không xảy ra ở mọi thiết lập, nên phải đo.
@@ -89,6 +91,8 @@ Không cần thầy lớn: **chính model đó khi được xem thêm thông tin
 - **Đo sau bước kế tiếp.** Nếu sau đó còn RL, điểm ngay sau OPD không đủ để chọn: thứ hạng giữa KL thuận và KL ngược có thể đảo sau khi RL xong.
 - **Tính đủ chi phí**, kể cả tiền tạo ra thầy.
 - **Thầy bẩn thì trò bẩn.** Thầy bị cài cửa hậu, cộng với đề chứa từ kích hoạt, có thể lây hành vi xấu sang trò trong khi bài kiểm an toàn thông thường lại đẹp lên.
+
+::end::
 
 **Ghép với RL.** Xếp nối tiếp (OPD trước để vào vùng tốt, rồi RL với phần thưởng kiểm chứng) thường gọn hơn trộn hai loss. Chi phí là lý do chính OPD được ưa chuộng: báo cáo Qwen3 ghi khoảng 1.800 giờ GPU cho bước OPD của bản 8B, so với 17.920 giờ cho RL. Khảo sát [2604.00626](https://arxiv.org/abs/2604.00626) phân loại hàng trăm biến thể.
 

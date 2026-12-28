@@ -1,7 +1,7 @@
 ## Huấn luyện LLM / Training LLMs
 ### Pretrain và dữ liệu / Pretraining and data
 Scaling laws (Kaplan) | 2020 | pretrain | 2001.08361 | | Loss giảm theo luật lũy thừa với tham số, dữ liệu, phép tính | Loss falls as a power law in parameters, data and compute
-GPT-3 / in-context learning | 2020 | pretrain | 2005.14165 | GPT-2 | Phóng to 175 tỷ tham số, học từ ví dụ trong prompt | Scale to 175B parameters and learn from examples in the prompt
+GPT-3 / in-context learning | 2020 | ho-model | 2005.14165 | GPT-2 | Phóng to 175 tỷ tham số, học từ ví dụ trong prompt | Scale to 175B parameters and learn from examples in the prompt
 Chinchilla | 2022 | pretrain | 2203.15556 | Kaplan scaling | Khoảng 20 token cho mỗi tham số | About 20 tokens per parameter
 Emergent abilities | 2022 | pretrain | 2206.07682 | scaling | Năng lực xuất hiện đột ngột theo quy mô | Abilities that appear suddenly with scale
 Emergence as a mirage | 2023 | pretrain | 2304.15004 | emergent abilities | Nhảy vọt phần lớn do cách chọn độ đo | The jumps largely come from the choice of metric
@@ -19,7 +19,7 @@ Gradient checkpointing | 2016 | phan-tan | 1604.06174 | backpropagation | Tính 
 GPipe | 2018 | phan-tan | 1811.06965 | model parallelism | Mỗi máy vài lớp, chạy như dây chuyền | Each device holds a few layers, run as a pipeline
 Megatron-LM | 2019 | phan-tan | 1909.08053 | model parallelism | Cắt ma trận theo cột và hàng giữa các GPU | Split matrices by columns and rows across GPUs
 ZeRO | 2019 | phan-tan | 1910.02054 | data parallelism | Chia optimizer, gradient, trọng số giữa các máy | Shard optimizer, gradients and weights
-FlashAttention | 2022 | phan-tan | 2205.14135 | attention | Tính attention theo khối, không ghi ma trận n×n | Compute attention in tiles without storing the n×n matrix
+FlashAttention | 2022 | self-attention | 2205.14135 | attention | Tính attention theo khối, không ghi ma trận n×n | Compute attention in tiles without storing the n×n matrix
 FSDP | 2023 | phan-tan | 2304.11277 | ZeRO | ZeRO-3 có sẵn trong PyTorch | ZeRO-3 built into PyTorch
 Ring Attention | 2023 | phan-tan | 2310.01889 | sequence parallelism | Chuyền K, V theo vòng giữa các máy | Pass K and V around a ring of devices
 DiLoCo | 2023 | phan-tan | 2311.08105 | federated averaging | Các cụm chỉ đồng bộ sau hàng trăm bước | Clusters synchronize only every few hundred steps

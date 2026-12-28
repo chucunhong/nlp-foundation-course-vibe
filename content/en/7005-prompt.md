@@ -47,12 +47,14 @@ Output:    JSON schema or template; what to do when unsure
 
 ## Context engineering
 
-Context is finite working memory. More is not better: **context rot** means accuracy declines as context grows. Four operations:
+Context is finite working memory. More is not better: **context rot** means accuracy declines as context grows. **Lost in the middle** (2023): the same fact is used well at the start or end of the context and often missed in the middle. So put instructions and the most important passage at the two ends. Four operations:
 
 - **Write out**: notes, files, memory.
 - **Select in**: fetch the right thing at the right time.
 - **Compress**: summarize history, drop old tool results.
 - **Isolate**: sub-agents with their own context return only conclusions.
+
+**State everything up front.** When requirements emerge over several chat turns, models tend to guess early, answer too soon and then cling to the wrong draft. [One study](https://arxiv.org/abs/2505.06120) (ICLR 2026 Outstanding Paper) measured an average drop of 39% compared with giving everything in one turn. If a chat has gone astray, ask the model to summarize the requirements and start a new chat with them.
 
 Keep the beginning **stable** to hit the prompt cache ([[kv-cache]]).
 

@@ -63,6 +63,8 @@ print("unknown company:", agent("Hoa Đào")[0]); assert ans == "Đại học B�
 
 Tìm một lần bỏ sót `d2` ("Trần An kết hôn với Lê Bình"), mắt xích nối hai đầu, vì câu hỏi không nhắc hai tên này. Nó có thể vớ được một đoạn về "tốt nghiệp" nhưng không biết đó có phải người cần tìm. Dòng kiểm tra `x in text` cũng quan trọng: bỏ nó đi, agent sẽ trả lời tự tin về công ty "Hoa Đào" không hề có trong kho. Hãy thử.
 
+::more Đừng chỉ đưa cho agent một nút tìm kiếm::
+
 **Đừng chỉ đưa cho agent một nút tìm kiếm.** Một đoạn trích đúng tài liệu nhưng thiếu bảng số thì tìm lại bao nhiêu lần cũng vậy. Bộ công cụ hay dùng giống hệ thống file:
 
 | Công cụ | Việc |
@@ -74,6 +76,8 @@ Tìm một lần bỏ sót `d2` ("Trần An kết hôn với Lê Bình"), mắt 
 | `grep` | tìm chuỗi trong tài liệu đang mở |
 
 [Mistral](https://mistral.ai/news/agentic-search/) đo trên FinanceBench (hồ sơ tài chính, trung bình khoảng 147 trang): từ RAG một lần sang vòng lặp chỉ có `search` đã tăng độ đúng 47–53 điểm; thêm các công cụ điều hướng giảm độ trễ p90 từ 255 xuống 154 giây. Đây là số của nhà cung cấp. Cũng lưu ý 154 giây vẫn là rất lâu: câu hỏi tra cứu đơn giản, tài liệu ngắn thì RAG một lần vẫn là lựa chọn đúng.
+
+::end::
 
 ## GraphRAG
 

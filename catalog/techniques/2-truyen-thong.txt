@@ -51,7 +51,7 @@ GloVe | 2014 | word-embedding | https://aclanthology.org/D14-1162/ | LSA + word2
 fastText | 2016 | word-embedding | 1607.04606 | word2vec | Vector từ bằng tổng vector n-gram ký tự | A word is the sum of its character n-gram vectors
 Doc2vec | 2014 | word-embedding | 1405.4053 | word2vec | Học thêm một vector cho cả đoạn | Learn an extra vector per paragraph
 CoVe | 2017 | ho-model | 1708.00107 | seq2seq | Vector theo ngữ cảnh từ encoder dịch máy | Contextual vectors from a translation encoder
-ELMo | 2018 | ho-model | 1802.05365 | BiLSTM LM | Vector từ thay đổi theo ngữ cảnh | Word vectors that change with context
+ELMo | 2018 | word-embedding | 1802.05365 | BiLSTM LM | Vector từ thay đổi theo ngữ cảnh | Word vectors that change with context
 ### Gán nhãn chuỗi / Sequence labelling
 HMM | 1966 | hmm-crf | | Markov chains | Trạng thái ẩn sinh ra từ quan sát được | Hidden states generate the observed words
 Viterbi | 1967 | hmm-crf | https://doi.org/10.1109/TIT.1967.1054010 | dynamic programming | Tìm chuỗi nhãn tốt nhất trong O(TK²) | Find the best tag sequence in O(TK²)

@@ -60,12 +60,14 @@ print("contextual calib.  ", (y == (logit > null)).mean().round(3), " predicted 
 
 ## Context engineering
 
-Ngữ cảnh là bộ nhớ làm việc hữu hạn. Nhiều hơn không phải tốt hơn: **context rot**, độ chính xác giảm dần khi ngữ cảnh dài ra. Bốn thao tác:
+Ngữ cảnh là bộ nhớ làm việc hữu hạn. Nhiều hơn không phải tốt hơn: **context rot**, độ chính xác giảm dần khi ngữ cảnh dài ra. **Lost in the middle** (2023): cùng một thông tin, đặt ở đầu hoặc cuối thì model dùng tốt, đặt ở giữa thì hay bị bỏ sót. Vậy hãy đặt chỉ dẫn và đoạn quan trọng nhất ở hai đầu. Bốn thao tác:
 
 - **Ghi ra ngoài**: ghi chú, file, bộ nhớ.
 - **Chọn vào**: tìm đúng thứ cần, đúng lúc.
 - **Nén**: tóm tắt lịch sử, xóa kết quả công cụ cũ.
 - **Cách ly**: agent con có ngữ cảnh riêng, chỉ trả về kết luận.
+
+**Nói đủ ngay từ đầu.** Khi yêu cầu lộ dần qua nhiều lượt chat, model hay đoán sớm, trả lời vội rồi bám vào bản sai. [Một nghiên cứu](https://arxiv.org/abs/2505.06120) (giải Outstanding ICLR 2026) đo được mức giảm trung bình 39% so với đưa đủ trong một lượt. Nếu cuộc chat đã lạc, hãy nhờ model tóm tắt yêu cầu rồi mở cuộc chat mới.
 
 Giữ phần đầu **ổn định** để trúng prompt cache ([[kv-cache]]).
 

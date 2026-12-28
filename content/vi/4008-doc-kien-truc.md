@@ -4,7 +4,7 @@ title: Đọc một kiến trúc LLM và phân loại model
 part: 4
 level: 2
 minutes: 35
-prereq: sparse-attention tuyen-tinh moe residual-loop
+prereq: sparse-attention tuyen-tinh moe
 ---
 Mỗi tuần có vài model mới. Thay vì học thuộc, hãy học **bảy câu hỏi**. Trả lời được bảy câu là hiểu được bất kỳ model nào trong [Danh mục model](#/model).
 
@@ -16,7 +16,7 @@ Mỗi tuần có vài model mới. Thay vì học thuộc, hãy học **bảy c�
 | 2 | Trộn token bằng gì? | GQA, MLA, thưa (DSA/CSA), tuyến tính (KDA/Mamba), lai |
 | 3 | FFN là gì? | đặc hay MoE (bao nhiêu chuyên gia, chọn mấy) |
 | 4 | Vị trí thế nào? | RoPE, p-RoPE, NoPE ở lớp toàn cục |
-| 5 | Các lớp nối nhau thế nào? | pre-norm residual, mHC, AttnRes, lặp |
+| 5 | Các lớp nối nhau thế nào? | pre-norm residual, mHC, AttnRes, lặp ([[residual-loop]]) |
 | 6 | Sinh chữ ra sao? | tự hồi quy, MTP/bản nháp, khuếch tán |
 | 7 | Huấn luyện sau pretrain? | base, instruct, reasoning |
 

@@ -52,7 +52,7 @@ Mixture-of-Recursions | 2025 | residual-loop | 2507.10524 | Mixture-of-Depths | 
 Ouro (LoopLM) | 2025 | residual-loop | 2510.25741 | Universal Transformer | Model lặp có cơ chế dừng sớm | A looped LM with early exit
 mHC | 2025 | residual-loop | 2512.24880 | hyper-connections | Ép ma trận trộn thành doubly stochastic | Constrain the mixing matrix to be doubly stochastic
 Attention residuals | 2026 | residual-loop | 2603.15031 | ResNet | Chọn lớp trước bằng attention thay vì cộng hết | Attend over earlier layers instead of summing them all
-Engram | 2026 | residual-loop | 2601.07372 | n-gram memory | Bảng tra n-gram cho tri thức tĩnh | An n-gram lookup table for static knowledge
+Engram | 2026 | moe | 2601.07372 | n-gram memory | Bảng tra n-gram cho tri thức tĩnh | An n-gram lookup table for static knowledge
 ### Diffusion cho văn bản / Text diffusion
 D3PM | 2021 | diffusion-lm | 2107.03006 | diffusion | Khuếch tán trên ký hiệu rời rạc | Diffusion over discrete symbols
 Diffusion-LM | 2022 | diffusion-lm | 2205.14217 | diffusion | Khuếch tán trên embedding liên tục | Diffusion over continuous embeddings

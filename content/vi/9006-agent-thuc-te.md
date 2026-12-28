@@ -4,7 +4,7 @@ title: Agent thực tế: công cụ, quyền, phục hồi, đánh giá
 part: 9
 level: 2
 minutes: 40
-prereq: agent harness
+prereq: agent
 ---
 Agent trong demo chạy một lần, may thì đẹp. Agent thật chạy hàng nghìn lần, trên dữ liệu lạ, với công cụ **có hậu quả**. Bài này nói về phần code quanh model để điều đó an toàn.
 
@@ -94,6 +94,8 @@ Agent chạy 2 giờ thì chắc chắn có lúc bị ngắt. Lưu sau **mỗi b
 - Chi phí, số bước, tỉ lệ phải hỏi người, và **hành động cấm** (phải bằng 0).
 - Đọc nhật ký 20 lần thất bại trước khi sửa prompt. Mỗi lỗi thật thành một bài kiểm tra.
 
+::more Độ đo theo thành phần: hỏng ở đâu?::
+
 **Khi kết cục sai, hỏng ở đâu?** Kết cục cho biết *có* hỏng; các độ đo theo thành phần cho biết *chỗ nào*. Bảng này theo cách đặt tên của [DeepEval](https://deepeval.com/docs/metrics-introduction):
 
 | Độ đo | Câu hỏi | Cách tính |
@@ -107,6 +109,8 @@ Agent chạy 2 giờ thì chắc chắn có lúc bị ngắt. Lưu sau **mỗi b
 | Conversation completeness | các ý định của khách xong chưa? | ý định được đáp ứng / tổng ý định |
 
 Dùng chúng để **chẩn đoán**, đừng tối ưu thay cho kết cục: một agent có thể theo đúng kế hoạch, gọi đúng công cụ, mà vẫn hoàn tiền nhầm người.
+
+::end::
 
 **Mô phỏng người dùng.** Agent trò chuyện không chấm được bằng một câu hỏi cố định, vì câu sau của khách phụ thuộc câu trước của agent. τ-bench cho một LLM **đóng vai khách** với mục tiêu riêng (đổi vé, trả hàng), rồi so **trạng thái cơ sở dữ liệu** cuối cuộc với trạng thái đúng. Bẫy: khách giả quá hợp tác, quá rành mạch, hoặc lộ hết yêu cầu ngay câu đầu. Cách chữa: cho khách biết từng phần, thêm hồ sơ nóng vội hoặc mơ hồ, và đọc một mẫu hội thoại để tách **lỗi của khách giả** khỏi lỗi của agent.
 

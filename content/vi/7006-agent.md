@@ -112,12 +112,16 @@ score = lambda m: round(exp(-m[1] / 60) + m[2] + m[3], 2)
 print(sorted(((score(m), m[0]) for m in memories), reverse=True))
 ```
 
+::more Ghi gì, bỏ gì?::
+
 **Ghi gì, bỏ gì?** Một ghi chép là một **dự đoán** rằng sau này sẽ cần nó. Anthropic [so hai đời model](https://www.anthropic.com/engineering/components-of-agent-memory) chơi Pokémon qua khoảng 10.000 bước: model cũ ghi 413 file trong 225 thư mục và được một huy hiệu; model mới ghi mười file và được bốn. Bài học dùng được ở mọi hệ:
 
 - **Đừng ghi thứ nhìn lại là thấy** (số tiền, vị trí hiện tại): nó cũ đi ngay. Ghi thứ phải **suy ra mới có**: quy luật đã thử, kế hoạch, cái bẫy.
 - Ghi kèm **đã kiểm chứng hay mới đoán**, và biết từ đâu.
 - **"Mơ"** (dreaming): lúc rảnh, một lượt riêng đọc lại nhật ký gốc, sửa ghi chép sai, gộp trùng, tìm điểm chung giữa nhiều phiên. Cần vì một ghi chép sai được tin ở mọi phiên sau.
 - Nhiều agent cùng sửa một trang thì ghi đè lên nhau: trong một thử nghiệm của họ, chỉ 41 trên 57 dữ kiện còn lại. Mỗi trang một người viết và trích nguyên văn thì còn đủ 57.
+
+::end::
 
 ::more Trí nhớ có tìm ra câu trả lời không?::
 

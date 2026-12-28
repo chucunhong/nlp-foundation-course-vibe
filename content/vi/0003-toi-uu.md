@@ -127,6 +127,8 @@ for step in range(46):
 
 ## Các biến thể khác
 
+::more Bảng 12 optimizer và kỹ thuật khác::
+
 | Tên | Ý chính |
 |---|---|
 | LAMB, LARS | chuẩn hóa bước theo từng lớp để dùng batch rất lớn |
@@ -141,6 +143,8 @@ for step in range(46):
 | Grokfast | khuếch đại phần gradient đổi chậm để model sớm chuyển từ thuộc lòng sang hiểu |
 | PCGrad | hai việc có gradient ngược nhau: bỏ phần đối đầu bằng phép chiếu |
 | EMA/SWA | trung bình trọng số để ổn định |
+
+::end::
 
 > **Bẫy:** loss bùng lên giữa chừng thường do lr quá cao hoặc batch xấu. Cắt chuẩn gradient (**gradient clipping**, thường ở 1.0) là lớp bảo vệ đầu tiên.
 

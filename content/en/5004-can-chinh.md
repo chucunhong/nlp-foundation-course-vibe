@@ -11,6 +11,8 @@ Train on (instruction, response) pairs in a **chat template**, computing the los
 - Sources: human-written, distilled (Alpaca), self-generated (Self-Instruct), evolved in difficulty (Evol-Instruct), Magpie.
 - **NEFTune**: add noise to embeddings during SFT.
 
+Two milestones to remember. **FLAN** (2021): rewrite more than 60 NLP tasks as instructions and fine-tune, and the model improves even on tasks it has **never seen**. **InstructGPT** (2022): SFT, a reward model, then PPO, exactly the three steps in this lesson. Raters preferred the aligned 1.3B model to the 175B GPT-3: alignment can be worth more than scale.
+
 ## Step 2: learning from preferences
 
 Writing the perfect answer is hard; saying "A is better than B" is easy. A **reward model** learns from comparisons using Bradley–Terry:

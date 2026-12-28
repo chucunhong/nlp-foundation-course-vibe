@@ -50,6 +50,8 @@ No larger teacher needed: **the same model given extra information** (a worked s
 - **One-sided signal.** Scoring only the tokens written says *don't write this*, not *what to write*. Add the teacher's top-k probabilities.
 - **Several teachers**: one specialist per area (**MOPD**). Pitfall: equal numbers of questions are not equal numbers of tokens; areas with short answers are barely trained.
 
+::more Measuring OPD without fooling yourself::
+
 **Measuring OPD without fooling yourself** (summarized from the survey cited below):
 
 - **Measure pass@k, not only pass@1.** A student can match on the first try yet fall well behind when allowed 16 tries: it has lost the alternative solution paths. This does not happen in every setup, so measure it.
@@ -57,6 +59,8 @@ No larger teacher needed: **the same model given extra information** (a worked s
 - **Measure after the next stage.** If RL follows, the score right after OPD is not enough to choose by: the ranking of forward and reverse KL can flip once RL is done.
 - **Count the full cost**, including making the teacher.
 - **A dirty teacher makes a dirty student.** A backdoored teacher plus prompts containing the trigger can pass bad behaviour to the student while ordinary safety tests improve.
+
+::end::
 
 **Combining with RL.** Running them in sequence (OPD first to reach a good region, then RL with verifiable rewards) is often simpler than mixing two losses. Cost is the main reason OPD is popular: the Qwen3 report gives about 1,800 GPU hours for the OPD stage of the 8B model, versus 17,920 for RL. The survey [2604.00626](https://arxiv.org/abs/2604.00626) classifies hundreds of variants.
 

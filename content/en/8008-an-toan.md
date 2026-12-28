@@ -5,7 +5,7 @@ A system that is right 95% of the time can still do harm in the other 5%. This l
 
 ## Hallucination
 
-- **Against the source** (intrinsic): contradicts the given document. **Against the world** (extrinsic): has no basis.
+- **Against the source** (intrinsic): contradicts the given document. **Beyond the source** (extrinsic): adds something the document never says; it may be true or false, but the source cannot verify it.
 - **Why it happens:** the training goal is plausible text; rare facts follow no pattern from which to infer them; right/wrong grading **rewards guessing** over "I don't know".
 - **Detection:** ask repeatedly and check consistency (SelfCheckGPT); **semantic entropy**; verify claims against sources; probe hidden states.
 - **Reduction:** RAG + citations, permission to abstain, scoring that penalizes errors ([[rag-eval]]), calculation tools.
@@ -26,7 +26,11 @@ Note: this catches *guessing*, not being *consistently wrong*.
 | **Data extraction** | make the model recite memorized data | deduplication, differential privacy |
 | **Membership inference** | was this sample in the training set? | DP |
 
+::more Adversarial examples: a few changed letters fool a classifier::
+
 **Adversarial examples** predate LLMs: change a few letters or words so that readers notice nothing but the classifier flips its label (HotFlip changes characters by gradient; TextFooler swaps synonyms). A safety filter is itself a classifier, so the same tricks fool it: look-alike letters, invisible characters, spaced-out words. Normalize text ([[tien-xu-ly]]) before filtering, and test **robustness**, not just accuracy.
+
+::end::
 
 Prompt injection has **no complete fix** at model level. Defend at system level: least privilege, confirmation before important actions, separate the model that reads untrusted content from the one with authority (dual LLM, **CaMeL**), and block outbound channels.
 
@@ -34,12 +38,16 @@ Prompt injection has **no complete fix** at model level. Defend at system level:
 
 **Multi-turn escalation** (Crescendo, 2024): start with a harmless question, then ask the model to go a little further each turn, building on its own words. A filter that inspects messages one by one sees nothing; you must inspect the **whole conversation**.
 
+::more Attacks on the model itself: prompt leaks, model theft, supply chain::
+
 **Attacks on the model itself:**
 
 - **System prompt leakage**: assume anyone can read it. Never keep keys, passwords or permission rules there.
 - **Model stealing**: query an API often enough to rebuild a part of the model. Carlini 2024 recovered the entire output projection matrix of two older OpenAI models (Ada, Babbage) for under 20 dollars, only because the API exposed logits. Defences: restrict logits and logit bias, rate limits, watching for odd query patterns.
 - **Unauthorized distillation**: collecting millions of answers to train another model ([[chung-cat]]).
 - **Supply chain**: weight files carrying malicious code (pickle), fake packages, tampered MCP servers. Use safetensors, pin versions, check hashes.
+
+::end::
 
 ::more Poisoned skills, and skills that poison themselves::
 
