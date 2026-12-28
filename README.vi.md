@@ -24,7 +24,33 @@ python tools/update.py
 
 Lệnh này quét arXiv, Hugging Face và khoảng 20 blog kỹ thuật (Lilian Weng, Raschka, vLLM, Anthropic, Qdrant…), xếp bài mới vào từng bài học theo từ khóa, và liệt kê những **tên mới mà khóa học chưa có**. Nó không tự viết bài giảng: bài giảng cần người hoặc Claude đọc và kiểm chứng.
 
-- **Tự chạy trên GitHub:** đẩy repo lên GitHub, tệp `.github/workflows/update.yml` sẽ chạy mỗi sáng.
+### Bot chạy mỗi ngày
+
+`.github/workflows/update.yml` được đặt lịch 5:30 sáng giờ Việt Nam (GitHub có thể chạy trễ vài giờ). Bot quét bài mới, chạy `check.py`, rồi commit `catalog/radar.json` và `site/data.js` lên `master`. Nó **không sửa bài học**.
+
+- Chạy ngay: trên GitHub, mở **Actions → Cập nhật khóa học → Run workflow**.
+- Tắt: cũng ở trang đó, menu **⋯ → Disable workflow**.
+
+### Đưa kiến thức mới vào bài học (tự làm, 1–2 tuần một lần)
+
+1. Lấy danh sách mới của bot: `git pull --no-rebase`
+2. Mở Claude Code trong thư mục repo này và gõ `/cap-nhat`. Claude đọc bài mới, kiểm chứng nguồn, sửa bài Việt và Anh, chạy kiểm tra, rồi báo đã thêm gì.
+3. Đọc lại phần thay đổi (`git diff`). Kiểm tra tự động không bắt được kiến thức sai.
+4. Commit rồi `git push`.
+
+Lệnh `/cap-nhat` nằm ở `.claude/commands/cap-nhat.md`. Thư mục này bị `.gitignore` bỏ qua nên **chỉ có trên máy đã tạo nó**; sang máy khác thì chép tệp đó theo. Danh sách giữ tối đa 500 bài báo trong 60 ngày và bài blog trong một năm, nên đừng để quá lâu.
+
+### Khi `git push` bị từ chối
+
+Bot đã commit trước bạn. Chạy `git pull --no-rebase` rồi push lại. Nếu `site/data.js` xung đột, đừng sửa tay, hãy dựng lại:
+
+```
+git checkout --ours site/data.js
+python tools/build.py
+git add site/data.js
+git commit --no-edit
+git push
+```
 
 ## Sửa và thêm nội dung
 

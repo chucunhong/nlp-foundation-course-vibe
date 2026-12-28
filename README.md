@@ -263,6 +263,14 @@ node tools/test_site.mjs fig   # check every illustration for cut-off or overlap
 
 `update.py` files new papers and posts under lessons by keyword and lists names the course does not cover yet. It does not write lessons. After you push the repository to GitHub, `.github/workflows/update.yml` runs it every morning.
 
+**Adding new knowledge to the lessons is a manual step**, best done every week or two:
+
+1. `git pull --no-rebase` to get the bot's latest list.
+2. Read `catalog/radar.json` or the "What is new" page, check the original sources, then edit both `content/vi` and `content/en`. The maintainer does this with a local Claude Code command, `/cap-nhat`, which is not part of this repository.
+3. Run the build and checks above, review `git diff`, commit and push. The checks catch broken code and links, not wrong facts.
+
+If `git push` is rejected, the bot committed first: pull, then push again. If `site/data.js` conflicts, do not edit it by hand. Run `git checkout --ours site/data.js`, then `python tools/build.py`, `git add site/data.js` and `git commit --no-edit`.
+
 You need Python 3.10+ and `numpy` for `check.py`, and Node 22+ with Chrome or Edge for `test_site.mjs`.
 
 ## How far to trust it
