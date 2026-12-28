@@ -1,12 +1,12 @@
 {
-"updated": "27/12/2026",
+"updated": "28/12/2026",
 "items": [
 {
 "id": "2612.39766",
 "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
 "date": "2026-12-23",
 "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code.…",
-"votes": 233,
+"votes": 234,
 "lesson": "agent"
 },
 {
@@ -14,7 +14,7 @@
 "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
 "date": "2026-12-24",
 "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each…",
-"votes": 226,
+"votes": 230,
 "lesson": "agent"
 },
 {
@@ -22,7 +22,7 @@
 "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
 "date": "2026-12-22",
 "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the…",
-"votes": 216,
+"votes": 218,
 "lesson": "agent"
 },
 {
@@ -30,7 +30,7 @@
 "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
 "date": "2026-12-24",
 "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness…",
-"votes": 185,
+"votes": 186,
 "lesson": "agent"
 },
 {
@@ -46,7 +46,7 @@
 "title": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
 "date": "2026-12-21",
 "abstract": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure. However, building and maintaining such infrastructure by hand becomes impractical as an agent covers more specialties and tasks. To…",
-"votes": 70,
+"votes": 71,
 "lesson": "agent"
 },
 {
@@ -70,7 +70,7 @@
 "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
 "date": "2026-12-24",
 "abstract": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles. While…",
-"votes": 59,
+"votes": 62,
 "lesson": "agent"
 },
 {
@@ -94,7 +94,7 @@
 "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
 "date": "2026-12-23",
 "abstract": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting…",
-"votes": 48,
+"votes": 49,
 "lesson": "harness"
 },
 {
@@ -222,7 +222,7 @@
 "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
 "date": "2026-12-24",
 "abstract": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall…",
-"votes": 12,
+"votes": 13,
 "lesson": "agent"
 },
 {
@@ -230,6 +230,14 @@
 "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
 "date": "2026-12-23",
 "abstract": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required specialized expertise, and someone who knows how to read a meter may not know how to listen to a snack bag. Can one general-purpose coding agent do it all? We…",
+"votes": 13,
+"lesson": "agent"
+},
+{
+"id": "2612.41332",
+"title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+"date": "2026-12-24",
+"abstract": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use…",
 "votes": 12,
 "lesson": "agent"
 },
@@ -250,14 +258,6 @@
 "lesson": "residual-loop"
 },
 {
-"id": "2612.41332",
-"title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
-"date": "2026-12-24",
-"abstract": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use…",
-"votes": 10,
-"lesson": "agent"
-},
-{
 "id": "2612.38896",
 "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
 "date": "2026-12-23",
@@ -274,20 +274,20 @@
 "lesson": "benchmark"
 },
 {
+"id": "2612.40749",
+"title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+"date": "2026-12-24",
+"abstract": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how…",
+"votes": 9,
+"lesson": "chung-cat"
+},
+{
 "id": "2612.39604",
 "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
 "date": "2026-12-23",
 "abstract": "Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they struggle under viewpoint changes, physics-grounded edits, and multi-instruction edits, and leave errors hard to inspect…",
 "votes": 9,
 "lesson": "agent"
-},
-{
-"id": "2612.40749",
-"title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-"date": "2026-12-24",
-"abstract": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how…",
-"votes": 8,
-"lesson": "chung-cat"
 },
 {
 "id": "2612.39464",
@@ -386,6 +386,14 @@
 "lesson": "mien-khac"
 },
 {
+"id": "2612.35130",
+"title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
+"date": "2026-12-22",
+"abstract": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction,…",
+"votes": 3,
+"lesson": "agent"
+},
+{
 "id": "2612.34280",
 "title": "Language Models as Observers of Their Own Bias",
 "date": "2026-12-21",
@@ -400,6 +408,14 @@
 "abstract": "AI agents do millisecond-scale work between second-scale LLM waits. A bare-metal Claude Code trace makes the mismatch concrete: 54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1-1.3 ms for a Python source-file read or write. Stateful sandbox systems resume a full microVM before such work; published reference figures are approximately 570 ms on E2B and less than 500 ms on Agent Substrate, so over 99%…",
 "votes": 3,
 "lesson": "agent"
+},
+{
+"id": "2612.34295",
+"title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+"date": "2026-12-21",
+"abstract": "Can a language model recognize when a contextual cue changes its own behavior, and does explicit reasoning help it see the shift? Emerging AI oversight proposals rely on self-reports, post-hoc interrogation, and chain-of-thought monitoring to catch covert evaluation-conditional behavior, or emergent defeat devices. Testing 3 open-weight models from 2 families across direct and chain-of-thought modes (11,520 trials),…",
+"votes": 3,
+"lesson": "rl-suy-luan"
 },
 {
 "id": "2612.32469",
@@ -426,28 +442,12 @@
 "lesson": "rl-agent"
 },
 {
-"id": "2612.35130",
-"title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
-"date": "2026-12-22",
-"abstract": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction,…",
-"votes": 2,
-"lesson": "agent"
-},
-{
 "id": "2612.37874",
 "title": "Neural Cellular Automata for Combinatorial Optimization",
 "date": "2026-12-22",
 "abstract": "Popular heuristics for solving combinatorial optimization problems on graphs, such as greedy descent, simulated annealing, and Langevin-based samplers, often rely on local search and sampling methods. These methods use hand-designed rules to explore the space of feasible solutions. In contrast, neural solvers learn a distribution over the space of feasible solutions, with the goal of assigning more mass to…",
 "votes": 2,
 "lesson": "giai-ma"
-},
-{
-"id": "2612.34295",
-"title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
-"date": "2026-12-21",
-"abstract": "Can a language model recognize when a contextual cue changes its own behavior, and does explicit reasoning help it see the shift? Emerging AI oversight proposals rely on self-reports, post-hoc interrogation, and chain-of-thought monitoring to catch covert evaluation-conditional behavior, or emergent defeat devices. Testing 3 open-weight models from 2 families across direct and chain-of-thought modes (11,520 trials),…",
-"votes": 2,
-"lesson": "rl-suy-luan"
 },
 {
 "id": "2612.28568",
@@ -6736,11 +6736,6 @@
 "example": "A harness for evaluating coding agents that build surrogate models"
 },
 {
-"name": "WikiText",
-"count": 3,
-"example": "Marlin: Recurrent KV Memory for Looped Language Models"
-},
-{
 "name": "AutomationBench",
 "count": 3,
 "example": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor"
@@ -6751,12 +6746,12 @@
 "example": "ufakzeka-2: Building and Evaluating a 1.5B-Parameter Turkish-First Language Model"
 },
 {
-"name": "ScienceWorld",
+"name": "WebShop",
 "count": 3,
 "example": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling"
 },
 {
-"name": "WebShop",
+"name": "ScienceWorld",
 "count": 3,
 "example": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling"
 },
@@ -6828,21 +6823,21 @@
 },
 {
 "id": "openai/gpt-6.2-cyber",
-"date": "2026-12-22",
+"date": "2026-12-21",
 "context": 1050000,
 "input": 40.0,
 "output": 200.0
 },
 {
 "id": "anthropic/claude-opus-5.6",
-"date": "2026-12-22",
+"date": "2026-12-21",
 "context": 1000000,
 "input": 4.0,
 "output": 20.0
 },
 {
 "id": "anthropic/claude-sonnet-5.6",
-"date": "2026-12-22",
+"date": "2026-12-21",
 "context": 1000000,
 "input": 2.0,
 "output": 10.0
@@ -6863,7 +6858,7 @@
 },
 {
 "id": "meta/muse-glimmer-1.5",
-"date": "2026-12-19",
+"date": "2026-12-18",
 "context": 1048576,
 "input": 0.29,
 "output": 1.2
@@ -6905,21 +6900,21 @@
 },
 {
 "id": "google/lyria-4",
-"date": "2026-12-16",
+"date": "2026-12-15",
 "context": 1048576,
 "input": 0.0,
 "output": 0.0
 },
 {
 "id": "juice/juice-1",
-"date": "2026-12-16",
+"date": "2026-12-15",
 "context": 32000,
 "input": 4.0,
 "output": 22.0
 },
 {
 "id": "scaledown/toolcall-fast",
-"date": "2026-12-16",
+"date": "2026-12-15",
 "context": 100000,
 "input": 0.04,
 "output": 0.0
@@ -6940,7 +6935,7 @@
 },
 {
 "id": "google/gemini-nano-banana-3",
-"date": "2026-12-09",
+"date": "2026-12-08",
 "context": 131072,
 "input": 1.5,
 "output": 7.5
@@ -6975,21 +6970,21 @@
 },
 {
 "id": "amazon/ergo-1.0",
-"date": "2026-12-02",
+"date": "2026-12-01",
 "context": 1048576,
 "input": 1.0,
 "output": 3.0
 },
 {
 "id": "~google/gemini-carbon-latest",
-"date": "2026-12-01",
+"date": "2026-11-30",
 "context": 1048576,
 "input": 4.0,
 "output": 20.0
 },
 {
 "id": "~google/gemini-neon-latest",
-"date": "2026-12-01",
+"date": "2026-11-30",
 "context": 1048576,
 "input": 3.0,
 "output": 15.0
@@ -7024,21 +7019,21 @@
 },
 {
 "id": "upstage/solar-mini-4-5",
-"date": "2026-11-25",
+"date": "2026-11-24",
 "context": 524288,
 "input": 0.03,
 "output": 0.12
 },
 {
 "id": "upstage/solar-pro-4-contributor",
-"date": "2026-11-25",
+"date": "2026-11-24",
 "context": 524288,
 "input": 0.09,
 "output": 0.36
 },
 {
 "id": "xiaomi/mimo-v2.6-flash-mopd",
-"date": "2026-11-24",
+"date": "2026-11-23",
 "context": 1048576,
 "input": 0.5,
 "output": 1.0
@@ -7073,28 +7068,28 @@
 },
 {
 "id": "openai/gpt-6.2-astra-pro",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "openai/gpt-6.2-astra",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "openai/gpt-6.2-sol-pro",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
 },
 {
 "id": "openai/gpt-6.2-sol",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
@@ -7115,28 +7110,28 @@
 },
 {
 "id": "inclusionai/ling-3.2-flash",
-"date": "2026-11-14",
+"date": "2026-11-13",
 "context": 262144,
 "input": 0.3,
 "output": 0.9
 },
 {
 "id": "google/gemini-4-hydrogen",
-"date": "2026-11-13",
+"date": "2026-11-12",
 "context": 1048576,
 "input": 1.5,
 "output": 7.5
 },
 {
 "id": "baidu/ernie-5.5-flash-preview",
-"date": "2026-11-11",
+"date": "2026-11-10",
 "context": 1024000,
 "input": 0.28,
 "output": 1.13
 },
 {
 "id": "baidu/ernie-light-dt-1.0-intl",
-"date": "2026-11-11",
+"date": "2026-11-10",
 "context": 1024000,
 "input": 1.13,
 "output": 3.94
@@ -7150,21 +7145,21 @@
 },
 {
 "id": "thinkingmachines/inkling-2-small",
-"date": "2026-11-10",
+"date": "2026-11-09",
 "context": 1048576,
 "input": 0.15,
 "output": 0.5
 },
 {
 "id": "anthropic/claude-fable-5.2",
-"date": "2026-11-10",
+"date": "2026-11-09",
 "context": 1000000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "meta/muse-ember",
-"date": "2026-11-10",
+"date": "2026-11-09",
 "context": 1048576,
 "input": 0.1,
 "output": 0.5
@@ -7178,14 +7173,14 @@
 },
 {
 "id": "liquid/lfm-3-1.7b",
-"date": "2026-11-07",
+"date": "2026-11-06",
 "context": 262144,
 "input": 0.08,
 "output": 0.2
 },
 {
 "id": "google/gemini-omni-1.2-flash",
-"date": "2026-11-06",
+"date": "2026-11-05",
 "context": 131072,
 "input": 1.5,
 "output": 9.0
@@ -7213,14 +7208,14 @@
 },
 {
 "id": "google/gemini-omni-1.1-flash",
-"date": "2026-11-05",
+"date": "2026-11-04",
 "context": 131072,
 "input": 1.5,
 "output": 9.0
 },
 {
 "id": "ricursiveai/ripple-65b-preview",
-"date": "2026-11-05",
+"date": "2026-11-04",
 "context": 131072,
 "input": 0.2,
 "output": 0.6
@@ -7234,7 +7229,7 @@
 },
 {
 "id": "motif-technologies/motif-3",
-"date": "2026-11-03",
+"date": "2026-11-02",
 "context": 262144,
 "input": 0.3,
 "output": 1.2
@@ -7269,28 +7264,28 @@
 },
 {
 "id": "particle-ai/particle-1",
-"date": "2026-10-29",
+"date": "2026-10-28",
 "context": 1048576,
 "input": 0.07,
 "output": 0.5
 },
 {
 "id": "openai/gpt-6.1-terra-pro",
-"date": "2026-10-27",
+"date": "2026-10-26",
 "context": 1050000,
 "input": 1.0,
 "output": 5.0
 },
 {
 "id": "openai/gpt-6.1-terra",
-"date": "2026-10-27",
+"date": "2026-10-26",
 "context": 1050000,
 "input": 1.0,
 "output": 5.0
 },
 {
 "id": "moonshotai/kimi-k3.1-pro",
-"date": "2026-10-24",
+"date": "2026-10-23",
 "context": 1048576,
 "input": 0.3,
 "output": 8.0
@@ -7306,8 +7301,8 @@
 "id": "deepseek/deepseek-v4.1-flash-1017",
 "date": "2026-10-17",
 "context": 1048576,
-"input": 0.04,
-"output": 0.3
+"input": 0.098,
+"output": 0.294
 },
 {
 "id": "elorian/glimpse",
@@ -7332,7 +7327,7 @@
 },
 {
 "id": "meta/muse-spark-open",
-"date": "2026-10-16",
+"date": "2026-10-15",
 "context": 1048576,
 "input": 1.25,
 "output": 4.25
@@ -7346,14 +7341,14 @@
 },
 {
 "id": "~unbiased/pareto-latest",
-"date": "2026-10-14",
+"date": "2026-10-13",
 "context": 262144,
 "input": -1000000.0,
 "output": -1000000.0
 },
 {
 "id": "liquid/lfm-2.5-24b-a2b",
-"date": "2026-10-14",
+"date": "2026-10-13",
 "context": 128000,
 "input": 0.05,
 "output": 0.7
@@ -7388,7 +7383,7 @@
 },
 {
 "id": "anthropic/claude-haiku-5.5",
-"date": "2026-10-08",
+"date": "2026-10-07",
 "context": 1000000,
 "input": 0.1,
 "output": 0.5
@@ -7416,22 +7411,15 @@
 },
 {
 "id": "openai/gpt-6.1-sol-pro",
-"date": "2026-09-30",
+"date": "2026-09-29",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
 },
 {
 "id": "openai/gpt-6.1-sol",
-"date": "2026-09-30",
-"context": 1050000,
-"input": 2.0,
-"output": 10.0
-},
-{
-"id": "anthropic/claude-sonnet-5.5",
 "date": "2026-09-29",
-"context": 1000000,
+"context": 1050000,
 "input": 2.0,
 "output": 10.0
 }
