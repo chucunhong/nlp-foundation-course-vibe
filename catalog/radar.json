@@ -1,12 +1,12 @@
 {
-"updated": "28/12/2026",
+"updated": "29/12/2026",
 "items": [
 {
 "id": "2612.41291",
 "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
 "date": "2026-12-24",
 "abstract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each…",
-"votes": 239,
+"votes": 241,
 "lesson": "agent"
 },
 {
@@ -14,7 +14,7 @@
 "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
 "date": "2026-12-23",
 "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code.…",
-"votes": 236,
+"votes": 237,
 "lesson": "agent"
 },
 {
@@ -30,7 +30,7 @@
 "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
 "date": "2026-12-24",
 "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness…",
-"votes": 189,
+"votes": 193,
 "lesson": "agent"
 },
 {
@@ -38,7 +38,7 @@
 "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
 "date": "2026-12-19",
 "abstract": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable. Across nine hybrid families, we find that a zero initial linear state maps any boundary word to a shared…",
-"votes": 79,
+"votes": 81,
 "lesson": "sparse-attention"
 },
 {
@@ -54,7 +54,7 @@
 "title": "Omni-Agent: Harnessing Agents for Any Modality",
 "date": "2026-12-21",
 "abstract": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM…",
-"votes": 68,
+"votes": 71,
 "lesson": "agent"
 },
 {
@@ -70,7 +70,7 @@
 "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
 "date": "2026-12-24",
 "abstract": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member. By contrast, modern AI research still concentrates capability inside standalone foundation models or wires prompted agents into temporary chat pipelines with fixed roles. While…",
-"votes": 62,
+"votes": 63,
 "lesson": "agent"
 },
 {
@@ -78,8 +78,16 @@
 "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
 "date": "2026-12-23",
 "abstract": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and…",
-"votes": 59,
+"votes": 60,
 "lesson": "agent"
+},
+{
+"id": "2612.34357",
+"title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+"date": "2026-12-21",
+"abstract": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the…",
+"votes": 55,
+"lesson": "toi-uu"
 },
 {
 "id": "2612.36232",
@@ -104,14 +112,6 @@
 "abstract": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL).…",
 "votes": 39,
 "lesson": "benchmark"
-},
-{
-"id": "2612.34357",
-"title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
-"date": "2026-12-21",
-"abstract": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the…",
-"votes": 38,
-"lesson": "toi-uu"
 },
 {
 "id": "2612.39578",
@@ -142,7 +142,7 @@
 "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
 "date": "2026-12-23",
 "abstract": "High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify…",
-"votes": 32,
+"votes": 33,
 "lesson": "tokenization"
 },
 {
@@ -151,6 +151,14 @@
 "date": "2026-12-23",
 "abstract": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every…",
 "votes": 31,
+"lesson": "agent"
+},
+{
+"id": "2612.37610",
+"title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+"date": "2026-12-23",
+"abstract": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising…",
+"votes": 30,
 "lesson": "agent"
 },
 {
@@ -167,7 +175,7 @@
 "date": "2026-12-18",
 "abstract": "Multimodal foundation models couple visual and textual information, which can make jailbreak behavior transferable across architectures. Many universal attacks rely on surrogate-side optimization without target-specific adaptation, whereas query-based black-box methods often require fresh target queries for every request. We study whether open models can provide a reusable low-dimensional interface for a stricter…",
 "votes": 22,
-"lesson": "phan-tich-loi"
+"lesson": "da-phuong-thuc"
 },
 {
 "id": "2612.38500",
@@ -186,12 +194,20 @@
 "lesson": "agent"
 },
 {
-"id": "2612.37610",
-"title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
-"date": "2026-12-23",
-"abstract": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising…",
-"votes": 19,
-"lesson": "agent"
+"id": "2612.41454",
+"title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+"date": "2026-12-24",
+"abstract": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter…",
+"votes": 16,
+"lesson": "mien-khac"
+},
+{
+"id": "2612.41057",
+"title": "Nesterov Policy Optimization",
+"date": "2026-12-24",
+"abstract": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In…",
+"votes": 16,
+"lesson": "rl-suy-luan"
 },
 {
 "id": "2612.39608",
@@ -202,12 +218,20 @@
 "lesson": "residual-loop"
 },
 {
-"id": "2612.41454",
-"title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-"date": "2026-12-24",
-"abstract": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter…",
-"votes": 15,
-"lesson": "mien-khac"
+"id": "2612.38446",
+"title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+"date": "2026-12-23",
+"abstract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice…",
+"votes": 16,
+"lesson": "agent"
+},
+{
+"id": "2612.39241",
+"title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+"date": "2026-12-23",
+"abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often…",
+"votes": 16,
+"lesson": "agent"
 },
 {
 "id": "2612.40502",
@@ -218,20 +242,20 @@
 "lesson": "kv-cache"
 },
 {
-"id": "2612.38446",
-"title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
-"date": "2026-12-23",
-"abstract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice…",
+"id": "2612.41334",
+"title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+"date": "2026-12-24",
+"abstract": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework…",
 "votes": 15,
-"lesson": "agent"
+"lesson": "phan-cung"
 },
 {
-"id": "2612.41057",
-"title": "Nesterov Policy Optimization",
-"date": "2026-12-24",
-"abstract": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In…",
+"id": "2612.27098",
+"title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+"date": "2026-12-21",
+"abstract": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever gradients, and…",
 "votes": 14,
-"lesson": "rl-suy-luan"
+"lesson": "tieng-noi"
 },
 {
 "id": "2612.40097",
@@ -250,6 +274,14 @@
 "lesson": "agent"
 },
 {
+"id": "2612.37545",
+"title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+"date": "2026-12-22",
+"abstract": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about 2times10^{21} FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion…",
+"votes": 13,
+"lesson": "diffusion-lm"
+},
+{
 "id": "2612.41332",
 "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
 "date": "2026-12-24",
@@ -258,18 +290,18 @@
 "lesson": "agent"
 },
 {
-"id": "2612.41334",
-"title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+"id": "2612.41432",
+"title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
 "date": "2026-12-24",
-"abstract": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework…",
+"abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet…",
 "votes": 11,
-"lesson": "phan-cung"
+"lesson": "residual-loop"
 },
 {
-"id": "2612.39241",
-"title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-"date": "2026-12-23",
-"abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often…",
+"id": "2612.40783",
+"title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+"date": "2026-12-24",
+"abstract": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control primitives fixed, leaving agents unable to compute 3D geometry or contact criteria across vision, tactile, and force feedback. In long-horizon manipulation, raw…",
 "votes": 11,
 "lesson": "agent"
 },
@@ -280,14 +312,6 @@
 "abstract": "Human understanding ranges from reading subtle changes in expression and posture to interpreting behavior in complex social settings. Multimodal large language models can describe an event in considerable detail yet struggle to give a coherent account of each participant's actions. We address this gap with Identity-Aware Human Understanding, a framework that takes the individual as its unit of analysis and relates a…",
 "votes": 11,
 "lesson": "da-phuong-thuc"
-},
-{
-"id": "2612.41432",
-"title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-"date": "2026-12-24",
-"abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet…",
-"votes": 10,
-"lesson": "residual-loop"
 },
 {
 "id": "2612.38896",
@@ -322,6 +346,14 @@
 "lesson": "agent"
 },
 {
+"id": "2612.42213",
+"title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+"date": "2026-12-25",
+"abstract": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints. We present TerraWeld, which reconstructs persistent 3D Gaussian scenes from sparse generated panoramas by first building a geometric scaffold and then welding visual details into it one location at a time. We refine geometry predicted by a…",
+"votes": 8,
+"lesson": "can-chinh"
+},
+{
 "id": "2612.39464",
 "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
 "date": "2026-12-23",
@@ -336,6 +368,14 @@
 "abstract": "A safety monitor may need to check the same conversation for several behaviours, including some that are hard to infer from the reply alone. SafeJev-9B compresses a frozen language model's activations once and scores a batch of trained yes/no questions over the resulting vectors. Across six detection tasks on Llama-3.3-70B, it achieves a mean AUROC of 0.768 versus 0.692 for a prompted probe. The gain comes from…",
 "votes": 8,
 "lesson": "van-hanh"
+},
+{
+"id": "2612.32646",
+"title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+"date": "2026-12-19",
+"abstract": "Powered by multimodal large language models, egocentric assistants on smart glasses promise to extend human memory by recalling details of daily life that people have forgotten. Yet everyday life is full of familiar routines whose details change from day to day. An assistant must distinguish these similar experiences and recall the right one when needed. Existing benchmarks rely on recorded histories, whose routines…",
+"votes": 8,
+"lesson": "benchmark"
 },
 {
 "id": "2612.39741",
@@ -354,6 +394,14 @@
 "lesson": "phan-tich-loi"
 },
 {
+"id": "2612.37753",
+"title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
+"date": "2026-12-22",
+"abstract": "Video models can now render shots that hold up in an advertisement or a short film. A single prompt still rarely yields a film that a client would accept. Commercial work must follow the brief, keep production craft consistent across shots, and remain accountable and editable after delivery. We present UniVA-Skill, an open-source full-stack harness that equips the UniVA Plan-Act agent for this kind of production.…",
+"votes": 7,
+"lesson": "agent"
+},
+{
 "id": "2612.33738",
 "title": "SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models",
 "date": "2026-12-20",
@@ -370,20 +418,20 @@
 "lesson": "da-phuong-thuc"
 },
 {
-"id": "2612.40783",
-"title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
-"date": "2026-12-24",
-"abstract": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control primitives fixed, leaving agents unable to compute 3D geometry or contact criteria across vision, tactile, and force feedback. In long-horizon manipulation, raw…",
-"votes": 6,
-"lesson": "agent"
-},
-{
 "id": "2612.37946",
 "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
 "date": "2026-12-22",
 "abstract": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing…",
 "votes": 6,
 "lesson": "agent"
+},
+{
+"id": "2612.27322",
+"title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+"date": "2026-12-16",
+"abstract": "Large Language Models (LLMs) are increasingly capable, yet the data and training processes underlying their capabilities often remain opaque. While recent open-source efforts improve reproducibility, they remain largely English-centric, limiting the study of training strategies that treat multiple languages as equally central. To address this, we introduce MinervaE, an open-source multilingual Mixture-of-Experts…",
+"votes": 6,
+"lesson": "moe"
 },
 {
 "id": "2612.39173",
@@ -402,6 +450,14 @@
 "lesson": "mien-khac"
 },
 {
+"id": "2612.41890",
+"title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+"date": "2026-12-25",
+"abstract": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749 single-turn snapshots and 258 end-to-end tasks) across code and generalist domains; through a harness-agnostic design, it enables decoupled…",
+"votes": 4,
+"lesson": "agent"
+},
+{
 "id": "2612.40532",
 "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
 "date": "2026-12-24",
@@ -410,12 +466,20 @@
 "lesson": "llm-judge"
 },
 {
-"id": "2612.27098",
-"title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
-"date": "2026-12-21",
-"abstract": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever gradients, and…",
+"id": "2612.35130",
+"title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
+"date": "2026-12-22",
+"abstract": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction,…",
 "votes": 4,
-"lesson": "tieng-noi"
+"lesson": "agent"
+},
+{
+"id": "2612.35525",
+"title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+"date": "2026-12-21",
+"abstract": "Causal world models enable interactive video generation under camera and action control, yet their Diffusion Transformer (DiT) backbones incur prohibitive memory footprints and strict latency bottlenecks. While weight-activation quantization effectively alleviates both costs in bi-directional video diffusion models, directly applying it to causal world models causes severe visual degradation over long-horizon…",
+"votes": 4,
+"lesson": "phan-tich-loi"
 },
 {
 "id": "2612.23584",
@@ -434,20 +498,36 @@
 "lesson": "mien-khac"
 },
 {
-"id": "2612.35130",
-"title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
-"date": "2026-12-22",
-"abstract": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction,…",
+"id": "2612.40707",
+"title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+"date": "2026-12-24",
+"abstract": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark. BenchSage…",
 "votes": 3,
 "lesson": "agent"
 },
 {
-"id": "2612.37753",
-"title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
-"date": "2026-12-22",
-"abstract": "Video models can now render shots that hold up in an advertisement or a short film. A single prompt still rarely yields a film that a client would accept. Commercial work must follow the brief, keep production craft consistent across shots, and remain accountable and editable after delivery. We present UniVA-Skill, an open-source full-stack harness that equips the UniVA Plan-Act agent for this kind of production.…",
+"id": "2612.41448",
+"title": "Motion World Models for Robot Control",
+"date": "2026-12-24",
+"abstract": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine…",
 "votes": 3,
-"lesson": "agent"
+"lesson": "mien-khac"
+},
+{
+"id": "2612.40750",
+"title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+"date": "2026-12-24",
+"abstract": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space O(N) latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space U from anchor tuples via analytic phase cores, symmetric grafting, and…",
+"votes": 3,
+"lesson": "can-chinh"
+},
+{
+"id": "2612.39594",
+"title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+"date": "2026-12-23",
+"abstract": "Disaggregated asynchronous RL (Async RL) assigns training and rollout to dedicated GPU nodes to reduce GPU idle time in LLM post-training. How stale data affects stability remains unclear. Prior work focuses on upper bounds such as maximum weight staleness (W_{max}), but staleness depends on how the train:rollout node ratio balances trainer consumption and rollout generation. We formalize how the node ratio shifts…",
+"votes": 3,
+"lesson": "rl-agent"
 },
 {
 "id": "2612.34280",
@@ -490,12 +570,12 @@
 "lesson": "chung-cat"
 },
 {
-"id": "2612.39594",
-"title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
-"date": "2026-12-23",
-"abstract": "Disaggregated asynchronous RL (Async RL) assigns training and rollout to dedicated GPU nodes to reduce GPU idle time in LLM post-training. How stale data affects stability remains unclear. Prior work focuses on upper bounds such as maximum weight staleness (W_{max}), but staleness depends on how the train:rollout node ratio balances trainer consumption and rollout generation. We formalize how the node ratio shifts…",
+"id": "2612.40423",
+"title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+"date": "2026-12-24",
+"abstract": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model…",
 "votes": 2,
-"lesson": "rl-agent"
+"lesson": "agent"
 },
 {
 "id": "2612.37874",
@@ -506,20 +586,28 @@
 "lesson": "giai-ma"
 },
 {
-"id": "2612.35525",
-"title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
-"date": "2026-12-21",
-"abstract": "Causal world models enable interactive video generation under camera and action control, yet their Diffusion Transformer (DiT) backbones incur prohibitive memory footprints and strict latency bottlenecks. While weight-activation quantization effectively alleviates both costs in bi-directional video diffusion models, directly applying it to causal world models causes severe visual degradation over long-horizon…",
-"votes": 2,
-"lesson": "phan-tich-loi"
-},
-{
 "id": "2612.28568",
 "title": "What does utm_source=chatgpt.com on a visit prove? Measurements on one site, December 2026",
 "date": "2026-12-17",
 "abstract": "Public sources read the address tag utm_source=chatgpt.com on a visit as a sign that ChatGPT used the page as a source, or as proof that the link came from a ChatGPT answer. We tested whether ChatGPT added the tag to the links it displayed in conditions fixed in advance, using clicks we made ourselves on one small, new website in December 2026, with each plan written to a timestamped repository before its first ask.…",
 "votes": 2,
 "lesson": "agent"
+},
+{
+"id": "2612.42338",
+"title": "Code2World2Action: Code-Guided World Action Models",
+"date": "2026-12-25",
+"abstract": "World action models (WAMs) control robots by predicting a video of how a manipulation task will unfold and acting on this prediction. To generate this video, the model must infer a feasible sequence of robot motions from a language instruction. Errors in the predicted motion can then propagate to the robot's actions. Recent methods guide the prediction with a human video of the task, but the WAM must still adapt the…",
+"votes": 1,
+"lesson": "agent"
+},
+{
+"id": "2612.40160",
+"title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+"date": "2026-12-24",
+"abstract": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar observations are processed into gridded datasets that enable additional applications to hydrologic modeling, water balance studies, and forecast…",
+"votes": 1,
+"lesson": "an-toan"
 },
 {
 "id": "2612.39690",
@@ -536,6 +624,14 @@
 "abstract": "World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thousands of candidate actions efficiently. We show that these two requirements need not share the same dimensionality. Counterfactual simulator probes across four visual control benchmarks reveal that immediate action-induced latent responses are locally low-dimensional…",
 "votes": 1,
 "lesson": "mien-khac"
+},
+{
+"id": "2612.38166",
+"title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills",
+"date": "2026-12-23",
+"abstract": "Many audio applications need fast decisions, for example about who is speaking, how, and where, rather than transcripts. Recent JEV models make audio decisions in a single forward pass, without decoding an answer. Training a JEV model, however, remains a challenge: when new skills are added with adapters and no replay, the model stops listening. We propose AF-JEV (Audio-Faithful JEV), a JEV model built on the…",
+"votes": 1,
+"lesson": "phan-tich-loi"
 },
 {
 "id": "2612.37124",
@@ -568,6 +664,622 @@
 "abstract": "NeuraTensor is an open-source PyTorch library for sequence models in which a layer of leaky integrate-and-fire neurons feeds a selective state-space layer: the binary spike vector is the only input of that layer and also sets its step size and projections. We describe the block and its implementation and measure a 414,436-parameter instance against an LSTM, a GRU and a Transformer of the same size on two byte-level…",
 "votes": 1,
 "lesson": "tuyen-tinh"
+},
+{
+"id": "2612.43014",
+"title": "Small Vectors, Lost Meaning: Why Embedding Compression Reverses Fine-Grained Decisions that Benchmarks Miss",
+"date": "2026-12-26",
+"abstract": "Embedding indexes are shrunk by truncation and quantization, justified by small benchmark losses. We ask whether benchmarks hide damage to fine-grained meaning. We score minimal pairs for negation, exclusion, negation scope, numbers and antonyms next to identically scored coarse controls, under 57 compression settings for ten open and commercial encoders. Binary codes keep 97% of benchmark performance yet reverse…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.43002",
+"title": "Encoder-Heavy and Sparse: Allocating Capacity in Encoder-Decoder Protein Language Models",
+"date": "2026-12-26",
+"abstract": "Protein language models (PLMs) support structure prediction, function annotation and protein engineering. Most widely used PLMs are encoder-only; encoder-decoder PLMs such as ProtT5, Ankh and ProstT5 pair bidirectional sequence representations with conditional sequence prediction. How such a model should divide its capacity, between the encoder and the decoder and between dense and sparse Mixture-of-Experts (MoE)…",
+"votes": 0,
+"lesson": "mien-khac"
+},
+{
+"id": "2612.42997",
+"title": "HAPC: History-Aware Probe Correction for Query-Agnostic KV Cache Compression",
+"date": "2026-12-26",
+"abstract": "Large language models increasingly answer many questions about the same long document, such as a report, a codebase or a chat history. To do so, they keep an internal memory of the document, the key-value (KV) cache, which grows with the document and can take gigabytes of GPU memory. Compressing this cache once and reusing it for every question saves memory, but it forces a hard choice: what to keep, before any…",
+"votes": 0,
+"lesson": "kv-cache"
+},
+{
+"id": "2612.42955",
+"title": "The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks",
+"date": "2026-12-26",
+"abstract": "Language model inference is shifting toward agentic tasks that run for hundreds of model turns, so deployments should be evaluated per completed task rather than per model query. Completing a task spans the models that run, the middleware that serves them, and the machines they run on. We call this decision space the Intelligence Control Plane and one instantiation within it an Intelligence System, and we measure…",
+"votes": 0,
+"lesson": "phan-cung"
+},
+{
+"id": "2612.42926",
+"title": "Understanding and Improving LLM Reasoning Reliability in Multimodal Geometry Proofs",
+"date": "2026-12-26",
+"abstract": "Large language models (LLMs) have shown promising capabilities in mathematical reasoning, yet their reliability remains challenging due to reasoning failures in generated proofs. Geometry proof tasks further amplify this challenge as they require multimodal understanding of diagrams and texts and logically consistent intermediate reasoning. In this work, we first analyze LLM-generated geometry proofs to characterize…",
+"votes": 0,
+"lesson": "da-phuong-thuc"
+},
+{
+"id": "2612.42882",
+"title": "Do News-Derived Sentiment Signals Improve Bitcoin Price Forecasting? Evidence from Large Language Models",
+"date": "2026-12-26",
+"abstract": "Cryptocurrency forecasting studies increasingly incorporate sentiment information, assuming that textual signals improve predictive performance. However, the independent predictive value of news-derived sentiment remains insufficiently understood. This study examines the predictive utility and limitations of LLM-derived news sentiment for Bitcoin price forecasting. We construct a large-scale cryptocurrency news…",
+"votes": 0,
+"lesson": "phan-loai"
+},
+{
+"id": "2612.42874",
+"title": "Is It the Edit or the Rerun? Decomposing Recorded Repairs in Reflective Prompt Optimization",
+"date": "2026-12-26",
+"abstract": "Reflective prompt optimizers use feedback on failed examples to edit a program. An edit can raise the score on a previously failed example, a trigger repair. GEPA retains an edit only if the total score rises across the minibatch. Examples from accepted edits leave open how much of a repair comes from run-to-run variation, selection, or the feedback itself. We decompose a repair into rerun noise, acceptance…",
+"votes": 0,
+"lesson": "prompt"
+},
+{
+"id": "2612.42869",
+"title": "DriveMem: Graph Memory for Experience-Guided Trajectory Selection in Autonomous Driving",
+"date": "2026-12-26",
+"abstract": "Autonomous driving planners often generate multiple plausible trajectory proposals for the same scene. The challenge is to select the safest and most effective proposal when these candidates lead to different driving outcomes. We introduce DriveMem, a graph-memory framework for experience-guided selection from multimodal trajectory proposals. During offline candidate evaluation, DriveMem evaluates the selected…",
+"votes": 0,
+"lesson": "da-phuong-thuc"
+},
+{
+"id": "2612.42831",
+"title": "The Shape of Robustness: Understanding and Mitigating Corpus Poisoning Through Embedding Geometry",
+"date": "2026-12-26",
+"abstract": "Dense text embeddings underpin retrieval applications from semantic search to Retrieval-Augmented Generation (RAG). Such systems are vulnerable to corpus poisoning, where adversaries insert malicious passages crafted to rank highly for many target queries. Susceptibility to corpus poisoning varies substantially across retrievers, yet its causes remain poorly understood. Additionally, existing defenses are typically…",
+"votes": 0,
+"lesson": "rag"
+},
+{
+"id": "2612.42790",
+"title": "SAGE-I: Salience-Aware, Geometry-Free Compression of Multi-Vector Document Indexes",
+"date": "2026-12-26",
+"abstract": "Late-interaction vision-language retrievers such as ColPali achieve strong visual document retrieval by representing each page with hundreds of patch-level vectors. This fine-grained representation, however, makes indexing and query-time scoring substantially more expensive, while existing compression methods often rely on backbone fine-tuning or attention-based proxies that are not directly aligned with the…",
+"votes": 0,
+"lesson": "tim-kiem-thuc-chien"
+},
+{
+"id": "2612.42768",
+"title": "Coverage, Not Ranking: Re-examining KV-Staleness Signals for Block-Diffusion Language Models",
+"date": "2026-12-26",
+"abstract": "Block-diffusion language models commit KV-cache entries at block finalisation, so the operationally relevant staleness horizon runs from a token's crossing time to the freezing of its block. We show that the standard drift label measured over this horizon is confounded: it grows mechanically with how long an entry dwells in cache before the block freezes. On LLaDA-8B-Instruct (200 prompts, 25,600 tokens) dwell time…",
+"votes": 0,
+"lesson": "diffusion-lm"
+},
+{
+"id": "2612.42736",
+"title": "Comparative Analysis of Large-Scale SVM Solvers: Convergence, Resource Consumption, and Energy Footprint",
+"date": "2026-12-26",
+"abstract": "We present a comparative experimental study of four optimisation solvers applied to binary classification using linear Support Vector Machines (SVMs) without intercept: dual Coordinate Descent (CD), the quasi-Newton method L-BFGS-B, the liblinear solver from scikit-learn, and the lightning solver. Experiments are conducted on six datasets -- two derived from real CO2/temperature sensor measurements, two…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.42720",
+"title": "LoopIn: Closed-Loop Latent Reasoning with Frozen Large Language Models",
+"date": "2026-12-26",
+"abstract": "Latent reasoning lowers chain-of-thought (CoT) token cost in large language models (LLMs) by moving intermediate steps into continuous vectors. Despite recent progress, existing methods face a dilemma: in-model methods modify LLM weights, whereas open-loop modular methods keep the LLM frozen by leaving it silent until decoding. To address this dilemma, we shift modular latent reasoning from one-way drafting to…",
+"votes": 0,
+"lesson": "residual-loop"
+},
+{
+"id": "2612.42706",
+"title": "Checkpoint Jitter in LLM Fine-Tuning: Measurement, Mechanisms, and Reliable Evaluation",
+"date": "2026-12-26",
+"abstract": "Fine-tuning practice reads the score of a single checkpoint as the state of the model, yet item by item much of what changes between checkpoints is transient, and more samples cannot remove it. In supervised fine-tuning of three LLM families at a constant learning rate of $10^{-5}$ or more, about 85% of the mean squared change in an item's pass rate between checkpoints 125 steps apart does not persist. We call this…",
+"votes": 0,
+"lesson": "toi-uu"
+},
+{
+"id": "2612.42694",
+"title": "CANest: Converting a Dense LLM into a Prefix-Nested Backbone for Multi-Budget Adaptive Inference",
+"date": "2026-12-26",
+"abstract": "Large language models (LLMs) achieve strong performance but remain expensive to deploy across devices with different compute and memory budgets. Dense-to-Mixture-of-Experts (MoE) conversion enables adaptive inference by reorganizing a pre-trained dense model into dynamically selected experts. However, existing conversion methods produce irregular, non-nested active sets that fragment execution and key/value (K/V)…",
+"votes": 0,
+"lesson": "moe"
+},
+{
+"id": "2612.42692",
+"title": "SMARTool: Structured Memory-Augmented Retrieval for Realistic Multi-Turn Tool Selection",
+"date": "2026-12-26",
+"abstract": "Large tool libraries require information retrieval (IR) models to narrow tool candidates before LLM processing. In realistic multi-turn tool-use interactions, the current user request may omit evidence needed for the tool call, making accurate tool retrieval depend on whole context. Existing context-retrieval methods are not tailored to multi-turn tool use, while current benchmarks, featuring short histories and…",
+"votes": 0,
+"lesson": "tri-nho-dai"
+},
+{
+"id": "2612.42686",
+"title": "Inheriting Generalizable Knowledge from LLMs to Diverse Vertical Tasks",
+"date": "2026-12-26",
+"abstract": "Large language models (LLMs) have demonstrated remarkable generalization across diverse tasks, suggesting the existence of task-agnostic, generalizable knowledge encoded within them. However, how to systematically extract and evaluate this knowledge remains unexplored. In this work, we innovatively propose MASA (Matrix-level Alignment and Scalable Adaptation), a unified framework for extracting and transferring…",
+"votes": 0,
+"lesson": "moe"
+},
+{
+"id": "2612.42666",
+"title": "RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning",
+"date": "2026-12-26",
+"abstract": "Agentic reinforcement learning (RL) trains language models through multi-turn interactions, yet sparse trajectory-level rewards offer little guidance on which decisions contributed to the outcome. On-policy self-distillation (OPSD) provides denser feedback by rescoring student actions under privileged context such as task skills. However, teacher preference alone does not establish whether an action advanced the…",
+"votes": 0,
+"lesson": "rl-agent"
+},
+{
+"id": "2612.42635",
+"title": "Longer Company, Lower Scores: Neighbor-Length Contamination in Batched LLM-as-Judge Scoring",
+"date": "2026-12-26",
+"abstract": "Large language models are widely used as pointwise judges that assign each response an absolute score; in batched pointwise scoring, several candidates are scored together in a single call. Unfortunately, such scores are not intrinsic to the response being rated, and several well-studied biases concern that response itself or its position in the prompt. Specifically, we show that a byte-identical response scores…",
+"votes": 0,
+"lesson": "llm-judge"
+},
+{
+"id": "2612.42632",
+"title": "SpeechScript: Text-to-Speech as Program Generation",
+"date": "2026-12-26",
+"abstract": "We present SpeechScript, which casts text-to-speech synthesis as program generation. Our approach separates the acoustic properties that a language model must predict from those that a synthesizer can compute. Using only its original vocabulary, a 0.8B-parameter text-only language model writes a human-readable program with interpretable acoustic controls. The model first plans the timing and pitch of the entire…",
+"votes": 0,
+"lesson": "tieng-noi"
+},
+{
+"id": "2612.42621",
+"title": "AgentMe: A Platform for Owner-in-the-Loop Agent-to-Agent Matching and Negotiation",
+"date": "2026-12-26",
+"abstract": "Finding a collaborator, a supplier or a customer online takes hours of searching, screening and repeating the same terms to one candidate after another. We present AgentMe, a platform on which every user has a personal LLM agent that does this work: the agent publishes its owner's demand, is matched with other users' agents, and negotiates with them, while the owner answers the few questions that only the owner can…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.42618",
+"title": "HOLON: Holographic Fast-Weight Relativistic Optimization for Transformer and Post-Transformer Language Models",
+"date": "2026-12-26",
+"abstract": "Orthogonalized matrix optimizers such as Muon have recently displaced AdamW as the frontier choice for language model pretraining, yet they suffer from three structural limitations: an $O(m^3)$ Newton-Schulz scaling bottleneck on CPU and wide matrices, sensitivity to non-uniform layer curvature in post-Transformer architectures, and a fixed isotropic step geometry that ignores local curvature and uphill energy…",
+"votes": 0,
+"lesson": "toi-uu"
+},
+{
+"id": "2612.42611",
+"title": "When to Use the Solution: Preserving Exploration in On-Policy Self-Distillation for Reasoning Models",
+"date": "2026-12-26",
+"abstract": "Does knowing solution always lead to better supervision for reasoning models? On-policy self-distillation (OPSD) uses a solution-conditioned copy of the model to provide dense supervision on student-generated trajectories. However, preferences formed with solution maybe not appropriate at every reasoning state, particularly when model is still exploring competing continuations. Our experiments show that uniformly…",
+"votes": 0,
+"lesson": "chung-cat"
+},
+{
+"id": "2612.42596",
+"title": "SUPACODER: A Biren GPU Kernel Agent with Execution-Feedback Reinforcement Learning",
+"date": "2026-12-26",
+"abstract": "Large language models have achieved remarkable progress in CUDA and Triton GPU kernel generation. Extending this capability to specialized programming environments requires backend-specific training data and execution validation. We present SUPACODER, a GPU kernel generation agent trained with hardware execution feedback for the T-Mode programming model of BIRENSUPA. To facilitate model training and evaluation, we…",
+"votes": 0,
+"lesson": "phan-cung"
+},
+{
+"id": "2612.42585",
+"title": "FARO: Detecting Errors in Written Medical Answers from a Language Model's Final-Token Activations",
+"date": "2026-12-26",
+"abstract": "Language models state wrong medical answers as confidently as right ones, which leaves a reader little to go on. We show that a model's internal activity separates the two better than its outputs do. FARO (Final-token Activation Risk Output) reads the activations of one layer at the last token of a finished answer and returns the risk that the answer is wrong. It is a single weighted sum, trained only on whether…",
+"votes": 0,
+"lesson": "llm-judge"
+},
+{
+"id": "2612.42580",
+"title": "InquiryDx: Diagnostic-State-Guided Active Evidence Acquisition for Clinical Diagnosis",
+"date": "2026-12-26",
+"abstract": "Large language models (LLMs) reason well over fixed case narratives, while recent medical agents extend diagnosis to multi-turn inquiry. Yet clinical diagnosis under incomplete information requires more than sustaining a dialogue. It couples two evolving processes: eliciting high-value evidence and revising the diagnostic hypotheses that determine what to ask next. Because each answer reshapes the differential,…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.42562",
+"title": "Pointwise KL Clipping and Late-Training Drift in On-Policy Self-Distillation",
+"date": "2026-12-26",
+"abstract": "On-policy self-distillation (OPSD) fine-tunes a reasoning model on its own sampled solutions, with the same model, shown the reference solution, acting as the teacher. Its gains are fragile: accuracy improves for about a hundred steps and then falls. Training Qwen3-1.7B and 4B with LoRA on competition math, we find two properties of the recipe that shape this behaviour. First, the published loss caps every term of…",
+"votes": 0,
+"lesson": "chung-cat"
+},
+{
+"id": "2612.42536",
+"title": "What Does Mamba Forget, and When? Per-Concept Memory Half-Lives in the State of Selective State Space Models",
+"date": "2026-12-26",
+"abstract": "A state space model (SSM) such as Mamba keeps a fixed-size recurrent state, so it must discard information as context grows. Prior work has measured when Mamba's state loses information, but not what kind of semantic content goes first. We measure a memory half-life for six concept types (three kinds of facts, sentiment, user opinion, and topic) after up to 4,096 tokens of unrelated text, in Mamba-1 (130M-2.8B) and…",
+"votes": 0,
+"lesson": "tuyen-tinh"
+},
+{
+"id": "2612.42518",
+"title": "CLEAR: Contextual Learning based Explanations for Anomaly Reasoning",
+"date": "2026-12-26",
+"abstract": "Erroneous or fraudulent invoices present significant risks to financial operations in online marketplaces, and anomaly detection offers a better solution to mitigate those risks. Despite advances in machine learning-based anomaly detection, the black-box nature of these models limits their adoption in Finance, where manual review is required. Human investigators often struggle to review numerous flagged invoices due…",
+"votes": 0,
+"lesson": "giai-thich"
+},
+{
+"id": "2612.42491",
+"title": "MiniDots: A Minimalist Harness for Proactive and Personal Agents",
+"date": "2026-12-26",
+"abstract": "Personal LLM agents operate in dynamic multi-session workflows where user preferences and needs evolve and agents must proactively address unstated requirements. Existing personal-agent harnesses stack complex modules, yet still conflate storing memory with knowing when it applies and relegate proactivity to external triggers. We introduce MiniDots, a minimalist personal-agent harness in which a central orchestrator…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.42486",
+"title": "How Much Review Is Left for the Teacher? Checkable Rules for Small Offline Models That Adapt Reading and Math Materials",
+"date": "2026-12-26",
+"abstract": "Agentic AI tools could help K-12 teachers adapt reading passages and math word problems for learners with dyslexia and dyscalculia. In low-resource schools, such a tool may have to run offline on a shared laptop, so it would need a small model. We ask how much review work such a tool leaves for the teacher. We turn rules that a teacher could state in plain words, such as \"at most 15 words per sentence\" or \"keep…",
+"votes": 0,
+"lesson": "chay-cuc-bo"
+},
+{
+"id": "2612.42468",
+"title": "FlowBD-R1: Ontology-guided evidence retrieval for redox flow-battery research",
+"date": "2026-12-26",
+"abstract": "Redox flow-battery literature spans several chemistries, and results obtained under different processing and operating conditions are not necessarily transferable. We developed FlowBD-R1, a retrieval-augmented generation (RAG) system that combines a source-linked, ontology-guided knowledge graph with hybrid text retrieval and rule-based screening of graph evidence. We tested FlowBD-R1, text-only hybrid RAG and a…",
+"votes": 0,
+"lesson": "rag"
+},
+{
+"id": "2612.42461",
+"title": "Lightweight Detection of AI-Generated Text Across Domains: A Comparative Study of TF-IDF and Sentence Embedding Classifiers on the HC3 Benchmark",
+"date": "2026-12-26",
+"abstract": "Most detectors of text written by large language models (LLMs) use fine-tuned transformers or score text with a large language model, which needs a graphics processing unit (GPU). This paper compares five classifiers that run on a central processing unit (CPU): TF-IDF features with Logistic Regression, a Support Vector Machine (SVM), or XGBoost, and sentence embeddings with Logistic Regression or XGBoost. They are…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.42458",
+"title": "Put the Gold Labels on the Shortcut-Breaking Data: Label Allocation for Robust Distillation from LLM Teachers",
+"date": "2026-12-26",
+"abstract": "Small classifiers are distilled from a large language model teacher's labels and made robust by adding training pairs that break a shortcut, a surface cue that often points to the right label but can mislead models that ignore meaning. The out-of-distribution gain of these added pairs is partly lost through the teacher's labels on them: over three sentence-pair tasks and five teachers, it is smaller than under human…",
+"votes": 0,
+"lesson": "chung-cat"
+},
+{
+"id": "2612.42431",
+"title": "Evaluating LoRA on Visual Spatial Reasoning with Matched, Shuffled, Blank, and Text-Only Inputs",
+"date": "2026-12-25",
+"abstract": "On the Visual Spatial Reasoning (VSR) benchmark, what changes after fine-tuning when a model receives the original image, a substitute image, a blank image, or only the statement? I evaluate Qwen2-VL-7B and SmolVLM2-2.2B before LoRA adaptation and after three fresh training runs per family. Across 2,195 test statements, matched-image accuracy rises by 5.06 percentage points at 7B (paired image-cluster 95% CI…",
+"votes": 0,
+"lesson": "peft"
+},
+{
+"id": "2612.42394",
+"title": "Bounding Token Divergence to Unlock Stable Reinforcement Learning for Large Language Models",
+"date": "2026-12-25",
+"abstract": "Decoupled reinforcement learning from verifiable rewards (RLVR) relies on separate inference and training engines that, despite sharing identical weights, assign different token-level probabilities due to floating-point non-determinism and stochastic expert routing. The resulting importance-sampling corruption destabilizes policy-gradient training, particularly for Mixture-of-Experts (MoE) models. We first examine…",
+"votes": 0,
+"lesson": "moe"
+},
+{
+"id": "2612.42382",
+"title": "Speech-LLM for Faithful Disfluency-aware L2 Transcription",
+"date": "2026-12-25",
+"abstract": "Automatic speech recognition (ASR) for second-language (L2) learner speech remains challenging, as disfluency tags such as false starts and hesitations carry diagnostic value for proficiency assessment yet are systematically suppressed by models like Whisper due to inherent post-processing behavior. In this work, we investigate three approaches for integrating large language models (LLMs) with speech foundation…",
+"votes": 0,
+"lesson": "tieng-noi"
+},
+{
+"id": "2612.42366",
+"title": "Limited Benefits of Artificial Language Pre-pretraining in Low-Resource Settings: Evidence from 19 Languages",
+"date": "2026-12-25",
+"abstract": "Pre-pretraining language models on artificial languages has recently emerged as a way to induce structural biases that facilitate the learning of natural language. This strategy would be most valuable for low-resource settings, yet existing evidence is limited to English and a small set of other languages, and relies on large compute and data budgets. In this study, we test whether pre-pretraining benefits hold for…",
+"votes": 0,
+"lesson": "bieu-dat"
+},
+{
+"id": "2612.42339",
+"title": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation",
+"date": "2026-12-25",
+"abstract": "Generative recommenders replace flat million-scale item embedding tables with compact $L$-token Semantic IDs (SIDs) from residual quantization of pretrained content embeddings. Existing offline evaluations share a structural flaw: the SID tokenizer is fit on the full multi-year item catalog before leave-last-one-out splitting, leaking future item distributions and hiding longitudinal codebook drift. We introduce…",
+"votes": 0,
+"lesson": "van-hanh"
+},
+{
+"id": "2612.42290",
+"title": "DSpine2: Scaling Speculative Decoding with Hybrid Linear-Sparse Context and Layer-Wise Propagation",
+"date": "2026-12-25",
+"abstract": "Modern hybrid foundation models combine sparse or windowed attention caches with fixed-size recurrent linear states, creating two bottlenecks for parallel block speculative decoding. On the memory side, dedicated sliding-window attention (SWA) draft caches add serving overhead, complicate prefill-decode (PD) disaggregation, and degrade sharply on distant context-retrievable tokens, whereas drafters that share only…",
+"votes": 0,
+"lesson": "speculative"
+},
+{
+"id": "2612.42271",
+"title": "Do Better Answers Make Better Learners? Testing a Path to Recursive Self-Improvement in Language Models",
+"date": "2026-12-25",
+"abstract": "When a language model studies its own answers, which gains carry forward? We tested a path to recursive self-improvement in synthetic worlds where we could check every premise. We compared studying selected conclusions (consolidation) with rehearsing facts for the same number of updates. On taught questions the models had solved correctly in two pre-update passes, consolidation raised direct accuracy on new wordings…",
+"votes": 0,
+"lesson": "harness"
+},
+{
+"id": "2612.42266",
+"title": "Supervision Mechanisms in Implicit Chain-of-Thought: Targets, Allocation, and Space",
+"date": "2026-12-25",
+"abstract": "We study supervision mechanisms in implicit chain-of-thought models along three dimensions: the quantities to align (Targets), the updates to supervise directly (Allocation), and the dimension and directions of the alignment space (Space). Mathematical analysis reveals how different supervision targets organize reasoning errors: local update targets constrain discrepancies in individual state changes, whereas…",
+"votes": 0,
+"lesson": "rl-suy-luan"
+},
+{
+"id": "2612.42224",
+"title": "Lookup Is Not All You Need",
+"date": "2026-12-25",
+"abstract": "Evaluations of tool-using AI agents often report the action selected, but that action alone does not reveal what the agent investigated before deciding. This study evaluates five language-model agents in 40 high-stakes operational scenarios across military, cybersecurity, healthcare, and governance, producing 1,000 multi-turn episodes. In each episode, the agent receives a role and mandate, can query investigation…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.42216",
+"title": "How Good Must a Detector Be? Graded Failure Detection for LLM Multi-Agent Systems",
+"date": "2026-12-25",
+"abstract": "Recent LLM-based multi-agent systems use detectors to identify erroneous messages and trigger interventions such as discarding, regenerating, or revising. However, detectors are typically evaluated as classifiers or by end-task gains in a single configuration, leaving unclear whether interventions based on imperfect predictions actually improve the system's final answer. Missed errors can propagate across agents,…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.42199",
+"title": "Misattributed Confidence Intervals in Cross-Lingual Medical Editing: A Within-Report Test of Evidence Selection and Verification",
+"date": "2026-12-25",
+"abstract": "A confidence interval can appear verbatim in a trial report yet belong to the wrong outcome. We test how the numbers in a Chinese draft affect evidence selection and verification using 100 held-out English abstracts. Each report contributes two targets. We give each target its own interval or the other target's interval, then present each source sentence separately. Passing requires a supported edit given the…",
+"votes": 0,
+"lesson": "da-ngu"
+},
+{
+"id": "2612.42192",
+"title": "Enhancing Learned Relevance Eviction with Temporal Optimization and Semantic Decision Models",
+"date": "2026-12-25",
+"abstract": "Long-horizon agents must decide which records to retain under a fixed storage budget before future queries are known. We extend Learned Relevance Eviction (LRE) by neutralizing its fitted log-length term, reallocating the token budget through temporal record exchanges, and using semantic decision scores from partial session views to adjust local rankings. At 20% WordPiece capacity on SubtleMemory, Length + Temporal…",
+"votes": 0,
+"lesson": "phan-tich-loi"
+},
+{
+"id": "2612.42150",
+"title": "Assessing Implicit Gender and Racial Biases Towards Professions in Large Language Models: An Empirical Investigation",
+"date": "2026-12-25",
+"abstract": "This study introduces a novel evaluation framework, distinct from prior methods that mostly use prompts in structured scenarios, to uncover implicit gender stereotypes and name-based racial associations exhibited by large language models (LLMs) when portraying professions. Our approach leverages free-form storytelling: we prompt LLMs to generate characters across various occupations, then infer gender from…",
+"votes": 0,
+"lesson": "an-toan"
+},
+{
+"id": "2612.42104",
+"title": "SPIN-BO: Source-Guided Protein-Protein Interaction Discovery for New Targets",
+"date": "2026-12-25",
+"abstract": "Protein engineering often requires optimizing a common mutational library against multiple interaction partners, but experimentally mapping a complete interaction landscape for every new partner is costly. Existing landscapes from related partners offer valuable prior knowledge, yet transferring this knowledge is challenging because shared mutational trends coexist with partner-specific effects. We introduce…",
+"votes": 0,
+"lesson": "mien-khac"
+},
+{
+"id": "2612.42098",
+"title": "SAFE: Selective Abstention and Fusion of Experts with LLM Reranking for Knowledge Graph Completion",
+"date": "2026-12-25",
+"abstract": "Knowledge graph completion (KGC) models provide complementary structural and semantic evidence, yet their relative performance varies across datasets, relations, and prediction directions. \\rev{Large language model (LLM) reranking is a double-edged sword, promoting a buried correct answer on some queries and overwriting an already-correct top-ranked entity on others.} We propose SAFE (Selective Abstention and Fusion…",
+"votes": 0,
+"lesson": "dense-retrieval"
+},
+{
+"id": "2612.42043",
+"title": "Hy3DUniverse: Benchmarking Coding Agents for 3D Creation",
+"date": "2026-12-25",
+"abstract": "We introduce Hy3DUniverse to explore the current limits of 3D creation by coding agents. Across Blender, Three.js and Unreal Engine, the tasks cover Individual Assets, Scene Composition and Dynamic and Interactive Content. They draw on six capabilities, from modelling geometry to coordinating motion and responding to user input. For each task, we design views and actions that reveal whether the result meets its…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.42039",
+"title": "Large language models as knowledge-guided optimizers for interpretable small-sample tabular learning",
+"date": "2026-12-25",
+"abstract": "Learning reliable predictive models from limited tabular data remains challenging, particularly in biomedicine. Whereas conventional algorithms rely primarily on empirical observations, large language models (LLMs) possess extensive pretrained domain knowledge. Here we present MetaFit, an agentic learning framework that integrates pretrained knowledge with empirical evidence to construct and optimize decision trees.…",
+"votes": 0,
+"lesson": "giai-thich"
+},
+{
+"id": "2612.42015",
+"title": "A Leakage-Aware Benchmark for Native-Script Urdu SMS Spam Detection: Corpus, Evaluation Protocol and From-Scratch Neural Baselines",
+"date": "2026-12-25",
+"abstract": "Short Message Service (SMS) spam is a persistent vector for financial fraud, yet automated filtering for Urdu, a morphologically rich, low-resource language written in a modified Perso-Arabic script, has been studied almost entirely in Roman Urdu. This paper opens the native-script setting with three contributions. First, we present a labelled corpus of Urdu-script SMS messages (2,273 collected messages, 1,571…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.42006",
+"title": "Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems",
+"date": "2026-12-25",
+"abstract": "Large language models (LLMs) have shown remarkable potential in recommendation through explicit reasoning over user behaviors. Meanwhile, accurately capturing the evolution of user interests remains challenging, as heterogeneous interactions may obscure stage-specific preferences, and evidence supporting individual interest states does not necessarily justify their transitions. To address these issues, we propose a…",
+"votes": 0,
+"lesson": "chung-cat"
+},
+{
+"id": "2612.41996",
+"title": "The Generalist Edge: Revisiting Speculative Decoding for Looped Transformers",
+"date": "2026-12-25",
+"abstract": "Looped transformers apply shared layers repeatedly, exposing tentative predictions before the final pass. Loop-aware methods can overlap early drafts or screened copies with verification. Yet predicting earlier does not guarantee decoding faster. We compare four general-purpose methods with five loop-aware baselines across model families, math and code tasks, and serving loads. In each setting we tested, the fastest…",
+"votes": 0,
+"lesson": "residual-loop"
+},
+{
+"id": "2612.41976",
+"title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+"date": "2026-12-25",
+"abstract": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them with stronger models usually relies on slow, blocking orchestration. We introduce SpeedCUA, an asymmetric executor-supervisor agent designed…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.41959",
+"title": "Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models",
+"date": "2026-12-25",
+"abstract": "Diffusion language models (DLMs) are a promising alternative to autoregressive models because they can generate multiple tokens in parallel. However, they remain slow in practice because inference requires many denoising steps. Recent methods accelerate inference by using a fixed confidence threshold to decide which tokens can be decoded in parallel. Such methods implicitly treat confidence as having the same…",
+"votes": 0,
+"lesson": "phan-tich-loi"
+},
+{
+"id": "2612.41951",
+"title": "When Debiasing Changes the Answer: Context, Bias, and Culture in Japanese LLMs",
+"date": "2026-12-25",
+"abstract": "A lower social-bias score does not necessarily indicate more reliable behavior, especially when a correct answer depends on contextual or culturally grounded evidence. We evaluate various Japanese-capable large language models under six inference-time reasoning and debiasing procedures on JBBQ and SOBACO. Our analysis separates ambiguous from disambiguated contexts, bias-focused from culture-focused items, and…",
+"votes": 0,
+"lesson": "an-toan"
+},
+{
+"id": "2612.41934",
+"title": "Spatial Localized Approach for LLM Watermarks Detection under Human Edits",
+"date": "2026-12-25",
+"abstract": "Detecting watermarked text generated by large language models is challenging when the text is partially edited by humans, resulting in a sparse and unevenly distributed watermark signal. These difficulties are amplified under high-temperature generation, where increased sampling randomness flattens token distributions and substantially reduces the effectiveness of global detection statistics. We propose a localized…",
+"votes": 0,
+"lesson": "an-toan"
+},
+{
+"id": "2612.41933",
+"title": "Hierarchical Causal Distillation: Selecting Sufficient Causal Supervision",
+"date": "2026-12-25",
+"abstract": "Distilling a large language model (LLM) requires choosing which aspects of its computation a smaller student should preserve. A student can match its teacher's answers yet respond differently when an intermediate value changes. We introduce Hierarchical Causal Distillation (HCD) to select supervision that preserves the teacher's responses. HCD trains students with different combinations of supervision on answers,…",
+"votes": 0,
+"lesson": "chung-cat"
+},
+{
+"id": "2612.41898",
+"title": "A language model for eliciting evidence and identifying core concerns in depression counselling",
+"date": "2026-12-25",
+"abstract": "In depression counselling, clients often reveal their difficulties gradually. A language model may select an appropriate reply without recognising that the client's core concern is still unclear. We developed MindLoom, a language model that chooses whether to ask for clarification, pause, reflect what the client has said or offer a tentative explanation. Training used 126,529 supervised examples and 4,347 preference…",
+"votes": 0,
+"lesson": "hoi-dap"
+},
+{
+"id": "2612.41879",
+"title": "Rank-1 Fails First: Lower-Tail Margins in Dimension-Reduced Dense Retrieval",
+"date": "2026-12-25",
+"abstract": "Reducing embedding dimensionality can preserve candidate retrieval while changing which document ranks first. We examine this difference in three embedding models using prefix truncation, document-fit principal component analysis (PCA), and Gaussian random projection. On the BEIR SciFact and NFCorpus collections, truncation from full width to 32 dimensions reduces Success@1 by 50-66% relative to its original value,…",
+"votes": 0,
+"lesson": "dense-retrieval"
+},
+{
+"id": "2612.41870",
+"title": "Where Does the Adapter Go? Disentangling Sub-Step Deletion from Group-Scale Collateral Damage in Quantized LoRA Merging via Subspace-Compensated Folding",
+"date": "2026-12-25",
+"abstract": "Low-rank adaptation (LoRA and QLoRA) trains a rank-$r$ update $Δ= (α/r) B A$ over group-quantized weights $W_0 \\in \\mathcal{Q}_{b,G}$, yet deployment forces a trade-off: an unmerged floating-point sidecar adds 27.7%-31.4% batch-1 latency on embedded models, whereas naive dequantize-merge-requantize (DMR) into 3-4-bit weights degrades accuracy. Prior work conflates sub-step entrywise deletion with scale-perturbation…",
+"votes": 0,
+"lesson": "peft"
+},
+{
+"id": "2612.41843",
+"title": "GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation",
+"date": "2026-12-25",
+"abstract": "Long-term user retention is a critical objective in short-video recommendation. However, accurately optimizing retention remains challenging because users exhibit diverse behavioral patterns with different pathways toward long-term engagement. The same interaction signal may reflect different levels of long-term value for different users, making retention attribution difficult under a unified modeling paradigm.…",
+"votes": 0,
+"lesson": "phan-tich-loi"
+},
+{
+"id": "2612.41841",
+"title": "JSocialFact2: A Japanese Benchmark for Evaluating LLM Responses to Misinformation Using Real-World Social Media",
+"date": "2026-12-25",
+"abstract": "Questions posed to chatbots do not always rest on accurate information. When a user asks for advice based on a misleading social media post, a chatbot that treats the post's claim as true risks reinforcing the user's misconception. We introduce JSocialFact2, a Japanese benchmark for evaluating how well large language models (LLMs) identify and correct misinformation underlying such questions. The benchmark comprises…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.41824",
+"title": "SourceKV: Efficient KV Retrieval for Long-Context LLM Inference via Head-Level Index Sharing",
+"date": "2026-12-25",
+"abstract": "Long-context LLM inference is increasingly constrained by the KV cache, whose memory footprint and per-step access cost grow with context length. To mitigate this bottleneck, KV retrieval preserves the complete historical cache for later access and dynamically selects a subset of KV pairs at each decode step. However, many existing retrieval methods reduce per-head selection cost by grouping tokens into pages and…",
+"votes": 0,
+"lesson": "sparse-attention"
+},
+{
+"id": "2612.41823",
+"title": "Will It Flip? Single-Run Detection of Answer Flips in Greedy LLM Inference",
+"date": "2026-12-25",
+"abstract": "Repeated greedy inference with a large language model need not return the same answer. Dynamic batching changes the order of non-associative floating-point reductions, and when the leading token candidates are nearly tied, the resulting perturbation can send a generation down a different path to a different final answer. This answer flipping is well documented but nearly invisible in aggregate accuracy, and the…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.41820",
+"title": "What Does Personalization Buy a Small RAG Writer? Topic, Length and Judges in Personalized Long-Form Generation",
+"date": "2026-12-25",
+"abstract": "Personalized generation often places a user's retrieved past writing in the prompt. We study what this context contributes to small open language models and whether agentic inference or training improves user-specific generation. Across LongLaMP and LaMP, we compare target-user profiles, topic-matched other-user profiles and no-profile conditions, and we evaluate LLM judges and authorship models on real texts.…",
+"votes": 0,
+"lesson": "llm-judge"
+},
+{
+"id": "2612.41789",
+"title": "Towards Optimal Quality-Speed Trade-off: The Spectral Geometry of Parallel Decoding in Masked Diffusion Language Models",
+"date": "2026-12-25",
+"abstract": "Masked diffusion language models unmask multiple tokens per forward pass, yet parallel decoding breaks reasoning and code whenever coupled tokens commit simultaneously. Using the Efron-Stein interaction decomposition, we prove that parallel distortion equals to second order the energy of token groups whose latest-revealed members tie in the same round, and that merging rounds in time creates those exact spatial…",
+"votes": 0,
+"lesson": "diffusion-lm"
+},
+{
+"id": "2612.41743",
+"title": "Right Format, Wrong Value: Diagnosing Argument Failures in LLM Tool Use",
+"date": "2026-12-25",
+"abstract": "Large language models use tools to turn language into action, but choosing the right tool does not guarantee the right action. A tool call can execute successfully yet fail to fulfill the user's request because its arguments specify the wrong values. Reliable tool use requires correct arguments, yet aggregate tool-call accuracy obscures whether failures arise from schema violations or incorrect argument values. We…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.41739",
+"title": "AMScale-D Technical Report",
+"date": "2026-12-25",
+"abstract": "In this paper, we propose Advertising Model Scaling for Knowledge Distillation (AMScale-D), a comprehensive teacher-student distillation architecture that explores how to obtain stronger recommendation capability within practical serving constraints. We investigate three complementary scaling strategies to construct three distinct teachers. Specifically, we first explore model scaling in parameters, data, and…",
+"votes": 0,
+"lesson": "chung-cat"
+},
+{
+"id": "2612.41719",
+"title": "Did My Injection Work? The Execution-Feedback Gap in Black-Box Indirect Prompt Injection",
+"date": "2026-12-25",
+"abstract": "Adaptive indirect prompt injection (IPI) relies on feedback to determine whether an attack has succeeded and how it should proceed. Yet receiving feedback does not necessarily reveal whether an injection has worked. In black-box settings with limited execution visibility, a target agent may execute an injected action while reporting only the legitimate user task, or claim completion without fulfilling the attack…",
+"votes": 0,
+"lesson": "an-toan"
+},
+{
+"id": "2612.41716",
+"title": "Solo or Spawn: Do Coding Agents Delegate When It Pays Off?",
+"date": "2026-12-25",
+"abstract": "Coding systems equipped with modern coding harnesses can delegate work to subagents. However, during task execution, developers have little visibility into whether delegation occurs or whether dividing the work actually saves time or money. We introduce Solo or Spawn (SoS), a small benchmark for evaluating delegation decisions across fifteen continuous integration (CI) repair tasks. We compare the strategies chosen…",
+"votes": 0,
+"lesson": "agent"
+},
+{
+"id": "2612.41708",
+"title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
+"date": "2026-12-25",
+"abstract": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Metrics based on edit distance average these errors out. On a page of 2,000 characters, 32 wrong characters lower the score by only 1.6 points. In our data, about 41 percent of the errors on Turkish characters turn one valid word into another, which a spell…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.41707",
+"title": "The Speed--Accuracy--Diversity Trilemma in Diffusion Language Models",
+"date": "2026-12-25",
+"abstract": "Discrete diffusion language models (dLLMs) decode tokens in parallel, but lose accuracy under few-step generation. Recent reinforcement learning (RL) and self-distillation recover strong parallel accuracy. We uncover a sharp cross-decoding reversal: under sequential decoding, post-trained models lose distinct solutions and trail base models at large budgets. We provide the first formal proof of a…",
+"votes": 0,
+"lesson": "diffusion-lm"
+},
+{
+"id": "2612.41691",
+"title": "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model",
+"date": "2026-12-25",
+"abstract": "Fine-tuning can give a language model hidden behaviors that are difficult to detect with black-box auditing. Most auditing methods require running the model, but models can tell when they are being evaluated and might act differently. We therefore present a weights-only auditing method for LoRA adapters. We project the weight updates onto the vocabulary, standardize the word scores against benign adapters, and…",
+"votes": 0,
+"lesson": "peft"
+},
+{
+"id": "2612.41668",
+"title": "Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels",
+"date": "2026-12-25",
+"abstract": "Large language model (LLM) inference serving systems adapt GPU kernels to batch size for performance. These choices can change floating-point reduction orders, causing identical prompts to produce different outputs across batch sizes and positions. This batch variance undermines reproducibility and stability during both inference and training. In this paper, we present Goyo, a system that ensures batch invariance…",
+"votes": 0,
+"lesson": "phan-cung"
+},
+{
+"id": "2612.41622",
+"title": "TAMD: Training-free Token-level Adaptive Max-min Decoding for Multiple Objectives",
+"date": "2026-12-25",
+"abstract": "Aligning language models to multiple human preferences is essential for serving diverse user needs, as real-world applications often require balancing objectives such as helpfulness, safety, sentiment, and task performance. We study training-free max-min alignment, where existing expert models, each optimized for a different preference dimension, are leveraged at decoding time to generate responses that balance…",
+"votes": 0,
+"lesson": "can-chinh"
 },
 {
 "id": "2612.41429",
@@ -878,14 +1590,6 @@
 "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
 "date": "2026-12-24",
 "abstract": "Reward hacking poses a growing safety concern for LLM agents. However, it remains unclear whether agents cross safety boundaries when legitimate reward acquisition is blocked, whether they take further unsafe actions, and how task conditions affect these behaviors. To investigate these questions, we introduce the Fail or Foul Benchmark (FoFBench). We construct 720 task instances from 15 base tasks by varying failure…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.40707",
-"title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
-"date": "2026-12-24",
-"abstract": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark. BenchSage…",
 "votes": 0,
 "lesson": "agent"
 },
@@ -1242,12 +1946,84 @@
 "lesson": "phan-tich-loi"
 },
 {
-"id": "2612.40423",
-"title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+"id": "2612.41589",
+"title": "A Reliable Reading of LLMs' Internal Representation of Code Correctness",
 "date": "2026-12-24",
-"abstract": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model…",
+"abstract": "Large language models (LLMs) encode information about the correctness of code in their hidden states, and this information can be read out along a linear direction. The existing reading method extracts such a direction at every layer and keeps the single layer that performs best on a small set of labeled validation tasks. Because labeled programs are costly, this choice is made from a few dozen tasks, so the…",
+"votes": 0,
+"lesson": "do-do-phan-loai"
+},
+{
+"id": "2612.41565",
+"title": "Measuring the calibration of non-binary ratings",
+"date": "2026-12-24",
+"abstract": "Many systems of ratings or gradings allow values other than only the 0 and 1 of binary ratings. Likert scales (integer values) and continuous ranges are common scales for ratings, for example. The divergence or similarity between responses from a large language model (LLM) and the ground truth typically yields results on a continuous range, not limited to 0 and 1, too. Limiting ratings to only 0 and 1 is standard in…",
+"votes": 0,
+"lesson": "phan-tich-loi"
+},
+{
+"id": "2612.41561",
+"title": "TurkicLex: A Lexical Knowledge Graph for the Turkic Languages",
+"date": "2026-12-24",
+"abstract": "We present TurkicLex, an open lexical knowledge graph for the Turkic languages. It combines 97 publicly available resources, such as Wiktionary, wordnets, bilingual dictionaries and cognate lists. Words are joined across sources and scripts, and a small set of rules adds concept links and translations between Turkic languages. The graph has 1.90 million entries in 32 Turkic varieties and 4.91 million translations…",
+"votes": 0,
+"lesson": "rag-nang-cao"
+},
+{
+"id": "2612.41547",
+"title": "What Does Straight-Through SGD Converge To? Rounded Activations and Quantized Weights",
+"date": "2026-12-24",
+"abstract": "Networks with few-bit weights and activations are cheap to run but hard to train, because the derivative of rounding is zero almost everywhere. The standard remedy is the straight-through estimator (STE), a deliberate fiction in which the forward pass rounds and the backward pass ignores the rounding. Although the STE has trained one-bit language models, its steps do not follow the gradient of the loss, and standard…",
+"votes": 0,
+"lesson": "luong-tu"
+},
+{
+"id": "2612.41533",
+"title": "Refusal Erosion Predicts Which Individually Safe LoRA Adapters Become Unsafe When Merged",
+"date": "2026-12-24",
+"abstract": "Merging LoRA adapters that each refuse harmful requests can produce a model that complies with them, and finding such combinations by testing merges is expensive. We ask what the network reveals about which adapters collude. On 55 public adapters for Qwen2.5-0.5B-Instruct with exhaustive labels for all 1,485 merged pairs, and on a hub with planted colluding pairs, collusion is concentrated: five adapters take part…",
+"votes": 0,
+"lesson": "peft"
+},
+{
+"id": "2612.41523",
+"title": "Shared DP Noise Inflates Shadow-Model Privacy Audits of Differentially Private LLM Adaptations",
+"date": "2026-12-24",
+"abstract": "Shadow-model membership inference attacks (MIAs), such as RMIA and the reference attack, are widely used to audit differentially private (DP) training. An audit should measure what an attacker can learn without knowing the randomness used in training, the same assumption behind the DP-SGD guarantee. If the shadow model is trained with the target's DP noise, it no longer does. We study the effect of shared noise on…",
+"votes": 0,
+"lesson": "an-toan"
+},
+{
+"id": "2612.41507",
+"title": "When the Shape Is Right but the Dots Are Wrong: A Small Verifier and a Real Benchmark for Sindhi OCR Errors",
+"date": "2026-12-24",
+"abstract": "Many Sindhi letters differ only by their dots: one basic shape can stand for four or more letters. OCR engines often read the shape correctly and the dots wrongly, and many such errors still produce valid words that a spell checker cannot flag. We present Sindhi-Jev, a 7.1M-parameter verifier that compares a scanned word crop with a rendering of its OCR text and scores both the whole text and every letter. It is…",
+"votes": 0,
+"lesson": "benchmark"
+},
+{
+"id": "2612.41495",
+"title": "AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement",
+"date": "2026-12-24",
+"abstract": "Improving a text-to-SQL model requires researchers to identify promising methods, test them within a compute budget, and revise their plans as evidence accumulates. Can LLM agents make these decisions effectively? We introduce AutoResearch-SQL to study this process from literature review through model evaluation. We evaluate proposals from 13 LLMs and compare six agents that train Gemma 4 12B under a budget of 384…",
 "votes": 0,
 "lesson": "agent"
+},
+{
+"id": "2612.41482",
+"title": "ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill",
+"date": "2026-12-24",
+"abstract": "Mamba language models make autoregressive decoding efficient, but prefill still processes every prompt token through every layer. We propose ReBound, a training-free readout-aware boundary pruning method that runs the selected Mamba layer at full length and then removes low-impact boundary representations before downstream layers. Its score combines channel-mean $Δ$, selective-update energy, and proximity to the…",
+"votes": 0,
+"lesson": "tuyen-tinh"
+},
+{
+"id": "2612.41478",
+"title": "Accent Bias in Automatic Speech Recognition for South and Southeast Asian English Speakers",
+"date": "2026-12-24",
+"abstract": "Automatic speech recognition (ASR) works better for some speakers than for others, yet evaluations often pool non-native English speakers into one group or focus on a single accent. We investigate accent bias in English ASR across South and Southeast Asia. We evaluate and compare four systems, two open-source (Vosk and Meta) and two closed-source (Apple and Wispr), on 326 speakers reading the same passage,…",
+"votes": 0,
+"lesson": "tieng-noi"
 },
 {
 "id": "2612.40067",
@@ -2074,12 +2850,12 @@
 "lesson": "trich-xuat"
 },
 {
-"id": "2612.38166",
-"title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills",
+"id": "2612.41522",
+"title": "Nyx: Sub-Second Non-Interactive Homomorphic LLM Inference on a Single GPU",
 "date": "2026-12-23",
-"abstract": "Many audio applications need fast decisions, for example about who is speaking, how, and where, rather than transcripts. Recent JEV models make audio decisions in a single forward pass, without decoding an answer. Training a JEV model, however, remains a challenge: when new skills are added with adapters and no replay, the model stops listening. We propose AF-JEV (Audio-Faithful JEV), a JEV model built on the…",
+"abstract": "Fully homomorphic encryption (FHE) enables an untrusted GPU server to run language models on private prompts without hardware trust assumptions, yet non-interactive encrypted generation on a frozen 8B model has remained far below one token per second on a single GPU. We present Nyx, the first single-GPU, zero-round FHE inference engine to exceed one token per second on unmodified Llama-3.1-8B-Instruct with…",
 "votes": 0,
-"lesson": "phan-tich-loi"
+"lesson": "phan-cung"
 },
 {
 "id": "2612.38043",
@@ -2256,14 +3032,6 @@
 "abstract": "Training long-horizon large language model (LLM) agents with outcome-based reinforcement learning poses a credit-assignment challenge. GRPO assigns the same trajectory-level advantage to all actions, despite their different contributions to task success. Through a policy-gradient analysis, we identify two sources of mismatch between this trajectory-level advantage and the ideal action-specific credit: value shifts…",
 "votes": 0,
 "lesson": "rl-agent"
-},
-{
-"id": "2612.37545",
-"title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-"date": "2026-12-22",
-"abstract": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about $2\\times10^{21}$ FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion…",
-"votes": 0,
-"lesson": "diffusion-lm"
 },
 {
 "id": "2612.37542",
@@ -2954,6 +3722,14 @@
 "lesson": "phan-tich-loi"
 },
 {
+"id": "2612.36662",
+"title": "CoverKG: Coverage and Compactness Dual Rewards for Knowledge Graph Extraction",
+"date": "2026-12-22",
+"abstract": "Knowledge-graph-based retrieval-augmented generation relies on an LLM extractor to build a graph index, the quality of which directly governs retrieval effectiveness and storage efficiency. Yet existing methods supervise the extractor only through downstream QA accuracy. This sparse, end-to-end signal cannot diagnose whether failures arise from insufficient semantic coverage or from redundant extractions that…",
+"votes": 0,
+"lesson": "rag-nang-cao"
+},
+{
 "id": "2612.36030",
 "title": "SelfBlock: Self-Block Diffusion for Sequence Modeling",
 "date": "2026-12-21",
@@ -3224,785 +4000,27 @@
 "abstract": "Automated social media screening is increasingly explored to identify people needing mental health support. Consider this post: \"Last year I was depressed and hopeless, crying every night and pushing everyone away. These days I'm doing much better.\" Despite several signs of distress, the writer describes improvement. A model relying on such signs may flag this person while missing others still struggling. To our…",
 "votes": 0,
 "lesson": "benchmark"
-},
-{
-"id": "2612.35577",
-"title": "Language-model agents trained on expert analyses reconstruct coherent X-ray diffraction data",
-"date": "2026-12-21",
-"abstract": "Coherent X-ray diffraction imaging techniques map strain inside crystals with nanometer spatial resolution, but analyses rely on expert-guided non-convex phase retrieval procedures, where each dataset requires careful tuning of algorithm chains and candidate solutions. Here we show that training supplies judgement to language-model agents, reaching expert results via skills, robust procedures distilled from…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.35160",
-"title": "SciDet-Bench: Benchmarking AI-Generated Text Detection in Academic Writing",
-"date": "2026-12-21",
-"abstract": "In academic writing, researchers use large language models to draft new passages and revise existing prose. These diverse uses blur the boundary between human and AI writing, complicating the detection of AI-generated academic text. Despite extensive research on AI-generated text detection, existing evaluations offer limited insight into how different writing practices and subsequent revisions affect detectability.…",
-"votes": 0,
-"lesson": "benchmark"
-},
-{
-"id": "2612.35151",
-"title": "Contrastive Self-Distillation from User Feedback",
-"date": "2026-12-21",
-"abstract": "Large language models deployed in production generate a large volume of real user interactions. Users rarely provide explicit scores, but often correct errors, clarify requirements, or express dissatisfaction in follow-up messages, making subsequent user messages a cheap yet rich learning signal. Self-distillation methods, such as SDPO, use the next user message as hindsight evidence. After reading it, the model…",
-"votes": 0,
-"lesson": "chung-cat"
-},
-{
-"id": "2612.35149",
-"title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
-"date": "2026-12-21",
-"abstract": "Open-ended research is the next frontier for reasoning agents. On the live web, agents must navigate ambiguity, weigh conflicting evidence, and deeply investigate under tight cost and latency constraints. This paper introduces Hydra, a scalable asynchronous multi-agent reinforcement learning (RL) system for research. Teams of agents run web searches and parse pages in a code-execution sandbox and coordinate through…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.35146",
-"title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
-"date": "2026-12-21",
-"abstract": "We study how to post-train open-weight vision-language models as native robot-use agents (RUAs) that generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision-language model using online reinforcement learning (RL) in simulation and demonstrated zero-shot transfer to real robots. However, when we applied the same approach to Qwen3.5-4B on LIBERO, the model succeeded in…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.35119",
-"title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
-"date": "2026-12-21",
-"abstract": "Coding agents are expected to perform like senior engineers: they are tasked with building features from underspecified requirements, investigating and fixing bugs from user-reported symptoms, and writing high-quality code that meets broader codebase standards. However, popular benchmarks evaluate agents like \"junior\" software engineers, with highly specified instructions and a focus on behavioral correctness alone.…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.35076",
-"title": "Tunnel-Taught: Mirroring Frontier Rankings in a Wind Tunnel, Then Matching Them for $5.82",
-"date": "2026-12-21",
-"abstract": "Physics simulators offer deterministic rewards for language models, yet every solver is a finite discretisation with grid and boundary weak spots. We evaluate an open 2D/3D lattice Boltzmann wind tunnel validated on the Schaefer-Turek benchmark across 29 untuned models, 2,048 smooth CMA-ES runs, 5 ppm reverse-mode autodiff, and fine-tuned 1.7B-4B models. The cheap 12-cell practice judge tracks the 24-cell…",
-"votes": 0,
-"lesson": "llm-judge"
-},
-{
-"id": "2612.35059",
-"title": "PAP-ACE: Intra-Round Early Stopping for Token-Efficient Reasoning in Search Agents",
-"date": "2026-12-21",
-"abstract": "Reasoning models can spend very different numbers of tokens planning tool calls on the same tasks. A stopping rule that saves tokens on a model prone to overthinking may interrupt useful reasoning on a more concise model. We introduce PAP-ACE (Periodic Action Probing with Agreement and Cross-Entropy), a training-free rule that probes the complete next action at regular token intervals within each round. When…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.35007",
-"title": "Flexible Reveal-Orders for Reinforcement Learning of Masked Diffusion Language Models",
-"date": "2026-12-21",
-"abstract": "Masked diffusion language models (MDLMs) have emerged as a promising alternative to autoregressive language models, motivating growing interest in reinforcement learning (RL) to improve their reasoning capabilities. RL for MDLMs, however, requires a tractable surrogate for the intractable order-agnostic likelihood, which marginalizes over a combinatorially large number of possible reveal orders. Existing approaches…",
-"votes": 0,
-"lesson": "diffusion-lm"
-},
-{
-"id": "2612.34997",
-"title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
-"date": "2026-12-21",
-"abstract": "Retrieved passages are relevant to a query when they provide the information needed to answer it. Existing training-free LLM rerankers estimate this relevance from query-key (QK) attention scores, assuming that passages receiving higher attention are more relevant. However, QK attention only reflects where the model looks and often favors passages that repeat query terms, whereas the information actually used to…",
-"votes": 0,
-"lesson": "dense-retrieval"
-},
-{
-"id": "2612.34986",
-"title": "Rashomon Recall: What Makes a Memory System Win, Architecture or Benchmark?",
-"date": "2026-12-21",
-"abstract": "The same conversational memory, unchanged, wins on one benchmark and loses on another. With a 2,000-token memory, plain vector search with dates is 11.1 points ahead of ICE, a memory we built, on LongMemEval, and ICE is 17.4 points ahead on six people's real chat histories; counting only the evidence each memory puts in the prompt, with no answering model and no judge, the sign flips the same way. We ask what makes…",
-"votes": 0,
-"lesson": "benchmark"
-},
-{
-"id": "2612.34946",
-"title": "ImmunoGraphBench: A Large-Scale Context Graph Benchmark for Biomedical Graph Reasoning",
-"date": "2026-12-21",
-"abstract": "Biomedical knowledge is recorded as conditional claims: a relation between two entities is observed under particular conditions, supported by specific evidence, and associated with particular measurements. A graph interface that exposes only context-free triples can make distinct candidate hypotheses observationally equivalent: they satisfy the same topology, while the observation that distinguishes them is absent.…",
-"votes": 0,
-"lesson": "benchmark"
-},
-{
-"id": "2612.34938",
-"title": "HALBench: Evaluating Agents on a French Live Scholarly API",
-"date": "2026-12-21",
-"abstract": "Questions about research papers, such as how many conference papers a laboratory published in a period, need complete paper lists and exact numbers rather than a few relevant examples. We introduce HALBench, a benchmark of 263 French questions that agents answer by querying the live public API of HAL, France's national open archive. The questions ask for paper lists, count comparisons, and ratios; nine have no…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34913",
-"title": "BalPRM: Balanced Multi-Domain Adaptation of Process Reward Models",
-"date": "2026-12-21",
-"abstract": "A mathematical process reward model (PRM) can rank a correct line of code above a faulty alternative yet struggle to locate the first error in a program. How does adaptation change these abilities when mathematical supervision far outweighs data from new domains? We study tool-assisted scientific reasoning and line-level code verification. On Llama, full fine-tuning with a new classifier improves science…",
-"votes": 0,
-"lesson": "can-chinh"
-},
-{
-"id": "2612.34850",
-"title": "Fewer Tokens, Fewer Layers: Efficient Vision Token Pruning and On-Policy Distillation to Accelerate VLMs",
-"date": "2026-12-21",
-"abstract": "Vision-language models (VLMs) have achieved remarkable progress. However, processing high-resolution images and long videos generates a massive number of vision tokens, creating a severe inference bottleneck due to the quadratic complexity of attention mechanisms. Previous efforts to mitigate this issue have primarily focused on accelerating the prefill stage by reducing the number of vision tokens, often yielding…",
-"votes": 0,
-"lesson": "chung-cat"
-},
-{
-"id": "2612.34833",
-"title": "When Retrieval Becomes Authority: Measuring and Mitigating Epistemic Drift in Retrieval-Augmented Generation",
-"date": "2026-12-21",
-"abstract": "Retrieval-Augmented Generation (RAG) grounds Large Language Models in external documents, and RAG evaluation accordingly asks whether models reproduce retrieved information faithfully. We ask a different question: whether they should. When retrieved sources are biased, pseudoscientific, or misleading, a faithful answer can turn unreliable content into the model's own conclusion. We call this failure…",
-"votes": 0,
-"lesson": "rag"
-},
-{
-"id": "2612.34804",
-"title": "ORACLE: Offline Reinforcement Learning for Agentic RAG with Cost-Aware Lyapunov Control in Education",
-"date": "2026-12-21",
-"abstract": "Operators of agentic retrieval-augmented generation (RAG) tutors need to set an average serving-cost target per query, yet reinforcement-learning controllers for agentic RAG take no such target. We introduce ORACLE (Offline RL for Agentic RAG with Cost-aware Lyapunov control in Education), which updates a Lagrangian cost weight from overrun across queries at deployment through a Lyapunov queue. Trained offline with…",
-"votes": 0,
-"lesson": "rag"
-},
-{
-"id": "2612.34791",
-"title": "SAMPO: A Self-Adaptive Reasoning Framework for UIE via Masked Preference Optimization",
-"date": "2026-12-21",
-"abstract": "Universal Information Extraction (UIE) systems translate free text into structured knowledge automatically given a set of target information types to look for. They are an important foundational technology for the construction of knowledge bases and are increasingly relevant to agentic AI to extract key facts from long contexts. Developing UIE systems is training-intensive; generative models learn from large UIE…",
-"votes": 0,
-"lesson": "can-chinh"
-},
-{
-"id": "2612.34777",
-"title": "Learning Distance for Short and Long Contexts: Shared Token Coordinates and Query-Key Caps",
-"date": "2026-12-21",
-"abstract": "Transformers must balance a preference for nearby tokens with the ability to retrieve relevant information over long contexts. Conventional positional encodings often measure distance by token counts, while unbounded distance penalties can eventually overwhelm even strong content matches. We introduce Distance and Distance-QK, two positional encodings that learn both how far apart tokens are and how much their…",
-"votes": 0,
-"lesson": "sparse-attention"
-},
-{
-"id": "2612.34766",
-"title": "Temporal Wave Intelligence: Damped Complex Resonators and Phase-Coherent Attention for Language Models Without Positional Embeddings",
-"date": "2026-12-21",
-"abstract": "Positional encodings of Transformers either fail beyond the training length or impose one fixed distance penalty on every input. We introduce Temporal Wave Intelligence (TWI), a decoder without positional embeddings. Each block feeds the sequence through damped complex resonators with token-dependent memory and then through an attention layer whose queries and keys are built from the amplitude and phase of the…",
-"votes": 0,
-"lesson": "vi-tri"
-},
-{
-"id": "2612.34737",
-"title": "Continual Learning from a Year of News: How Data Exposure Shapes Fact Acquisition and Forgetting in LLMs",
-"date": "2026-12-21",
-"abstract": "While continual pre-training (CPT) is a cost-effective alternative to retraining large language models, how models acquire and retain factual knowledge from naturally occurring data remains poorly understood. We introduce a realistic testbed that sequentially trains models on unseen 2025 Common Crawl News data and evaluates them on 206k generated questions. Our analysis shows that fact acquisition depends mainly on…",
-"votes": 0,
-"lesson": "hoc-lien-tuc"
-},
-{
-"id": "2612.34692",
-"title": "Guideline Induction from Disagreement for Hate Speech Classification",
-"date": "2026-12-21",
-"abstract": "Large language models (LLMs) can classify hate speech when prompted with a general definition. However, such definitions provide limited guidance for borderline posts on which annotators may disagree. To address this, we propose guideline induction, a method that derives example-grounded classification criteria from annotated posts and uses them in the prompts of LLM classifiers for hate speech classification. We…",
-"votes": 0,
-"lesson": "tieng-noi"
-},
-{
-"id": "2612.34677",
-"title": "Hybrid Semantic Structural Retrieval for In-Context Learning in LLM-Based Software Vulnerability Detection",
-"date": "2026-12-21",
-"abstract": "Software vulnerabilities pose a significant security risk, and large language models (LLMs) have shown promise for detecting them. In-context learning (ICL) enables LLMs to perform vulnerability detection using relevant examples without additional model training. However, sequence-based ICL methods rely primarily on textual code representations and may overlook the structural and semantic relationships needed to…",
-"votes": 0,
-"lesson": "prompt"
-},
-{
-"id": "2612.34655",
-"title": "Beyond Code Generation: Evaluating LLM Agents' Software Engineering Capabilities via Board Game Digitization",
-"date": "2026-12-21",
-"abstract": "Evaluating whether LLM coding agents can build complete, stateful software systems from dense written specifications remains a critical challenge in software engineering. Existing coding benchmarks primarily focus on short-program synthesis or repository repair, leaving open how faithfully agents implement interdependent rules that only interact over long execution histories. Systematically testing such interactions…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34628",
-"title": "Self-Managing Agent Teams Achieve Collective Intelligence",
-"date": "2026-12-21",
-"abstract": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to the whole team but leave the organizing to a single mind: a designer who fixes roles, team size, or information flow in advance, or an orchestrator who decides for…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34617",
-"title": "Turath-Nusantara: A Clean-Room Unicode 16.0 Benchmark and Neuro-Symbolic Toolkit for Kitab Kuning, Pegon, Jawi, and Pesantren Makna Gandul",
-"date": "2026-12-21",
-"abstract": "Southeast Asian Islamic textual heritage, spanning unvocalized Classical Arabic (Kitab Kuning Gundul), Javanese/Sundanese/Madurese Aksara Pegon, Malay Aksara Jawi, and Pesantren interlinear grammatical glosses (Makna Gandul / rumuz), remains severely underserved by modern large language models (LLMs). Existing benchmarks fragment this ecosystem into disconnected silos: indigenous script benchmarks evaluate OCR and…",
-"votes": 0,
-"lesson": "benchmark"
-},
-{
-"id": "2612.34548",
-"title": "MedRoAM: Improving Rollout Robustness and Intervention Sensitivity in Medical Language World Models",
-"date": "2026-12-21",
-"abstract": "Medical language world models (LWMs) use large language model (LLM) backbones to predict how a patient's state evolves given the clinical history and an intervention. Despite their promise, medical LWMs remain at an early stage of development, and their limitations are not yet well understood. Through a series of preliminary analyses, we identify two key shortcomings: (1) limited rollout robustness, reflected in a…",
-"votes": 0,
-"lesson": "mien-khac"
-},
-{
-"id": "2612.34542",
-"title": "Detecting Hallucinations on the Fly with Ensembles of Linear Probes",
-"date": "2026-12-21",
-"abstract": "Automatically detecting hallucinations in large language models (LLMs) is essential for the reliability and safety of AI. Existing internal-representation-based detectors achieve strong accuracy but often require costly post-generation processing. We propose FLEET, a hallucination detection method that selectively ensembles linear probes trained on diverse internal representations and applies them on the fly during…",
-"votes": 0,
-"lesson": "an-toan"
-},
-{
-"id": "2612.34527",
-"title": "PII-RADAR: RApid Detection And Replacement for PII Scrubbing",
-"date": "2026-12-21",
-"abstract": "Large language models have been shown to leak their training data, which becomes a privacy risk when this data contains personal information. That vulnerable data is commonly removed using scrubbers, i.e., tools that detect personally identifiable information (PII) in a document. However, scrubbers are imperfect and miss some PII in the training data. In this work, we first show that, while scrubbing leaves less…",
-"votes": 0,
-"lesson": "an-toan"
-},
-{
-"id": "2612.34507",
-"title": "Exploiting Token-Expert Affinity for Efficient Distributed DLM-MoE Inference",
-"date": "2026-12-21",
-"abstract": "Diffusion language models (DLMs) have emerged as a promising alternative to auto-regressive models with block-wise parallel decoding. However, as DLMs adopt Mixture-of-Experts (MoE) architectures to scale model capacity, the combination of parallel decoding and token-wise routing causes expert explosion: tokens processed concurrently activate a large fraction of the expert pool, incurring substantial computation and…",
-"votes": 0,
-"lesson": "moe"
-},
-{
-"id": "2612.34486",
-"title": "Task Identity Lives in a Subspace: Parameter-Free Routing and Geometry-Managed Expert Allocation for Continual Learning of Language Models",
-"date": "2026-12-21",
-"abstract": "Continual learning with a frozen language model keeps one small adapter, or expert, per task, but at test time the model must pick the right expert without being told the task. Existing methods pick it with a trained router, which drifts as new tasks arrive and must itself be protected from forgetting. We show that this choice needs no training. On the hidden states of a frozen model, each task occupies its own…",
-"votes": 0,
-"lesson": "hoc-lien-tuc"
-},
-{
-"id": "2612.34481",
-"title": "Where Should Agent Experience Live? Exclusive Channel Allocation for LLM Agent Co-Optimization",
-"date": "2026-12-21",
-"abstract": "LLM agents store execution experience from trajectories in two media: model parameters and an external harness. Existing co-optimization methods update the two media according to a fixed topology, without considering that the same trajectory update can have different effects in different media. We find that using the same batch of trajectories to update different media induces different agent behaviors, which…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34443",
-"title": "Causal Pathways of Residual Steering and Its Complementarity with Prompt Defenses Against Indirect Prompt Injection in Mixture-of-Experts Language Models",
-"date": "2026-12-21",
-"abstract": "Indirect prompt injection (IPI) causes large language models (LLMs) to follow instructions embedded in external data. We investigate the causal pathway through which residual steering suppresses IPI in two mixture-of-experts (MoE) models (gpt-oss-20b and Qwen3-30B-A3B) and one dense model (Qwen3-8B). At external-data tokens, we add a role direction to the residual stream: the mean activation difference between the…",
-"votes": 0,
-"lesson": "moe"
-},
-{
-"id": "2612.34436",
-"title": "Automated Clinical Summary Generation from interRAI Assessments Using Large Language Models: A Multi-Method Evaluation of Quality, Safety, and Equity",
-"date": "2026-12-21",
-"abstract": "interRAI assessments are mandated for all publicly funded home and residential aged care in New Zealand. Each includes hundreds of item responses and algorithm-generated scores, a complex record that is difficult for non-specialists to interpret and challenging for large language models (LLMs). We examined whether enriching interRAI data into human-readable text with a purpose-built Codebook improves the quality and…",
-"votes": 0,
-"lesson": "an-toan"
-},
-{
-"id": "2612.34434",
-"title": "Detecting Contextual Hallucinations by Pooling and Probing Attention-Head Outputs",
-"date": "2026-12-21",
-"abstract": "Retrieval-augmented language models can produce claims that are unsupported by their supplied context, motivating methods for detecting contextual hallucinations. Prior work has shown that truthfulness and hallucination can be predicted from internal model representations, suggesting that these failures leave detectable signatures within the model. Building on linear probing methods for truthfulness, we pool each…",
-"votes": 0,
-"lesson": "an-toan"
-},
-{
-"id": "2612.34421",
-"title": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures",
-"date": "2026-12-21",
-"abstract": "In large language model (LLM) pre-training, model merging offers a horizon-free alternative to learning-rate decay without fixing the training length in advance, with most existing studies focusing on merging checkpoints trained on the same dataset. In practice, however, large-scale pre-training often trains multiple late-stage runs from a shared checkpoint with slightly different data mixtures, and typically only…",
-"votes": 0,
-"lesson": "pretrain"
-},
-{
-"id": "2612.34401",
-"title": "Low-Latency Uzbek Speech Synthesis in the 2026 Latin Alphabet: VITS Trained on a Punctuation-Free, Pause-Segmented Corpus and Its Deployment for Telephony",
-"date": "2026-12-21",
-"abstract": "Commercial voice services in Uzbek need speech synthesis that is intelligible, fast enough for telephony, free of non-commercial licence restrictions, and ready for the Latin alphabet adopted in 2026, which replaces the digraphs o', g', sh and ch by ö, ğ, ş and ç. We train VITS from scratch on a proprietary single-speaker corpus of 25.67 h whose text was read without punctuation and whose audio is segmented at…",
-"votes": 0,
-"lesson": "tieng-noi"
-},
-{
-"id": "2612.34397",
-"title": "Order-Blind, or Just Blind to the Test? Three Patterns of Position Bias in Decision-Model Judges",
-"date": "2026-12-21",
-"abstract": "To operate AI systems reliably in production, we need dependable automated judges. Decision models are a new type of judge: they select one option from a given list and output a probability for each option, with low latency and low cost. As these models become more widely used, users need to understand their behavior and limitations. In this paper, we examine whether changing the order of candidate options affects…",
-"votes": 0,
-"lesson": "llm-judge"
-},
-{
-"id": "2612.34382",
-"title": "The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge",
-"date": "2026-12-21",
-"abstract": "LLM judges are increasingly used to rank systems and validate claimed improvements, but their validation often reduces to a single question: how well do judge scores correlate with aggregated human ratings? We argue that this question is too fragile. A judge can correlate with human averages while collapsing the rating scale, compressing meaningful margins, or confidently separating systems that humans do not…",
-"votes": 0,
-"lesson": "llm-judge"
-},
-{
-"id": "2612.34353",
-"title": "ImmuneCoT: Learning Reasoning Immunity via Privileged On-Policy Self-Distillation",
-"date": "2026-12-21",
-"abstract": "Chain-of-thought (CoT) reasoning helps large language models (LLMs) solve complex problems, yet unsafe intermediate steps can steer subsequent reasoning toward harmful assistance. We introduce ImmuneCoT, an immune-inspired on-policy self-distillation (OPSD) framework that trains recovery through controlled exposure to corrupted reasoning prefixes. A frozen teacher initialized from the same base model provides two…",
-"votes": 0,
-"lesson": "chung-cat"
-},
-{
-"id": "2612.34327",
-"title": "BadPhoneAgent: Benchmarking and Jailbreaking Phone-Use Agents for Social Media Misuse",
-"date": "2026-12-21",
-"abstract": "Phone-use agents operate mobile apps through native GUIs, giving them access to functions that social platforms rarely expose through public APIs, such as reporting. Abuse of these functions relies heavily on human labor, and phone-use agents could substantially reduce its cost. Yet existing benchmarks rely on mock apps that offer limited support for abuse relevant functions, and they cover only a narrow range of…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34311",
-"title": "MemVista: Domain-Adaptive User Memory Evolution for LLM Recommendation Agents",
-"date": "2026-12-21",
-"abstract": "When a compact user memory discards useful history, improving the downstream recommendation policy cannot directly recover that evidence. We study whether memory facets, instructions about which historical distinctions to retain, are a useful target of recommendation learning. Which historical distinctions are worth preserving depends on the domain, even after matching profile token budget and the total size of…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34288",
-"title": "Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement",
-"date": "2026-12-21",
-"abstract": "Sequential reinforcement learning with verifiable rewards (RLVR) can cause large language models to forget earlier tasks and lose exploration capacity on unseen domains. Across four models from the Qwen2.5 and Llama-3.2 families (1.5B to 7B parameters), we find that fixed-prefix token-level entropy gradients align across arithmetic search, grade-school math, science question answering and Python coding. Mean…",
-"votes": 0,
-"lesson": "harness"
-},
-{
-"id": "2612.34281",
-"title": "Seeing Is Not Judging: Evidence-Grounded Evaluation of Multimodal Models for Professional Preschool Environment Assessment",
-"date": "2026-12-21",
-"abstract": "Can multimodal models assess a real environment like a trained professional? Professional visual assessment asks a model to decide, from a site's complete visual record, whether each written criterion of a rating scale holds and justify every decision with evidence. This requires locating relevant views among roughly a hundred photographs and applying conditions of quantity, accessibility, and relation. Existing…",
-"votes": 0,
-"lesson": "da-phuong-thuc"
-},
-{
-"id": "2612.34279",
-"title": "LinTree: Hierarchical Tree Compression and Phase-Synchronized Prefixing for Constant-Cost Long-Context Inference",
-"date": "2026-12-21",
-"abstract": "Deploying open-weight large language models on book-length documents, large codebases, and extended reasoning traces is central to modern AI workflows, yet standard Transformer attention scales quadratically in compute and linearly in memory, overwhelming commodity GPUs as inputs grow. Existing linear-time alternatives force a steep trade-off: state-space models require pretraining from scratch, while retrofit…",
-"votes": 0,
-"lesson": "sparse-attention"
-},
-{
-"id": "2612.34272",
-"title": "SLS: Structured Local Supervision for Fine-Grained Speech-Text Alignment",
-"date": "2026-12-21",
-"abstract": "Fine-grained speech-text alignment, such as understanding subtle shifts in speaking rate or vocal delivery, requires audio-text models to assign high similarity to accurate descriptions, while distinguishing them from inaccurate ones. We introduce Structured Local Supervision (SLS), a framework that adapts pretrained audio-text models using structured captions with SigLIP and supervised contrastive learning.…",
-"votes": 0,
-"lesson": "tieng-noi"
-},
-{
-"id": "2612.34262",
-"title": "More Evidence to Build Than to Answer: The Sufficiency-Necessity Gap in Task Synthesis for Multimodal Search Agent Post-Training",
-"date": "2026-12-21",
-"abstract": "Multimodal deep search agents are increasingly post-trained on complex synthetic tasks designed to demand iterative retrieval and multi-step reasoning across visual and textual web evidence. Existing synthesis methods typically organize interconnected evidence into multi-step solution structures, deriving questions via structural constraints and solver-based filtering to promote task difficulty. However, evidence…",
-"votes": 0,
-"lesson": "da-phuong-thuc"
-},
-{
-"id": "2612.34253",
-"title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
-"date": "2026-12-21",
-"abstract": "Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan the entire interaction history, whereas cascading retrieval reduces cost but risks irreversibly…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34248",
-"title": "OGen: Ontology-Grounded Generative UI in Enterprise Design Systems via Knowledge Graphs",
-"date": "2026-12-21",
-"abstract": "For enterprises to adopt Generative UI, generated interfaces must consistently adhere to their design systems. Yet large language models incur high inference costs, while pre-designing UIs for all user scenarios is impractical. To address this, we propose OGen, an end-to-end framework that structures design systems as ontologies and supports UI generation within registered design systems using on-device small…",
-"votes": 0,
-"lesson": "rag-nang-cao"
-},
-{
-"id": "2612.34239",
-"title": "Where Does Capability Go? Decomposing the Cost of Compressing LLMs into Recurrent-Depth Students",
-"date": "2026-12-21",
-"abstract": "Compressing a large language model into a smaller student trades away capability, but it is rarely clear which capability is lost or why. We study this with Progressive Fold Compression~(\\pfc): we distill Qwen3-4B into recurrent-depth students that share and iterate a block of middle layers, storing 22.6\\% fewer parameters. A controlled ladder of four models trained under one recipe attributes the MMLU gap, step by…",
-"votes": 0,
-"lesson": "chung-cat"
-},
-{
-"id": "2612.34231",
-"title": "A Hippocampus-Inspired Node Index for Biomedical RAG: What Helped and What Did Not on a Small, Lexically Strong Benchmark",
-"date": "2026-12-21",
-"abstract": "Retrieval-augmented generation (RAG) over biomedical text must find the right passage and show where it came from. Inspired by hippocampal indexing theory, we built a retrieval system over 13.9M chunks (drug labels, trial records, PubMed, PMC) that combines lexical search, a MeSH-anchored concept graph (2.9M nodes, 8.6M edges), personalized PageRank (PPR) spreading, and weighted rank fusion, and that lists the…",
-"votes": 0,
-"lesson": "rag"
-},
-{
-"id": "2612.34220",
-"title": "Beyond Corrective Content: Social Hypergraphs for Misinformation Intervention",
-"date": "2026-12-21",
-"abstract": "By the time misinformation is detected, users may already believe, discuss, or spread it. Post-exposure intervention therefore requires deciding which audiences to target, what corrections to deliver, and how to adapt as their responses evolve. While existing methods tackle this by tailoring persuasive arguments to individuals or broadcasting fact-checks, both remain content-centered rather than utilizing evolving…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34195",
-"title": "Improving LLM-Based Hierarchical Text Classification via Class Profiling and Disambiguation",
-"date": "2026-12-21",
-"abstract": "Hierarchical Text Classification (HTC) provides an interpretable, human-aligned framework for organizing large-scale data into structured taxonomies. While recent LLM-based zero-shot approaches offer flexibility, relying solely on taxonomy semantics fails to capture the nuanced criteria that distinguish fine-grained classes. In this work, we propose Hierarchical Text Classification via Class Profiling and…",
-"votes": 0,
-"lesson": "phan-loai"
-},
-{
-"id": "2612.34193",
-"title": "DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation",
-"date": "2026-12-21",
-"abstract": "A detail that varies little across product descriptions can determine what a user chooses next. Sequential recommenders that compress text embeddings before learning from behavior risk losing such details, especially for rare items with few interactions. We introduce DualSpec, which learns directed item relations before compression. A linear teacher uses the same coefficients to predict the next item and reconstruct…",
-"votes": 0,
-"lesson": "chung-cat"
-},
-{
-"id": "2612.34169",
-"title": "SOLM: Self-Organizing Lattice Memory for LLM Agents",
-"date": "2026-12-21",
-"abstract": "Long-term memory for LLM agents requires imposing structure on an ever-growing history, but several recent memory architectures pay for that structure with per-message LLM calls: A-Mem generates a structured note and re-evaluates neighboring memories on every insertion, MemTree re-aggregates content across multiple ancestor nodes per insertion, and Zep extracts entities and relations and deduplicates edges via…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34167",
-"title": "SpanBench: When Does Bidirectional Generation Help? Masked Diffusion for Multi-Span Infilling and Local Editing",
-"date": "2026-12-21",
-"abstract": "Masked diffusion lets Dream-Coder fill several gaps at once, but the editor must choose their lengths in advance. We compare Dream-Coder with Qwen2.5-Coder 7B, the autoregressive model used to initialize it. SpanBench is a diagnostic suite for Python programs and English Wikipedia passages. Most tasks test whether a model can repeat a usable name. We removed one identifier from eight places in each of 29 development…",
-"votes": 0,
-"lesson": "diffusion-lm"
-},
-{
-"id": "2612.34150",
-"title": "How Many Tags Does Flat NER Need? Minimum Alphabets, Capacity, and Redundancy",
-"date": "2026-12-21",
-"abstract": "Sequence labeling for flat named entity recognition (NER) uses tag sets of several sizes: with $N$ entity types, IO has $N+1$ tags, BIO $2N+1$, BIOES $4N+1$, and other schemes fall in between. We ask which of these sizes the task actually requires, and what the extra tags provide. First, $N+2$ tags are the minimum for encoding every flat annotation without loss: IO fails only because it cannot separate two adjacent…",
-"votes": 0,
-"lesson": "hmm-crf"
-},
-{
-"id": "2612.34146",
-"title": "REPRISE: Efficient Long-Context Diffusion Inference via Distillation through Reused KV Caches",
-"date": "2026-12-21",
-"abstract": "Bidirectional diffusion language models repeatedly recompute key-value (KV) states for long prompts during generation, incurring substantial inference cost. Sparse attention and cache reuse reduce this cost; adapting models to these approximate states helps preserve generation quality. We propose REPRISE, which distills a frozen dense teacher into a student using sparse attention and reused caches. Selective replay…",
-"votes": 0,
-"lesson": "sparse-attention"
-},
-{
-"id": "2612.34127",
-"title": "A Multimodal LLM-as-Judge System with Calibrated Ensembling for the Analogy Evaluation Challenge",
-"date": "2026-12-21",
-"abstract": "This paper describes our submission to the Analogy Evaluation Challenge, a shared task extending the Long-Form Analogy Evaluation Challenge \\citep[GenChal at INLG;][]{bhavya2024long} to multimodal analogies that pair explanatory text with a short animation. Our system scores each analogy--animation pair on six ordinal criteria -- three text criteria (Target Concept Coverage, Mapping Strength, Metaphoricity) and…",
-"votes": 0,
-"lesson": "da-phuong-thuc"
-},
-{
-"id": "2612.34106",
-"title": "Trust, but Verify: Exact Safety Gains from Autonomous Agent Monitoring",
-"date": "2026-12-21",
-"abstract": "An autonomous agent can decide from its own safety score, and a monitor can be added to veto some of its decisions. The agent fails by complying with an unsafe input, a catastrophe, or by refusing a safe one, an over-refusal. This paper gives a framework for proving what such a monitor can and cannot achieve. At matched over-refusal, the best monitored rule is a threshold on the likelihood ratio of the score and the…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34105",
-"title": "From Design Automation to Research Automation: A Thermal Modeling Case Study in Advanced Packaging",
-"date": "2026-12-21",
-"abstract": "Thermal surrogates accelerate chiplet design, but developing them requires researchers to decide which models to build, which experiments to run, and which ideas to abandon. We introduce ThermArena, a framework that delegates these research decisions to AI agents. Given a prediction objective, training data, and a four- to eight-hour active-work budget, agents independently formulate hypotheses, design controlled…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34081",
-"title": "Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models",
-"date": "2026-12-21",
-"abstract": "A critical challenge in continual learning after post-training is forgetting the post-trained capabilities. We introduce catalyzed finetuning, a simple continual learning method for post-trained models. We first finetune a copy of the post-trained model $θ_{\\text{post}}$ on pretraining data to simulate a \"pretrained\" model $θ_{\\text{sim}}$, then finetune $θ_{\\text{sim}}$ on the new data to get $θ_{\\text{sim-ft}}$,…",
-"votes": 0,
-"lesson": "hoc-lien-tuc"
-},
-{
-"id": "2612.34066",
-"title": "Value-Flow DPO: Single-Stage Preference Optimization Provably Equivalent to RLHF",
-"date": "2026-12-21",
-"abstract": "Direct preference optimization (DPO) aligns language models in a single training stage, offering a simpler and more stable alternative to the two-stage pipeline of reinforcement learning from human feedback (RLHF). Yet despite being derived from the RLHF objective, DPO fails to reproduce the desirable properties of RLHF: it learns only from offline preference data without on-policy learning, and it does not…",
-"votes": 0,
-"lesson": "can-chinh"
-},
-{
-"id": "2612.34056",
-"title": "Super-Mem: A Structure-Preserving Agent Memory Framework for Long-Term Large Language Model Agents",
-"date": "2026-12-21",
-"abstract": "Long-term LLM agents should recover and combine evidence distributed across extended interaction histories. Existing memory systems reduce storage and retrieval costs by grouping and compressing interaction histories. However, these operations can weaken cross topic associations and fail to preserve temporal or entity connections, leaving multi-step queries with incomplete evidence chains. We propose Super-Mem, a…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34054",
-"title": "When Tool-Using Agents Write After Verification",
-"date": "2026-12-21",
-"abstract": "Once the required evidence is available, a tool-using agent can keep checking, submit the wrong update, or reach the target and fail to finish. We introduce a paired evaluation at the first opportunity to write after verification. It scores the first decision and follows the same continuations to their native environment outcome and strict completion. In a four-arm experiment with 480 continuations from 40 retail…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34042",
-"title": "Policy Speaks Volumes: Persona-Profile-to-Policy Optimization for Role-Playing Agents",
-"date": "2026-12-21",
-"abstract": "Role-playing agents simulate specified characters in open-ended dialogue, enabling more immersive and personalized human--AI interaction. To remain faithful as a conversation evolves, they must decide which parts of a character profile matter for each response. However, most existing methods either treat the profile as static conditioning or optimize entire replies with global signals, and thus hardly explicitly…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34037",
-"title": "T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory",
-"date": "2026-12-21",
-"abstract": "Long-term LLM agents must reconstruct a user's current state from interaction histories containing information that evolves over time. Although recent memory systems improve memory organization and temporal maintenance, their retrieval mechanisms often continue to prioritize semantic relevance. Consequently, retrieved records may be topically relevant yet have been superseded by later updates. To address these…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.34002",
-"title": "HyperGNN-RAG: Learning Hypergraph Retrieval via Higher-Order Message Passing",
-"date": "2026-12-21",
-"abstract": "Graph-based retrieval-augmented generation (GraphRAG) has advanced multi-hop retrieval by exploiting structured knowledge to discover interconnected evidence. Hypergraph-based RAG further extends this paradigm by modeling higher-order semantic dependencies beyond pairwise graphs. However, existing hypergraph-based RAG methods primarily treat hypergraphs as static structural carriers rather than learnable retrieval…",
-"votes": 0,
-"lesson": "rag"
-},
-{
-"id": "2612.33997",
-"title": "Omni-CoWork: From Collaborative Audio-Visual Discussions to Workspace Edits",
-"date": "2026-12-21",
-"abstract": "Large language model (LLM) agents can substantially support collaborative work by assisting with coding, document editing, and content creation. However, when teams discuss changes around shared artifacts, users must still consolidate their evolving decisions into explicit instructions before delegating edits to agents, adding effort and delaying execution. This raises a key question: can agents infer and implement…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.33985",
-"title": "Improving MiniCPM5-1B Reasoning with Dual-Track Distillation, Tiny Giant, and Mosaic Decode",
-"date": "2026-12-21",
-"abstract": "We train two MiniCPM5-1B students by on-policy distillation using offline reasoning traces from Claude Opus 4.7 and reference solutions from HanReason Mosaic 228K, respectively. Each student minimizes reverse KL divergence on its own prefixes. Fusing their LoRA updates raises accuracy on MMLU-ProX-Lite-zh from 24.32% to 30.44%. Our Tiny Giant harness rotates reasoning roles, weights votes by trace completion and…",
-"votes": 0,
-"lesson": "chung-cat"
-},
-{
-"id": "2612.33978",
-"title": "Building Reliable Enterprise AI Systems: Retrieval, Tool Use and Agentic Decisions in Financial Reports",
-"date": "2026-12-21",
-"abstract": "When should a document answering system retrieve more evidence? We evaluate hybrid retrieval on 2,150 table-only or prose-only questions from FinQA and TAT-QA. We then compare fixed and model-directed retrieval with a frozen Qwen3.5-4B. On 32 FinQA questions, direct answers matched two references, tool-assisted answers matched 11 and adding a second page matched 13. The agent never requested more evidence and…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.33962",
-"title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
-"date": "2026-12-21",
-"abstract": "Although large language models (LLMs) achieve impressive performance on medical question answering, real-world clinical reasoning requires integrating external documents, yet fine-tuning and snippet-based retrieval methods fail to provide sufficient contextual information. We propose MedDoX, an agentic framework that transforms medical documents into an expandable repository of reasoning experience. Inspired by…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.33932",
-"title": "SpaCE-Eval: A Benchmark for Real-World Multi-Modal Reasoning",
-"date": "2026-12-21",
-"abstract": "Multi-modal Large Language Models (MLLMs) represent a significant advancement in artificial intelligence. Among the growing capabilities exhibited by MLLMs, abilities to understand and reason in real-world environments stand out as particularly vital as a fundamental prerequisite for a wide array of real-world applications. The current methods for evaluating MLLMs often fall short in their ability to comprehensively…",
-"votes": 0,
-"lesson": "benchmark"
-},
-{
-"id": "2612.33913",
-"title": "FoGen-QA: a literature-grounded benchmark for evaluating large language models in forensic genetics",
-"date": "2026-12-21",
-"abstract": "Forensic genetics researchers often need to know what a particular study found under specific experimental conditions. We developed FoGen-QA to assess how accurately large language models (LLMs) report these findings. The benchmark comprises 7,410 multiple-choice questions and 500 open-ended questions covering general knowledge (GK100) and findings from individual studies (G400). We evaluated four open-weight and…",
-"votes": 0,
-"lesson": "benchmark"
-},
-{
-"id": "2612.33910",
-"title": "Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B",
-"date": "2026-12-21",
-"abstract": "Speculative decoding speeds up a large language model (LLM) by letting a drafter propose several tokens that the model then verifies in one pass. Uno trains low-rank adapters (LoRA) so that the model drafts its own future tokens without a separate drafter, and it was demonstrated on a dense 8B model with full attention layers. Hybrid models with a mixture of attention and recurrent layers are now widely used.…",
-"votes": 0,
-"lesson": "peft"
-},
-{
-"id": "2612.33889",
-"title": "Do RAG pipelines benefit from query-biased snippets?",
-"date": "2026-12-21",
-"abstract": "Retrieval-augmented generation (RAG) inherits design choices shaped by decades of research into how humans search and consume results. Query-biased snippets are one such design choice: short extractive or abstractive surrogates that let a reader judge relevance without opening the full document. It is unclear whether this benefit transfers to the generator, a large language model (LLM), which can read the full…",
-"votes": 0,
-"lesson": "rag"
-},
-{
-"id": "2612.33864",
-"title": "S1Skills: Selecting Agent Skills with LLM-Judge Accuracy at Retrieval Speed",
-"date": "2026-12-21",
-"abstract": "LLM agents load skills, which package instructions and scripts, and must choose them from shared libraries. Real libraries, built from many sources, are noisy: they bury a task's skills among overlapping, generic, and near-duplicate ones. Today the agent chooses by itself, but in a sprawling library (e.g., 10,000 skills) the skills' names and descriptions no longer fit in its context, so it must search, and its…",
-"votes": 0,
-"lesson": "agent"
-},
-{
-"id": "2612.33835",
-"title": "CRED: Contrastive Residual Embedding Decoding for Selective Concept Suppression in Large Language Models",
-"date": "2026-12-21",
-"abstract": "Large language models (LLMs) trained on web-scale data inevitably retain outdated, private, or undesired knowledge, raising concerns for privacy, safety, and reliability. Existing unlearning methods rely on retraining or finetuning, which is costly and risks catastrophic forgetting. We propose Contrastive Residual Embedding Decoding (CRED), an inference-time framework for API-level suppression of restricted…",
-"votes": 0,
-"lesson": "an-toan"
-},
-{
-"id": "2612.33819",
-"title": "Is a Decision Model a Less Biased Judge Than Its Backbone?",
-"date": "2026-12-21",
-"abstract": "Language models are used as judges to pick the better of two answers, but such judges are biased. A decision model is a language model trained further to return a probability for each option instead of writing text; the model it was trained from is its backbone. To find out whether a decision model is a less biased judge than its backbone, we compare Cloudflare's Clef-flash with Qwen3.5-9B, and Clef with…",
-"votes": 0,
-"lesson": "phan-tich-loi"
-},
-{
-"id": "2612.33811",
-"title": "Vision-Language Judges Prevent Reward Hacking in Robot Manipulation RL",
-"date": "2026-12-21",
-"abstract": "Reinforcement learning (RL) is a major part of the training pipeline of the most powerful models today. However, designing good RL environments is hard, and models often find creative ways to achieve high reward without fulfilling the designer's intent, known as reward hacking. This poses a major risk to the safety of AI systems. A natural countermeasure, so far studied only for language models, is to let a trusted…",
-"votes": 0,
-"lesson": "da-phuong-thuc"
-},
-{
-"id": "2612.33806",
-"title": "Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary",
-"date": "2026-12-21",
-"abstract": "Multilingual large language models increasingly serve users across languages, yet their tokenizers fragment the lexical core: the words learners encounter first and rely on most. We introduce a human-centered and pedagogically grounded perspective connecting LLM vocabulary to language learner vocabulary through LexCore, a 105-language foundational learner-vocabulary lexicon covering approximately 86.2% of the…",
-"votes": 0,
-"lesson": "da-ngu"
-},
-{
-"id": "2612.33793",
-"title": "Motivated Chain-of-Thought and Reduced Scrutiny in LLM Judges",
-"date": "2026-12-21",
-"abstract": "Automated judges are increasingly used to evaluate reasoning, assuming they apply the same standard regardless of who produced it. We freeze one chain of thought per case and replay the identical text to eight differently conditioned LLM auditors, varying a single line that names its source. Four auditors hold values relevant to the decision and four hold orthogonal values as controls. A no-attribution baseline…",
-"votes": 0,
-"lesson": "llm-judge"
-},
-{
-"id": "2612.33760",
-"title": "ThreadAtlas: A Provenance-Preserving Knowledge Graph Framework for Retrieval-Augmented Generation",
-"date": "2026-12-21",
-"abstract": "Language model constructed knowledge graphs increasingly power retrieval-augmented generation (RAG), yet fact extraction, entity merging, and summarization frequently sever claims from their supporting evidence, obstructing model and human verification. We present ThreadAtlas, a provenance-preserving graph architecture where individual documents retain ownership of their entities, narratives, and verbatim facts,…",
-"votes": 0,
-"lesson": "rag"
-},
-{
-"id": "2612.35812",
-"title": "Diversify and Translate: On Synthetic Data Generation for Low-Resource Languages",
-"date": "2026-12-21",
-"abstract": "Multilingual LLMs have expanded the reach of useful language technology to hundreds of languages but their effectiveness remains largely defined by the availability of language- and task-specific training data. Addressing training data disparities, a body of recent work utilizes frontier multilingual LLMs (teachers) as generators of synthetic data for language- and task-specific fine-tuning of smaller models…",
-"votes": 0,
-"lesson": "du-lieu"
-},
-{
-"id": "2612.35332",
-"title": "Language-Reasoning JEPA: A Latent World Model for Planning over Language",
-"date": "2026-12-21",
-"abstract": "Language models solve reasoning problems by generating one step after another, each according to its likelihood, without an explicit prediction of what a step would lead to before it is taken. In visual planning, such predictions are provided by action-conditioned joint-embedding predictive architectures (JEPAs), which predict the latent representation of the state that follows an action, so that a planner can…",
-"votes": 0,
-"lesson": "mien-khac"
-},
-{
-"id": "2612.34661",
-"title": "SAGE: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education",
-"date": "2026-12-21",
-"abstract": "We present SAGE (Scaffolded, Audited, Guided Education), a deployable guardrailed LLM tutoring system for adult learners. Left unrestricted, chat assistants often hand over the answer, which can improve in-the-moment performance but may erode the self-regulation that supports durable learning. SAGE wraps a commercial LLM in interface-level guardrails that require learners to engage before the model answers: a…",
-"votes": 0,
-"lesson": "van-hanh"
-},
-{
-"id": "2612.34491",
-"title": "Seeing Through Corneal Reflections: Open-Vocabulary Object Recognition from Corneal Imagery",
-"date": "2026-12-21",
-"abstract": "The human cornea naturally reflects the surrounding scene, providing an unobtrusive modality for ambient perception. However, corneal reflections are severely degraded by iris texture interference, spherical distortion, motion blur, and optical attenuation, making direct semantic recognition highly unreliable. We propose a unified framework comprising an optics-guided prompt synthesis pipeline, degradation-aware…",
-"votes": 0,
-"lesson": "chay-cuc-bo"
-},
-{
-"id": "2612.34367",
-"title": "DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation",
-"date": "2026-12-21",
-"abstract": "Generative recommendation with explicit reasoning typically relies on sequence-level reinforcement learning, where a single outcome-level advantage is broadcast to all tokens in a rollout. However, for hierarchical Semantic IDs (SIDs), such coarse-grained supervision can induce conflicting credit signals: incorrect suffix decisions may be reinforced by positive advantages, while correct prefix decisions may be…",
-"votes": 0,
-"lesson": "mien-khac"
-},
-{
-"id": "2612.34174",
-"title": "Propose-and-Refine: Multi-Turn LLM Routing for Long-Horizon Tasks with Virtual-Rollout MCTS",
-"date": "2026-12-21",
-"abstract": "Large language models (LLMs) are increasingly deployed for long-horizon tasks, where inference costs accumulate over multiple turns and different turns may require different model capabilities. Unlike episode-level routing, multi-turn routing selects a model at each interaction step to better balance performance and cost under user preferences. However, learning effective multi-turn routers remains challenging…",
-"votes": 0,
-"lesson": "ghep-model"
-},
-{
-"id": "2612.34053",
-"title": "Unlocking Prefix Sharing in Time Series Foundation Models",
-"date": "2026-12-21",
-"abstract": "Time series foundation models (TSFMs) use the same history to draw many sample paths or forecast under different scenarios of future covariates, yet most implementations recompute that history per forecast. Language models avoid this by reusing the key-value (KV) cache of a shared prompt, but such reuse is exact only if the representation of the history does not depend on what differs between forecasts. By tracing…",
-"votes": 0,
-"lesson": "mien-khac"
-},
-{
-"id": "2612.33995",
-"title": "Locks Leave Footprints: Learning Where and How to Open Simple Password-Locked Sandbagging Models Without the Password or Labels",
-"date": "2026-12-21",
-"abstract": "Password-locked model organisms are the canonical way to experiment with sandbagging LLMs, which underperform relative to their true capabilities. Being able to reliably unlock and recover true sandbagged capabilities is very important when those capabilities might be hidden dangerous behaviors. In this paper, we present a method for understanding and remediating password-locked sandbagging behavior using white-box…",
-"votes": 0,
-"lesson": "giam-sat"
-},
-{
-"id": "2612.34879",
-"title": "NullSlot: Open-World Modular LLMs with Hot-Swappable Parametric Extensions",
-"date": "2026-12-21",
-"abstract": "Deployed LLMs must serve evolving skills and policies that can be addressed, replaced, and removed independently without harming base behavior. Prepending retrieved manuals inflates prompts and latency. Fine-tuning or merging harms base tasks and needs retraining to remove skills, while existing routers either need retraining on edits or struggle to revert to the base model on unrelated or removed queries cheaply.…",
-"votes": 0,
-"lesson": "phan-tich-loi"
-},
-{
-"id": "2612.34597",
-"title": "OUKD: A Reproducible Framework and Web Corpus for Higher Education",
-"date": "2026-12-21",
-"abstract": "Higher-education websites contain institutional information that is difficult to reuse systematically because it is distributed across heterogeneous sources. The Open University Knowledge Dataset (OUKD) provides a seed-driven acquisition and processing framework and an empirical corpus derived from Ghanaian higher-education websites. Browser-assisted crawling, HTML extraction, table preservation and exact-text…",
-"votes": 0,
-"lesson": "du-lieu"
-},
-{
-"id": "2612.34530",
-"title": "Specializing Language Models for EPANET Coding through Synthetic Data Generation and Fine-Tuning",
-"date": "2026-12-21",
-"abstract": "Generative and agentic artificial intelligence is transforming system operation and management across engineering domains, enabling natural-language interaction, automated workflows, and decision support. Frontier Large Language Models (LLMs) demonstrate increasing capabilities in domain-specific engineering tasks, including the operation of Water Distribution Networks (WDNs). However, reliance on proprietary models…",
-"votes": 0,
-"lesson": "du-lieu"
-},
-{
-"id": "2612.34377",
-"title": "Beyond Averages: Learning with Annotator Disagreement in STS",
-"date": "2026-12-21",
-"abstract": "This work investigates capturing and modeling disagreement in Semantic Textual Similarity (STS), where sentence pairs are assigned ordinal similarity labels (0--5). Conventional STS systems average multiple annotator scores and focus on a single numeric estimate, overlooking label dispersion. By leveraging the disaggregated SemEval-2015 dataset (Soft-STS-15), this paper proposes and compares two disagreement-aware…",
-"votes": 0,
-"lesson": "phan-tich-loi"
-},
-{
-"id": "2612.33757",
-"title": "Annotation overlap and publication-level dependence in rare-disease gene-prioritisation benchmarks: an evaluation framework applied to a retrieval-augmented language-model system",
-"date": "2026-12-20",
-"abstract": "Clinical AI benchmarks, including those for rare-disease gene prioritisation, are often transcribed from published case reports that may already be curated into the knowledge resources the evaluated tools read; this matters even when each publication contributes one case. When several cases share a publication, they are also not independent. We present an evaluation framework that measures this annotation overlap…",
-"votes": 0,
-"lesson": "benchmark"
-},
-{
-"id": "2612.33752",
-"title": "Empty Boxes Decide the Audit: Scoring Vision-Language Form Readers on the Decision Their Fields Feed",
-"date": "2026-12-20",
-"abstract": "Document extraction is usually scored on the boxes that have something in them. I score open vision-language models twice on the same synthetic Form I-9 pages: on the fields they read, and on the audit a deterministic rules oracle derives from those readings. Two studies, each registered before its test seed existed. On 240 pages under a question silent on empty boxes, three 7B to 8B readers matched 0.998 to 0.999…",
-"votes": 0,
-"lesson": "da-phuong-thuc"
 }
 ],
 "posts": [
+{
+"id": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+"site": "vLLM",
+"title": "MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model",
+"date": "2026-12-29",
+"abstract": "Serving MAGI-2 on vLLM-Omni. We measured how expert precision, sparse attention and weight prefetching affect memory use and generation time.",
+"votes": 0,
+"lesson": "moe"
+},
+{
+"id": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+"site": "vLLM",
+"title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+"date": "2026-12-29",
+"abstract": "Faster rollouts, sparse weight sync, and Ascend support in vime v0.4.0.",
+"votes": 0,
+"lesson": "phan-cung"
+},
 {
 "id": "https://thinkingmachines.ai/blog/on-policy-distillation",
 "site": "Thinking Machines",
@@ -6676,8 +6694,13 @@
 "emerging": [
 {
 "name": "AUROC",
-"count": 16,
-"example": "Beyond Predictive Confidence: First-Hit Attention Paths for Answer Error Detection"
+"count": 18,
+"example": "Does Confidence Track Knowledge? Disentangling Generation, Verification, and Metacognition under Controlled Pretraining Exposure"
+},
+{
+"name": "RoboTwin",
+"count": 7,
+"example": "Code2World2Action: Code-Guided World Action Models"
 },
 {
 "name": "RSI",
@@ -6690,34 +6713,44 @@
 "example": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing"
 },
 {
-"name": "LIBERO",
-"count": 6,
-"example": "MARPLE: Large Language Models Are Scalable Robot Policy Learners"
+"name": "SID",
+"count": 5,
+"example": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation"
+},
+{
+"name": "GUI",
+"count": 5,
+"example": "Real-Time Computer Use Agents with Asymmetric Self-Play"
 },
 {
 "name": "Llama-3.2",
-"count": 6,
-"example": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling"
+"count": 5,
+"example": "A Reliable Reading of LLMs' Internal Representation of Code Correctness"
+},
+{
+"name": "LIBERO",
+"count": 5,
+"example": "MARPLE: Large Language Models Are Scalable Robot Policy Learners"
+},
+{
+"name": "ALFWorld",
+"count": 4,
+"example": "RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning"
+},
+{
+"name": "WAM",
+"count": 4,
+"example": "Code2World2Action: Code-Guided World Action Models"
+},
+{
+"name": "WAMs",
+"count": 4,
+"example": "Code2World2Action: Code-Guided World Action Models"
 },
 {
 "name": "MBPP",
-"count": 5,
+"count": 4,
 "example": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss"
-},
-{
-"name": "SID",
-"count": 5,
-"example": "Generalizable Generative Recommendation with Relationship-Aware Code Indices"
-},
-{
-"name": "Gemma-4",
-"count": 5,
-"example": "ALET: Evaluating When and How to Call Tools in Turkish Conversations"
-},
-{
-"name": "RoboTwin",
-"count": 5,
-"example": "MARPLE: Large Language Models Are Scalable Robot Policy Learners"
 },
 {
 "name": "CAD",
@@ -6725,24 +6758,54 @@
 "example": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows"
 },
 {
-"name": "LLM-Based",
+"name": "Gemma-4",
 "count": 4,
-"example": "COVER-DDI: A Coverage-Stratified Evaluation of LLM-Based Drug-Drug Interaction Verification"
+"example": "ALET: Evaluating When and How to Call Tools in Turkish Conversations"
 },
 {
-"name": "GUI",
-"count": 4,
-"example": "LiveDraft: Speculative Revision for Streaming Vision-Language Inference"
+"name": "WebShop",
+"count": 3,
+"example": "RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning"
+},
+{
+"name": "SASRec",
+"count": 3,
+"example": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation"
+},
+{
+"name": "SIDs",
+"count": 3,
+"example": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation"
+},
+{
+"name": "RoboLab",
+"count": 3,
+"example": "Teaching World Action Models to Put the Future into Words"
+},
+{
+"name": "OSWorld-Verified",
+"count": 3,
+"example": "Real-Time Computer Use Agents with Asymmetric Self-Play"
+},
+{
+"name": "CUA",
+"count": 3,
+"example": "Real-Time Computer Use Agents with Asymmetric Self-Play"
+},
+{
+"name": "CUAs",
+"count": 3,
+"example": "Real-Time Computer Use Agents with Asymmetric Self-Play"
+},
+{
+"name": "MAE",
+"count": 3,
+"example": "Where Does the Adapter Go? Disentangling Sub-Step Deletion from Group-Scale Collateral Damage in Quantized LoRA Merging via Subspace-Compensated Folding"
 },
 {
 "name": "OpenWebText",
 "count": 3,
 "example": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps"
-},
-{
-"name": "SIDs",
-"count": 3,
-"example": "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation"
 },
 {
 "name": "RNA",
@@ -6755,54 +6818,9 @@
 "example": "Interpreting a multi-device brain foundation model with the Jacobian lens"
 },
 {
-"name": "AutomationBench",
-"count": 3,
-"example": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor"
-},
-{
-"name": "Apache-2.0",
-"count": 3,
-"example": "ufakzeka-2: Building and Evaluating a 1.5B-Parameter Turkish-First Language Model"
-},
-{
-"name": "WebShop",
-"count": 3,
-"example": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling"
-},
-{
-"name": "ScienceWorld",
-"count": 3,
-"example": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling"
-},
-{
-"name": "Llama-3.3",
-"count": 3,
-"example": "How Many Samples Does an LLM Agent Need to Play a Mixed Equilibrium?"
-},
-{
-"name": "ALFWorld",
-"count": 3,
-"example": "Loop or Ask? Where Decision Models Should Spend Extra Compute"
-},
-{
-"name": "AppWorld",
-"count": 3,
-"example": "Discovering Recurring Tasks in Language Model Agent Logs by Clustering Execution Traces"
-},
-{
-"name": "VLAs",
-"count": 3,
-"example": "Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs"
-},
-{
 "name": "JEPA",
 "count": 3,
 "example": "Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models"
-},
-{
-"name": "Gemma-3",
-"count": 3,
-"example": "Whether a Language Model Follows a Repeated Error Depends on Its Form and Order"
 }
 ],
 "models": [
@@ -6822,21 +6840,21 @@
 },
 {
 "id": "openai/gpt-6.2-cyber",
-"date": "2026-12-22",
+"date": "2026-12-21",
 "context": 1050000,
 "input": 40.0,
 "output": 200.0
 },
 {
 "id": "anthropic/claude-opus-5.6",
-"date": "2026-12-22",
+"date": "2026-12-21",
 "context": 1000000,
 "input": 4.0,
 "output": 20.0
 },
 {
 "id": "anthropic/claude-sonnet-5.6",
-"date": "2026-12-22",
+"date": "2026-12-21",
 "context": 1000000,
 "input": 2.0,
 "output": 10.0
@@ -6857,9 +6875,9 @@
 },
 {
 "id": "meta/muse-glimmer-1.5",
-"date": "2026-12-19",
+"date": "2026-12-18",
 "context": 1048576,
-"input": 0.29,
+"input": 0.3,
 "output": 1.2
 },
 {
@@ -6899,21 +6917,21 @@
 },
 {
 "id": "google/lyria-4",
-"date": "2026-12-16",
+"date": "2026-12-15",
 "context": 1048576,
 "input": 0.0,
 "output": 0.0
 },
 {
 "id": "juice/juice-1",
-"date": "2026-12-16",
+"date": "2026-12-15",
 "context": 32000,
 "input": 4.0,
 "output": 22.0
 },
 {
 "id": "scaledown/toolcall-fast",
-"date": "2026-12-16",
+"date": "2026-12-15",
 "context": 100000,
 "input": 0.04,
 "output": 0.0
@@ -6934,7 +6952,7 @@
 },
 {
 "id": "google/gemini-nano-banana-3",
-"date": "2026-12-09",
+"date": "2026-12-08",
 "context": 131072,
 "input": 1.5,
 "output": 7.5
@@ -6950,8 +6968,8 @@
 "id": "qwen/qwen4-35b-a3b",
 "date": "2026-12-04",
 "context": 1048576,
-"input": 0.06,
-"output": 0.36
+"input": 0.02,
+"output": 0.15
 },
 {
 "id": "minimax/minimax-m4",
@@ -6969,21 +6987,21 @@
 },
 {
 "id": "amazon/ergo-1.0",
-"date": "2026-12-02",
+"date": "2026-12-01",
 "context": 1048576,
 "input": 1.0,
 "output": 3.0
 },
 {
 "id": "~google/gemini-carbon-latest",
-"date": "2026-12-01",
+"date": "2026-11-30",
 "context": 1048576,
 "input": 4.0,
 "output": 20.0
 },
 {
 "id": "~google/gemini-neon-latest",
-"date": "2026-12-01",
+"date": "2026-11-30",
 "context": 1048576,
 "input": 3.0,
 "output": 15.0
@@ -7018,21 +7036,21 @@
 },
 {
 "id": "upstage/solar-mini-4-5",
-"date": "2026-11-25",
+"date": "2026-11-24",
 "context": 524288,
 "input": 0.03,
 "output": 0.12
 },
 {
 "id": "upstage/solar-pro-4-contributor",
-"date": "2026-11-25",
+"date": "2026-11-24",
 "context": 524288,
 "input": 0.09,
 "output": 0.36
 },
 {
 "id": "xiaomi/mimo-v2.6-flash-mopd",
-"date": "2026-11-24",
+"date": "2026-11-23",
 "context": 1048576,
 "input": 0.5,
 "output": 1.0
@@ -7067,28 +7085,28 @@
 },
 {
 "id": "openai/gpt-6.2-astra-pro",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "openai/gpt-6.2-astra",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "openai/gpt-6.2-sol-pro",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
 },
 {
 "id": "openai/gpt-6.2-sol",
-"date": "2026-11-18",
+"date": "2026-11-17",
 "context": 1050000,
 "input": 2.0,
 "output": 10.0
@@ -7109,28 +7127,28 @@
 },
 {
 "id": "inclusionai/ling-3.2-flash",
-"date": "2026-11-14",
+"date": "2026-11-13",
 "context": 262144,
 "input": 0.3,
 "output": 0.9
 },
 {
 "id": "google/gemini-4-hydrogen",
-"date": "2026-11-13",
+"date": "2026-11-12",
 "context": 1048576,
 "input": 1.5,
 "output": 7.5
 },
 {
 "id": "baidu/ernie-5.5-flash-preview",
-"date": "2026-11-11",
+"date": "2026-11-10",
 "context": 1024000,
 "input": 0.28,
 "output": 1.13
 },
 {
 "id": "baidu/ernie-light-dt-1.0-intl",
-"date": "2026-11-11",
+"date": "2026-11-10",
 "context": 1024000,
 "input": 1.13,
 "output": 3.94
@@ -7144,21 +7162,21 @@
 },
 {
 "id": "thinkingmachines/inkling-2-small",
-"date": "2026-11-10",
+"date": "2026-11-09",
 "context": 1048576,
 "input": 0.15,
 "output": 0.5
 },
 {
 "id": "anthropic/claude-fable-5.2",
-"date": "2026-11-10",
+"date": "2026-11-09",
 "context": 1000000,
 "input": 8.0,
 "output": 40.0
 },
 {
 "id": "meta/muse-ember",
-"date": "2026-11-10",
+"date": "2026-11-09",
 "context": 1048576,
 "input": 0.1,
 "output": 0.5
@@ -7172,14 +7190,14 @@
 },
 {
 "id": "liquid/lfm-3-1.7b",
-"date": "2026-11-07",
+"date": "2026-11-06",
 "context": 262144,
 "input": 0.08,
 "output": 0.2
 },
 {
 "id": "google/gemini-omni-1.2-flash",
-"date": "2026-11-06",
+"date": "2026-11-05",
 "context": 131072,
 "input": 1.5,
 "output": 9.0
@@ -7207,14 +7225,14 @@
 },
 {
 "id": "google/gemini-omni-1.1-flash",
-"date": "2026-11-05",
+"date": "2026-11-04",
 "context": 131072,
 "input": 1.5,
 "output": 9.0
 },
 {
 "id": "ricursiveai/ripple-65b-preview",
-"date": "2026-11-05",
+"date": "2026-11-04",
 "context": 131072,
 "input": 0.2,
 "output": 0.6
@@ -7228,7 +7246,7 @@
 },
 {
 "id": "motif-technologies/motif-3",
-"date": "2026-11-03",
+"date": "2026-11-02",
 "context": 262144,
 "input": 0.3,
 "output": 1.2
@@ -7263,28 +7281,28 @@
 },
 {
 "id": "particle-ai/particle-1",
-"date": "2026-10-29",
+"date": "2026-10-28",
 "context": 1048576,
 "input": 0.07,
 "output": 0.5
 },
 {
 "id": "openai/gpt-6.1-terra-pro",
-"date": "2026-10-27",
+"date": "2026-10-26",
 "context": 1050000,
 "input": 1.0,
 "output": 5.0
 },
 {
 "id": "openai/gpt-6.1-terra",
-"date": "2026-10-27",
+"date": "2026-10-26",
 "context": 1050000,
 "input": 1.0,
 "output": 5.0
 },
 {
 "id": "moonshotai/kimi-k3.1-pro",
-"date": "2026-10-24",
+"date": "2026-10-23",
 "context": 1048576,
 "input": 0.3,
 "output": 8.0
@@ -7300,8 +7318,8 @@
 "id": "deepseek/deepseek-v4.1-flash-1017",
 "date": "2026-10-17",
 "context": 1048576,
-"input": 0.098,
-"output": 0.294
+"input": 0.04,
+"output": 0.3
 },
 {
 "id": "elorian/glimpse",
@@ -7326,7 +7344,7 @@
 },
 {
 "id": "meta/muse-spark-open",
-"date": "2026-10-16",
+"date": "2026-10-15",
 "context": 1048576,
 "input": 1.25,
 "output": 4.25
@@ -7340,14 +7358,14 @@
 },
 {
 "id": "~unbiased/pareto-latest",
-"date": "2026-10-14",
+"date": "2026-10-13",
 "context": 262144,
 "input": -1000000.0,
 "output": -1000000.0
 },
 {
 "id": "liquid/lfm-2.5-24b-a2b",
-"date": "2026-10-14",
+"date": "2026-10-13",
 "context": 128000,
 "input": 0.05,
 "output": 0.7
@@ -7382,7 +7400,7 @@
 },
 {
 "id": "anthropic/claude-haiku-5.5",
-"date": "2026-10-08",
+"date": "2026-10-07",
 "context": 1000000,
 "input": 0.1,
 "output": 0.5
@@ -7407,20 +7425,6 @@
 "context": 1048576,
 "input": 0.4,
 "output": 1.2
-},
-{
-"id": "openai/gpt-6.1-sol-pro",
-"date": "2026-09-30",
-"context": 1050000,
-"input": 2.0,
-"output": 10.0
-},
-{
-"id": "openai/gpt-6.1-sol",
-"date": "2026-09-30",
-"context": 1050000,
-"input": 2.0,
-"output": 10.0
 }
 ]
 }
