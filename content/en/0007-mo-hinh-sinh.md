@@ -22,6 +22,14 @@ We want to maximize $\log p(x)=\log\int p(z)p(x\mid z)\,dz$, but the integral is
 
 $$\log p(x)=\underbrace{\mathbb E_q[\log p(x\mid z)]-D_{KL}(q\,\|\,p(z))}_{\text{ELBO}}+\underbrace{D_{KL}(q\,\|\,p(z\mid x))}_{\ge0}$$
 
+::math::
+**Meaning.** $z$ is a hidden cause and $q$ our guess about $z$. The ELBO has two parts: how well $x$ is rebuilt from $z$, minus how far $q$ strays from the prior belief $p(z)$.
+
+**Why.** The last part is a KL, so it is never negative. Without it the ELBO is always **at most** $\log p(x)$. We cannot compute what we want to maximize, but raising the floor pushes it up as well.
+
+**Example.** In the example $x=2$ below. The right guess, $q=\mathcal N(1,\frac12)$: rebuilding $-1.669$, minus KL $0.597$, gives $-2.266$, exactly $\log p(2)$. A lazy guess, $q=\mathcal N(0,1)$: KL is 0 but rebuilding is poor, and the ELBO is only $-3.419$.
+::endmath::
+
 Raising the ELBO both fits the model to the data and pulls $q$ towards the true posterior.
 
 **By hand.** $z\sim\mathcal N(0,1)$, $x\mid z\sim\mathcal N(z,1)$, and we observe $x=2$. Then $x\sim\mathcal N(0,2)$, so $\log p(2)=-\tfrac12\log(4\pi)-1=-2.266$. The posterior is $\mathcal N(1,\tfrac12)$. With $q$ equal to it, the ELBO equals $\log p$; any other $q$ gives less.
@@ -46,9 +54,25 @@ Uses: learning to choose experts, learning masks, and fast text sampling (add no
 
 $\min_G\max_D\ \mathbb E[\log D(x)]+\mathbb E[\log(1-D(G(\epsilon)))]$. The gradient must flow from the critic through the sample to the painter. That works for images; for text, choosing a token cuts the gradient. **SeqGAN** (2016) uses REINFORCE with the critic's score as reward. It lost to maximum likelihood in both quality and diversity because of **mode collapse**: the painter repeats a few safe sentences. But the structure "generator + scoring model + REINFORCE" is exactly the frame of RLHF ([[can-chinh]]).
 
+::math::
+**Meaning.** $D(x)$ is the inspector's probability that $x$ is real. $G(\epsilon)$ is a fake drawn from noise. The inspector wants the total **large**: near 1 for real items, near 0 for fakes. The forger wants it **small**.
+
+**Why.** Both share one number but pull in opposite directions, so each must improve. The $\log$ appears because this is the real/fake classification loss with its sign flipped.
+
+**Example.** A good inspector: 0.9 on real items, 0.1 on fakes: $\ln0.9+\ln0.9=-0.21$. When fakes are perfect the inspector can only guess 0.5: $2\ln0.5=-1.39$. That is where the forger wants to get.
+::endmath::
+
 ## Energy-based models
 
 Give the **whole sentence** any score $E(x)$, with no need to factor it token by token. Very suitable for global constraints ("the sentence must contain *cat*"), but $Z=\sum_xe^{-E(x)}$ cannot be computed. **Metropolis–Hastings** avoids $Z$: propose changing one position and accept with probability $\min(1,e^{E(x)-E(x')})$; in the ratio, $Z$ cancels.
+
+::math::
+**Meaning.** $E(x)$ is the "discomfort" of a sentence: lower fits better. $x$ is the current sentence and $x'$ the one after a trial change. The formula says whether to accept the change.
+
+**Why.** An improvement is always accepted. A worsening is accepted **sometimes**, so that we do not get stuck at the first tolerable sentence. $Z$ appears both above and below, so it cancels and never has to be computed.
+
+**Example.** From $E=3$ down to $2$: $e^1>1$, accepted for certain. From $2$ up to $3$: accepted with probability $e^{-1}=37\%$. From $2$ up to $7$: $0.7\%$.
+::endmath::
 
 ::code 3::
 

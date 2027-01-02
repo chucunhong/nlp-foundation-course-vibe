@@ -20,6 +20,14 @@ Giữ lại **mọi** trạng thái encoder $h_1..h_n$. Ở mỗi bước sinh, 
 2. Chuẩn hóa: $\alpha_{ti}=\text{softmax}_i(e_{ti})$
 3. Trộn: $\text{context}_t=\sum_i\alpha_{ti}h_i$
 
+::math::
+**Nghĩa.** $s_{t-1}$ là "đang viết tới đâu", $h_i$ là nội dung từ nguồn thứ $i$. $e_{ti}$ là điểm hợp nhau, $\alpha_{ti}$ là phần chú ý dành cho từ $i$, $\text{context}_t$ là bản tóm tắt câu nguồn **cho riêng bước này**.
+
+**Vì sao.** Hai vector đến từ hai mạng khác nhau, nên $W_s$ và $W_h$ đưa chúng về cùng một không gian trước khi so. $\tanh$ giữ các số trong khoảng $-1$ tới 1, $v$ gom lại thành một điểm.
+
+**Ví dụ.** Dùng số đơn, mọi trọng số bằng 1, $s=0{,}5$. Từ có $h=1$: $\tanh(1{,}5)=0{,}91$. Từ có $h=-1$: $\tanh(-0{,}5)=-0{,}46$. Softmax: 80% và 20%.
+::endmath::
+
 Ba bước chấm điểm, softmax, trộn: self-attention sau này giữ nguyên, chỉ đổi cách tạo ra ba thành phần.
 
 **Tính tay:** điểm $(2,1,0)$ cho $\alpha=(0.665,0.245,0.090)$. Với $h=(1,0),(0,1),(1,1)$: context $=(0.755,0.335)$.

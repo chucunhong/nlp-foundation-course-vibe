@@ -74,6 +74,14 @@ Có một thước khác, mịn hơn thang Chomsky: **logic thời gian tuyến 
 
 Mạng **Hopfield** cổ điển (1982) lưu mẫu trong ma trận $W=\sum\xi\xi^\top$, chứa được khoảng $0{,}14d$ mẫu. Hopfield **hiện đại** cập nhật $q\leftarrow X^\top\mathrm{softmax}(\beta Xq)$, chính là một bước attention với khóa = giá trị = mẫu đã lưu, và sức chứa tăng theo **hàm mũ** của $d$.
 
+::math::
+**Nghĩa.** $X$ là các mẫu đã nhớ, mỗi hàng một mẫu; $q$ là mảnh ký ức còn lờ mờ. $Xq$ đo $q$ giống từng mẫu bao nhiêu, softmax đổi thành tỉ lệ, rồi trộn các mẫu lại thành $q$ mới, rõ hơn.
+
+**Vì sao.** Mỗi vòng, mẫu giống nhất được góp nhiều hơn nên $q$ trượt dần về nó. $\beta$ lớn làm lựa chọn dứt khoát, nhờ vậy nhiều mẫu nằm gần nhau vẫn không lẫn.
+
+**Ví dụ.** Độ giống với hai mẫu là 0,9 và 0,3. $\beta=1$: trộn 65% và 35%, còn nhòe. $\beta=10$: 99,8% và 0,2%, gần như nhớ ra đúng mẫu đầu.
+::endmath::
+
 ```python
 def recall(K, d=64, flips=8, modern=True):
     X = rng.choice([-1., 1.], (K, d)); ok = 0

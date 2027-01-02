@@ -9,6 +9,14 @@ Replace one $d$-dimensional stream with $n$ streams (usually 4). Layers still ta
 
 $$X_{l+1}=B_lX_l+C_l\,F_l(A_lX_l)$$
 
+::math::
+**Meaning.** $X_l$ holds $n$ streams of information running in parallel. Layer $F$ reads a mixture of them ($A$), works, and writes the result back to the streams ($C$). $B$ decides how the old streams mix.
+
+**Why.** With one stream and $A=B=C=1$ we get back the familiar $x+F(x)$. Several streams let a layer keep a message for a distant layer without the ones between writing over it.
+
+**Example.** Two streams $(4,2)$ and $A=(0.5,0.5)$: the layer reads 3 and, say, returns 1; $C=(1,0)$ writes it to the first stream. $B$ keeps 90% and mixes 10%: $(3.8,2.2)$. The result is $(4.8,2.2)$.
+::endmath::
+
 $A$ (1×n) merges the streams into an input, $C$ (n×1) sends the output back to the streams, $B$ (n×n) mixes the streams.
 
 **The problem:** over $L$ layers the signal is multiplied by $B_LB_{L-1}\cdots B_1$. With a free $B$ that product explodes or dies, the very disease residuals had cured.
@@ -34,6 +42,14 @@ Follow-ups: **KromHC** (Kronecker products, no Sinkhorn loop), **sHC** (spectral
 Plain residuals add every earlier output with weight 1: $h_l=\sum_{i<l}v_i$. The deeper you go, the larger the sum and the more diluted each layer's contribution. **AttnRes** switches to attention **over depth**:
 
 $$h_l=\sum_{i<l}\alpha_{i\to l}\,v_i,\qquad \alpha_{\cdot\to l}=\text{softmax}_i\big(w_l\cdot\text{RMSNorm}(v_i)\big)$$
+
+::math::
+**Meaning.** The input of layer $l$ is a **weighted average** of the outputs of all earlier layers ($v_i$). The weights $\alpha$ come from attention: layer $l$ asks "which layer has what I need?".
+
+**Why.** Adding everything with weight 1 makes the sum grow with depth while each layer sinks into it. Softmax keeps the weights adding to 1 and lets a layer draw directly from a distant one.
+
+**Example.** Three earlier layers score $(0,0,2)$: weights 11%, 11%, 79%. This layer listens almost only to the third. With scores $(0,0,0)$ each gets 33%.
+::endmath::
 
 $w_l$ is a learned "pseudo-query" for each layer. Initializing $w_l=0$ means a plain average. **Block AttnRes** attends over blocks of layers to save memory. Kimi K3 uses this.
 

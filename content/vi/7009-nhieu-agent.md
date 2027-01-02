@@ -27,6 +27,14 @@ Bốn agent làm riêng, không nói với nhau, vẫn dễ có một người �
 
 $$P(\text{ít nhất một đúng})=1-(1-p)^n$$
 
+::math::
+**Nghĩa.** $1-p$ là xác suất một lần thử bị sai, $(1-p)^n$ là xác suất **cả $n$ lần đều sai**. Lấy 1 trừ đi là có ít nhất một lần đúng.
+
+**Vì sao.** Tính "không ai đúng" chỉ cần một phép nhân; tính thẳng "một, hai, ba… người đúng" thì phải cộng rất nhiều trường hợp. Phép nhân này đòi hỏi các lần thử **độc lập**.
+
+**Ví dụ.** $p=0{,}1$, thử 10 lần: $1-0{,}9^{10}=65\%$. Từ gần như vô vọng thành khá có cơ hội, chỉ nhờ thử nhiều. Nếu 10 agent mắc cùng một lỗi thì con số vẫn là 10%.
+::endmath::
+
 Với $p=0{,}4$, $n=4$: $1-0{,}6^4=0{,}87$. Không có chút hợp tác nào ở đây. Vì vậy phải so **cùng ngân sách token** với ba đối thủ:
 
 | Cách tiêu cùng số token | Đo |

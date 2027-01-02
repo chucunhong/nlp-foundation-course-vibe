@@ -14,6 +14,14 @@ Thay một dòng $d$ chiều bằng $n$ dòng (thường 4). Lớp vẫn nhận 
 
 $$X_{l+1}=B_lX_l+C_l\,F_l(A_lX_l)$$
 
+::math::
+**Nghĩa.** $X_l$ là $n$ dòng thông tin chạy song song. Lớp $F$ đọc một hỗn hợp của chúng ($A$), làm việc, rồi ghi kết quả trở lại các dòng ($C$). $B$ quyết định các dòng cũ trộn với nhau ra sao.
+
+**Vì sao.** Nếu chỉ có một dòng và $A=B=C=1$ thì ta được lại $x+F(x)$ quen thuộc. Nhiều dòng cho phép lớp này để dành tin nhắn cho một lớp ở xa mà không bị lớp giữa ghi lẫn vào.
+
+**Ví dụ.** Hai dòng $(4,2)$, $A=(0{,}5;0{,}5)$: lớp đọc 3, giả sử trả ra 1, $C=(1,0)$ ghi vào dòng đầu. $B$ giữ 90% và trộn 10%: $(3{,}8;2{,}2)$. Kết quả $(4{,}8;2{,}2)$.
+::endmath::
+
 $A$ (1×n) gộp các dòng thành đầu vào, $C$ (n×1) phát đầu ra về các dòng, $B$ (n×n) trộn các dòng với nhau.
 
 **Vấn đề:** qua $L$ lớp, tín hiệu bị nhân $B_LB_{L-1}\cdots B_1$. Nếu $B$ tự do, tích này bùng nổ hoặc tắt, đúng căn bệnh residual từng chữa.
@@ -54,6 +62,14 @@ Các hướng tiếp: **KromHC** (tích Kronecker, tránh vòng lặp Sinkhorn),
 Residual thường cộng mọi đầu ra trước đó với trọng số 1: $h_l=\sum_{i<l}v_i$. Càng sâu, tổng càng lớn và đóng góp của từng lớp càng loãng. **AttnRes** đổi sang attention **theo chiều sâu**:
 
 $$h_l=\sum_{i<l}\alpha_{i\to l}\,v_i,\qquad \alpha_{\cdot\to l}=\text{softmax}_i\big(w_l\cdot\text{RMSNorm}(v_i)\big)$$
+
+::math::
+**Nghĩa.** Đầu vào của lớp $l$ là **trung bình có trọng số** của đầu ra mọi lớp trước ($v_i$). Trọng số $\alpha$ do attention tính: lớp $l$ hỏi "lớp nào đang có thứ tôi cần?".
+
+**Vì sao.** Cộng tất cả với trọng số 1 thì càng sâu tổng càng lớn, mỗi lớp càng chìm. Softmax giữ tổng trọng số bằng 1, và cho phép lấy hẳn từ một lớp ở xa.
+
+**Ví dụ.** Ba lớp trước có điểm $(0,0,2)$: trọng số 11%, 11%, 79%. Lớp này gần như chỉ nghe lớp thứ ba. Điểm $(0,0,0)$ thì mỗi lớp 33%.
+::endmath::
 
 $w_l$ là "truy vấn giả" học được của từng lớp. Khởi tạo $w_l=0$ nghĩa là lấy trung bình đều. **Block AttnRes** chỉ chú ý theo khối lớp để tiết kiệm bộ nhớ. Kimi K3 dùng cách này.
 

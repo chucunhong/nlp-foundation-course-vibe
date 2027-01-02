@@ -26,6 +26,14 @@ An **extractive reader** gives each token two scores and picks the pair $\arg\ma
 - **Long documents**: map-reduce, rolling refinement, summary trees.
 - **A stubborn baseline** for news: the first three sentences (**Lead-3**).
 
+::math::
+**Meaning.** $s$ is the sentence considered, $q$ the topic and $S$ the sentences already chosen. Score = relevance **minus** overlap with the most similar chosen sentence. $\lambda$ divides the weight between the two.
+
+**Why.** Taking only the most relevant ones yields three sentences saying the same thing. $\max$ is used rather than an average because overlapping with **one** chosen sentence is enough to be redundant.
+
+**Example.** $\lambda=0.7$. Sentence A has relevance 0.9 but similarity 0.95 to a chosen one: $0.63-0.285=0.345$. Sentence B has relevance 0.7 and similarity 0.2: $0.49-0.06=0.43$. Choose B.
+::endmath::
+
 ::code 2::
 
 ## Dialogue

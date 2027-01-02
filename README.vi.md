@@ -6,7 +6,7 @@ Khóa học tương tác về NLP và LLM, từ đếm từ đến các mô hìn
 
 | Bạn muốn | Vào đâu |
 |---|---|
-| Học theo thứ tự | Trang chủ, bấm "Bắt đầu": lộ trình cốt lõi 52 bài. Các bài khác nằm trong "Đọc thêm" |
+| Học theo thứ tự | Trang chủ, bấm "Bắt đầu": lộ trình cốt lõi. Các bài khác nằm trong "Đọc thêm" |
 | Nghịch để hiểu | Playground |
 | Tra một kỹ thuật, xem nó sinh ra từ đâu | Bản đồ kỹ thuật |
 | Tra một model | Danh mục model |
@@ -14,7 +14,17 @@ Khóa học tương tác về NLP và LLM, từ đếm từ đến các mô hìn
 | Tra chữ viết tắt | Chạm hoặc rê chuột vào chữ có gạch chấm trong bài; danh sách đầy đủ ở mục Chữ viết tắt |
 | Biết tuần này có gì mới | Mới cập nhật |
 
-Code trong bài sửa được và chạy ngay trong trình duyệt. Lần chạy đầu cần mạng để tải Python (khoảng 15 MB); phần còn lại dùng được khi không có mạng. Tiến độ và code đã sửa lưu trong trình duyệt của bạn.
+Code trong bài sửa được và chạy ngay trong trình duyệt. Lần chạy đầu cần mạng để tải Python (khoảng 15 MB); phần còn lại dùng được khi không có mạng. Tiến độ, code đã sửa và ghi chú lưu trong trình duyệt của bạn.
+
+**Học trên điện thoại:** trang web cài được như một ứng dụng và học được khi mất mạng.
+
+1. Trên GitHub, vào Settings > Pages của repo, đặt Source là "GitHub Actions" (chỉ làm một lần). Từ đó mỗi lần push lên `master` và mỗi lần bot cập nhật, trang được đăng lại.
+2. Trên điện thoại, mở `https://<tên tài khoản>.github.io/<tên repo>/`.
+3. iPhone: trong Safari bấm Chia sẻ, rồi "Thêm vào MH chính". Android: trong Chrome mở menu ⋮, rồi "Cài đặt ứng dụng". Với iPhone, hãy cài trước khi bắt đầu học, vì tiến độ trong Safari không chuyển sang ứng dụng.
+
+Chạy một đoạn code khi có mạng, sau đó Python cũng chạy được khi mất mạng. Tiến độ lưu riêng trên từng máy; muốn chuyển thì dùng "Tải bản sao lưu" và "Nhập bản sao lưu" ở trang "Ghi chú, xem lại".
+
+**Ghi chú:** bôi đen một đoạn trong bài, hoặc bấm “☆ Lưu” cạnh tên mục, để giữ lại xem sau và viết thêm ghi chú. Mục “Ghi chú, xem lại” ở thanh bên gom tất cả, có tìm kiếm, đánh dấu “Đã nắm”, xuất Markdown và tải bản sao lưu. Xóa dữ liệu trình duyệt là mất ghi chú, nên thỉnh thoảng hãy tải bản sao lưu.
 
 ## Tự cập nhật
 

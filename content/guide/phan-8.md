@@ -264,7 +264,7 @@ Còn hai việc phải nghĩ từ đầu: **riêng tư** (model có thể nhớ 
 * Prompt injection chưa chặn được hoàn toàn trong model, nên phải chặn bằng quyền trong chương trình.
 * Hãy giả định model sẽ bị lừa, và giới hạn điều nó làm được khi đó.
 * Giảm bịa đặt bằng dẫn nguồn, quyền từ chối, và kiểm tra từng ý.
-> Bạn đã biết xây, đo và giữ an toàn. Phần 9 đưa tất cả ra chạy thật, bắt đầu với câu hỏi tốn tiền nhất: dùng model nào?
+> Còn một thứ chưa biết chấm: agent làm hàng chục bước, mỗi lần chạy một khác. Chấm nó thế nào?
 --- en
 ? When the system is wrong or tricked, how do we keep the damage small?
 < The measurement lessons told us how often it is right. This one takes care of the rest.
@@ -280,4 +280,42 @@ Two more matters need thought from the start: **privacy** (a model may remember 
 * Prompt injection cannot be fully stopped inside the model, so stop it with permissions in the program.
 * Assume the model will be tricked, and limit what it could then do.
 * Reduce hallucination with sources, the right to refuse, and claim-by-claim checks.
-> You can now build, measure and protect. Part 9 puts it all into real use, starting with the costliest question: which model?
+> One thing we cannot grade yet: an agent that takes dozens of steps and behaves differently on every run. How do we score that?
+
+=== danh-gia-agent
+--- vi
+? Agent bảo "Xong rồi ạ". Làm sao biết nó xong thật, và lần sau có xong nữa không?
+< Các bài trước chấm một câu trả lời. Agent thì hành động, nên phải chấm điều nó để lại.
+Bạn nhờ người trông nhà tưới cây. Tối về, bạn không đọc nhật ký từng bước chân của họ, cũng không chỉ nghe họ nói "tưới rồi". Bạn **sờ vào chậu đất**.
+
+::fig duong-va-dich::
+
+Chấm agent cũng vậy, với đơn xin hoàn 40 đồng của khách Lan:
+
+1. **Nhìn kết cục.** Trong cơ sở dữ liệu, Lan đã nhận đúng 40 đồng, đúng một lần chưa? Đi đường nào cũng được, miễn không phạm luật cấm.
+2. **Chạy nhiều lần.** Hôm nay đúng chưa chắc mai đúng. Agent đúng 75% mỗi lần thì phục vụ ba khách liền mà cả ba đều ổn chỉ khoảng 42%.
+3. **Việc không có đáp án duy nhất**, như viết báo cáo, thì chuyên gia viết sẵn danh sách câu hỏi có/không, kèm điểm trừ cho điều nguy hiểm.
+
+Còn muốn nói agent "giỏi tới đâu" cho người ngoài ngành hiểu? Hãy đo bằng độ dài công việc: việc mà người giỏi cần 30 phút, nó làm được mấy phần?
+* Chấm trạng thái cuối cùng, không chấm lời nói hay một đường đi mẫu.
+* pass@k hỏi "có lần nào được không", pass^k hỏi "lần nào cũng được không". Khách hàng cần câu thứ hai.
+* Việc mở thì dùng rubric do chuyên gia viết, có cả điểm âm.
+> Bạn đã biết xây, đo và giữ an toàn. Phần 9 đưa tất cả ra chạy thật, bắt đầu bằng việc nhìn xem người ta đang dựng những gì.
+--- en
+? The agent says "All done". How do we know it really is, and that it will be next time?
+< The previous lessons graded one answer. An agent acts, so we must grade what it leaves behind.
+You ask a house-sitter to water the plants. In the evening you do not read a log of every step they took, nor settle for hearing "I watered them". You **touch the soil**.
+
+::fig duong-va-dich::
+
+Grading an agent works the same way. Take Lan's request for a refund of 40:
+
+1. **Look at the outcome.** Does the database show that Lan received exactly 40, exactly once? Any route is fine as long as no forbidden step was taken.
+2. **Run it many times.** Right today does not mean right tomorrow. An agent that is right 75% of the time serves three customers in a row flawlessly only about 42% of the time.
+3. **For work with no single right answer**, such as a report, experts prepare a list of yes/no questions, with points deducted for dangerous content.
+
+And to tell outsiders how capable an agent is? Measure it by the length of the work: of the jobs a skilled person needs 30 minutes for, what share can it do?
+* Grade the final state, not the words or one reference path.
+* pass@k asks "did it ever work", pass^k asks "does it always work". Customers need the second.
+* For open-ended work use a rubric written by experts, negative points included.
+> You can now build, measure and protect. Part 9 puts it all into real use, starting with a look at what people are building.

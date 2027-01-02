@@ -37,6 +37,7 @@ function renderMd(src) {
   src = src.replace(/^::fig ([\w-]+)::$/gm, '\n<div data-fig="$1"></div>\n');
   src = src.replace(/^::play ([\w-]+)::$/gm, '\n<div data-play="$1"></div>\n');
   src = src.replace(/^::more (.+)::$/gm, (_, t) => `<details class="more"><summary><b>${T('Đọc thêm', 'Read more')}</b> ${marked.parseInline(t)}</summary>\n`).replace(/^::end::$/gm, '\n</details>\n');
+  src = src.replace(/^::math::$/gm, () => `\n<div class="math"><b class="t">${T('Hiểu công thức', 'Understanding the formula')}</b>\n`).replace(/^::endmath::$/gm, '\n</div>\n');
   const html = marked.parse(src).replace(/\u0001(\d+)\u0001/g, (_, i) => hold[i]);
   return { html, fences };
 }
@@ -56,7 +57,7 @@ let pyReady = null;
 function loadPy(say) {
   return pyReady ??= (async () => {
     say(T('Đang tải Python cho trình duyệt (lần đầu khoảng 15 MB, cần mạng)…', 'Loading Python for the browser (about 15 MB the first time, needs a connection)…'));
-    await new Promise((ok, no) => document.head.append(h('script', { src: PYODIDE + 'pyodide.js', onload: ok, onerror: () => no(new Error(T('Không tải được Pyodide. Hãy kiểm tra mạng, hoặc chạy đoạn code này bằng Python trên máy.', 'Could not load Pyodide. Check your connection, or run this snippet with Python on your machine.'))) })));
+    await new Promise((ok, no) => document.head.append(h('script', { src: PYODIDE + 'pyodide.js', crossorigin: 'anonymous', onload: ok, onerror: () => no(new Error(T('Không tải được Pyodide. Hãy kiểm tra mạng, hoặc chạy đoạn code này bằng Python trên máy.', 'Could not load Pyodide. Check your connection, or run this snippet with Python on your machine.'))) })));
     const py = await loadPyodide({ indexURL: PYODIDE });
     await py.loadPackage('numpy');
     return py;
@@ -65,11 +66,11 @@ function loadPy(say) {
 const spaces = {};           // mỗi bài học có một không gian biến riêng
 function editor(lessonId, idx, code, eds) {
   const key = `code:${lessonId}:${idx}`, saved = store.get(key, null);
-  const box = h('code', { contenteditable: 'plaintext-only', spellcheck: 'false', 'aria-label': T('Đoạn code có thể sửa', 'Editable code') });
+  const box = h('code', { contenteditable: touch.matches ? 'false' : 'plaintext-only', spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off', 'aria-label': T('Đoạn code có thể sửa', 'Editable code') });
   const out = h('div', { class: 'out', hidden: true }), note = h('span', {}, saved && saved !== code ? T('Bản bạn đã sửa', 'Your edited version') : '');
   const show = s => { box.innerHTML = hl(s) + '\n'; }, text = () => box.textContent.replace(/\n$/, '');
   show(saved ?? code);
-  box.addEventListener('blur', () => { const t = text(); store.set(key, t === code ? null : t); note.textContent = t === code ? '' : T('Bản bạn đã sửa', 'Your edited version'); show(t); });
+  box.addEventListener('blur', () => { if (touch.matches) { box.contentEditable = 'false'; me.el.classList.remove('editing'); } const t = text(); store.set(key, t === code ? null : t); note.textContent = t === code ? '' : T('Bản bạn đã sửa', 'Your edited version'); show(t); });
   box.addEventListener('input', () => { me.ran = false; });
   box.addEventListener('keydown', e => {
     if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.execCommand('insertText', false, '    '); }
@@ -92,8 +93,11 @@ function editor(lessonId, idx, code, eds) {
   }
   const btn = h('button', { class: 'pri', onclick: run }, T('Chạy', 'Run'));
   eds[idx] = me;
-  me.el = h('div', { class: 'ed' }, h('pre', {}, box), h('div', { class: 'bar' }, btn,
-    h('button', { onclick: () => { show(code); store.set(key, null); note.textContent = ''; me.ran = false; } }, T('Khôi phục', 'Reset')), note, h('span', {}, T('Ctrl+Enter để chạy', 'Ctrl+Enter to run'))), out);
+  // màn hình cảm ứng: chạm vào code để cuộn hay bôi đen không bật bàn phím; muốn sửa thì bấm nút
+  const edit = touch.matches && [h('button', { class: 'ce', onclick: () => { box.contentEditable = 'plaintext-only'; me.el.classList.add('editing'); box.focus(); } }, T('Sửa code', 'Edit code')),
+    h('button', { class: 'ct', onmousedown: e => e.preventDefault(), onclick: () => document.execCommand('insertText', false, '    ') }, T('Thụt lề', 'Indent'))];
+  me.el = h('div', { class: 'ed' }, h('pre', {}, box), h('div', { class: 'bar' }, btn, edit,
+    h('button', { onclick: () => { show(code); store.set(key, null); note.textContent = ''; me.ran = false; } }, T('Khôi phục', 'Reset')), note, touch.matches ? null : h('span', {}, T('Ctrl+Enter để chạy', 'Ctrl+Enter to run'))), out);
   return me.el;
 }
 const parseQuiz = body => body.split(/^Q:\s*/m).slice(1).map(x => { const [q, ...a] = x.split(/^A:\s*/m); return { q: q.trim(), a: a.join('').trim() }; });
@@ -175,12 +179,12 @@ function pageLesson(id) {
   art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
   const done = store.get('done', {}), i = D.lessons.indexOf(l), prev = D.lessons.slice(0, Math.max(i, 0)).findLast(x => x.core || !l.core), next = D.lessons.slice(i + 1).find(x => x.core || !l.core);      // bài cốt lõi dẫn tới bài cốt lõi kế tiếp
   const tech = D.techniques.filter(t => t.lesson === id), news = [...(D.radar.posts || []).filter(p => p.lesson === id).slice(0, 4), ...(D.radar.items || []).filter(p => p.lesson === id).slice(0, 6)];
-  const mark = h('button', { class: 'pri', onclick: () => { done[id] = !done[id]; store.set('done', done); mark.textContent = done[id] ? T('✓ Đã học (bấm để bỏ)', '✓ Learned (click to undo)') : T('Đánh dấu đã học', 'Mark as learned'); side(); } }, done[id] ? T('✓ Đã học (bấm để bỏ)', '✓ Learned (click to undo)') : T('Đánh dấu đã học', 'Mark as learned'));
-  return h('div', {}, h('h1', {}, tr(l.title)), h('p', { class: 'meta' }, T(`${l.core ? 'Cốt lõi' : 'Đọc thêm'}. Phần ${l.part}: ${tr(D.parts[l.part].name)}. Mức ${['', 'cơ bản', 'trung cấp', 'nâng cao'][l.level]}, khoảng ${l.minutes} phút.`, `${l.core ? 'Core' : 'Optional'}. Part ${l.part}: ${tr(D.parts[l.part].name)}. ${['', 'Beginner', 'Intermediate', 'Advanced'][l.level]}, about ${l.minutes} minutes.`),
+  const mark = h('button', { class: 'pri', onclick: () => { done[id] = !done[id]; store.set('done', done); mark.textContent = done[id] ? T('✓ Đã học (bấm để bỏ)', '✓ Learned (click to undo)') : T('Đánh dấu đã học', 'Mark as learned'); side(); noteCount(); } }, done[id] ? T('✓ Đã học (bấm để bỏ)', '✓ Learned (click to undo)') : T('Đánh dấu đã học', 'Mark as learned'));
+  return h('div', { class: 'les', 'data-id': id }, h('h1', {}, tr(l.title)), h('p', { class: 'meta' }, T(`${l.core ? 'Cốt lõi' : 'Đọc thêm'}. Phần ${l.part}: ${tr(D.parts[l.part].name)}. Mức ${['', 'cơ bản', 'trung cấp', 'nâng cao'][l.level]}, khoảng ${l.minutes} phút.`, `${l.core ? 'Core' : 'Optional'}. Part ${l.part}: ${tr(D.parts[l.part].name)}. ${['', 'Beginner', 'Intermediate', 'Advanced'][l.level]}, about ${l.minutes} minutes.`),
     l.prereq.length ? h('span', { html: T(' Nên học trước: ', ' Read first: ') + l.prereq.map(p => `<a href="#/b/${p}">${esc(tr(lessonById[p].title))}</a>`).join(', ') + '.' }) : ''), G ? bridgeIn(l, G) : null, art,
     tech.length ? h('section', {}, h('h2', {}, T('Kỹ thuật cần nhớ', 'Techniques to remember')), techGroup(tech)) : null,
     news.length ? h('details', { class: 'more' }, h('summary', {}, h('b', {}, T('Đọc thêm', 'Read more')), T(` ${news.length} bài mới liên quan`, ` ${news.length} recent related posts and papers`)), news.map(paperRow)) : null,
-    h('p', { style: 'margin-top:32px' }, mark), !G ? null : l.core ? bridgeOut(l, G) : branchOut(l, G),
+    lessonNotes(id), h('p', { style: 'margin-top:32px' }, mark), !G ? null : l.core ? bridgeOut(l, G) : branchOut(l, G),
     h('div', { class: 'pn' }, prev ? h('a', { href: '#/b/' + prev.id }, '← ' + tr(prev.title)) : h('span'), next ? h('a', { href: '#/b/' + next.id }, tr(next.title) + ' →') : h('span')));
 }
 const refUrl = r => /^\d{4}\.\d{4,5}$/.test(r) ? 'https://arxiv.org/abs/' + r : r;
@@ -197,12 +201,14 @@ const paperRow = p => h('div', { class: 'tech' }, h('a', { class: 't', href: ref
 // ---------- Các trang khác ----------
 function pageHome() {
   const done = store.get('done', {}), C = D.lessons.filter(l => l.core), n = C.filter(l => done[l.id]).length, next = C.find(l => !done[l.id]) || D.lessons.find(l => !done[l.id]), hours = Math.round(C.reduce((s, l) => s + l.minutes, 0) / 60);
+  const reading = lessonById[store.get('pos', null)?.id];
   const links = ls => ls.flatMap((l, j) => [j ? ' · ' : '', h('a', { href: '#/b/' + l.id }, (done[l.id] ? '✓ ' : '') + tr(l.title))]);
   return h('article', {}, h('h1', {}, T('NLP từ nền tảng đến LLM hiện đại', 'NLP from foundations to modern LLMs')),
     h('p', {}, T(`Lộ trình cốt lõi có ${C.length} bài, khoảng ${hours} giờ. Chỉ cần học phần này là nắm được nền tảng; ${D.lessons.length - C.length} bài còn lại là nhánh tùy chọn, mở khi cần.`, `The core path has ${C.length} lessons, about ${hours} hours, and is enough for a solid foundation. The other ${D.lessons.length - C.length} lessons are optional branches to open when you need them.`)),
     h('p', { class: 'meta' }, T(`Tổng cộng: ${D.lessons.length} bài học, ${D.techniques.length} kỹ thuật và ${D.models.length} model được phân loại, ${Object.keys(PLAY).length} playground. Bản kiến thức: ${D.built}.`, `In total: ${D.lessons.length} lessons, ${D.techniques.length} techniques and ${D.models.length} models classified, ${Object.keys(PLAY).length} playgrounds. Edition: ${D.built}.`)),
     h('progress', { max: C.length, value: n, 'aria-label': T('Tiến độ', 'Progress') }), h('p', { class: 'meta' }, T(`Bạn đã học ${n}/${C.length} bài cốt lõi.`, `You have learned ${n} of ${C.length} core lessons.`)),
     next ? h('p', {}, h('a', { href: '#/b/' + next.id }, h('button', { class: 'pri' }, (n ? T('Học tiếp: ', 'Continue: ') : T('Bắt đầu: ', 'Start: ')) + tr(next.title)))) : null,
+    reading && reading !== next && !done[reading.id] ? h('p', {}, h('a', { href: '#/b/' + reading.id }, h('button', {}, T('Đọc dở: ', 'Unfinished: ') + tr(reading.title)))) : null, installHint(),
     h('h2', {}, T('Lộ trình', 'Roadmap')), h('p', {}, T('Mỗi bài trả lời một câu hỏi, và câu trả lời mở ra câu hỏi của bài sau. Một câu ví dụ về con mèo theo bạn từ phần 0 đến phần 5; từ phần 7 là câu chuyện một trợ lý trả lời nội quy công ty.', 'Each lesson answers one question, and the answer raises the question of the next lesson. One example sentence about a cat follows you from part 0 to part 5; from part 7 it is the story of an assistant that answers questions about company policy.')), h('div', { class: 'path' }, D.parts.flatMap((p, i) => [h('div', { class: 'n' }, String(i)), h('div', {}, h('h3', {}, tr(p.name)), h('p', {}, tr(p.why)), h('ol', { class: 'qs', start: corePath.findIndex(l => l.part === i) + 1 }, C.filter(l => l.part === i).map(l => h('li', {}, h('a', { href: '#/b/' + l.id }, (done[l.id] ? '✓ ' : '') + tr(l.title)), h('span', {}, tr(l.guide).q)))), D.lessons.some(l => l.part === i && !l.core) ? h('details', { class: 'more' }, h('summary', {}, h('b', {}, T('Đọc thêm', 'Read more')), T(` ${D.lessons.filter(l => l.part === i && !l.core).length} bài`, ` ${D.lessons.filter(l => l.part === i && !l.core).length} lessons`)), h('p', {}, links(D.lessons.filter(l => l.part === i && !l.core)))) : '')])),
     h('h2', {}, T('Cách học mỗi bài', 'How to study a lesson')), h('ol', { html: T('<li>Trả lời câu nhớ lại ở đầu bài, rồi đọc “Hiểu bằng lời thường” cùng hình trước khi vào công thức.</li><li>Tự tính lại ví dụ số ra giấy.</li><li>Nghịch playground: đoán kết quả trước khi kéo thanh trượt.</li><li>Sửa code trong bài rồi bấm Chạy. Hãy thử phá nó và giải thích vì sao hỏng.</li><li>Trả lời phần Tự kiểm tra, rồi quay lại mục Ôn tập theo lịch.</li>', '<li>Answer the recall question at the top, then read “In plain words” and its picture before the formulas.</li><li>Redo the worked numbers on paper.</li><li>Use the playground: predict the outcome before moving a slider.</li><li>Edit the code and press Run. Break it on purpose and explain why it broke.</li><li>Answer the self-check, then come back to Review on schedule.</li>') }));
 }
@@ -231,11 +237,11 @@ function pageModels() {
   const draw = () => {
     const s = fold(q.value), r = D.models.filter(m => (m.core || !w.value || s || f.value) && (!f.value || m.type === f.value) && (!s || fold(JSON.stringify(m)).includes(s)));
     cnt.textContent = T(`${r.length} model, mới nhất ở trên`, `${r.length} models, newest first`);
-    body.replaceChildren(...r.map(m => h('tr', {}, h('td', {}, h('b', {}, m.name), h('br'), m.org), h('td', {}, m.date), h('td', {}, m.scale), h('td', {}, m.type), h('td', {}, m.attention, m.note ? h('div', { class: 's' }, tr(m.note)) : ''))));
+    body.replaceChildren(...r.map(m => h('tr', {}, h('td', {}, h('b', {}, m.name), h('br'), m.org), h('td', { 'data-l': T('Ra mắt', 'Released') }, m.date), h('td', { 'data-l': T('Quy mô', 'Scale') }, m.scale), h('td', { 'data-l': T('Loại', 'Type') }, m.type), h('td', { 'data-l': T('Cơ chế chính', 'Main mechanisms') }, m.attention, m.note ? h('div', { class: 's' }, tr(m.note)) : ''))));
   };
   [q, w, f].forEach(e => e.addEventListener('input', draw)); draw();
   return h('div', {}, h('h1', {}, T('Danh mục model', 'Model catalog')), h('p', { html: T('Số liệu model năm 2026 lấy từ <a href="https://sebastianraschka.com/llm-architecture-gallery/" target="_blank" rel="noopener">LLM Architecture Gallery</a> của Sebastian Raschka (bản 26/12/2026). Đọc bài <a href="#/b/doc-kien-truc">Đọc một kiến trúc LLM</a> để hiểu các cột.', 'Figures for 2026 models come from Sebastian Raschka’s <a href="https://sebastianraschka.com/llm-architecture-gallery/" target="_blank" rel="noopener">LLM Architecture Gallery</a> (26 Dec 2026 edition). The lesson <a href="#/b/doc-kien-truc">Reading an LLM architecture</a> explains the columns.') }), h('div', { class: 'row' }, q, w, f), cnt,
-    h('table', {}, h('thead', {}, h('tr', {}, ['Model', T('Ra mắt', 'Released'), T('Quy mô', 'Scale'), T('Loại', 'Type'), T('Cơ chế chính', 'Main mechanisms')].map(x => h('th', {}, x)))), body));
+    h('table', { class: 'cards' }, h('thead', {}, h('tr', {}, ['Model', T('Ra mắt', 'Released'), T('Quy mô', 'Scale'), T('Loại', 'Type'), T('Cơ chế chính', 'Main mechanisms')].map(x => h('th', {}, x)))), body));
 }
 function pagePlay(id) {
   if (id) return h('div', {}, h('p', {}, h('a', { href: '#/playground' }, T('← Mọi playground', '← All playgrounds'))), playground(id));
@@ -281,15 +287,18 @@ function side() {
     } else box.replaceChildren(...D.parts.map((p, i) => { const ls = D.lessons.filter(l => l.part === i); return h('details', { open: ls.some(l => cur === '#/b/' + l.id) || (cur.length < 3 && i < 2) }, h('summary', {}, `${i}. ${tr(p.name)}`), ls.filter(l => l.core).map(it), ls.some(l => !l.core) ? h('details', { class: 'opt', open: ls.some(l => !l.core && cur === '#/b/' + l.id) }, h('summary', {}, T(`Đọc thêm (${ls.filter(l => !l.core).length})`, `Read more (${ls.filter(l => !l.core).length})`)), ls.filter(l => !l.core).map(it)) : null); }));
   };
   s.addEventListener('input', () => { query = s.value; draw(); }); draw();
-  root.replaceChildren(h('h1', {}, h('a', { href: '#/' }, 'NLP Foundation')), h('button', { style: 'margin:0 6px 10px', onclick: () => { LANG = T('en', 'vi'); store.set('lang', LANG); document.documentElement.lang = LANG; route(); } }, T('English', 'Tiếng Việt')), h('nav', {}, link('#/ky-thuat', T('Bản đồ kỹ thuật', 'Technique map')), link('#/model', T('Danh mục model', 'Model catalog')), link('#/playground', 'Playground'), link('#/on-tap', T('Ôn tập', 'Review')), link('#/viet-tat', T('Chữ viết tắt', 'Abbreviations')), link('#/moi', T('Mới cập nhật', 'What is new'))), s, box);
+  root.replaceChildren(h('h1', {}, h('a', { href: '#/' }, 'NLP Foundation')), h('button', { style: 'margin:0 6px 10px', onclick: () => { LANG = T('en', 'vi'); store.set('lang', LANG); document.documentElement.lang = LANG; route(); } }, T('English', 'Tiếng Việt')), h('nav', {}, link('#/ky-thuat', T('Bản đồ kỹ thuật', 'Technique map')), link('#/model', T('Danh mục model', 'Model catalog')), link('#/playground', 'Playground'), link('#/on-tap', T('Ôn tập', 'Review')), link('#/ghi-chu', [T('Ghi chú, xem lại', 'Notes and saved'), h('span', { id: 'nc' })]), link('#/viet-tat', T('Chữ viết tắt', 'Abbreviations')), link('#/moi', T('Mới cập nhật', 'What is new'))), s, box);
 }
 function route() {
   const [, p, id] = location.hash.split('/');
-  const pages = { b: pageLesson, 'ky-thuat': pageTech, model: pageModels, playground: pagePlay, 'on-tap': pageReview, moi: pageRadar, 'viet-tat': pageGloss };
+  const pages = { b: pageLesson, 'ky-thuat': pageTech, model: pageModels, playground: pagePlay, 'on-tap': pageReview, moi: pageRadar, 'viet-tat': pageGloss, 'ghi-chu': pageNotes };
+  closePop();
   $('#main').replaceChildren((pages[p] || pageHome)(id && decodeURIComponent(id)));
-  $('#side').classList.remove('open'); side(); scrollTo(0, 0);
+  side(); noteCount(); scrollTo(0, 0);
+  if (notePage()) { headButtons(notePage()); paintNotes(); }
+  mobileRoute(!!noteGo);
+  if (noteGo) { const n = noteGo; noteGo = null; if (notePage()) gotoNote(n); }
   document.title = ($('#main h1')?.textContent || 'NLP Foundation') + ' | NLP Foundation';
 }
-$('#menu').onclick = () => $('#side').classList.toggle('open');
 document.documentElement.lang = LANG;
 addEventListener('hashchange', route); route();

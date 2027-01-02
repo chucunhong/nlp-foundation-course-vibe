@@ -10,6 +10,14 @@ Khi sinh chữ, mô hình lưu K và V của mọi token cũ (**KV cache**, chi 
 
 $$\text{KV cache}=2\cdot L\cdot n\cdot h_{kv}\cdot d_{head}\cdot\text{byte}$$
 
+::math::
+**Nghĩa.** Phép nhân các kích thước: 2 (K và V) × số lớp $L$ × số token $n$ × số đầu KV $h_{kv}$ × chiều mỗi đầu × số byte mỗi con số.
+
+**Vì sao.** Mọi token cũ, ở mọi lớp, đều phải giữ K và V vì token mới sẽ nhìn lại chúng. Vì là tích nên giảm thừa số nào đi mấy lần thì bộ nhớ giảm đúng bấy nhiêu lần: đó là bản đồ của mọi cách tiết kiệm trong bài.
+
+**Ví dụ.** $L=32$, $h_{kv}=8$, $d_{head}=128$, 2 byte: $2\cdot32\cdot8\cdot128\cdot2=131.072$ byte mỗi token. Hội thoại 8.000 token: khoảng 1 GB cho **một** người dùng.
+::endmath::
+
 **Tính tay:** LLaMA-2 70B nếu dùng 64 đầu KV: $L=80$, $d_{head}=128$, 2 byte: $2\cdot80\cdot64\cdot128\cdot2=2{,}6$ MB **mỗi token**. Ngữ cảnh 100k token cần 262 GB. Bản thật dùng 8 đầu KV nên còn 1/8.
 
 ::play kvmem::

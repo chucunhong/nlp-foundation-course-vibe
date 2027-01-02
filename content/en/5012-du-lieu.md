@@ -38,6 +38,14 @@ MinHash gives each document a signature of $n$ numbers ([[tien-xu-ly]]), but com
 
 $$P(\text{compared})=1-(1-s^r)^b,\qquad \text{threshold } s^*\approx(1/b)^{1/r}$$
 
+::math::
+**Meaning.** $s$ is the similarity of two documents, which is also the chance that one number of their signatures matches. Each band has $r$ numbers and there are $b$ bands. **One** fully matching band is enough for the pair to be compared.
+
+**Why.** One band matches fully: $s^r$. No band does: $(1-s^r)^b$. Take 1 minus that. The power $r$ rejects dissimilar pairs, the power $b$ gives very similar ones many chances: the result is a steep step.
+
+**Example.** $b=20,r=5$. 80% similar: compared with probability $1-(1-0.328)^{20}=99.96\%$. 30% similar: only 4.7%. The step sits near $(1/20)^{1/5}=0.55$.
+::endmath::
+
 ::code 2::
 
 The setting $b=20,r=450$ (Lee et al. 2021) only catches pairs that are over 99% alike. That paper found one 61-word sentence repeated over **60,000 times** in C4. Deduplication makes models copy less verbatim, and reduces overlap between training and test sets.

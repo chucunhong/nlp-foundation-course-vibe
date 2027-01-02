@@ -1,3 +1,41 @@
+=== ung-dung
+--- vi
+? Người ta đang dựng gì với LLM, và mỗi loại hay hỏng ở đâu?
+< Bạn đã có đủ linh kiện và thước đo. Trước khi chọn model, hãy xem những sản phẩm chúng ghép thành.
+Một xưởng mộc có cùng bộ đồ nghề, nhưng đóng ghế khác đóng thuyền. Ghế hỏng thì gãy chân, thuyền hỏng thì rò nước, nên cách **thử** cũng khác nhau. Ứng dụng LLM y như vậy.
+
+::fig ba-hinh-dang::
+
+Lấy ba ví dụ:
+
+1. **Phân loại email**: gọi model một lần là xong. Chấm bằng cách so với nhãn đúng.
+2. **Đọc hóa đơn**: vài bước cố định do code sắp xếp. Mỗi ô đúng 98% nghe rất cao, nhưng tờ có 12 ô thì cứ khoảng 5 tờ lại có 1 tờ sai. Vì vậy cần luật kiểm tra và người xem lại tờ đáng ngờ.
+3. **Hỗ trợ khách**: model tự quyết bước kế tiếp. Phải chấm xem việc có xong thật không, chứ không phải khách có thôi hỏi không.
+
+Càng cho model tự quyết nhiều thì càng làm được việc lạ, và càng khó chấm. Hãy bắt đầu từ hình dạng đơn giản nhất.
+* Ba hình dạng: một lần gọi, quy trình cố định, agent. Chọn cái đơn giản nhất còn đủ dùng.
+* Mỗi ứng dụng có kiểu hỏng riêng; biết kiểu hỏng thì mới biết phải đo gì.
+* Đo cả ba tầng: từng khâu, cả việc, và lợi ích kinh doanh.
+> Dù dựng loại nào, bước đầu tiên cũng là một câu hỏi tốn tiền: dùng model nào?
+--- en
+? What are people building with LLMs, and where does each kind tend to fail?
+< You have all the parts and the measuring tools. Before choosing a model, look at the products they make up.
+A carpenter uses the same tools for a chair and a boat. A bad chair breaks a leg, a bad boat leaks, so they are **tested** differently. LLM applications are the same.
+
+::fig ba-hinh-dang::
+
+Three examples:
+
+1. **Sorting email**: one model call and done. Grade it against the correct labels.
+2. **Reading invoices**: a few fixed steps arranged by code. 98% per field sounds high, but with 12 fields about 1 page in 5 contains an error. So we need checking rules, and a person for the suspicious pages.
+3. **Customer support**: the model decides the next step. We must grade whether the job was really done, not whether the customer stopped asking.
+
+The more the model decides, the more unusual the jobs it can handle, and the harder it is to grade. Start from the simplest shape.
+* Three shapes: one call, fixed workflow, agent. Choose the simplest that is enough.
+* Each application fails in its own way; know the failure and you know what to measure.
+* Measure three levels: each stage, the whole job, and the business benefit.
+> Whatever you build, the first step is a costly question: which model?
+
 === chon-model
 --- vi
 ? Giữa hàng trăm model, chọn cái nào cho việc của mình?
@@ -169,7 +207,7 @@ Two things are often forgotten: **saving state**, so that work can resume after 
 === van-hanh
 --- vi
 ? Hệ thống đang chạy tệ dần mà không báo lỗi, làm sao phát hiện và sửa?
-< Mọi bài trước giúp bạn đưa hệ thống ra chạy. Bài cuối giúp nó tốt lên sau khi đã chạy.
+< Mọi bài trước giúp bạn đưa hệ thống ra chạy. Bài này giúp nó tốt lên sau khi đã chạy.
 Trang web hỏng thì hiện "Lỗi 500", ai cũng thấy. Hệ LLM hỏng thì vẫn trả lời lễ phép, trôi chảy, và sai. Không ai gọi điện báo. Vì vậy bạn phải **chủ động đi tìm**.
 
 ::fig vong-van-hanh::
@@ -188,10 +226,10 @@ Nhìn lại, vòng này chính là phần đầu của khóa học ở quy mô l
 * Hệ LLM hỏng trong im lặng, nên phải ghi vết và chủ động đọc mẫu.
 * Mỗi lỗi thật thành một bài kiểm thử vĩnh viễn.
 * Đưa bản mới ra từng phần nhỏ, luôn có đường quay lại.
-> Bạn đã đi hết lộ trình chính, từ đếm từ tới vận hành. Muốn đi sâu hơn, chọn một bài trong mục "Đọc thêm"; muốn nhớ lâu, vào trang Ôn tập.
+> Bạn đã có đủ mảnh ghép. Bài cuối ráp tất cả thành một ứng dụng chạy được, từ trang giấy trắng tới lúc đo trên người dùng thật.
 --- en
 ? The system is slowly getting worse with no error shown. How do we notice and repair it?
-< Every lesson so far helped you launch. The last one helps the system improve after launch.
+< Every lesson so far helped you launch. This one helps the system improve after launch.
 A broken website shows "Error 500" and everyone notices. A broken LLM system still answers, politely, fluently, and wrongly. Nobody calls to report it. So you must **go looking**.
 
 ::fig vong-van-hanh::
@@ -210,4 +248,44 @@ Looking back, this loop is the start of the course at a larger scale: measure ho
 * LLM systems fail silently, so log traces and actively read samples.
 * Every real failure becomes a permanent test.
 * Release in small steps, always with a way back.
-> You have finished the main path, from counting words to operations. To go deeper, pick a "Read more" lesson; to remember for longer, visit the Review page.
+> You now have all the pieces. The final lesson puts them together into one working application, from a blank page to measuring with real users.
+
+=== du-an-cuoi
+--- vi
+? Tự tay dựng một ứng dụng từ con số không thì làm gì trước, làm gì sau?
+< Bài trước giữ hệ thống khỏe khi đã chạy. Bài này đi lại cả chặng đường một lần, để bạn tự đi được lần sau.
+Người mới thường làm thế này: viết prompt, thử ba câu, thấy ổn, đưa ra dùng, rồi bất ngờ. Người có kinh nghiệm làm ngược lại: viết **bài thi** trước, rồi mới viết thí sinh.
+
+Trong bài, ta dựng một trợ lý nội quy công ty. Bản đầu chỉ đúng 5 trên 14 câu. Không sao: đọc 9 câu sai là thấy ngay bốn nguyên nhân, và sửa từng cái một.
+
+::fig bang-diem-du-an::
+
+Hai chỗ trong hình đáng nhớ nhất:
+
+- Ở v3, điểm tăng nhưng có một câu **đang đúng thành sai**. Mỗi lần sửa đều có thể làm hỏng chỗ khác, nên phải chạy lại cả bộ.
+- Bản cuối đúng 14/14, nhưng gặp câu chưa từng thấy thì chỉ còn 6/10. Điểm tuyệt đối trên bài đã ôn không có nghĩa là giỏi.
+
+Sau đó hệ thống ra gặp người thật, và câu hỏi đổi thành: làm sao đo được khi không ai đưa sẵn đáp án?
+* Thứ tự: đề bài → bộ đánh giá → bản đơn giản nhất → đọc lỗi → sửa từng thứ.
+* Luôn giữ một bộ câu hỏi chưa ai xem để biết mình tiến bộ thật hay học thuộc.
+* Khi chạy thật: tìm lỗi bằng câu khả nghi, đo chất lượng bằng mẫu ngẫu nhiên.
+> Bạn đã đi hết lộ trình chính, từ đếm từ tới một ứng dụng hoàn chỉnh. Giờ hãy tự làm một đề tài ở cuối bài. Muốn đi sâu hơn, chọn một bài trong mục "Đọc thêm"; muốn nhớ lâu, vào trang Ôn tập.
+--- en
+? When you build an application from nothing, what comes first and what comes next?
+< The previous lesson kept a live system healthy. This one walks the whole road once, so that next time you can walk it alone.
+Beginners tend to write a prompt, try three questions, like what they see, release it, and get a surprise. Experienced builders do the opposite: they write the **exam** first and the candidate afterwards.
+
+In this lesson we build an assistant for company rules. The first version gets only 5 of 14 right. That is fine: reading the 9 wrong answers reveals four causes at once, and we fix them one by one.
+
+::fig bang-diem-du-an::
+
+Two places in the picture matter most:
+
+- At v3 the score rises, yet one answer that was **right becomes wrong**. Any fix can break something else, so the whole set must be run again.
+- The final version gets 14/14, but only 6/10 on questions it has never seen. Full marks on questions you revised do not mean you are good.
+
+Then the system meets real people and the question changes: how do we measure when nobody hands us the answers?
+* The order: brief → evaluation set → simplest version → read errors → fix one thing at a time.
+* Always keep questions nobody has looked at, to know whether you improved or memorized.
+* Once live: find errors among suspicious cases, measure quality on a random sample.
+> You have finished the main path, from counting words to a complete application. Now build one of the projects at the end of the lesson. To go deeper, pick a "Read more" lesson; to remember for longer, visit the Review page.

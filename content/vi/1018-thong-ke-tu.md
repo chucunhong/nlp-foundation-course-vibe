@@ -18,6 +18,14 @@ Trước khi gọi LLM, nhiều câu hỏi về một kho chữ chỉ cần **đ
 | **t** | $\frac{c_{12}-E}{\sqrt{c_{12}}}$ với $E=\frac{c_1c_2}N$ | ưu tiên cặp nhiều |
 | **LLR** (Dunning 1993) | $2\sum O\ln\frac OE$ trên bảng 2×2 | ổn hơn $\chi^2$ khi số đếm nhỏ, nhưng vẫn cần ngưỡng đếm |
 
+::math::
+**Nghĩa.** Với LLR: $O$ là số lần đếm được ở mỗi ô của bảng, $E$ là số lần **đáng lẽ** có nếu hai thứ không liên quan. Cộng qua cả bốn ô. Bằng 0 khi mọi ô đúng như dự kiến.
+
+**Vì sao.** $\ln\frac OE$ là mức bất ngờ của ô, nhân với $O$ là tính cho mọi lần xuất hiện. Hệ số 2 để so được với bảng $\chi^2$ có sẵn: trên 3,84 là hiếm khi tình cờ (5%).
+
+**Ví dụ.** Một từ gặp 20 lần trong 1.000 từ ở nhóm A, 5 lần trong 1.000 từ ở nhóm B. Đáng lẽ mỗi bên 12,5. LLR $=2(20\ln1{,}6+5\ln0{,}4+980\ln\frac{980}{987{,}5}+995\ln\frac{995}{987{,}5})=9{,}75$, vượt 3,84: khác nhau thật.
+::endmath::
+
 **Tính tay** (ví dụ kinh điển của Manning & Schütze): *new* 15.828 lần, *companies* 4.675 lần, đi liền 8 lần trong 14.307.668 từ. Kỳ vọng ngẫu nhiên $E=\frac{15828\cdot4675}{14307668}=5{,}17$; $t=\frac{8-5{,}17}{\sqrt8}=1{,}0$, dưới 2,576 nên **chưa đủ** bằng chứng là một cụm.
 
 ```python
@@ -42,6 +50,14 @@ So tỉ lệ thô thì từ hiếm luôn thắng. **Log-odds với tiên nghiệ
 
 $$\delta_w=\ln\frac{a_w+\alpha_w}{n_a+\alpha_0-a_w-\alpha_w}-\ln\frac{b_w+\alpha_w}{n_b+\alpha_0-b_w-\alpha_w},\qquad z_w=\frac{\delta_w}{\sqrt{\frac1{a_w+\alpha_w}+\frac1{b_w+\alpha_w}}}$$
 
+::math::
+**Nghĩa.** $a_w,b_w$ là số lần từ $w$ xuất hiện ở hai nhóm, $n_a,n_b$ là tổng số từ. $\delta$ so tỉ lệ cược của từ đó giữa hai nhóm. $z$ là $\delta$ chia cho độ không chắc chắn của nó.
+
+**Vì sao.** $\alpha$ là số đếm ảo lấy từ ngôn ngữ chung, để từ hiếm không cho kết quả cực đoan. Mẫu số lớn khi số đếm nhỏ, vì vậy từ gặp vài lần không thể được điểm cao.
+
+**Ví dụ.** Bỏ qua $\alpha$, mỗi nhóm 1.000 từ. Gặp 30 và 10 lần: $\delta=1{,}12$, $z=3{,}1$, đáng tin. Gặp 3 và 1 lần: $\delta=1{,}10$ gần như cũ, nhưng $z=0{,}95$, chưa nói lên gì.
+::endmath::
+
 ```python
 good = Counter(dict(the=900, great=60, loved=35, food=80, waiter=20, sublime=1, slow=5, rude=2))
 bad = Counter(dict(the=880, great=15, loved=4, food=85, waiter=45, slow=40, rude=30, awful=25))
@@ -61,6 +77,14 @@ for w in sorted(z, key=z.get, reverse=True): print(f"{w:8s} good {good[w]:3d}  b
 ## Sửa chính tả: kênh nhiễu
 
 Người ta định viết $w$ nhưng kênh làm méo thành $x$. Chọn $\hat w=\arg\max_wP(x\mid w)\,P(w)$: xác suất gõ nhầm nhân với độ phổ biến. $P(x\mid w)$ lấy từ **bảng nhầm lẫn** (chữ nào hay bị gõ thành chữ nào), $P(w)$ từ mô hình ngôn ngữ.
+
+::math::
+**Nghĩa.** $x$ là chữ đã gõ, $w$ là chữ có thể đã định gõ. $P(w)$: từ đó hay dùng tới đâu. $P(x\mid w)$: định gõ $w$ thì dễ gõ nhầm thành $x$ tới đâu. Chọn $w$ có tích lớn nhất.
+
+**Vì sao.** Ta muốn $P(w\mid x)$. Theo Bayes, nó bằng $P(x\mid w)P(w)/P(x)$, và $P(x)$ như nhau với mọi ứng viên nên bỏ được. Hai phần còn lại đếm được riêng từ hai nguồn dữ liệu khác nhau.
+
+**Ví dụ.** Gõ *thw*. Ứng viên *the*: nhầm 0,001, phổ biến 0,05, tích $5\cdot10^{-5}$. Ứng viên *thaw*: nhầm 0,002, phổ biến 0,00001, tích $2\cdot10^{-8}$. Chọn *the*, dù kiểu nhầm của *thaw* dễ xảy ra hơn.
+::endmath::
 
 ```python
 P = Counter(dict(actress=9, across=120, acres=18, access=57, caress=1, cress=1, the=5000, then=600, they=900))

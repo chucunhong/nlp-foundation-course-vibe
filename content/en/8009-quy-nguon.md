@@ -9,6 +9,14 @@ The surest way is to drop example $i$, retrain, and measure the change (**leave-
 
 $$\Delta L_{test}\approx\frac1n\,\nabla L_{test}^\top H^{-1}\nabla L_i$$
 
+::math::
+**Meaning.** How much would the test error change if **sample $i$ were removed**? $\nabla L_i$ is the direction in which sample $i$ pulls the weights, $H^{-1}$ how easily they move there, and $\nabla L_{test}$ which directions the test question is sensitive to.
+
+**Why.** Removing one sample out of $n$ barely moves the weights, so a straight-line approximation is enough. In a steep valley (large $H$) weights hardly move and the influence is small.
+
+**Example.** With single numbers: $\nabla L_i=2$, $H=4$, $\nabla L_{test}=3$, $n=100$: $\frac{3\cdot2}{4\cdot100}=+0.015$. Without the sample the error rises, so it is helpful. A negative number would mean a harmful sample.
+::endmath::
+
 Read it from the right: which way example $i$ pulls the weights, how far the curvature $H$ of the loss lets them move, and whether that direction raises or lowers the loss on the test question.
 
 ::code 1::
@@ -59,6 +67,14 @@ This is a hypothesis, not a law: some concepts live on a **circle** (days of the
 They cannot be compared directly because their axes differ. **Linear CKA** compares the **similarity tables** between examples, so rotation does not matter:
 
 $$\text{CKA}(X,Y)=\frac{\|Y^\top X\|_F^2}{\|X^\top X\|_F\,\|Y^\top Y\|_F}\quad(X,Y\text{ centred})$$
+
+::math::
+**Meaning.** $X,Y$ are the representations of the same sentences in two models. CKA runs from 0 (unrelated) to 1 (same shape). $\|\cdot\|_F$ is the root of the sum of all squared cells.
+
+**Why.** Two models use different axes, so numbers cannot be compared one by one. But if sentences 1 and 2 are close together in both, the models "think alike". The denominator keeps rescaling the vectors from changing the score.
+
+**Example.** One number per sentence, mean removed. $X=(1,-1)$, $Y=(2,-2)$: $\frac{4^2}{2\cdot8}=1$, the same shape although $Y$ is twice as large. $X=(1,0,-1)$, $Y=(1,-2,1)$: $Y^\top X=0$, so CKA is 0.
+::endmath::
 
 ::code 4::
 

@@ -14,6 +14,14 @@ Muốn tăng xác suất của câu trả lời tốt:
 
 $$\nabla J=\mathbb E_{y\sim\pi}\big[A(y)\,\nabla\log\pi(y)\big],\qquad A=R-\text{baseline}$$
 
+::math::
+**Nghĩa.** $\nabla\log\pi(y)$ là hướng chỉnh tham số để câu $y$ dễ xuất hiện hơn. $A(y)$ là lực đẩy: dương thì kéo câu đó lên, âm thì dìm xuống. $\mathbb E$ là trung bình trên các câu model tự viết.
+
+**Vì sao.** Câu hay gặp được lấy mẫu nhiều nên dễ được thưởng nhiều lần. $\nabla\log\pi=\nabla\pi/\pi$ có phép chia cho $\pi$, vừa đủ bù lại điều đó. Trừ baseline vì cái đáng học là "tốt hơn mọi khi", không phải "được điểm".
+
+**Ví dụ.** Một câu hỏi model thường đúng 60%. Bài đúng: $A=1-0{,}6=+0{,}4$. Bài sai: $A=0-0{,}6=-0{,}6$. Câu hỏi dễ (đúng 90%): bài đúng chỉ được $+0{,}1$, vì chẳng có gì mới để học.
+::endmath::
+
 Trừ baseline không làm lệch gradient nhưng giảm phương sai: thưởng khi **tốt hơn mong đợi**, không phải khi điểm dương.
 
 **PPO** dùng lại một lô mẫu cho nhiều bước cập nhật, nên cần hệ số hiệu chỉnh $\rho=\pi/\pi_{old}$ và chặn nó: $\min(\rho A,\ \text{clip}(\rho,1-\epsilon,1+\epsilon)A)$. Baseline của PPO là một mạng value lớn ngang model.
@@ -23,6 +31,14 @@ Trừ baseline không làm lệch gradient nhưng giảm phương sai: thưởng
 Với mỗi câu hỏi, lấy $G$ câu trả lời, chấm điểm, rồi chuẩn hóa **trong nhóm**:
 
 $$A_i=\frac{R_i-\text{mean}(R)}{\text{std}(R)}$$
+
+::math::
+**Nghĩa.** So mỗi câu trả lời với **các câu cùng nhóm** cho cùng một đề: hơn trung bình thì dương, kém thì âm.
+
+**Vì sao.** Trừ trung bình để đề dễ hay khó đều công bằng. Chia độ lệch chuẩn (std) để đề nào cũng tạo lực đẩy cùng cỡ.
+
+**Ví dụ.** Đề khó, 4 câu chỉ một câu đúng: $(1,0,0,0)$, trung bình 0,25, std 0,433. Câu đúng được $+1{,}73$, mỗi câu sai $-0{,}58$. Càng hiếm câu đúng, câu đúng càng được đẩy mạnh.
+::endmath::
 
 Không cần mạng value.
 
@@ -104,6 +120,14 @@ Vì sao công thức chuẩn là SFT **trước**, RL sau? [Commitment tuning](h
 
 $$\nabla J_q = p^{-q}\,\nabla p$$
 
+::math::
+**Nghĩa.** Mọi loss trong họ kéo model về **cùng một hướng** $\nabla p$; $q$ chỉ quyết định kéo **mạnh bao nhiêu** khi $p$ còn nhỏ.
+
+**Vì sao.** Đạo hàm của $\ln p$ là $\frac1p\nabla p$: SFT tự nhân lực với $1/p$. RL tối đa hóa chính $p$ nên không nhân gì. Viết thành $p^{-q}$ thì hai cách là hai đầu của một thanh trượt.
+
+**Ví dụ.** Câu khó có $p=0{,}01$. $q=0$: hệ số 1. $q=0{,}5$: hệ số 10. $q=1$: hệ số 100.
+::endmath::
+
 - $q=0$: tối đa hóa $p$, tức RL với thưởng đúng/sai.
 - $q=1$: tối đa hóa $\ln p$, tức log-likelihood của đáp án, giống SFT.
 
@@ -142,6 +166,14 @@ Tương tự: Kimi k1.5, QwQ, Qwen3 (bật/tắt suy nghĩ), Magistral. **s1** (
 Pretrain theo lũy thừa, càng thêm càng giảm đều ([[pretrain]]). RL thì khác: đứng yên, tăng nhanh, rồi **chạm trần**. [ScaleRL](https://arxiv.org/abs/2510.13786) (2025, hơn 400.000 giờ GPU thí nghiệm) khớp mỗi lần chạy bằng:
 
 $$R(C)=R_0+\frac{A-R_0}{1+(C_{\text{mid}}/C)^{B}}$$
+
+::math::
+**Nghĩa.** $R_0$ là điểm lúc đầu, $A$ là trần, $C$ là lượng tính toán, $C_{\text{mid}}$ là chỗ đi được **nửa đường**, $B$ cho biết đoạn dốc gắt hay thoải.
+
+**Vì sao.** Khi $C$ rất nhỏ, mẫu số khổng lồ nên $R\approx R_0$. Khi $C$ rất lớn, $(C_{\text{mid}}/C)^B$ về 0 nên $R\approx A$. Ở giữa là đoạn tăng nhanh: đúng hình chữ S.
+
+**Ví dụ.** $R_0=0{,}2$, $A=0{,}8$, $C_{\text{mid}}=100$, $B=1$. $C=100$: 0,5. $C=300$: 0,65. $C=900$: 0,74. Tính toán gấp ba từ 300 lên 900 chỉ thêm 0,09.
+::endmath::
 
 $A$ là **trần**, $B$ và $C_{\text{mid}}$ cho biết tới trần nhanh hay chậm. Khớp trên phần đầu rồi ngoại suy phần sau, nên so được hai công thức mà không phải chạy hết. Phát hiện đáng nhớ: loại loss và batch lớn đổi được **trần**; còn cách gộp loss, chuẩn hóa lợi thế, lịch dữ liệu chủ yếu đổi **tốc độ**. Khi hai thứ mâu thuẫn, chọn trần cao.
 

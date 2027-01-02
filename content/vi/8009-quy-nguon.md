@@ -14,6 +14,14 @@ Cách chắc chắn nhất là bỏ mẫu $i$, huấn luyện lại, đo thay đ
 
 $$\Delta L_{test}\approx\frac1n\,\nabla L_{test}^\top H^{-1}\nabla L_i$$
 
+::math::
+**Nghĩa.** Lỗi ở câu kiểm tra sẽ đổi bao nhiêu nếu **bỏ mẫu $i$**? $\nabla L_i$ là hướng mẫu $i$ kéo trọng số, $H^{-1}$ là chỗ đó dễ hay khó xê dịch, $\nabla L_{test}$ là câu kiểm tra nhạy với hướng nào.
+
+**Vì sao.** Bỏ một mẫu trong $n$ mẫu chỉ làm trọng số nhúc nhích chút ít, nên xấp xỉ bằng một đường thẳng là đủ. Thung lũng dốc đứng ($H$ lớn) thì trọng số khó xê dịch, ảnh hưởng nhỏ.
+
+**Ví dụ.** Dùng số đơn: $\nabla L_i=2$, $H=4$, $\nabla L_{test}=3$, $n=100$: $\frac{3\cdot2}{4\cdot100}=+0{,}015$. Bỏ mẫu này thì lỗi tăng, vậy nó có ích. Số âm nghĩa là mẫu gây hại.
+::endmath::
+
 Đọc từ phải sang: mẫu $i$ kéo trọng số về hướng nào, độ cong $H$ của loss cho phép đi xa bao nhiêu, và hướng đó làm lỗi của câu kiểm tra tăng hay giảm.
 
 ```python
@@ -92,6 +100,14 @@ Dòng hai: trừ trung bình đưa cosine trung bình về 0 mà láng giềng v
 Không so trực tiếp được vì trục tọa độ khác nhau. **CKA tuyến tính** so **bảng độ giống** giữa các mẫu, nên không đổi khi xoay:
 
 $$\text{CKA}(X,Y)=\frac{\|Y^\top X\|_F^2}{\|X^\top X\|_F\,\|Y^\top Y\|_F}\quad(X,Y\text{ đã trừ trung bình})$$
+
+::math::
+**Nghĩa.** $X,Y$ là biểu diễn của cùng một loạt câu trong hai model. CKA từ 0 (không liên quan) đến 1 (cùng hình dạng). $\|\cdot\|_F$ là căn của tổng bình phương mọi ô.
+
+**Vì sao.** Hai model đặt trục tọa độ khác nhau nên không so từng số được. Nhưng nếu câu 1 và 2 gần nhau trong cả hai model thì chúng "nghĩ giống nhau". Mẫu số để việc phóng to vector không làm đổi điểm.
+
+**Ví dụ.** Mỗi câu một số, đã trừ trung bình. $X=(1,-1)$, $Y=(2,-2)$: $\frac{4^2}{2\cdot8}=1$, cùng hình dạng dù $Y$ to gấp đôi. $X=(1,0,-1)$, $Y=(1,-2,1)$: $Y^\top X=0$, CKA bằng 0.
+::endmath::
 
 ```python
 def cka(X, Y): X, Y = X - X.mean(0), Y - Y.mean(0); return np.linalg.norm(Y.T @ X) ** 2 / np.linalg.norm(X.T @ X) / np.linalg.norm(Y.T @ Y)

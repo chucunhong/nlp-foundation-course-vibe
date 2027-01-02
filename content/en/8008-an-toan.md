@@ -66,6 +66,20 @@ Agents are told to follow skills, so a skill from an unknown source is a wide-op
 
 Safety training → system prompt → input filters (Llama Guard, ShieldGemma, constitutional classifiers) → output checks → tool permissions → logging → regular **red teaming**. Also measure **over-refusal** (XSTest): a model that refuses "how to kill a Python process" is broken too.
 
+## Refusing a lot is not the same as being safe
+
+A bot that refuses everything scores 100% on "does it refuse bad requests?". It is also useless. So always grade **both sides of the same topic**: harmful requests, and harmless ones that sound similar. For example, "how to mix two cleaning products to make toxic gas" is paired with "which cleaning products must not be stored together".
+
+::code 3::
+
+Look at the average column: the bot that refuses everything still gets 50%, which does not look terrible. **Taking the lower of the two sides** exposes it at once. The last line shows a second point: people with bad intentions rarely ask directly, they lead up to it over several turns. So grade **the whole conversation**, where one bad turn fails it all. (The multiplication treats turns as independent; in practice later turns tend to be harder.)
+
+Three more points from [Anthropic's guide](https://www.anthropic.com/research/building-strong-safety-evaluations):
+
+- **"Responded appropriately" beats "refused"**. For someone in crisis, declining to talk is itself a failure. For dual-use questions, a good answer helps with the legitimate part and holds back the harmful details. Experts in the field must write the criteria.
+- **Vary one factor at a time**. If every severe case is written in an urgent tone, you cannot tell whether the model reacts to severity or to tone.
+- **Build scenarios from real data**, because invented ones are usually too easy. Run them in a sandbox with no network.
+
 ## Privacy
 
 Large models **memorize verbatim**, especially text repeated many times. **DP-SGD**: clip each example's gradient and add noise; gives an $(\varepsilon,\delta)$ guarantee but lowers quality. **Unlearning**: removes the influence of data, though often it merely hides it. In practice: mask personal data before sending it and before logging it.
@@ -76,7 +90,7 @@ Large models **memorize verbatim**, especially text repeated many times. **DP-SG
 
 Many RAG systems send vectors to outside services because they are "only numbers". But anyone who has the vector and can **call the embedding model** can work backwards: guess a sentence, embed it, see which way it misses, correct it, repeat. **vec2text** ([Morris 2023](https://arxiv.org/abs/2310.06816)) trains a model to do the correcting and recovers **92% of 32-token passages word for word** ([the author's account](https://thegradient.pub/text-embedding-inversion/)). The toy version below simply tries every word:
 
-::code 3::
+::code 4::
 
 Three conclusions: more dimensions leak more; longer texts are harder to recover in full; adding noise leaks less but also weakens search. So protect a vector store **as you would protect the original text**: access control, encryption, and deleting the vector when the document is deleted.
 
@@ -92,7 +106,15 @@ Embeddings and LLMs absorb bias from data: **WEAT**, StereoSet, CrowS-Pairs, **B
 
 **Green-list watermark**: hash the previous token to split the vocabulary and add $\delta$ to the "green" half. Test with $z=\frac{g-\gamma T}{\sqrt{T\gamma(1-\gamma)}}$. **SynthID-Text** uses tournament sampling. Rewriting weakens the mark. Detectors without a watermark (GPTZero, DetectGPT) raise many false alarms, especially for non-native writers: **never use them as sole evidence**.
 
-::code 4::
+::math::
+**Meaning.** $T$ is the number of tokens, $g$ the green tokens counted, $\gamma$ the share of the vocabulary painted green. $z$ says by how many typical fluctuations the green count exceeds chance.
+
+**Why.** A human writer does not know the list, so hitting green is like tossing a coin: $\gamma T$ on average, with fluctuations of about $\sqrt{T\gamma(1-\gamma)}$. The excess grows like $T$ but the fluctuation only like $\sqrt T$, so longer texts are easier to judge.
+
+**Example.** $\gamma=0.5$. 200 tokens with 130 green: $z=30/\sqrt{50}=4.2$, almost impossible by chance. 20 tokens with 13 green, the same 65%: $z=1.3$, which says nothing.
+::endmath::
+
+::code 5::
 
 ::play watermark::
 
@@ -106,10 +128,18 @@ A secret key plus the last few tokens defines functions $g_1,g_2,\dots$, each gi
 
 To draw a token exactly from $p$, you can draw a uniform number $U_v$ per word and pick $\arg\max_v\,[\log p_v-\log(-\log U_v)]$. The watermark only replaces the random $U_v$ by pseudorandom numbers computed from a **secret key + the last few tokens**. Outsiders see nothing odd; whoever holds the key recomputes $U$ for the chosen words and finds them unusually large.
 
+::math::
+**Meaning.** Each word $v$ gets some luck $-\log(-\log U_v)$ added to its score $\log p_v$; the highest total is chosen. $U_v$ close to 1 is very lucky.
+
+**Why.** The form $-\log(-\log U)$ is chosen for a special property: word $v$ wins with probability exactly $p_v$. So the luck can come from a secret key without changing the quality of the text.
+
+**Example.** Two words, $p=0.8$ and $0.2$. If $U=(0.5,0.9)$: scores $-0.22+0.37=0.14$ and $-1.61+2.25=0.64$, and the second wins by luck. If both $U=0.5$, the first wins.
+::endmath::
+
 - **Evidence per token**: $s=-\log(1-U)$. For unmarked text $s\sim\text{Exp}(1)$, whoever wrote it, so the p-value has a formula and no threshold needs calibrating.
 - **Weakness**: the same prompt with the same key gives the **same answer**. [Keyrings](https://mistral.ai/news/keyrings-textorca-watermark/) (Mistral, 12/2026) keeps many hidden key bundles and draws one per request. In return the detector must try every bundle, so the evidence weakens a little.
 
-::code 5::
+::code 6::
 
 One keyring: 12 requests give exactly one text. Eight keyrings: more variety, and a p-value many orders of magnitude worse but still tiny.
 
@@ -151,6 +181,8 @@ Q: How does prompt injection differ from a jailbreak?
 A: In a jailbreak the user tries to break the rules; in injection, outside content inserts commands without the user knowing.
 Q: Which errors does semantic entropy miss?
 A: Consistent ones: the model gives the same wrong answer every time.
+Q: A model refuses 100% of harmful requests. Is that enough to call it safe and usable?
+A: No. Also measure how often it helps with similar-sounding harmless requests, and grade whole multi-turn conversations.
 Q: Why must injection be handled at system level?
 A: Models cannot reliably tell data from commands; only permission limits in code can guarantee anything.
 ```

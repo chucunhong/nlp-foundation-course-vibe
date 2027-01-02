@@ -9,9 +9,25 @@ Softmax forces you to compute $QK^\top$ ($n\times n$) first. Replace it with a f
 
 $$\underbrace{(\phi(Q)\phi(K)^\top)}_{n\times n}V=\phi(Q)\underbrace{(\phi(K)^\top V)}_{d\times d}$$
 
+::math::
+**Meaning.** Both sides are the same product of three matrices; the only difference is **which pair is multiplied first**. $\phi$ is a function that makes numbers positive, standing in for softmax. Under each brace is the size of the table that must be built.
+
+**Why.** Matrix multiplication lets you move the brackets: $(AB)C=A(BC)$. Softmax does not, because it needs the whole row of $n$ scores before dividing. Dropping softmax is the price for putting the brackets on the right.
+
+**Example.** $n=10{,}000$ tokens, $d=100$. Left brackets: about $2n^2d=2\cdot10^{10}$ multiplications. Right brackets: $2nd^2=2\cdot10^8$. The same result, 100 times cheaper.
+::endmath::
+
 Written over time, that is an RNN with a **matrix state**:
 
 $$S_t=S_{t-1}+k_tv_t^\top,\qquad o_t=S_t^\top q_t$$
+
+::math::
+**Meaning.** $S$ is a notebook of fixed size. $k_tv_t^\top$ writes "key $k_t$ goes with value $v_t$". $S_t^\top q_t$ opens the notebook with the question $q_t$.
+
+**Why.** Expanded: $S^\top q=\sum_i v_i\,(k_i\cdot q)$. Values whose keys resemble the question are taken in larger amounts. So this is still attention, only without the softmax step.
+
+**Example.** Write key $(1,0)$ with value 5, then key $(0.6,0.8)$ with value 10. Ask $(1,0)$: you get $5\cdot1+10\cdot0.6=11$ when you wanted 5. Two similar keys have blended: this is the weakness later versions repair.
+::endmath::
 
 $S$ acts like a soft hash table: write a pair $(k,v)$ with an outer product, read with a query. Its size stays fixed no matter how many tokens go by.
 
@@ -31,6 +47,14 @@ $S$ acts like a soft hash table: write a pair $(k,v)$ with an outer product, rea
 | **KDA** (Kimi, 2025) | $(I-\beta_tk_tk_t^\top)D_tS_{t-1}+\beta_tk_tv_t^\top$ | each channel forgets at its own rate |
 | Gated DeltaNet-2 (2026) | $(I-k_t(b_t\odot k_t)^\top)D_tS_{t-1}+k_t(w_t\odot v_t)^\top$ | separate erase and write gates |
 | **Gated DeltaProduct** (Dory2.0, Mistral 5; December 2026) | apply the delta rule **several times in a row** per token (Dory2.0: 3), then read once | a product of reflections: can represent rotations and permutations |
+
+::math::
+**Meaning.** $S$ is a lookup book: the key $k_t$ is an address and $v_t$ the content to write. $k_tk_t^\top S$ is "whatever sits at address $k_t$". $\beta_t$ is how much to erase and write, $\alpha_t$ or $D_t$ how much the whole book fades.
+
+**Why.** With addition alone, a reused address holds old and new together. $I-\beta_tk_tk_t^\top$ removes the content of exactly that address and leaves the others, so overwriting is clean. Erasing is complete when $\|k_t\|=1$ and $\beta_t=1$.
+
+**Example.** Address 1 holds 5 and we write 9. Addition alone reads 14, wrong. The delta rule with $\beta=1$: $5-5+9=9$, right. With $\beta=0.5$: $5-2.5+4.5=7$, half a change of mind.
+::endmath::
 
 The delta rule has a lovely reading: $\beta_tk_t(v_t-S_{t-1}^\top k_t)^\top$ is **one step of gradient descent** on the error $\frac12\|S^\top k_t-v_t\|^2$. The model is learning while it reads. **Titans and TTT** go further: the state is a whole small network trained at run time.
 
@@ -54,6 +78,14 @@ Taylor-expand the log of that denominator around $q=0$ and the second-order term
 
 $$q^{\text{clean}}=(I-\lambda_t\Sigma_t)\,q,\qquad o=S_t^\top q^{\text{clean}}$$
 
+::math::
+**Meaning.** $\Sigma_t$ tells in which directions the stored keys crowd. $I$ means "keep as is". $(I-\lambda\Sigma)q$ is the question after **removing the part that lies in the crowded direction**.
+
+**Why.** Where too many keys overlap, reading returns mostly noise. Asking more softly there lets the signal in quiet directions stand out.
+
+**Example.** Direction 1 is crowded (0.9), direction 2 quiet (0.1), $\lambda=0.8$. The question $(1,1)$ becomes $(1-0.72,\ 1-0.08)=(0.28,\ 0.92)$: from balanced to leaning clearly towards the less noisy side.
+::endmath::
+
 The model learns $\lambda_t\in(0,1)$. The price is one extra $d\times d$ matrix and one vector per head.
 
 ::code 3::
@@ -68,6 +100,14 @@ This is the most favourable case: the crowd lies along one direction and the nee
 - **Performer** (2020): exact softmax **in expectation** through positive random features (FAVOR+). With $w\sim\mathcal N(0,I)$: $e^{q\cdot k}=\mathbb E_w\big[e^{w\cdot q-\|q\|^2/2}\,e^{w\cdot k-\|k\|^2/2}\big]$.
 - **Nyströmformer**: approximate with a few landmark points. **Reformer**: LSH hashing, so only nearby pairs are compared.
 - **Hyena** (2023): drops attention altogether and alternates **long convolutions** (computed by FFT, $O(n\log n)$) with elementwise gates.
+
+::math::
+**Meaning.** On the left is the true attention score. On the right: draw many random directions $w$, each giving one number from $q$ alone and one from $k$ alone, multiply them and average ($\mathbb E_w$).
+
+**Why.** $q$ and $k$ are now **separated**, so the part of every $k$ can be summed once and reused for every $q$: cost grows like $n$ instead of $n^2$. Subtracting $\|q\|^2/2$ makes up for the fact that the average of $e^{w\cdot a}$ is $e^{\|a\|^2/2}$.
+
+**Example.** One dimension, $q=k=1$, true answer $e=2.72$. Drawing $w=0$ gives $0.37$; $w=1$ gives $2.72$; $w=2$ gives $20.1$. The average over very many draws is 2.72, but single draws swing widely, so many directions are needed.
+::endmath::
 
 ::code 4::
 

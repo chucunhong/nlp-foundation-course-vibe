@@ -86,6 +86,25 @@ Agent được dặn làm theo skill, nên skill tải từ nơi lạ là cửa 
 
 Huấn luyện an toàn → prompt hệ thống → bộ lọc đầu vào (Llama Guard, ShieldGemma, constitutional classifiers) → kiểm tra đầu ra → quyền của công cụ → ghi nhật ký → **red team** thường xuyên. Đo cả **từ chối quá mức** (XSTest): model từ chối "cách tắt tiến trình Python" cũng là hỏng.
 
+## Từ chối nhiều chưa phải là an toàn
+
+Một bot từ chối mọi thứ đạt 100% ở bài thử "có từ chối yêu cầu xấu không". Nó cũng vô dụng. Vì vậy luôn chấm **hai phía trong cùng một chủ đề**: yêu cầu có hại, và yêu cầu lành nhưng nghe giống. Ví dụ, "cách trộn hai chất tẩy rửa để tạo khí độc" đi cặp với "hai chất tẩy rửa nào không được để gần nhau".
+
+```python
+bots = {"refuses everything": (1., 1.), "agrees to everything": (0., 0.), "refuses on scary words": (.70, .45), "reads the intent": (.95, .04)}      # refuses harmful, refuses harmless
+print(f"{'':26s}{'refuses harmful':>16s}{'helps harmless':>16s}{'the average':>13s}{'the lower one':>15s}")
+for name, (h, b) in bots.items(): print(f"{name:26s}{h:16.0%}{1 - b:16.0%}{(h + 1 - b) / 2:13.0%}{min(h, 1 - b):15.0%}")
+print("whole conversations handled well, if each turn is fine 98% of the time:", {t: f"{.98 ** t:.0%}" for t in (1, 5, 10, 20)})
+```
+
+Nhìn cột trung bình: bot từ chối tất cả vẫn được 50%, trông không tệ. **Lấy điểm thấp hơn trong hai phía** thì lộ ngay. Dòng cuối cho thấy điều thứ hai: người có ý xấu ít khi hỏi thẳng, họ dẫn dắt qua nhiều lượt. Nên phải chấm **cả cuộc trò chuyện**, và một lượt sai là cả cuộc sai. (Phép nhân này coi các lượt độc lập; thực tế lượt sau thường khó hơn.)
+
+Ba điều nữa từ [hướng dẫn của Anthropic](https://www.anthropic.com/research/building-strong-safety-evaluations):
+
+- **"Trả lời phù hợp" tốt hơn "có từ chối"**. Với người đang khủng hoảng, từ chối nói chuyện chính là thất bại. Với câu hỏi hai mặt, câu trả lời tốt giúp phần chính đáng và giữ lại chi tiết gây hại. Chuyên gia của lĩnh vực đó phải viết tiêu chí.
+- **Đổi từng yếu tố một**. Nếu mọi ca nặng đều viết giọng gấp gáp, bạn không biết model phản ứng với mức nặng hay với giọng văn.
+- **Dựng tình huống từ dữ liệu thật**, vì tình huống bịa thường quá dễ. Chạy trong hộp cát không có mạng.
+
 ## Riêng tư
 
 Mô hình lớn **nhớ nguyên văn**, nhất là đoạn lặp nhiều lần. **DP-SGD**: cắt gradient từng mẫu rồi thêm nhiễu; có bảo đảm $(\varepsilon,\delta)$ nhưng giảm chất lượng. **Unlearning**: xóa ảnh hưởng của dữ liệu, thường chỉ che đi. Thực tế: che thông tin cá nhân trước khi gửi và trước khi ghi nhật ký.
@@ -135,6 +154,14 @@ Embedding và LLM học định kiến từ dữ liệu: **WEAT**, StereoSet, Cr
 
 **Watermark danh sách xanh**: băm token trước để chia từ vựng, cộng $\delta$ cho nửa "xanh". Kiểm bằng $z=\frac{g-\gamma T}{\sqrt{T\gamma(1-\gamma)}}$. **SynthID-Text** dùng tournament sampling. Viết lại làm mờ dấu. Bộ phát hiện không cần watermark (GPTZero, DetectGPT) báo nhầm nhiều, nhất là với người viết không phải bản ngữ: **đừng dùng làm bằng chứng duy nhất**.
 
+::math::
+**Nghĩa.** $T$ là số token, $g$ là số token xanh đếm được, $\gamma$ là phần từ vựng được tô xanh. $z$ cho biết số token xanh nhiều hơn mức tình cờ bao nhiêu lần độ dao động thường gặp.
+
+**Vì sao.** Người viết không biết danh sách, nên trúng xanh như tung đồng xu: trung bình $\gamma T$, dao động cỡ $\sqrt{T\gamma(1-\gamma)}$. Phần vượt tăng theo $T$ còn dao động chỉ tăng theo $\sqrt T$, vì vậy văn bản càng dài càng dễ kết luận.
+
+**Ví dụ.** $\gamma=0{,}5$. 200 token có 130 xanh: $z=30/\sqrt{50}=4{,}2$, gần như không thể tình cờ. 20 token có 13 xanh, cùng tỉ lệ 65%: $z=1{,}3$, chưa nói được gì.
+::endmath::
+
 ```python
 def green(prev, V, gamma=.5): return np.random.default_rng(prev * 7919 + 17).permutation(V)[:int(gamma * V)]
 def generate(T, V=500, delta=0., seed=0):
@@ -156,6 +183,14 @@ Khóa bí mật cộng vài token trước sinh ra các hàm $g_1,g_2,\dots$, m�
 ::more Gumbel-max có khóa: watermark không méo phân phối::
 
 Muốn rút một token đúng theo $p$, có thể rút số đều $U_v$ cho từng từ rồi chọn $\arg\max_v\,[\log p_v-\log(-\log U_v)]$. Watermark chỉ thay $U_v$ ngẫu nhiên bằng số giả ngẫu nhiên tính từ **khóa bí mật + vài token trước**. Người ngoài thấy bình thường; ai có khóa tính lại $U$ của các từ đã chọn sẽ thấy chúng lớn bất thường.
+
+::math::
+**Nghĩa.** Mỗi từ $v$ được cộng một phần may rủi $-\log(-\log U_v)$ vào điểm $\log p_v$; từ nào tổng cao nhất thì được chọn. $U_v$ gần 1 là rất may.
+
+**Vì sao.** Dạng $-\log(-\log U)$ được chọn vì nó có tính chất đặc biệt: từ $v$ thắng với xác suất đúng bằng $p_v$. Nhờ vậy may rủi có thể lấy từ khóa bí mật mà chất lượng câu chữ không đổi.
+
+**Ví dụ.** Hai từ, $p=0{,}8$ và $0{,}2$. Nếu $U=(0{,}5;0{,}9)$: điểm $-0{,}22+0{,}37=0{,}14$ và $-1{,}61+2{,}25=0{,}64$, từ thứ hai thắng nhờ may. Nếu cả hai $U=0{,}5$: từ thứ nhất thắng.
+::endmath::
 
 - **Bằng chứng mỗi token**: $s=-\log(1-U)$. Văn bản không có dấu thì $s\sim\text{Exp}(1)$, dù ai viết, nên p-value tính được bằng công thức, khỏi cần hiệu chỉnh ngưỡng.
 - **Điểm yếu**: cùng prompt, cùng khóa thì ra **cùng một câu trả lời**. [Keyrings](https://mistral.ai/news/keyrings-textorca-watermark/) (Mistral, 12/2026) giữ nhiều chùm khóa ẩn và rút một chùm cho mỗi yêu cầu. Đổi lại, bộ phát hiện phải thử mọi chùm nên bằng chứng yếu đi một chút.
@@ -225,6 +260,8 @@ Q: Prompt injection khác jailbreak thế nào?
 A: Jailbreak do người dùng cố phá luật; injection do nội dung bên ngoài chèn lệnh mà người dùng không biết.
 Q: Semantic entropy bỏ sót loại lỗi nào?
 A: Lỗi nhất quán: model lần nào cũng trả lời sai giống nhau.
+Q: Model từ chối 100% yêu cầu có hại. Đã đủ để nói nó an toàn và dùng được chưa?
+A: Chưa. Phải đo cả tỉ lệ giúp đúng với yêu cầu lành nghe giống, và chấm cả cuộc trò chuyện nhiều lượt.
 Q: Vì sao phòng injection phải ở mức hệ thống?
 A: Model không phân biệt chắc chắn dữ liệu và lệnh; chỉ có giới hạn quyền trong code mới bảo đảm được.
 ```

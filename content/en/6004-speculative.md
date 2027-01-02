@@ -21,6 +21,14 @@ With per-token acceptance $a$ and $k$ drafted tokens, each large-model pass yiel
 
 $$\frac{1-a^{k+1}}{1-a}$$
 
+::math::
+**Meaning.** The average number of tokens gained each time the large model runs. $a$ is the chance that a draft token is accepted, $k$ the number of draft tokens.
+
+**Why.** Draft token $j$ is kept only if it and all before it are accepted: probability $a^j$. Add 1 token the large model always supplies itself. The sum $1+a+a^2+\dots+a^k$ is a geometric series, which shortens to the fraction above.
+
+**Example.** $a=0.5$, $k=3$: $1+0.5+0.25+0.125=1.875$. By the formula: $(1-0.0625)/0.5=1.875$, the same. A 4th draft token would add only 0.06.
+::endmath::
+
 tokens. For $a=0.8,k=4$: 3.36. Subtract the cost of drafting.
 
 ::code 2::

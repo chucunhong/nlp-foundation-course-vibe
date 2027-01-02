@@ -31,6 +31,14 @@ Chọn model là bài toán **đủ tốt với giá thấp nhất**, không ph�
 
 $$\text{chi phí}=n_{\text{mới}}\,p_{\text{vào}}+n_{\text{cache}}\,p_{\text{đọc cache}}+n_{\text{ra}}\,p_{\text{ra}}$$
 
+::math::
+**Nghĩa.** Ba loại token, ba giá: token vào mới, token vào đọc lại từ cache, token ra. $n$ là số lượng, $p$ là giá mỗi token.
+
+**Vì sao.** Đọc cache rẻ vì máy lấy lại kết quả đã tính. Token ra đắt nhất vì phải sinh từng cái một, còn token vào được xử lý cả loạt.
+
+**Ví dụ.** Giá giả định cho một triệu token: vào 4 đô, đọc cache 0,2 đô, ra 20 đô. Một câu có 1.000 token mới, 10.000 token cache, 500 token ra: $0{,}004+0{,}002+0{,}010=0{,}016$ đô. Phần ra ít token nhất mà tốn nhất.
+::endmath::
+
 $n_{ra}$ **gồm cả phần suy nghĩ** dù bạn không thấy. Giá ví dụ dưới đây lấy từ [bảng giá Claude](https://platform.claude.com/docs/en/about-claude/pricing) tháng 12/2026; giá đổi thường xuyên, hãy thay số của bạn.
 
 ```python
@@ -74,9 +82,43 @@ Quyết định nằm ở **mức sử dụng**, không ở giá GPU. Nhớ cộ
 
 $$\text{VRAM}\approx\underbrace{N\cdot\tfrac{\text{bit}}{8}}_{\text{trọng số}}+\underbrace{\text{số câu}\times\text{độ dài}\times 2L\,n_{kv}\,d_{head}\cdot 2}_{\text{KV cache, 16 bit}}+\text{dự phòng 10\%}$$
 
+::math::
+**Nghĩa.** Bộ nhớ = chỗ cho **trọng số** (cố định) + chỗ cho **KV cache** (tăng theo số người dùng và độ dài) + một ít dự phòng. $N$ là số tham số.
+
+**Vì sao.** Chia 8 để đổi bit ra byte. Hai số 2 ở phần cache: một cho K và V, một cho 2 byte mỗi số. Trọng số chỉ nạp một lần, nhưng mỗi cuộc trò chuyện phải có cache riêng.
+
+**Ví dụ.** Model 8 tỷ tham số ở 4 bit: 4 GB. Cache với $L=32$, $n_{kv}=8$, $d_{head}=128$: 131.072 byte mỗi token; 4 câu × 8.000 token là 4,2 GB. Cộng 10%: khoảng 9 GB. Vừa card 12 GB, nhưng 8 câu cùng lúc thì không.
+::endmath::
+
 ::play fit::
 
 > **Bẫy:** điểm benchmark công khai cao không bảo đảm gì cho việc của bạn: đề có thể đã lọt vào dữ liệu huấn luyện, prompt được chỉnh riêng ([[benchmark]]). Bộ 100 câu của chính bạn đáng tin hơn.
+
+::more Dữ liệu nhạy cảm: suy luận bảo mật::
+
+Mã hóa thông thường bảo vệ dữ liệu khi **truyền** và khi **lưu**. Lúc model đọc câu hỏi thì dữ liệu vẫn phải được giải mã, và ai kiểm soát máy đó có thể đọc được. **Suy luận bảo mật** (confidential inference) thu hẹp chỗ hở này:
+
+1. Việc giải mã chỉ diễn ra trong một vùng cách ly nhỏ, có bộ nhớ được bảo vệ.
+2. Vùng đó đưa ra **bằng chứng** (attestation): một mã băm cho biết đang chạy đúng phần mềm nào.
+3. Máy chủ giữ khóa kiểm tra bằng chứng, khớp thì mới trao khóa giải mã.
+
+Cách này cũng bảo vệ trọng số của model. Nó không chống được mọi thứ: bạn vẫn phải tin phần cứng, tin đoạn mã đã được duyệt, và câu trả lời vẫn có thể lộ thông tin. [Bài viết của Anthropic](https://www.anthropic.com/research/confidential-inference-trusted-vms) mô tả một thiết kế và nói rõ đó mới là nghiên cứu ban đầu. Khi chọn nhà cung cấp, hãy hỏi: dữ liệu được giải mã ở đâu, ai xem được, giữ bao lâu, và có bằng chứng gì.
+
+::end::
+
+::more Đổi sang model khác: prompt không tự chuyển theo::
+
+Prompt đã được chỉnh, dù vô tình, cho đúng một model. Đổi model, kể cả lên **phiên bản mới hơn của cùng dòng**, điểm có thể tụt. [Một ví dụ được kể lại](https://applied-llms.org/): chuyển giữa hai bản gpt-3.5-turbo làm việc phân loại ý định giảm 10%.
+
+1. Ghim phiên bản đang chạy; ghi lại ngày nó bị ngừng.
+2. Chạy bộ kiểm thử với prompt **y nguyên** trên model mới, rồi đọc các câu **mới hỏng**.
+3. **Bỏ bớt trước khi thêm**: nhiều câu nhắc được viết để chữa tật của model cũ, và có thể gây hại ở model mới.
+4. Đo lại cả độ dài, chi phí, tỉ lệ từ chối, định dạng và lời gọi công cụ, không chỉ độ đúng.
+5. Chạy ngầm song song, rồi chuyển dần ([[van-hanh]]).
+
+Để đỡ phụ thuộc một nhà cung cấp, đặt một **cổng model** (gateway) ở giữa: một địa chỉ chung lo khóa, hạn mức, ghi nhật ký, thử lại và chuyển dự phòng. Nó giúp đổi địa chỉ dễ hơn, nhưng **không** thay được bước 2 và 3.
+
+::end::
 
 ```quiz
 Q: Vì sao nên thử model mạnh nhất trước?

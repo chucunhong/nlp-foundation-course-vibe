@@ -19,6 +19,14 @@ RL for maths is one turn: ask, think, answer, grade. Agents take dozens of steps
 - Branch from the middle of a run and compare outcomes (tree style).
 - Reward intermediate milestones; beware agents that only farm milestones.
 
+::math::
+**Meaning.** $V(s)$ predicts "how much is still to come from here". $\delta_t$ is the **surprise** of one step: the reward received plus the new prediction minus the old one. $\hat A_t$ adds up later surprises, lighter the further away: how much better than expected this action was.
+
+**Why.** $\lambda=0$ trusts only the next step: little noise, but wrong if $V$ is poor. $\lambda=1$ trusts the full real outcome: unbiased, but noisy because it includes the luck of every later step. A $\lambda$ in between is a compromise.
+
+**Example.** Three steps with rewards 0, 0, 1, predictions 0.5, 0.4, 0.8, and $\gamma=1$. Surprises: $-0.1$, $0.4$, $0.2$. The first step with $\lambda=0.5$: $-0.1+0.2+0.05=0.15$. $\lambda=0$: $-0.1$. $\lambda=1$: $0.5$, exactly the outcome 1 minus the prediction 0.5.
+::endmath::
+
 **By hand:** $\gamma=\lambda=1$, $V=(0.5,0.8,0.2)$, final reward 0. $\delta=(0.3,-0.6,-0.2)$. Step 2 is blamed most: that is where the chances fell from 0.8 to 0.2.
 
 ::code 1::
@@ -47,6 +55,14 @@ RL for agents usually **throws away** the text returned by tools: it is masked o
 
 $$\mathcal L=\mathcal L_{\text{RL}}(\text{action tokens})+\lambda\,\mathcal L_{\text{CE}}(\text{observation tokens}),\qquad \lambda\in[0.01,\,0.05]$$
 
+::math::
+**Meaning.** Total loss = learning to **act** (RL on actions) + a little learning to **predict consequences** (guessing the text the environment returns). $\lambda$ weighs the second part.
+
+**Why.** Whoever can predict consequences chooses better actions. $\lambda$ must stay small because this is a side exercise; the main goal is still to finish the job.
+
+**Example.** The RL part is 0.5, the prediction part 2, $\lambda=0.02$: total $0.5+0.04=0.54$. The side exercise contributes only about 7%.
+::endmath::
+
 The agent becomes both the actor and a **world model** of its environment. It costs almost nothing extra: the probabilities of those tokens were already computed in the forward pass. Seen another way, this is RL in which observation tokens have a constant advantage of $\lambda$. **Failed** runs still teach something, because the environment still answered.
 
 ::code 2::
@@ -72,15 +88,33 @@ A deep-research agent may search over 100 times for one question, so training on
 - **Tokens must match exactly** between generation and learning: re-tokenizing the text can give different ids and corrupt gradients.
 - Frameworks: verl, OpenRLHF, SkyRL, slime, prime-rl, TRL.
 
+::more Why not make every machine wait?::
+
+Agent episodes differ greatly in length: some finish in ten seconds, others run for ten minutes or more. If the whole batch must finish before learning starts, every machine waits for the **slowest** one. The asynchronous way: a finished slot starts a new episode at once, and the learner takes whatever is ready.
+
+::code 3::
+
+Much faster, at the price that episodes were written by an **older** model. Here they are only one version old on average; the faster the learner, the older they get. Three ways to keep this harmless: drop episodes that are too old, limit the queue length, or correct with importance ratios ([[rl-suy-luan]]). One point is easy to miss: **short episodes finish first**, so the earliest batches lean towards short ones. [Hugging Face's survey](https://huggingface.co/blog/async-rl-training-landscape) compares 16 open-source libraries, and nearly all arrived at this same design.
+
+::end::
+
 ::more The sampling engine and the learner are not the same model::
 
 Answers are generated with vLLM (possibly in 8 bits), gradients are computed with PyTorch in 16 bits. The weights are equal but token probabilities differ slightly, so RL that *thinks* it is on-policy is really off-policy, and it can collapse. **TIS** (truncated importance sampling, 2025) multiplies the gradient by a ratio with an upper cap:
 
 $$w=\min\!\left(\frac{\pi_{\text{learner}}(y)}{\pi_{\text{sampler}}(y)},\ \rho\right)$$
 
+::math::
+**Meaning.** The sampler wrote the tokens, but the learner is the one that must learn. The ratio of the two probabilities corrects for the difference; the $\min$ with $\rho$ sets a ceiling.
+
+**Why.** A token the learner finds likelier than the sampler did was drawn too rarely, so it counts more. The ceiling is there because one huge ratio would make the whole batch follow a single token.
+
+**Example.** $\rho=2$. Learner 0.30, sampler 0.20: $w=1.5$. Learner 0.30, sampler 0.01: the ratio is 30, capped at 2.
+::endmath::
+
 The cap is one-sided: large ratios are cut so that one token cannot dominate the batch, small ones are left alone. This differs from PPO's clipping ([[rl-suy-luan]]), which compares the *new* model with the *old* one; TIS compares two **engines**.
 
-::code 3::
+::code 4::
 
 With no mismatch the three columns are equal. As mismatch grows, ignoring it gets worse and worse; the full ratio is right on average but noisy; the cap accepts a little bias to cut the noise and gives the smallest error.
 
@@ -121,7 +155,7 @@ Three lessons that apply to any agent RL:
 - **Reward efficiency only after correctness.** A correct run gets a bonus for using fewer tool calls: $0.1\cdot\text{clip}(1-n/30,\,0,\,1)$. A failed run gets nothing, so the model does not learn to give up quickly.
 - **Scores depend on the deadline.** With a one-hour limit the adapter clearly beat the base model (70.8% versus 56.2% of tasks solved at least once in three tries); with four hours the two were close, and the adapter only saved tokens. Always ask for the time limit when reading an agent score.
 
-::code 4::
+::code 5::
 
 ::end::
 

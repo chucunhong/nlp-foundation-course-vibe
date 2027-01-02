@@ -9,6 +9,14 @@ A hard label says "the answer is cat". The teacher's distribution says "cat 0.8,
 
 $$\mathcal L=T^2\,D_{KL}\big(p_{teacher}^{(T)}\,\|\,p_{student}^{(T)}\big)$$
 
+::math::
+**Meaning.** It measures how far the student is from the teacher after both distributions have been **softened** by the temperature $T$.
+
+**Why.** $T>1$ lifts the secondary answers, so the student sees what the teacher considers "nearly right". Softening also shrinks the gradient by about $1/T^2$, so we multiply by $T^2$ to keep the pull unchanged.
+
+**Example.** Teacher logits $(5,3,0)$ for cat, tiger, car. $T=1$: 88%, 12%, 0.6%. $T=3$: 59%, 30%, 11%. The second version says far more clearly that a tiger is closer to a cat than a car is.
+::endmath::
+
 ## Forward or reverse?
 
 A small student cannot match the teacher everywhere and must choose: forward KL **covers all modes** (even saying what the teacher would not), reverse KL **commits to one mode** (says less, but surely). For text generation reverse KL usually fits better (**MiniLLM**).
@@ -42,6 +50,11 @@ Origin: **GKD** (2023). Compared with RL: RL gives one number for the whole answ
 ## On-policy self-distillation (OPSD, 2026)
 
 No larger teacher needed: **the same model given extra information** (a worked solution, error feedback, hints) teaches itself without that information. Combined with GRPO this gives **SDPG** and relatives: RL says right or wrong, self-distillation says where it went wrong.
+
+Two concrete recipes, which differ in the extra thing shown:
+
+- **SDFT** (arXiv [2601.19897](https://arxiv.org/abs/2601.19897)): show **a worked example**. Used in place of SFT when all you have is demonstrations. Because the model learns on its own words, it forgets less of what it knew.
+- **SDPO** (arXiv [2601.20802](https://arxiv.org/abs/2601.20802)): show **the error message** from the previous attempt, for example from running code. A score of 0 only says "wrong", while the error message says where.
 
 ## When OPD fails
 

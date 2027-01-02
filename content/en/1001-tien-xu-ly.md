@@ -41,6 +41,14 @@ The fewest insertions, deletions and substitutions that turn one string into ano
 
 $$D_{i,j}=\min\begin{cases}D_{i-1,j}+1&\text{delete}\\D_{i,j-1}+1&\text{insert}\\D_{i-1,j-1}+[a_i\ne b_j]&\text{substitute or keep}\end{cases}$$
 
+::math::
+**Meaning.** $D_{i,j}$ is the fewest edits that turn the first $i$ letters of word $a$ into the first $j$ letters of word $b$. $[a_i\ne b_j]$ is 1 if the two letters differ and 0 if they match.
+
+**Why.** The last letter can be handled in only three ways: delete, insert, or replace/keep. Each leads to a **smaller problem already solved**, so we just take the cheapest.
+
+**Example.** "ba" into "bà". We know $D_{1,1}=0$ (b matches b) and $D_{1,2}=D_{2,1}=1$. So $D_{2,2}=\min(1+1,\ 1+1,\ 0+1)=1$: one replacement does it.
+::endmath::
+
 ::code 3::
 
 The same algorithm over **words** gives **WER**, the speech-recognition metric; over **characters** it gives **CER**.

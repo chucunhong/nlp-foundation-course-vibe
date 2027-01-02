@@ -24,6 +24,14 @@ Chia vector thành các cặp $(x_{2i},x_{2i+1})$, coi mỗi cặp là điểm t
 
 $$\begin{pmatrix}x'_{2i}\\x'_{2i+1}\end{pmatrix}=\begin{pmatrix}\cos p\theta_i&-\sin p\theta_i\\\sin p\theta_i&\cos p\theta_i\end{pmatrix}\begin{pmatrix}x_{2i}\\x_{2i+1}\end{pmatrix}$$
 
+::math::
+**Nghĩa.** Ma trận $\cos,\sin$ này là phép **quay** một điểm trên mặt phẳng. Token ở vị trí $p$ bị quay góc $p\,\theta_i$. Mỗi cặp số $i$ có tốc độ quay riêng, như kim giây, kim phút, kim giờ.
+
+**Vì sao.** Attention chỉ nhìn **góc giữa** hai vector. Quay cả hai thêm cùng một góc thì góc giữa chúng không đổi, nên kết quả chỉ còn phụ thuộc khoảng cách giữa hai token. Nhiều tốc độ quay để phân biệt được cả khoảng cách gần lẫn xa.
+
+**Ví dụ.** Cho mỗi vị trí quay $90°$. Điểm $(1,0)$ ở vị trí 1 thành $(0,1)$, ở vị trí 2 thành $(-1,0)$: lệch nhau $90°$. Hai token ở vị trí 5 và 6 cũng lệch nhau đúng $90°$.
+::endmath::
+
 **Phép màu:** xoay $q$ góc $m\theta$ và $k$ góc $n\theta$ thì tích vô hướng chỉ phụ thuộc $(m-n)\theta$. Mã hóa tuyệt đối cho từng token, nhưng attention thấy vị trí **tương đối**. Không thêm tham số, không đổi độ dài vector.
 
 **Tính tay:** $d=2,\theta=1$ rad. $q=k=(1,0)$ ở vị trí 3 và 1: $q'=(\cos3,\sin3)$, $k'=(\cos1,\sin1)$, tích $=\cos(3-1)=\cos2=-0.416$. Ở vị trí 103 và 101 vẫn là $\cos2$.

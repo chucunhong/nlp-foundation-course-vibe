@@ -12,6 +12,14 @@ Vì sao GPU mạnh gấp đôi mà chữ ra không nhanh gấp đôi? Vì hầu 
 
 $$\text{tốc độ đạt được}=\min(\text{đỉnh tính toán},\ \text{băng thông}\times I)\qquad I=\frac{\text{số phép tính}}{\text{số byte đọc}}$$
 
+::math::
+**Nghĩa.** Tốc độ thật bị giới hạn bởi bên chậm hơn: **đầu bếp** (tính toán) hoặc **người bưng nguyên liệu** (băng thông). $I$ là số phép tính làm được trên mỗi byte mang tới.
+
+**Vì sao.** Dùng $\min$ vì hai việc chạy nối nhau, nhanh một bên không cứu được bên kia. $I$ nhỏ nghĩa là mang tới một lần chỉ dùng được chút ít, nên bếp ngồi chờ.
+
+**Ví dụ.** Chip đạt đỉnh 1.000 nghìn tỷ phép/giây, bộ nhớ 3 nghìn tỷ byte/giây. Sinh từng token có $I\approx2$: chỉ được $3\cdot2=6$ nghìn tỷ phép/giây, 0,6% sức chip. Muốn dùng hết chip cần $I\ge333$, nên phải gộp nhiều câu.
+::endmath::
+
 $I$ là **cường độ tính toán**. Mỗi chip có điểm gãy $I^*=\text{đỉnh}/\text{băng thông}$: dưới đó bị chặn bởi bộ nhớ, trên đó bị chặn bởi tính toán.
 
 | Chip | bf16 (PFLOP/s, dày) | Bộ nhớ | Băng thông | $I^*$ |

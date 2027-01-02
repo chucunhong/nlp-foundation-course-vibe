@@ -42,11 +42,27 @@ An imperfect judge **biases** the pass rate. Knowing TPR and TNR you can correct
 
 $$\hat\theta=\frac{\hat p_{\text{judge}}+TNR-1}{TPR+TNR-1}$$
 
+::math::
+**Meaning.** $\hat p$ is the pass rate the judge reports, $\hat\theta$ our estimate of the **true** one. TPR: good answers marked as passing. TNR: bad answers marked as failing.
+
+**Why.** The judge says "pass" for two reasons: good answers judged correctly and bad answers judged wrongly. So $\hat p=\theta\cdot TPR+(1-\theta)(1-TNR)$. Solving for $\theta$ gives the formula above.
+
+**Example.** In truth 50% pass, TPR 0.9, TNR 0.8. The judge will report $0.5\cdot0.9+0.5\cdot0.2=0.55$. Corrected: $(0.55+0.8-1)/(0.9+0.8-1)=0.35/0.7=0.5$, the truth.
+::endmath::
+
 **By hand:** the judge reports 80% pass, TPR 0.95, TNR 0.7: $\frac{0.8+0.7-1}{0.65}=0.77$.
 
 **PPI** (prediction-powered inference): machine-grade all $N$, human-grade a small $n$, and use the difference as a correction:
 
 $$\hat\theta=\underbrace{\frac1N\sum_{i}f(x_i)}_{\text{machine, everything}}+\underbrace{\frac1n\sum_{j}\big(y_j-f(x_j)\big)}_{\text{correction from human labels}}$$
+
+::math::
+**Meaning.** $f(x)$ is the machine's score and $y$ the human's. Take the machine's average over all $N$ samples and add the **average gap** between human and machine measured on $n$ samples.
+
+**Why.** The machine scores many items, so there is little noise, but it may be biased. People are right but few. Using people only to measure the machine's bias gives both benefits.
+
+**Example.** The machine scores 10,000 answers, average 0.80. On 200 answers also scored by people: machine 0.78, people 0.70, a gap of $-0.08$. Result: $0.80-0.08=0.72$.
+::endmath::
 
 ::code 1::
 
@@ -67,6 +83,14 @@ Using the judge alone gives a **narrow but wrong** interval. PPI is right and na
 ## Ranking from matches: Elo and Bradley–Terry
 
 $$P(i\succ j)=\frac{1}{1+10^{(R_j-R_i)/400}}$$
+
+::math::
+**Meaning.** $R_i,R_j$ are the ratings of the two sides. The formula gives the probability that $i$ beats $j$ from the difference alone.
+
+**Why.** A difference of 0 gives $10^0=1$, hence $1/2$. The 400 and the base 10 are chess conventions: 400 points ahead means odds of 10 to 1. It is still the familiar $\sigma$ function on another scale.
+
+**Example.** 200 points ahead: $1/(1+10^{-0.5})=0.76$. 400 points ahead: $1/(1+0.1)=0.91$.
+::endmath::
 
 A 100-point gap means winning 64%. Bradley–Terry fits all matches at once, so unlike Elo it does not depend on their order.
 
@@ -94,6 +118,14 @@ A ranking is really a prediction, so grade it by predicting matches **not used t
 **A common mistake: 200 questions but only 20 passages.** Ten questions about one passage tend to be right or wrong together, so you do not have 200 independent samples. The clustered standard error sums the deviations **inside each cluster first and squares afterwards**:
 
 $$\text{SE}_{\text{cluster}}=\frac1n\sqrt{\sum_{c}\Big(\sum_{i\in c}(x_i-\bar x)\Big)^2}$$
+
+::math::
+**Meaning.** SE is the error of the average score. $x_i-\bar x$ is how far question $i$ is from the average; $c$ runs over clusters (questions sharing a passage).
+
+**Why.** Questions in one cluster tend to deviate **in the same direction**, so they do not cancel. Adding within the cluster before squaring preserves this: $(0.5+0.5)^2=1$ is larger than $0.5^2+0.5^2=0.5$.
+
+**Example.** 4 questions, 2 clusters: both right in cluster 1, both wrong in cluster 2. Deviations are $\pm0.5$. Treated as 4 independent questions: $\frac14\sqrt{4\cdot0.25}=0.25$. By cluster: $\frac14\sqrt{1+1}=0.35$. We know less than we thought.
+::endmath::
 
 ::code 3::
 

@@ -28,6 +28,14 @@ Loss falls as a **power** of resources, so regularly that it can be predicted be
 
 $$L(N,D)=E+\frac{A}{N^{\alpha}}+\frac{B}{D^{\beta}}$$
 
+::math::
+**Meaning.** Loss = the part **nobody can avoid** ($E$) + the part due to a **model that is too small** + the part due to **too little data**.
+
+**Why.** Measurements show that each doubling of $N$ shrinks the second part by the same ratio; that is exactly the power law $1/N^\alpha$. The two parts are separate, so raising only one makes the other a bottleneck: both must grow.
+
+**Example.** With $\alpha=0.3$: a model twice as large leaves $2^{-0.3}=81\%$ of the second part; 10 times larger leaves 50%. Halving it costs 10 times more, which is why progress is so expensive.
+::endmath::
+
 $N$ parameters, $D$ tokens, $E$ the irreducible entropy of language. Cost is $C\approx6ND$ FLOP.
 
 - **Kaplan 2020**: favour bigger models.

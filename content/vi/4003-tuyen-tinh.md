@@ -14,9 +14,25 @@ Softmax buộc phải tính $QK^\top$ ($n\times n$) trước. Thay nó bằng h�
 
 $$\underbrace{(\phi(Q)\phi(K)^\top)}_{n\times n}V=\phi(Q)\underbrace{(\phi(K)^\top V)}_{d\times d}$$
 
+::math::
+**Nghĩa.** Hai vế là cùng một phép nhân ba ma trận, chỉ khác **nhân cặp nào trước**. $\phi$ là một hàm làm các số thành dương, đứng thay cho softmax. Số dưới ngoặc là cỡ của bảng phải tạo ra.
+
+**Vì sao.** Phép nhân ma trận cho phép đổi chỗ dấu ngoặc: $(AB)C=A(BC)$. Softmax thì không cho, vì phải có đủ cả hàng $n$ điểm mới chia được. Bỏ softmax là để được đặt ngoặc bên phải.
+
+**Ví dụ.** $n=10.000$ token, $d=100$. Ngoặc trái: khoảng $2n^2d=2\cdot10^{10}$ phép nhân. Ngoặc phải: $2nd^2=2\cdot10^8$. Kết quả y hệt, rẻ hơn 100 lần.
+::endmath::
+
 Viết theo thời gian, đó là một RNN có **trạng thái ma trận**:
 
 $$S_t=S_{t-1}+k_tv_t^\top,\qquad o_t=S_t^\top q_t$$
+
+::math::
+**Nghĩa.** $S$ là một cuốn sổ cỡ cố định. $k_tv_t^\top$ ghi vào sổ "khóa $k_t$ ứng với giá trị $v_t$". $S_t^\top q_t$ lật sổ bằng câu hỏi $q_t$.
+
+**Vì sao.** Khai triển ra: $S^\top q=\sum_i v_i\,(k_i\cdot q)$. Giá trị nào có khóa giống câu hỏi thì được lấy nhiều. Vậy nó vẫn là attention, chỉ thiếu bước softmax.
+
+**Ví dụ.** Ghi khóa $(1,0)$ với giá trị 5, rồi khóa $(0{,}6;0{,}8)$ với giá trị 10. Hỏi $(1,0)$: được $5\cdot1+10\cdot0{,}6=11$, trong khi ta muốn 5. Hai khóa na ná đã lẫn vào nhau: đây là điểm yếu mà các bản sau đi sửa.
+::endmath::
 
 $S$ giống một bảng băm mềm: ghi cặp $(k,v)$ bằng tích ngoài, đọc bằng query. Kích thước không đổi dù đọc bao nhiêu token.
 
@@ -36,6 +52,14 @@ $S$ giống một bảng băm mềm: ghi cặp $(k,v)$ bằng tích ngoài, đ�
 | **KDA** (Kimi, 2025) | $(I-\beta_tk_tk_t^\top)D_tS_{t-1}+\beta_tk_tv_t^\top$ | mỗi kênh quên một tốc độ |
 | Gated DeltaNet-2 (2026) | $(I-k_t(b_t\odot k_t)^\top)D_tS_{t-1}+k_t(w_t\odot v_t)^\top$ | tách cổng xóa và cổng ghi |
 | **Gated DeltaProduct** (Dory2.0, Mistral 5; 12/2026) | áp quy tắc delta **nhiều lần liền** cho mỗi token (Dory2.0: 3), rồi đọc một lần | tích của nhiều phép phản xạ: biểu diễn được phép quay, hoán vị |
+
+::math::
+**Nghĩa.** $S$ là cuốn sổ tra: khóa $k_t$ là địa chỉ, $v_t$ là nội dung ghi vào. $k_tk_t^\top S$ là "thứ đang nằm ở địa chỉ $k_t$". $\beta_t$ là mức xóa rồi ghi, $\alpha_t$ hoặc $D_t$ là mức phai của cả cuốn sổ.
+
+**Vì sao.** Chỉ cộng thì địa chỉ dùng lại sẽ chứa cả cũ lẫn mới. $I-\beta_tk_tk_t^\top$ trừ đúng nội dung ở địa chỉ đó và không đụng địa chỉ khác, nên ghi đè mới sạch. Cách này xóa trọn vẹn khi $\|k_t\|=1$ và $\beta_t=1$.
+
+**Ví dụ.** Địa chỉ 1 đang chứa 5, giờ ghi 9. Chỉ cộng: đọc ra 14, sai. Quy tắc delta với $\beta=1$: $5-5+9=9$, đúng. Với $\beta=0{,}5$: $5-2{,}5+4{,}5=7$, đổi ý một nửa.
+::endmath::
 
 Quy tắc delta có cách hiểu đẹp: $\beta_tk_t(v_t-S_{t-1}^\top k_t)^\top$ là **một bước gradient descent** trên lỗi $\frac12\|S^\top k_t-v_t\|^2$. Mô hình đang học ngay trong lúc đọc. **Titans, TTT** đi xa hơn: trạng thái là cả một mạng nhỏ được huấn luyện khi chạy.
 
@@ -83,6 +107,14 @@ Khai triển Taylor log của mẫu số quanh $q=0$, số hạng bậc hai chí
 
 $$q^{\text{sạch}}=(I-\lambda_t\Sigma_t)\,q,\qquad o=S_t^\top q^{\text{sạch}}$$
 
+::math::
+**Nghĩa.** $\Sigma_t$ cho biết các khóa đã ghi dồn về hướng nào. $I$ là "giữ nguyên". $(I-\lambda\Sigma)q$ là câu hỏi sau khi **bớt đi phần nằm ở hướng đông đúc**.
+
+**Vì sao.** Hướng có quá nhiều khóa trùng nhau thì đọc ra toàn tiếng ồn. Hỏi nhẹ hơn ở hướng đó, tín hiệu ở hướng vắng sẽ nổi lên.
+
+**Ví dụ.** Hướng 1 đông (0,9), hướng 2 vắng (0,1), $\lambda=0{,}8$. Câu hỏi $(1,1)$ thành $(1-0{,}72;\ 1-0{,}08)=(0{,}28;\ 0{,}92)$: từ ngang nhau thành nghiêng hẳn về hướng ít nhiễu.
+::endmath::
+
 $\lambda_t\in(0,1)$ do model học. Giá phải trả: thêm một ma trận $d\times d$ và một vector mỗi đầu.
 
 ```python
@@ -111,6 +143,14 @@ for bulk in (0, 1, 3): print(f"crowding {bulk}: needle found {recall(0, bulk):.2
 - **Performer** (2020): giữ đúng softmax **về kỳ vọng** nhờ đặc trưng ngẫu nhiên dương (FAVOR+). Với $w\sim\mathcal N(0,I)$: $e^{q\cdot k}=\mathbb E_w\big[e^{w\cdot q-\|q\|^2/2}\,e^{w\cdot k-\|k\|^2/2}\big]$.
 - **Nyströmformer**: xấp xỉ bằng vài điểm mốc. **Reformer**: băm LSH để chỉ so các cặp gần nhau.
 - **Hyena** (2023): bỏ hẳn attention, dùng **tích chập dài** (tính bằng FFT, $O(n\log n)$) xen với cổng nhân theo phần tử.
+
+::math::
+**Nghĩa.** Bên trái là điểm attention thật. Bên phải: rút nhiều hướng ngẫu nhiên $w$, mỗi hướng cho một số từ riêng $q$ và một số từ riêng $k$, nhân lại rồi lấy trung bình ($\mathbb E_w$).
+
+**Vì sao.** $q$ và $k$ giờ **tách rời nhau**, nên có thể cộng dồn phần của mọi $k$ một lần rồi dùng cho mọi $q$: chi phí tăng theo $n$ thay vì $n^2$. Phần trừ $\|q\|^2/2$ bù đúng cho việc trung bình của $e^{w\cdot a}$ là $e^{\|a\|^2/2}$.
+
+**Ví dụ.** Một chiều, $q=k=1$, đáp án $e=2{,}72$. Rút $w=0$ được $0{,}37$; $w=1$ được $2{,}72$; $w=2$ được $20{,}1$. Trung bình rất nhiều lần thì ra 2,72, nhưng từng lần dao động mạnh, nên cần nhiều hướng.
+::endmath::
 
 ```python
 def phi(X, W): return np.exp(X @ W.T - (X ** 2).sum(1, keepdims=True) / 2) / np.sqrt(len(W))    # positive random features

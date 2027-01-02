@@ -19,11 +19,27 @@ Writing the perfect answer is hard; saying "A is better than B" is easy. A **rew
 
 $$P(y_w\succ y_l)=\sigma(r(y_w)-r(y_l)),\qquad \mathcal L_{RM}=-\log\sigma(r(y_w)-r(y_l))$$
 
+::math::
+**Meaning.** $r(y)$ is the score the model gives an answer. $y_w$ is the one people chose and $y_l$ the one they rejected. The larger the gap, the closer to 1 the chance that $y_w$ wins.
+
+**Why.** Only the **difference** matters: adding 10 to every score changes nothing. $\sigma$ turns the difference into a probability, and a difference of 0 gives exactly 50%. The loss is $-\log$ of the probability of what people chose, like every loss in this course.
+
+**Example.** Scores in the right order, $r_w=2,r_l=1$: loss 0.31. In the wrong order, $r_w=1,r_l=2$: $\sigma(-1)=0.27$, loss 1.31. The wrong order costs over four times as much.
+::endmath::
+
 **By hand:** $r_w=2,r_l=1$: $P=\sigma(1)=0.73$, loss $0.31$.
 
 ## RLHF with PPO
 
 $$\max_\pi\ \mathbb E_{y\sim\pi}[r(y)]-\beta D_{KL}(\pi\|\pi_{ref})$$
+
+::math::
+**Meaning.** Find the model $\pi$ with the highest average reward, **minus a fine** for straying from the original $\pi_{ref}$. $\mathbb E_{y\sim\pi}$ is the average over answers the model writes itself. $\beta$ is the price per unit of distance.
+
+**Why.** The scorer can be trusted only on the kind of answers it has seen. Far away, a high score may just mean the scorer was fooled. The fine keeps the model where scores still mean something.
+
+**Example.** $\beta=0.1$. Version A: reward 5, KL 10, net $5-1=4$. Version B: reward 5.5, KL 30, net $5.5-3=2.5$. We choose A. Without the fine ($\beta=0$) B wins, and B is usually the one that learned a trick.
+::endmath::
 
 The KL term keeps the model near its SFT version. Without it the model finds tricks that fool the reward (**reward hacking**): verbosity, flattery, flashy formatting. PPO needs four networks: policy, reference, reward, value. Effective, but heavy and hard to tune.
 
@@ -31,9 +47,27 @@ The KL term keeps the model near its SFT version. Without it the model finds tri
 
 ## DPO: remove the RL loop
 
-Rafailov 2023: the problem above has the closed-form solution $\pi^*\propto\pi_{ref}\,e^{r/\beta}$. Invert it: $r=\beta\log\frac{\pi}{\pi_{ref}}+\text{constant}$. Substitute into Bradley–Terry, the constant cancels, and a classification loss remains:
+Rafailov 2023: the problem above has the closed-form solution $\pi^*\propto\pi_{ref}\,e^{r/\beta}$.
+
+::math::
+**Meaning.** The best model $\pi^*$ is the original one with each answer **multiplied** by $e^{r/\beta}$ and then rescaled to sum to 1. High-scoring answers gain most, but an answer the original never writes stays at 0.
+
+**Why.** It is a balance: raising good answers earns reward, while moving away from the original costs KL. A large $\beta$ is a heavy penalty, the factor is near 1 and the model hardly changes.
+
+**Example.** Two answers, originally 50/50, with scores 1 and 0. $\beta=1$: weights $2.72$ and $1$, or 73% and 27%. $\beta=0.5$: $e^2=7.39$, or 88% and 12%.
+::endmath::
+
+Invert it: $r=\beta\log\frac{\pi}{\pi_{ref}}+\text{constant}$. Substitute into Bradley–Terry, the constant cancels, and a classification loss remains:
 
 $$\mathcal L_{DPO}=-\log\sigma\left(\beta\Big[\log\tfrac{\pi(y_w)}{\pi_{ref}(y_w)}-\log\tfrac{\pi(y_l)}{\pi_{ref}(y_l)}\Big]\right)$$
+
+::math::
+**Meaning.** Inside the square brackets: how far the model has **raised** the winning answer relative to the original, minus how far it raised the losing one. The loss is small when the winner rose more.
+
+**Why.** This is the Bradley–Terry formula above with the reward $r$ replaced by $\beta\log\frac{\pi}{\pi_{ref}}$. The model thus acts as its own scorer, and no second network is needed.
+
+**Example.** The winner goes from probability 0.10 to 0.20: $\ln2=+0.693$. The loser from 0.10 to 0.05: $-0.693$. The bracket is 1.386. With $\beta=1$: $\sigma(1.386)=0.8$, loss 0.22, against 0.693 before any learning.
+::endmath::
 
 No reward model, no sampling.
 

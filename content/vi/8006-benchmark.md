@@ -64,6 +64,14 @@ Những tên hay gặp trong bài báo. Cột cuối là mốc để đọc con 
 
 Điểm ở các bộ khác số lựa chọn **không so thẳng được**. Trừ phần may rủi: $\text{điểm hiệu chỉnh}=\frac{\text{đúng}-c}{1-c}$ với $c$ là xác suất đoán bừa trúng.
 
+::math::
+**Nghĩa.** "Đúng" là tỉ lệ trả lời đúng, $c$ là phần trúng nhờ đoán bừa. Kết quả là tỉ lệ câu model **thật sự biết**: 0 là chỉ đoán, 1 là biết hết.
+
+**Vì sao.** Giả sử model biết phần $k$ và đoán bừa phần còn lại: đúng $=k+(1-k)c$. Giải ra $k$ thì được công thức này. Nó coi mọi đoán đều là bừa, nên chỉ là ước lượng.
+
+**Ví dụ.** Đúng 80%. Bốn lựa chọn, $c=0{,}25$: $0{,}55/0{,}75=73\%$. Hai lựa chọn, $c=0{,}5$: $0{,}3/0{,}5=60\%$. Đúng 25% với bốn lựa chọn: 0%.
+::endmath::
+
 ```python
 import math
 rows = [("BoolQ, majority baseline", .62, .62, 3270), ("PIQA", .80, 1 / 2, 1838), ("MMLU", .80, 1 / 4, 14042), ("MMLU-Pro", .80, 1 / 10, 12032), ("GPQA Diamond", .80, 1 / 4, 198)]
@@ -133,6 +141,14 @@ Bảng xếp hạng bằng bình chọn dựa vào việc người chấm không
 ## IRT: không phải câu nào cũng đáng như nhau
 
 $$P(\text{đúng})=\sigma\big(a_i(\theta-b_i)\big)$$
+
+::math::
+**Nghĩa.** Xác suất làm đúng câu $i$ tùy vào **năng lực trừ độ khó**. $a_i$ cho biết câu đó phân loại giỏi–kém sắc tới đâu.
+
+**Vì sao.** Năng lực bằng độ khó thì $\sigma(0)=50\%$. Câu có $a$ lớn: chỉ cần hơn độ khó một chút là gần như chắc đúng, nên câu đó phân biệt tốt. Câu có $a$ gần 0 thì ai làm cũng như nhau, bỏ đi được.
+
+**Ví dụ.** Model có $\theta=1$. Câu dễ $b=0$, $a=1$: 73%. Câu khó $b=3$: 12%. Câu dễ nhưng sắc, $a=2$, $b=0$: 88%.
+::endmath::
 
 $\theta$: năng lực model, $b_i$: độ khó, $a_i$: độ phân biệt. Nhờ đó chọn được 100 câu cho kết quả gần như 14.000 câu (tinyBenchmarks).
 

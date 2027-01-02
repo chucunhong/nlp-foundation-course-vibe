@@ -20,6 +20,14 @@ Backprop cho biết hướng dốc. Bộ tối ưu quyết định **bước đi
 
 $$m\leftarrow\beta_1m+(1-\beta_1)g,\quad v\leftarrow\beta_2v+(1-\beta_2)g^2,\quad \theta\leftarrow\theta-\eta\frac{m/(1-\beta_1^t)}{\sqrt{v/(1-\beta_2^t)}+\epsilon}$$
 
+::math::
+**Nghĩa.** $m$ là **hướng** trung bình của các gradient gần đây. $v$ là trung bình của gradient bình phương, tức **độ lớn**. Bước đi là hướng chia cho độ lớn, nhân $\eta$. ($\leftarrow$ nghĩa là "cập nhật thành"; $\beta$ là phần nhớ cái cũ.)
+
+**Vì sao.** Chia cho $\sqrt v$ để tham số có gradient to bị hãm, gradient bé được đẩy, nên mọi tham số đi những bước cỡ như nhau. $m,v$ bắt đầu từ 0 nên mấy bước đầu bị nhỏ giả; chia cho $1-\beta^t$ để bù. $\epsilon$ chỉ để tránh chia cho 0.
+
+**Ví dụ.** Bước đầu tiên, $g=0{,}01$, $\beta_1=0{,}9$, $\beta_2=0{,}999$: $m=0{,}001$, bù thành $0{,}01$; $v=10^{-7}$, bù thành $10^{-4}$, căn là $0{,}01$. Bước đi $=\eta\cdot0{,}01/0{,}01=\eta$. Thử $g=100$: bước đi vẫn là $\eta$.
+::endmath::
+
 **AdamW** (2017): weight decay cộng vào gradient sẽ bị chia cho $\sqrt v$ nên méo. AdamW trừ thẳng $\eta\lambda\theta$, tách khỏi phần thích nghi. Đây là mặc định của LLM trong nhiều năm.
 
 **Muon** (2024): coi trọng số là **ma trận** chứ không phải túi số rời. Ma trận cập nhật thường bị vài hướng mạnh lấn át; Muon trực giao hóa nó để mọi hướng được học đều nhau. Kimi K2, DeepSeek-V4 dùng Muon cho phần lớn ma trận và AdamW cho embedding, đầu ra.
@@ -65,6 +73,14 @@ for g in (0.1, 100.0):
 ## Muon: trực giao hóa bằng Newton–Schulz
 
 Muốn thay $M=U\Sigma V^\top$ bằng $UV^\top$ (đặt mọi giá trị kỳ dị về 1) mà không chạy SVD. Lặp $X\leftarrow\frac32X-\frac12XX^\top X$ đẩy mọi giá trị kỳ dị trong $(0,\sqrt3)$ về 1, và chỉ cần nhân ma trận.
+
+::math::
+**Nghĩa.** $X$ đi qua công thức này nhiều vòng. Mỗi vòng, từng giá trị kỳ dị $s$ của nó đổi thành $1{,}5s-0{,}5s^3$, còn các hướng thì giữ nguyên.
+
+**Vì sao.** $XX^\top X$ có cùng các hướng với $X$ nhưng giá trị kỳ dị mũ ba. Số 1 đứng yên vì $1{,}5-0{,}5=1$; số nhỏ hơn 1 bị đẩy lên. Vậy lặp mãi thì mọi hướng đều mạnh như nhau, chỉ bằng phép nhân, thứ GPU làm nhanh nhất.
+
+**Ví dụ.** $s=0{,}5$: vòng một $0{,}75-0{,}0625=0{,}6875$, vòng hai $0{,}869$, vòng ba $0{,}975$. Tiến dần tới 1.
+::endmath::
 
 ```python
 def orthogonalize(M, steps=30):

@@ -20,6 +20,14 @@ Encode query and document separately, pool tokens into one vector (**mean poolin
 
 $$\mathcal L=-\log\frac{e^{q\cdot d^+/\tau}}{\sum_{d\in\text{batch}}e^{q\cdot d/\tau}}$$
 
+::math::
+**Meaning.** This is a softmax over the batch: what share does the right document $d^+$ win against all the others? The loss is $-\log$ of that share. $\tau$ is a temperature.
+
+**Why.** If we only pulled right pairs together, the model would collapse every vector to one point. The denominator makes it push wrong documents away as well. A small $\tau$ puts most attention on the closest rival.
+
+**Example.** Similarities: right document 0.8, two wrong ones 0.6 and 0.2. $\tau=0.1$: the right one takes 88%, loss 0.13. $\tau=1$: only 42%, loss 0.86 even though the order is right: the signal is too blurred.
+::endmath::
+
 A small $\tau$ (0.01–0.05) makes the model focus on the hardest negatives.
 
 **Hard negatives** (similar but wrong, mined with BM25 or the model itself) are the key to quality: DPR, ANCE, RocketQA. Beware of **false negatives**: documents that are actually right but unlabelled.
@@ -44,6 +52,14 @@ Keep a vector for **every token**. The score sums, for each query token, its bes
 
 $$\text{MaxSim}(q,d)=\sum_{i\in q}\max_{j\in d}\ q_i\cdot d_j$$
 
+::math::
+**Meaning.** For **each** query word $i$, find the most similar word in the document ($\max_j$), then add these scores up ($\sum_i$).
+
+**Why.** $\max$: an idea in the question needs to be mentioned in only one place, and the rest of the document does not dilute it. $\sum$: every idea must be answered; miss one and you lose its points.
+
+**Example.** The query is "probation salary". Document X matches "salary" 0.9 and "probation" 0.8: 1.7. Document Y matches "salary" 0.95 but "probation" only 0.1: 1.05. X wins because it answers both parts.
+::endmath::
+
 **By hand:** 2 query tokens; similarities to 3 document tokens are $(0.9,0.1,0.2)$ and $(0.3,0.8,0.1)$. Score $=0.9+0.8=1.7$. A long document on many topics can still match in parts, which a single vector blurs away.
 
 The index is dozens of times larger; ColBERTv2/PLAID compress with centroids + residuals, and token pooling merges tokens. **ColPali/ColQwen** apply this to **page images**: no OCR needed.
@@ -59,6 +75,14 @@ The index is dozens of times larger; ColBERTv2/PLAID compress with centroids + r
 Use BERT's MLM head to give each document weights over the whole vocabulary, including words that **do not appear**: a document about "automobile" gets weight on "car".
 
 $$w_t=\max_{i}\log\big(1+\text{ReLU}(z_{i,t})\big)$$
+
+::math::
+**Meaning.** $z_{i,t}$: on reading token $i$, how strongly does the model think of word $t$? $w_t$ is the final weight of word $t$ for the whole document.
+
+**Why.** ReLU sends negative numbers to 0, so most words weigh 0 and the index stays light. The $\log$ keeps one word from drowning the rest, the same idea as saturation in BM25. $\max$ keeps the strongest hint. The 1 inside makes $\log1=0$.
+
+**Example.** $z=7$ gives $\ln8=2.08$. $z=1$ gives $\ln2=0.69$. $z=-3$ gives 0. A raw score 7 times larger weighs only 3 times more.
+::endmath::
 
 A penalty keeps vectors sparse, then an inverted index works as for BM25. Relatives: doc2query, DeepCT, DeepImpact, uniCOIL. No labels for your own domain? Give an LLM a few examples so that it **writes questions** for each passage, filter them, and train the retriever on the result ([Promptagator](https://arxiv.org/abs/2209.11755), with at most 8 examples).
 

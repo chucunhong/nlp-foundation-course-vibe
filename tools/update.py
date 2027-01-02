@@ -13,6 +13,8 @@ from build import ROOT, load
 # id bài học -> các mẫu (regex, không phân biệt hoa thường). Khớp ở tiêu đề nặng gấp 3 lần ở tóm tắt.
 TOPICS = {
     "tim-kiem-thuc-chien": r"chunking|filtered (vector )?search|hnsw|hybrid search|query rewriting|relevance feedback|multi-?vector|vector (search|database|quantization)",
+    "danh-gia-agent": r"agent\w* (evaluat|benchmark)|time horizon|long-horizon (task|agent|benchmark)|rubric-based (evaluat|grad)|user simulat",
+    "ung-dung": r"deep research|text-to-sql|document (extraction|understanding)|customer (support|service)|voice agent|content moderation|tutoring",
     "phan-tich-loi": r"decision model|\bjev\b|error analysis|calibrat|(llm|ai|product|agent\w*) evals?\b|eval(uation)? awareness|benchmark (flaw|error|contamination)",
     "agent-chay-dai": r"long-running|tool search|programmatic tool|code execution with mcp|\bmcp\b|context reset|subagent|multi-agent (system|harness)|managed agents",
     "du-lieu": r"pre-?training corpus|open dataset|web corpus|deduplicat|data filtering|synthetic data",
@@ -37,7 +39,7 @@ TOPICS = {
     "ghep-model": r"model merging|(llm|model) (routing|router|ensemble|cascade)|mixture-of-agents", "suy-luan-hieu-qua": r"efficient reasoning|overthink|latent reasoning|continuous thought|adaptive thinking|reasoning (length|budget)|faithful\w* .{0,30}(cot|chain|reasoning)",
     "phan-cung": r"\bgpu\b|accelerator|energy (consumption|efficien)|hardware|\bfpga\b", "mien-khac": r"code generation|theorem prov|\blean\b|tabular|time[- ]series|generative recommend|protein|vision-language-action|\bvla\b|world model",
     "phuc-vu": r"(llm|inference) serving|\bslo\b|goodput|autoscal|request schedul|load balanc", "chay-cuc-bo": r"on-device|edge (device|inference)|consumer (gpu|hardware)|\bgguf\b|laptop|smartphone", "fine-tune-thuc-te": r"instruction data|data selection|fine-tuning (recipe|practice)",
-    "rag-thuc-te": r"document pars|enterprise (rag|search)|access control|production rag", "agent-thuc-te": r"tool design|agent (reliability|deployment|permission)|sandbox", "van-hanh": r"observability|monitoring|drift|guardrail|semantic cache|a/b test",
+    "du-an-cuoi": r"prediction-powered|cuped|online (evaluation|experiment)", "rag-thuc-te": r"document pars|enterprise (rag|search)|access control|production rag", "agent-thuc-te": r"tool design|agent (reliability|deployment|permission)|sandbox", "van-hanh": r"observability|monitoring|drift|guardrail|semantic cache|a/b test",
 }
 NAME = re.compile(r"\b(?:[A-Z][a-z]+[A-Z][A-Za-z0-9]*|[A-Z]{3,}[a-z]*(?:-?[A-Z0-9][A-Za-z0-9]*)?|[A-Z][A-Za-z]+-\d+(?:\.\d+)?)\b")
 COMMON = set("LLM LLMs VLM VLMs MLLM MLLMs GPU GPUs CPU API APIs NLP RAG SFT RL RLHF GPT MLP CNN RNN SOTA OOD GitHub ArXiv ChatGPT OpenAI DeepSeek HuggingFace PyTorch JSON HTML SQL PDF OCR ASR TTS QA KV MoE CoT ICL AUC ROC BLEU WER FLOPs AIME MATH IoU MSE KL SVD PCA RGB IDE URL USA NVIDIA".split())

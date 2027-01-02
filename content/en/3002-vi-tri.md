@@ -19,6 +19,14 @@ Split the vector into pairs $(x_{2i},x_{2i+1})$, treat each pair as a point in t
 
 $$\begin{pmatrix}x'_{2i}\\x'_{2i+1}\end{pmatrix}=\begin{pmatrix}\cos p\theta_i&-\sin p\theta_i\\\sin p\theta_i&\cos p\theta_i\end{pmatrix}\begin{pmatrix}x_{2i}\\x_{2i+1}\end{pmatrix}$$
 
+::math::
+**Meaning.** This $\cos,\sin$ matrix **rotates** a point in the plane. A token at position $p$ is rotated by the angle $p\,\theta_i$. Each pair of numbers $i$ has its own speed, like the second, minute and hour hands of a clock.
+
+**Why.** Attention only looks at the **angle between** two vectors. Rotating both by the same extra angle leaves that angle unchanged, so the result depends only on the distance between the tokens. Several speeds let the model tell both near and far distances apart.
+
+**Example.** Let each position rotate by $90°$. The point $(1,0)$ becomes $(0,1)$ at position 1 and $(-1,0)$ at position 2: $90°$ apart. Two tokens at positions 5 and 6 are also exactly $90°$ apart.
+::endmath::
+
 **The magic:** rotate $q$ by $m\theta$ and $k$ by $n\theta$, and their dot product depends only on $(m-n)\theta$. Each token is encoded absolutely, yet attention sees **relative** position. No extra parameters, no change in vector length.
 
 **By hand:** $d=2,\theta=1$ rad. $q=k=(1,0)$ at positions 3 and 1: $q'=(\cos3,\sin3)$, $k'=(\cos1,\sin1)$, product $=\cos(3-1)=\cos2=-0.416$. At positions 103 and 101 it is still $\cos2$.

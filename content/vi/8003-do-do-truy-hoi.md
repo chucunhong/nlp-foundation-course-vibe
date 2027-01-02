@@ -24,6 +24,14 @@ Hệ tìm kiếm trả về một **danh sách có thứ tự**. Độ đo phả
 
 $$\text{MRR}=\frac1{|Q|}\sum_q\frac1{\text{rank}_q}\qquad \text{AP}=\frac{1}{R}\sum_{k}P@k\cdot rel_k\qquad \text{DCG@}k=\sum_{i=1}^k\frac{2^{rel_i}-1}{\log_2(i+1)}$$
 
+::math::
+**Nghĩa.** **MRR**: kết quả đúng đầu tiên ở hạng mấy, lấy nghịch đảo. **AP**: mỗi lần gặp tài liệu đúng thì ghi lại độ chính xác tới lúc đó, rồi lấy trung bình ($R$ là số tài liệu đúng, $rel_k$ bằng 1 nếu hạng $k$ đúng). **DCG**: cộng giá trị từng tài liệu, càng nằm dưới càng bị chia nhiều.
+
+**Vì sao.** Người ta đọc từ trên xuống và bỏ dở giữa chừng, nên thứ ở trên phải đáng giá hơn. $\log_2(i+1)$ tăng chậm: hạng 1 chia 1, hạng 3 chia 2, hạng 7 chia 3. $2^{rel}-1$ khiến một tài liệu "rất đúng" hơn hẳn vài tài liệu "hơi đúng".
+
+**Ví dụ.** Ba câu hỏi có kết quả đúng đầu tiên ở hạng 1, 2, 5: MRR $=(1+0{,}5+0{,}2)/3=0{,}57$. Tài liệu mức 3 đáng $2^3-1=7$ điểm ở hạng 1, nhưng chỉ 3,5 ở hạng 3.
+::endmath::
+
 nDCG chia DCG cho DCG của thứ tự lý tưởng nên nằm trong $[0,1]$. Có hai công thức DCG: bản trên dùng $2^{rel}-1$, còn `trec_eval` (và BEIR) dùng thẳng $rel$. Với nhãn 0/1 chúng bằng nhau; với nhiều mức thì khác, nên phải ghi rõ.
 
 **Tính tay:** nhãn theo thứ tự trả về: đúng, sai, đúng; tổng cộng 2 tài liệu đúng.

@@ -7,7 +7,23 @@ Going from 16 bits to 4 makes a model 4 times smaller **and faster**, because ge
 
 $$q=\text{clip}\Big(\text{round}\big(\tfrac xs\big)+z\Big),\qquad \hat x=s(q-z)$$
 
+::math::
+**Meaning.** $s$ is the distance between two marks on a ruler, and $z$ the mark that stands for 0. Dividing by $s$ and rounding finds the nearest mark; clip stops values beyond the ends. The second formula reads the number back from the mark.
+
+**Why.** An integer of $b$ bits has only $2^b$ values, so they must be spread evenly over the range we need. The rounding error is at most $s/2$: a longer ruler (because of outliers) has sparser marks and larger errors.
+
+**Example.** 8 bits for the range 0 to 5.1: $s=5.1/255=0.02$, $z=0$. The number 1.234: $1.234/0.02=61.7$, rounded to 62, read back as $62\cdot0.02=1.24$. The error is 0.006, below $s/2=0.01$.
+::endmath::
+
 Symmetric: $z=0$, $s=\max|x|/(2^{b-1}-1)$. Asymmetric uses both min and max.
+
+::math::
+**Meaning.** $b$ bits give $2^b$ levels. The symmetric version uses levels from $-(2^{b-1}-1)$ to $2^{b-1}-1$. $s$ is the width of one step, chosen so that the largest number lands on the last step.
+
+**Why.** Weights are usually balanced around 0, so putting 0 in the middle is natural and $z$ need not be stored; matrix multiplication is faster too. For one-sided data (as after ReLU) half the steps are wasted, and the asymmetric version is better.
+
+**Example.** 8 bits: the last step is $2^7-1=127$. If the largest number is 2.54, then $s=2.54/127=0.02$. A weight of $-1$ is stored as $-50$.
+::endmath::
 
 **By hand, symmetric 4-bit** (levels −7..7): $x=(0.7,-0.33,0.02)$: $s=0.1$, $q=(7,-3,0)$, $\hat x=(0.7,-0.3,0)$. Add one outlier of 7.0 and $s=1$, so the three become $(1,0,0)$: **an outlier ruins everything**. Nearly every method below is a way to live with outliers.
 

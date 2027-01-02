@@ -15,6 +15,14 @@ There are constraints: `I-LOC` cannot directly follow `B-PER`. Labelling each wo
 
 $$P(x,y)=\prod_t \underbrace{P(y_t\mid y_{t-1})}_{\text{transition}}\;\underbrace{P(x_t\mid y_t)}_{\text{emission}}$$
 
+::math::
+**Meaning.** $x$ are the visible words and $y$ the hidden labels. The probability of the sentence is a product ($\prod$) over words: does this label fit after the previous one, and does this label fit this word?
+
+**Why.** Two assumptions simplify things: a label depends only on the one before, and a word only on its own label. Two small count tables are enough, instead of one table for every sentence.
+
+**Example.** "New York" with labels B, I: starting with B 0.2; B produces "New" 0.1; B to I 0.6; I produces "York" 0.3. Product: $0.2\cdot0.1\cdot0.6\cdot0.3=0.0036$. A small number is fine, since we only compare label sequences.
+::endmath::
+
 Both tables can be counted from labelled data. Three classic questions:
 
 | Question | Algorithm |
@@ -28,6 +36,14 @@ Both tables can be counted from labelled data. Three classic questions:
 There are $K^T$ label sequences, but you only need to remember "the best path ending in label $k$ at time $t$":
 
 $$\delta_t(k)=\max_{j}\ \delta_{t-1}(j)\,P(k\mid j)\,P(x_t\mid k)$$
+
+::math::
+**Meaning.** $\delta_t(k)$ is the score of the **best path** that reaches word $t$ and ends in label $k$. It must have passed through some label $j$ one step earlier; try them all and keep the highest.
+
+**Why.** If the best path goes through $j$, its part up to $j$ must also be the best one; otherwise we could swap in something better. So each label needs to remember only one path.
+
+**Example.** At "New": B has 0.02 and O has 0.01. Reaching "York" with label I: from B $0.02\cdot0.6\cdot0.3=0.0036$; from O 0, because O may not move to I. Keep the path through B.
+::endmath::
 
 The cost is $O(TK^2)$. Replace max with a sum and you get the forward algorithm.
 
@@ -43,6 +59,14 @@ An HMM must generate $x$, which makes overlapping features awkward: "is capitali
 - **CRF** normalizes **over the whole sequence**, which removes label bias:
 
 $$P(y\mid x)=\frac{\exp\left(\sum_t A_{y_{t-1},y_t}+\phi(x,t,y_t)\right)}{Z(x)}$$
+
+::math::
+**Meaning.** Top: add up the scores of label sequence $y$ and exponentiate. $A$ scores the label transitions, $\phi$ how well a label fits a word. $Z(x)$ is the sum over every possible label sequence.
+
+**Why.** This is a **softmax over whole sequences** instead of single words. Sequences compete as a whole, so a hasty choice early on can be overturned by the rest of the sentence.
+
+**Example.** Suppose there are only three label sequences with total scores 3, 2 and 0. $Z=e^3+e^2+e^0=28.5$. Probabilities: 71%, 26%, 3.5%.
+::endmath::
 
 $Z(x)$ sums over all label sequences and is computed with forward. The loss is $\log Z(x)-\text{score}(x,y^*)$. Train with forward, predict with Viterbi: exactly the two functions above.
 

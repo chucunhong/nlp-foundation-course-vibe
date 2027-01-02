@@ -47,11 +47,27 @@ Giám khảo có sai số làm **lệch** tỷ lệ đạt. Nếu biết TPR, TN
 
 $$\hat\theta=\frac{\hat p_{\text{giám khảo}}+TNR-1}{TPR+TNR-1}$$
 
+::math::
+**Nghĩa.** $\hat p$ là tỉ lệ đạt giám khảo báo, $\hat\theta$ là tỉ lệ đạt **thật** ước lượng được. TPR: bài tốt được chấm đạt. TNR: bài kém bị chấm trượt.
+
+**Vì sao.** Giám khảo báo "đạt" từ hai nguồn: bài tốt chấm đúng, và bài kém chấm nhầm. Tức $\hat p=\theta\cdot TPR+(1-\theta)(1-TNR)$. Giải phương trình này theo $\theta$ là ra công thức trên.
+
+**Ví dụ.** Thật ra 50% bài đạt, TPR 0,9, TNR 0,8. Giám khảo sẽ báo $0{,}5\cdot0{,}9+0{,}5\cdot0{,}2=0{,}55$. Sửa lại: $(0{,}55+0{,}8-1)/(0{,}9+0{,}8-1)=0{,}35/0{,}7=0{,}5$, đúng sự thật.
+::endmath::
+
 **Tính tay:** giám khảo báo 80% đạt, TPR 0,95, TNR 0,7: $\frac{0.8+0.7-1}{0.65}=0.77$.
 
 **PPI** (prediction-powered inference): chấm máy cho tất cả $N$, chấm người cho $n$ mẫu nhỏ, rồi lấy phần chênh để sửa:
 
 $$\hat\theta=\underbrace{\frac1N\sum_{i}f(x_i)}_{\text{máy, tất cả}}+\underbrace{\frac1n\sum_{j}\big(y_j-f(x_j)\big)}_{\text{sửa lệch bằng nhãn người}}$$
+
+::math::
+**Nghĩa.** $f(x)$ là điểm máy chấm, $y$ là điểm người chấm. Lấy trung bình của máy trên tất cả $N$ mẫu, cộng với **độ lệch trung bình** giữa người và máy đo trên $n$ mẫu nhỏ.
+
+**Vì sao.** Máy chấm được nhiều nên ít nhiễu, nhưng có thể lệch. Người chấm đúng nhưng ít. Chỉ dùng người để đo độ lệch của máy thì được cả hai cái lợi.
+
+**Ví dụ.** Máy chấm 10.000 bài, trung bình 0,80. Trên 200 bài có người chấm: máy 0,78, người 0,70, lệch $-0{,}08$. Kết quả: $0{,}80-0{,}08=0{,}72$.
+::endmath::
 
 ```python
 import numpy as np
@@ -84,6 +100,14 @@ Chỉ dùng giám khảo cho khoảng tin cậy **hẹp mà sai**. PPI vừa đ�
 ## Xếp hạng từ các trận đấu: Elo và Bradley–Terry
 
 $$P(i\succ j)=\frac{1}{1+10^{(R_j-R_i)/400}}$$
+
+::math::
+**Nghĩa.** $R_i,R_j$ là điểm của hai bên. Công thức cho xác suất $i$ thắng $j$, chỉ dựa trên hiệu điểm.
+
+**Vì sao.** Hiệu bằng 0 thì $10^0=1$, ra $1/2$. Số 400 và cơ số 10 chỉ là quy ước của cờ vua: hơn 400 điểm nghĩa là tỉ lệ thắng 10 ăn 1. Đây vẫn là hàm $\sigma$ quen thuộc, đổi thang.
+
+**Ví dụ.** Hơn 200 điểm: $1/(1+10^{-0{,}5})=0{,}76$. Hơn 400 điểm: $1/(1+0{,}1)=0{,}91$.
+::endmath::
 
 Chênh 100 điểm là thắng 64%. Bradley–Terry khớp cả tập một lần nên không phụ thuộc thứ tự trận như Elo.
 
@@ -118,6 +142,14 @@ Xếp hạng thật ra là một lời dự đoán, nên chấm nó bằng cách
 **Lỗi hay gặp: 200 câu hỏi nhưng chỉ có 20 đoạn văn.** Mười câu chung một đoạn thường cùng đúng hoặc cùng sai, nên bạn không có 200 mẫu độc lập. Sai số theo cụm cộng độ lệch **trong từng cụm trước rồi mới bình phương**:
 
 $$\text{SE}_{\text{cụm}}=\frac1n\sqrt{\sum_{c}\Big(\sum_{i\in c}(x_i-\bar x)\Big)^2}$$
+
+::math::
+**Nghĩa.** SE là sai số của điểm trung bình. $x_i-\bar x$ là độ lệch của câu $i$ so với trung bình; $c$ chạy qua các cụm (các câu chung một đoạn văn).
+
+**Vì sao.** Câu trong một cụm thường lệch **cùng chiều**, nên không triệt tiêu nhau. Cộng trong cụm trước rồi mới bình phương sẽ giữ lại điều đó: $(0{,}5+0{,}5)^2=1$, lớn hơn $0{,}5^2+0{,}5^2=0{,}5$.
+
+**Ví dụ.** 4 câu, 2 cụm: cụm 1 đúng cả hai, cụm 2 sai cả hai. Lệch $\pm0{,}5$. Tính như 4 câu độc lập: $\frac14\sqrt{4\cdot0{,}25}=0{,}25$. Tính theo cụm: $\frac14\sqrt{1+1}=0{,}35$. Thật ra ta chắc chắn ít hơn mình tưởng.
+::endmath::
 
 ```python
 import numpy as np

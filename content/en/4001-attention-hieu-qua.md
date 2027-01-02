@@ -5,6 +5,14 @@ While generating, a model stores K and V for every past token (the **KV cache**,
 
 $$\text{KV cache}=2\cdot L\cdot n\cdot h_{kv}\cdot d_{head}\cdot\text{bytes}$$
 
+::math::
+**Meaning.** A product of sizes: 2 (K and V) × layers $L$ × tokens $n$ × KV heads $h_{kv}$ × size of each head × bytes per number.
+
+**Why.** Every old token, in every layer, must keep its K and V because new tokens will look back at them. Since it is a product, shrinking any factor by some amount shrinks memory by exactly that amount: this is the map of every saving in this lesson.
+
+**Example.** $L=32$, $h_{kv}=8$, $d_{head}=128$, 2 bytes: $2\cdot32\cdot8\cdot128\cdot2=131{,}072$ bytes per token. A conversation of 8,000 tokens needs about 1 GB for **one** user.
+::endmath::
+
 **By hand:** LLaMA-2 70B with 64 KV heads would need: $L=80$, $d_{head}=128$, 2 bytes: $2\cdot80\cdot64\cdot128\cdot2=2.6$ MB **per token**. A 100k-token context takes 262 GB. The real model uses 8 KV heads, so 1/8 of that.
 
 ::play kvmem::

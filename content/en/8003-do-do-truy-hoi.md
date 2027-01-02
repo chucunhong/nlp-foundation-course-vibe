@@ -19,6 +19,14 @@ A search system returns an **ordered list**. Metrics must answer two questions: 
 
 $$\text{MRR}=\frac1{|Q|}\sum_q\frac1{\text{rank}_q}\qquad \text{AP}=\frac{1}{R}\sum_{k}P@k\cdot rel_k\qquad \text{DCG@}k=\sum_{i=1}^k\frac{2^{rel_i}-1}{\log_2(i+1)}$$
 
+::math::
+**Meaning.** **MRR**: at what rank is the first right result? Take the inverse. **AP**: each time a right document appears, note the precision so far, then average ($R$ is the number of right documents, $rel_k$ is 1 if rank $k$ is right). **DCG**: add up each document's value, divided by more the lower it sits.
+
+**Why.** People read from the top and stop midway, so higher places must be worth more. $\log_2(i+1)$ grows slowly: rank 1 divides by 1, rank 3 by 2, rank 7 by 3. $2^{rel}-1$ makes one "very relevant" document beat several "slightly relevant" ones.
+
+**Example.** Three queries have their first right result at ranks 1, 2 and 5: MRR $=(1+0.5+0.2)/3=0.57$. A level-3 document is worth $2^3-1=7$ points at rank 1 but only 3.5 at rank 3.
+::endmath::
+
 nDCG divides DCG by the DCG of the ideal order, so it lies in $[0,1]$. There are two DCG formulas: the one above uses $2^{rel}-1$, while `trec_eval` (and BEIR) uses $rel$ directly. They agree on 0/1 labels and differ on graded ones, so say which you used.
 
 **By hand:** labels in returned order: right, wrong, right; 2 relevant documents in total.

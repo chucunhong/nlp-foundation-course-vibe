@@ -1,0 +1,36 @@
+name: Đăng lên GitHub Pages
+# Cần bật một lần: Settings > Pages > Source: GitHub Actions
+on:
+  push:
+    branches: [master]
+  workflow_run:                       # commit của bot không kích hoạt "push", nên chạy sau workflow cập nhật
+    workflows: ["Cập nhật khóa học"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: master }
+      - name: Gom tệp và ghi số phiên bản
+        run: |
+          mkdir _site
+          cp -r index.html sw.js manifest.webmanifest site _site/
+          sed -i "s/VERSION = 'dev'/VERSION = '$(git rev-parse --short HEAD)'/" _site/sw.js
+          ! grep -q "VERSION = 'dev'" _site/sw.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v5

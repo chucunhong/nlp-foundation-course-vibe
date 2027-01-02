@@ -59,6 +59,14 @@ Names you meet in papers. The last column is what you need to read the number co
 
 Scores on sets with different numbers of options are **not directly comparable**. Remove the luck: $\text{corrected}=\frac{\text{accuracy}-c}{1-c}$ with $c$ the chance of guessing right.
 
+::math::
+**Meaning.** The first term is the share of right answers and $c$ the part won by blind guessing. The result is the share the model **really knows**: 0 is pure guessing, 1 is knowing everything.
+
+**Why.** Suppose the model knows a share $k$ and guesses the rest: right $=k+(1-k)c$. Solve for $k$ and you get this formula. It treats every guess as blind, so it is only an estimate.
+
+**Example.** 80% right. Four options, $c=0.25$: $0.55/0.75=73\%$. Two options, $c=0.5$: $0.3/0.5=60\%$. 25% right with four options: 0%.
+::endmath::
+
 ::code 1::
 
 The same 80%, but on PIQA only 60% is real knowledge. And GPQA Diamond has 198 questions: two models 3 points apart **cannot be told apart**.
@@ -111,6 +119,14 @@ Voting leaderboards rely on raters not knowing which model wrote which answer. *
 ## IRT: not all questions are equal
 
 $$P(\text{right})=\sigma\big(a_i(\theta-b_i)\big)$$
+
+::math::
+**Meaning.** The chance of getting question $i$ right depends on **ability minus difficulty**. $a_i$ says how sharply the question separates strong from weak.
+
+**Why.** Ability equal to difficulty gives $\sigma(0)=50\%$. With a large $a$, being slightly above the difficulty makes success nearly certain, so the question separates well. With $a$ near 0 everyone does the same, and the question can be dropped.
+
+**Example.** A model with $\theta=1$. Easy question $b=0$, $a=1$: 73%. Hard question $b=3$: 12%. Easy but sharp, $a=2$, $b=0$: 88%.
+::endmath::
 
 $\theta$: model ability, $b_i$: difficulty, $a_i$: discrimination. This allows choosing 100 questions that nearly reproduce the result of 14,000 (tinyBenchmarks).
 

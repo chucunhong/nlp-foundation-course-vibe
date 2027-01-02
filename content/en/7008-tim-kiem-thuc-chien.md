@@ -99,6 +99,14 @@ In [Qdrant's experiment](https://qdrant.tech/articles/predicting-weak-retrieval/
 
 **Relevance feedback** is the next step, and a very old one: Rocchio (1970s) pulls the query vector toward good documents and away from bad ones, $q'=\alpha q+\beta\,\overline{d^+}-\gamma\,\overline{d^-}$. The modern version lets a reranker or an LLM judge the first few results in place of a person.
 
+::math::
+**Meaning.** $q$ is the query vector, $\overline{d^+}$ the average of documents judged **relevant**, and $\overline{d^-}$ the average of irrelevant ones. $\alpha,\beta,\gamma$ are three weights.
+
+**Why.** Users often use other words than the documents. Pulling the query towards good documents borrows their wording. $\gamma$ is usually small because "irrelevant" comes in endless forms and does not say where to go.
+
+**Example.** $\alpha=1,\beta=0.75,\gamma=0.15$. The two dimensions are "car" and "automobile". $q=(1,0)$, relevant document $(0.5,1)$, irrelevant one $(1,0)$: $q'=(1+0.375-0.15,\ 0.75)=(1.225,0.75)$. The query now finds "automobile" too.
+::endmath::
+
 ## The BM42 story: read the correction too
 
 In 2024 Qdrant announced **BM42**, which replaces term frequency in BM25 with attention, along with a benchmark saying it was better. The evaluation script had a bug. [The article today](https://qdrant.tech/articles/bm42/) opens with a correction: BM42 does **not** beat BM25 and should be treated as an experiment. The team went on to **miniCOIL**: keep the BM25 formula, add a very small vector per word to separate meanings (the flying animal "bat" and the baseball "bat").

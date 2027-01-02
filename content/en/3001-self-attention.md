@@ -19,6 +19,14 @@ Keys are separate from values because what you **search by** differs from what y
 
 $$\text{Attention}(Q,K,V)=\text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
 
+::math::
+**Meaning.** $QK^\top$ is a score table: rows are the tokens asking, columns the tokens looked at, and a large number means a good match. Softmax turns each row into shares that add up to 1. Multiplying by $V$ **mixes the information** in those shares.
+
+**Why.** A dot product is large when two vectors point the same way, so it measures the match. Being a sum of $d_k$ numbers, it naturally grows to the size of $\sqrt{d_k}$; we divide to bring it back to a normal scale. Without this, softmax puts everything in one place and the model nearly stops learning.
+
+**Example.** $d_k=64$, raw scores 16 and 8. Divided by $\sqrt{64}=8$ they become 2 and 1, and softmax gives 73% and 27%. Undivided: 99.97% and 0.03%, as if the second token did not exist.
+::endmath::
+
 ## By hand with 3 tokens
 
 Given (already multiplied by the $W$ matrices), $d_k=2$:

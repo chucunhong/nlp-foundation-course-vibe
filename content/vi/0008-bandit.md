@@ -14,6 +14,14 @@ Cần $a$ có phần thưởng trung bình $\mu_a$, cần tốt nhất là $\mu^
 
 $$R_T=\sum_{t=1}^{T}\left(\mu^*-\mu_{a_t}\right)$$
 
+::math::
+**Nghĩa.** Mỗi lượt $t$ bạn kéo cần $a_t$. Hiệu $\mu^*-\mu_{a_t}$ là phần thua thiệt so với kéo cần tốt nhất. Cộng mọi lượt lại là hối tiếc.
+
+**Vì sao.** So với người biết đáp án thì công bằng hơn nhìn tổng thưởng: máy nào cũng tệ thì thưởng thấp không phải lỗi của bạn.
+
+**Ví dụ.** Cần tốt nhất trả 0,6, bạn thử nhầm cần 0,5 trong 10 lượt đầu, rồi chơi đúng 90 lượt: hối tiếc $=10\cdot0{,}1+90\cdot0=1$. Nếu chơi nhầm cả 100 lượt: 10.
+::endmath::
+
 Chọn bừa: $R_T$ tăng **thẳng** theo $T$. Thuật toán tốt: tăng theo $\log T$, và không thuật toán "ổn định" nào làm tốt hơn bậc đó (cận dưới Lai–Robbins, 1985).
 
 ## Bốn chiến lược
@@ -24,6 +32,14 @@ Chọn bừa: $R_T$ tăng **thẳng** theo $T$. Thuật toán tốt: tăng theo 
 | **ε-greedy** | xác suất ε thì chọn bừa | dễ làm; ε cố định thì hối tiếc vẫn tăng thẳng |
 | **UCB1** | $\hat\mu_a+\sqrt{\dfrac{2\ln t}{n_a}}$ | "lạc quan khi chưa chắc": ít thử thì được cộng nhiều |
 | **Thompson** | rút $\tilde\mu_a$ từ phân phối hậu nghiệm, chọn cái lớn nhất | thường tốt nhất trong thực tế; hợp với phản hồi đến trễ |
+
+::math::
+**Nghĩa.** UCB1: $\hat\mu_a$ là thưởng trung bình đã thấy ở cần $a$, $n_a$ là số lần đã thử nó, $t$ là tổng số lượt. Căn bậc hai là **phần cộng vì còn mù mờ**.
+
+**Vì sao.** Trung bình của $n$ lần thử lệch khoảng $1/\sqrt n$, nên thử càng nhiều, phần cộng càng nhỏ. $\ln t$ tăng rất chậm: nó bảo đảm cần bị bỏ quên lâu sẽ có ngày được thử lại.
+
+**Ví dụ.** $t=100$. Cần A: trung bình 0,6, thử 80 lần, điểm $0{,}6+0{,}34=0{,}94$. Cần B: trung bình 0,5, thử 20 lần, điểm $0{,}5+0{,}68=1{,}18$. Lượt này thử B.
+::endmath::
 
 **Tính tay UCB1** ở lượt $t=100$. Cần A: thử 80 lần, trung bình 0,60. Cần B: thử 20 lần, trung bình 0,50. $\ln 100=4{,}605$. Phần cộng của A là $\sqrt{9{,}21/80}=0{,}34$, của B là $\sqrt{9{,}21/20}=0{,}68$. Điểm: A 0,94; B **1,18**. Chọn B, dù trung bình thấp hơn, vì ta biết quá ít về nó.
 
@@ -58,6 +74,14 @@ Câu dễ thì model nhỏ đủ, câu khó mới cần model lớn. Cần nào 
 
 $$\text{điểm}_a=\hat\theta_a^\top x+\alpha\sqrt{x^\top A_a^{-1}x},\qquad A_a=I+\sum x x^\top$$
 
+::math::
+**Nghĩa.** Điểm của model $a$ cho câu hỏi $x$ = **phần thưởng dự đoán** + **phần cộng vì chưa biết rõ**. $A_a$ là cuốn sổ ghi các loại câu hỏi mà $a$ đã gặp; $\alpha$ chỉnh độ tò mò.
+
+**Vì sao.** Đã gặp nhiều câu giống $x$ thì $A_a$ lớn theo hướng đó, nghịch đảo $A_a^{-1}$ nhỏ, phần cộng teo đi. Chưa gặp thì phần cộng lớn: đáng thử một lần cho biết.
+
+**Ví dụ.** Một đặc trưng, $x=1$, $\alpha=1$. Model cũ đã thử 99 lần: $A=100$, điểm $0{,}6+\sqrt{1/100}=0{,}7$. Model mới chưa thử: $A=1$, điểm $0{,}4+1=1{,}4$. Chọn model mới để tìm hiểu.
+::endmath::
+
 Căn bậc hai lớn khi $x$ khác những gì cần $a$ đã thấy. Đây là cách tự học một **bộ định tuyến** ([[chon-model]]) ngay khi đang phục vụ, chỉ cần tín hiệu tốt/xấu cho model *đã được chọn*.
 
 ```python
@@ -83,6 +107,14 @@ for name, pol in (("always small", 0), ("always large", 1), ("LinUCB", "LinUCB")
 Bạn có nhật ký của bộ định tuyến cũ, muốn biết bộ mới tốt ra sao **mà chưa chạy**. Lấy trung bình phần thưởng ở những lượt hai bên chọn giống nhau thì bị lệch, vì bộ cũ không chọn ngẫu nhiên đều. **Trọng số nghịch xác suất** (IPS) sửa điều đó:
 
 $$\hat V(\pi)=\frac1n\sum_i \frac{\pi(a_i|x_i)}{\pi_0(a_i|x_i)}\,r_i$$
+
+::math::
+**Nghĩa.** Mỗi dòng nhật ký có phần thưởng $r_i$, được nhân với tỉ số "bộ mới muốn chọn thế này bao nhiêu / bộ cũ đã chọn thế này bao nhiêu".
+
+**Vì sao.** Nhật ký chứa quá nhiều lượt bộ cũ thích và quá ít lượt nó ít chọn. Nhân tỉ số là cân lại cho giống như bộ mới đã tạo ra nhật ký.
+
+**Ví dụ.** Bộ cũ chọn model lớn 10%, bộ mới 50%. Trong 10 lượt: 1 lượt model lớn thưởng 1, trọng số 5; 9 lượt model nhỏ thưởng trung bình 0,6, trọng số $0{,}5/0{,}9$. Tổng $(5+3)/10=0{,}8$, đúng bằng $0{,}5\cdot1+0{,}5\cdot0{,}6$.
+::endmath::
 
 Lượt nào bộ cũ hiếm khi chọn thì được tính nặng hơn. Đúng về trung bình, nhưng phương sai lớn khi $\pi_0$ nhỏ. **SNIPS** chia cho tổng trọng số; **doubly robust** kết hợp với một model đoán phần thưởng. Điều kiện bắt buộc: lúc ghi nhật ký phải có ngẫu nhiên và **phải lưu xác suất đã dùng**.
 
@@ -120,6 +152,14 @@ Bandit chỉ có một bước. Khi hành động hôm nay đổi hoàn cảnh n
 **Giá trị** $V(s)$ là tổng phần thưởng mong đợi từ $s$ về sau nếu chơi tốt nhất. **Phương trình Bellman** nói: giá trị hôm nay = phần thưởng ngay + giá trị đã chiết khấu của chỗ sắp tới.
 
 $$V(s)=\max_a\big[r+\gamma V(s')\big]$$
+
+::math::
+**Nghĩa.** Giá trị của chỗ đang đứng = chọn hành động tốt nhất ($\max_a$), tính phần thưởng ngay $r$ cộng giá trị của chỗ sẽ tới $s'$, bớt đi một chút vì phải chờ ($\gamma<1$).
+
+**Vì sao.** Không cần xét cả con đường dài. Nếu đã biết giá trị của các ô kế bên thì chỉ cần nhìn một bước. Lặp đi lặp lại, giá trị lan ngược từ đích về.
+
+**Ví dụ.** Ở ngã ba, $\gamma=0{,}9$. Rẽ trái: được 2 rồi hết, giá trị 2. Rẽ phải: chưa được gì nhưng tới chỗ đáng giá 3, giá trị $0+0{,}9\cdot3=2{,}7$. Chọn rẽ phải, $V=2{,}7$.
+::endmath::
 
 **Tính tay**, hành lang 6 ô, giải 1 điểm ở ô cuối, $\gamma=0{,}9$: ô sát giải đáng 1; ô trước đó $0{,}9$; rồi $0{,}81$; $0{,}73$; $0{,}66$. Không biết luật chơi thì dùng **Q-learning**: học $Q(s,a)$ bằng cách thử, mỗi lần kéo ước lượng về phía $r+\gamma\max Q(s',\cdot)$.
 

@@ -54,6 +54,14 @@ Ba thứ có thể đổi mà bạn không đụng gì: **người dùng** (ch�
 
 $$\mathrm{PSI}=\sum_i(q_i-p_i)\ln\frac{q_i}{p_i}$$
 
+::math::
+**Nghĩa.** Chia câu hỏi thành nhóm. $p_i$ là tỉ lệ nhóm $i$ lúc trước, $q_i$ là tỉ lệ bây giờ. PSI cộng mức thay đổi của mọi nhóm.
+
+**Vì sao.** Nhóm tăng thì cả $q_i-p_i$ lẫn $\ln\frac{q_i}{p_i}$ đều dương; nhóm giảm thì cả hai đều âm. Tích luôn dương nên các nhóm không bù trừ cho nhau. $\ln$ làm nhóm nhỏ tăng gấp đôi cũng được chú ý.
+
+**Ví dụ.** Câu hỏi về lương từ 20% lên 40%, phần còn lại từ 80% xuống 60%: $0{,}2\cdot\ln2+(-0{,}2)\cdot\ln0{,}75=0{,}139+0{,}058=0{,}196$. Nằm giữa 0,1 và 0,25: cần để ý.
+::endmath::
+
 Quy ước: dưới 0,1 ổn; 0,1–0,25 để ý; trên 0,25 xem ngay.
 
 ```python
@@ -64,6 +72,49 @@ for name, true in (("normal day", base), ("new product launch", np.array([.25, .
 ```
 
 Chạy thêm một bộ **câu cố định** mỗi ngày: đầu vào không đổi mà điểm đổi thì model hoặc hệ thống đã đổi. Khóa phiên bản model khi nhà cung cấp cho phép.
+
+## Lỗi hiếm mà nặng: chưa thấy chưa phải là không có
+
+Bạn thử 100 câu, không câu nào lộ dữ liệu khách hàng. Có thể nói "hệ thống không bao giờ lộ" không? Với lỗi hiếm, điều nói được là một **mức trần**:
+
+$$p_{\max}\approx\frac{3}{n}\qquad\text{(khi thử }n\text{ lần và thấy 0 lỗi)}$$
+
+::math::
+**Nghĩa.** $n$ là số lần thử, tất cả đều sạch. $p_{\max}$ là tỉ lệ lỗi lớn nhất vẫn còn hợp lý, ở mức tin cậy 95%. Tên quen gọi: **quy tắc số ba**.
+
+**Vì sao.** Nếu tỉ lệ lỗi thật là $p$, khả năng $n$ lần đều sạch là $(1-p)^n\approx e^{-pn}$. Khi con số này dưới 5% thì "không thấy gì" trở nên khó tin. Giải $e^{-pn}=0{,}05$ được $pn=-\ln0{,}05\approx3$.
+
+**Ví dụ.** 100 lần sạch: lỗi vẫn có thể tới 3%. 300 lần sạch: tới 1%. Muốn nói "dưới 1 phần 10.000" phải thử 30.000 lần. Và 100 lần thử sẽ bỏ qua một lỗi 1% trong $0{,}99^{100}=37\%$ số trường hợp.
+::endmath::
+
+::play rareerr::
+
+Vì vậy với lỗi **không bao giờ được xảy ra**, đừng trông vào thử nghiệm: hãy chặn bằng code để nó không thể xảy ra. Quy tắc này cũng chỉ đúng với loại câu bạn đã thử; kẻ tấn công thì cố tình tìm loại chưa thử.
+
+**Tìm lỗi hiếm nhanh hơn: đọc theo tầng.** Chia nhật ký thành nhóm khả nghi (thử lại nhiều lần, phiên dài bất thường, bị chê) và nhóm thường. Đọc nhiều hơn ở nhóm khả nghi, rồi khi tính tỉ lệ chung thì **trả lại đúng trọng lượng** cho từng nhóm:
+
+$$\hat p=\sum_h W_h\,\hat p_h$$
+
+::math::
+**Nghĩa.** $h$ chạy qua các nhóm. $W_h$ là phần của nhóm trong **toàn bộ** nhật ký, $\hat p_h$ là tỉ lệ lỗi bạn đếm được khi đọc nhóm đó.
+
+**Vì sao.** Bạn cố ý đọc nhóm khả nghi nhiều hơn thực tế, nên tính gộp sẽ thổi phồng tỉ lệ lỗi. Nhân với $W_h$ là đưa mỗi nhóm về đúng cỡ thật của nó.
+
+**Ví dụ.** Nhóm khả nghi chiếm 5% nhật ký, đọc 100 thấy 20 lỗi. Nhóm thường chiếm 95%, đọc 100 thấy 1 lỗi. Đúng: $0{,}05\cdot20\%+0{,}95\cdot1\%=1{,}95\%$. Tính gộp $21/200=10{,}5\%$ là sai gấp năm lần.
+::endmath::
+
+```python
+reviews, T = 200, 20000                                                                    # we can read 200 conversations; T = repeated experiments
+share, bad_sus, bad_rest = .05, .20, .002                                                  # 5% look suspicious; 20% of those and 0.2% of the rest are truly bad
+truth = share * bad_sus + (1 - share) * bad_rest
+rand = rng.binomial(reviews, truth, T)                                                     # plan A: 200 at random
+sus, rest = rng.binomial(100, bad_sus, T), rng.binomial(100, bad_rest, T)                  # plan B: 100 suspicious + 100 ordinary
+est = {"A random": rand / reviews, "B no weights": (sus + rest) / reviews, "B weighted": share * sus / 100 + (1 - share) * rest / 100}
+print(f"truth {truth:.2%}   errors found: plan A {rand.mean():.1f}, plan B {(sus + rest).mean():.1f}")
+for k, x in est.items(): print(f"{k:13s} average estimate {x.mean():6.2%}   typical error {np.sqrt(((x - truth) ** 2).mean()):.2%}")
+```
+
+Cùng công đọc 200 cuộc, đọc theo tầng tìm được nhiều lỗi gấp khoảng tám lần để đem sửa, **và** ước lượng tỉ lệ chung cũng chính xác hơn. Luôn giữ một phần đọc ngẫu nhiên: đó là nơi duy nhất lộ ra loại lỗi mà bạn chưa biết để nghi ngờ.
 
 ## Các loại cache
 
@@ -78,6 +129,24 @@ for a, b, same in pairs: print(f"similarity {cos(a, b):.2f}   {'same answer' if 
 ```
 
 Hai câu **khác đáp án** lại giống nhau hơn câu cùng ý khác chữ. Embedding thật đỡ hơn đếm từ, nhưng phủ định, con số và tên riêng vẫn là điểm yếu. Nếu dùng: chỉ cho câu hỏi chung, tách theo khách hàng và quyền, đo tỉ lệ trả nhầm.
+
+::more Đọc phản hồi của người dùng::
+
+Rất ít người bấm nút thích. Phần lớn phản hồi nằm trong hành vi:
+
+| Hành vi | Thường nghĩa là | Cẩn thận |
+|---|---|---|
+| Hỏi lại cùng ý, "không, ý tôi là…" | trả lời sai hoặc lạc đề | có khi câu đầu của người dùng còn thiếu |
+| Sửa rồi mới dùng | gần đúng; bản sửa là **cặp dữ liệu quý** | cần được đồng ý trước khi đem huấn luyện |
+| Bấm tạo lại | chưa hài lòng | hoặc chỉ tò mò muốn xem bản khác |
+| Chép câu trả lời | có ích | hoặc chép để đi hỏi nơi khác |
+| Bỏ đi giữa chừng | thất vọng | hoặc đã có đủ điều cần |
+
+- Người chịu phản hồi **không đại diện** cho mọi người: thường là người rất vui hoặc rất bực.
+- Hỏi đúng lúc, và hỏi điều cụ thể: "Đã giải quyết được chưa?" tốt hơn năm ngôi sao.
+- Vòng quay dữ liệu (data flywheel): dùng thật → tìm lỗi → thêm vào bộ kiểm thử → sửa → dùng tốt hơn. Giá trị nằm ở khâu **người đọc và chọn lọc**, không phải ở việc gom thật nhiều nhật ký.
+
+::end::
 
 ::more Con người trong vòng lặp: bốn cái bẫy::
 
@@ -109,6 +178,10 @@ Q: Vì sao phải ghi phiên bản prompt và chỉ mục, không chỉ model?
 A: Đổi bất kỳ thứ nào cũng đổi câu trả lời; thiếu một thứ thì không tái hiện được lỗi.
 Q: Nhìn kết quả A/B 20 lần với ngưỡng 1,96 thì sao?
 A: Tỉ lệ báo nhầm vượt xa 5% vì mỗi lần nhìn là một cơ hội để nhiễu vượt ngưỡng.
+Q: Thử 600 lần không lần nào lộ dữ liệu. Nói được gì?
+A: Với loại câu đã thử, tỉ lệ lộ có lẽ dưới $3/600=0{,}5\%$. Chưa phải là không bao giờ.
+Q: Đọc 100 phiên khả nghi và 100 phiên thường rồi cộng gộp tỉ lệ lỗi thì sai ở đâu?
+A: Nhóm khả nghi bị đọc quá tỉ lệ thật, nên con số bị thổi phồng. Phải nhân mỗi nhóm với phần thật của nó trong nhật ký.
 Q: Rủi ro của cache theo nghĩa?
 A: Câu giống về chữ nhưng khác nghĩa (phủ định, tên, số) nhận nhầm câu trả lời, hoặc lộ dữ liệu giữa các khách hàng.
 Q: Bộ câu cố định chạy hằng ngày phát hiện điều gì?

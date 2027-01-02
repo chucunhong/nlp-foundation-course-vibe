@@ -30,6 +30,14 @@ Với 1 triệu token, attention đầy đủ là $10^{12}$ cặp mỗi lớp. N
 
 $$I_{t,s}=\sum_{h}w_{t,h}\,\text{ReLU}(q^I_{t,h}\cdot k^I_s),\qquad \mathcal S_t=\text{top-}k(I_{t,:}),\qquad \text{attention chỉ trên }\mathcal S_t$$
 
+::math::
+**Nghĩa.** $I_{t,s}$ là điểm "token cũ $s$ đáng xem tới đâu" đối với token đang viết $t$. $\mathcal S_t$ là danh sách $k$ token điểm cao nhất. Attention thật chỉ chạy trên danh sách đó.
+
+**Vì sao.** Chấm điểm bằng vector rất nhỏ nên rẻ, dù phải quét hết. Phần đắt chỉ làm trên $k$ token. ReLU bỏ điểm âm, để một đầu "không thích" không xóa mất điều đầu khác cần.
+
+**Ví dụ.** Điểm của 4 token cũ là $(0{,}2;\ 3{,}1;\ 0;\ 1{,}7)$, $k=2$: chỉ xem token 2 và 4. Với 100.000 token và $k=2.000$, phần đắt chỉ còn đụng tới 2%.
+::endmath::
+
 Bộ chỉ mục có chiều rất nhỏ và chạy độ chính xác thấp. Nó vẫn quét $O(n)$ mỗi query, nhưng hằng số nhỏ hơn nhiều; phần đắt là $O(k)$.
 
 **Huấn luyện bộ chỉ mục:** top-k không khả vi, nên lúc đầu cho nó bắt chước phân phối attention đầy đủ bằng KL (giai đoạn khởi động), sau đó mới bật thưa.
@@ -62,6 +70,14 @@ DSA giảm **tính toán** nhưng vẫn lưu KV của mọi token. V4 giảm lu�
 **CSA (Compressed Sparse Attention):** gộp mỗi $m=4$ token thành một mục KV bằng tổng có trọng số học được theo từng chiều:
 
 $$S=\text{softmax}_{\text{theo token}}(Z+B),\qquad C^{\text{comp}}_i=\sum_{j\in\text{khối }i}S_j\odot C_j$$
+
+::math::
+**Nghĩa.** Gộp cả khối token thành một mục: một **trung bình có trọng số**. $Z$ là điểm quan trọng model tự chấm, $B$ là phần ưu tiên theo vị trí trong khối, softmax đổi chúng thành tỉ lệ $S$, $\odot$ là nhân từng chiều.
+
+**Vì sao.** Trung bình đều coi chữ "và" ngang với tên riêng. Trọng số học được giữ lại điều đáng giữ. Làm riêng từng chiều vì mỗi chiều có thể cần nhớ một token khác nhau.
+
+**Ví dụ.** Một chiều của 4 token có giá trị $(10,0,2,0)$, trọng số $(0{,}7;0{,}1;0{,}1;0{,}1)$: mục nén bằng 7,2. Trung bình đều chỉ được 3, thông tin chính đã nhạt đi.
+::endmath::
 
 rồi áp dụng DSA lên các mục đã nén. (Bản đầy đủ gộp chồng lấn: mỗi mục nhìn cả khối trước nó, tức $2m$ token.)
 

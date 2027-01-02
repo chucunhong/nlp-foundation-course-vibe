@@ -31,6 +31,14 @@ Write many **labeling functions** (contains "refund" → complaint; dictionaries
 
 $$E[\lambda_i\lambda_j]=a_ia_j\quad\Rightarrow\quad |a_1|=\sqrt{\frac{E[\lambda_1\lambda_2]\,E[\lambda_1\lambda_3]}{E[\lambda_2\lambda_3]}}$$
 
+::math::
+**Meaning.** $\lambda_i$ is the vote $+1$ or $-1$ of function $i$. $E[\lambda_i\lambda_j]$ measures how often two functions agree. $a_i$ is how well function $i$ matches **the truth**, which we cannot see.
+
+**Why.** Two functions resemble each other only through the truth, so their agreement is the product $a_ia_j$. Three pairs give three equations: multiply the two containing $a_1$, divide by the one without it, and $a_1^2$ remains.
+
+**Example.** Measured agreements are 0.48, 0.40 and 0.30. $a_1=\sqrt{0.48\cdot0.40/0.30}=\sqrt{0.64}=0.8$, so function 1 is right $(1+0.8)/2=90\%$ of the time. We learned this without a single true label.
+::endmath::
+
 Then vote with weights $\log\frac{p_i}{1-p_i}$ where $p_i=(1+a_i)/2$, exactly as in Naive Bayes.
 
 ::code 2::
@@ -58,6 +66,14 @@ Before LLMs, few-shot learning was approached by **practising on many small task
 | **Model**-based | a network with memory reads the whole example set and answers | MANN (2016) |
 
 MAML optimizes the loss **after** adaptation: $\min_\theta\sum_{\tau}\mathcal L_\tau\big(\theta-\alpha\nabla\mathcal L_\tau(\theta)\big)$. The derivative passes through the inner gradient step, so it needs second derivatives; first-order versions (FOMAML, Reptile) drop them with nearly the same results.
+
+::math::
+**Meaning.** $\tau$ is one small task. Inside the brackets are the weights **after** learning that task for one step of size $\alpha$. We look for a starting point $\theta$ from which one step makes every task go well.
+
+**Why.** Optimizing the loss before learning gives a bland average. Optimizing the loss after learning finds a place from which **every task is easy to reach**, exactly what is needed with a few examples.
+
+**Example.** Two tasks have best answers 2 and 6, the loss is squared distance, and $\alpha=0.25$ makes one step cover half the way. From $\theta=4$: reach 3 and 5, total loss $1+1=2$. From $\theta=2$: reach 2 and 4, total $0+4=4$. The start at 4 is better.
+::endmath::
 
 ::code 3::
 

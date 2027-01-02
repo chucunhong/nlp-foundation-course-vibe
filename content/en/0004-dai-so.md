@@ -7,6 +7,14 @@ Four ideas here return throughout the course: dot products measure similarity, m
 
 $a\cdot b=\sum_i a_ib_i=\|a\|\|b\|\cos\theta$. It is large when vectors point the same way and 0 when they are perpendicular. **Cosine similarity** drops the length: $\cos\theta=\frac{a\cdot b}{\|a\|\|b\|}$. If all vectors have length 1, ranking by dot, cosine or Euclidean distance gives the same order, because $\|a-b\|^2=2-2a\cdot b$.
 
+::math::
+**Meaning.** $\|a\|$ is the length of $a$ and $\theta$ the angle between the vectors. Cosine is 1 for the same direction, 0 for perpendicular, $-1$ for opposite.
+
+**Why.** A long vector gives a large dot product even if the direction fits poorly. Dividing by both lengths removes size and asks only about direction, so long and short documents can be compared.
+
+**Example.** $a=(3,4)$ has length 5. With $b=(6,8)$ of length 10: $\frac{50}{5\cdot10}=1$, the same direction although twice as large. With $(4,3)$: $\frac{24}{25}=0.96$. With $(4,-3)$: $0$.
+::endmath::
+
 Attention, dense retrieval, CLIP and contrastive learning are all dot products.
 
 ## Matrix multiplication: three views
@@ -24,6 +32,14 @@ For $C=AB$:
 ## SVD and low rank
 
 Every matrix can be written $M=U\Sigma V^\top$: rotate, stretch each axis, rotate. Keeping the $r$ largest singular values gives the **best rank-$r$ approximation** (Eckart–Young theorem).
+
+::math::
+**Meaning.** Read from right to left: $V^\top$ rotates the input, $\Sigma$ stretches each axis (the numbers on its diagonal are the **singular values**), and $U$ rotates the result into place.
+
+**Why.** Split this way, the important axes are obvious: a large stretch marks a direction carrying much information, one near 0 can be dropped unnoticed. Rotations do not change lengths, so the error from dropping an axis is exactly its stretch.
+
+**Example.** $M=\begin{pmatrix}3&0\\0&0.1\end{pmatrix}$ stretches the horizontal axis by 3 and the vertical by 0.1. Keeping rank 1 drops the 0.1: the error is exactly 0.1, and the main part is untouched.
+::endmath::
 
 A $d\times d$ matrix has $d^2$ numbers; a rank-$r$ product $AB$ has $2dr$. With $d=4096, r=16$: 16.8 million becomes 131 thousand, 128 times fewer. That is the whole reason LoRA is cheap.
 

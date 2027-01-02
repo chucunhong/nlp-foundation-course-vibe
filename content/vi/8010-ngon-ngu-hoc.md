@@ -12,6 +12,14 @@ prereq: ngram cu-phap y-nghia
 
 $$S(w_i)=-\log_2P(w_i\mid w_1\dots w_{i-1})$$
 
+::math::
+**Nghĩa.** Từ $w_i$ bất ngờ bao nhiêu bit, khi đã đọc mọi từ đứng trước nó.
+
+**Vì sao.** Mỗi bit là một lần giảm một nửa khả năng. Từ đoán được gần chắc thì không mang tin mới, đầu óc gần như không phải làm gì.
+
+**Ví dụ.** Từ có xác suất $1/2$: 1 bit. $1/8$: 3 bit. $1/1024$: 10 bit. Xác suất nhỏ đi 128 lần mà surprisal chỉ từ 3 lên 10.
+::endmath::
+
 Đây chính là loss của mô hình ngôn ngữ, tính bằng bit ([[ngram]]). **Thuyết surprisal** (Hale 2001, Levy 2008): công sức hiểu một từ tỉ lệ với $S$. Người ta đo công sức bằng thời gian đọc từng từ hoặc thời gian mắt dừng lại.
 
 **Câu vườn hồng** (garden path) là phép thử nổi tiếng: *The horse raced past the barn **fell***. Người đọc tưởng *raced* là động từ chính ("con ngựa chạy"), đến *fell* thì vỡ: đúng ra là "con ngựa **bị thúc chạy** qua chuồng đã ngã".
@@ -44,6 +52,14 @@ Người còn khác ở **trí nhớ**: ta quên dần đầu câu. *Lossy-conte
 Muốn biết model có biết ngữ pháp, đừng hỏi "câu này đúng không?" mà so xác suất hai câu chỉ khác nhau một chỗ:
 
 $$P(\text{The keys to the cabinet \textbf{are} here})\overset{?}{>}P(\text{The keys to the cabinet \textbf{is} here})$$
+
+::math::
+**Nghĩa.** Model có cho câu đúng ngữ pháp xác suất cao hơn câu sai không? Dấu $?$ trên $>$ nghĩa là "đây là điều cần kiểm tra".
+
+**Vì sao.** Xác suất của một câu phụ thuộc đủ thứ: độ dài, từ hiếm, chủ đề. Hai câu chỉ khác **một chỗ** nên mọi thứ khác triệt tiêu, còn lại đúng quy tắc cần thử.
+
+**Ví dụ.** Model cho câu *are* xác suất $3\cdot10^{-9}$, câu *is* $10^{-9}$. Cả hai đều cực nhỏ, không sao: câu đúng cao gấp 3, tính là đạt. Làm trên 1.000 cặp rồi đếm tỉ lệ đạt; 50% là đoán bừa.
+::endmath::
 
 **BLiMP** (2019) có 67 bộ, mỗi bộ 1.000 cặp: tương hợp số, từ phân cực phủ định (*ever* cần phủ định), "đảo" cú pháp (chỗ không rút từ ra hỏi được)… Ưu điểm: chạy được với model base, không phụ thuộc lời nhắc.
 

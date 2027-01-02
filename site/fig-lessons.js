@@ -10,6 +10,14 @@ fig('thoi-ky', 700, 236, 'Đọc từ trái sang phải. Dòng dưới là câu 
   E.forEach(([n, y, d], i) => { const x = 8 + i * 138; S(x + 62, 18, y, { z: 13, c: 0 }); B(x, 34, 124, 58, n, i === 3 ? 1 : 0, { b: 1 }); if (i < 4) A(x + 125, 63, x + 137, 63); A(x + 62, 96, x + 62, 132); B(x, 134, 124, 62, d, 0, { line: false, z: 13.5 }); });
   S(350, 218, L('luật của người  →  máy tự học ngày càng nhiều', 'human rules  →  the machine learns more and more by itself'), { z: 13.5, c: 0 });
 });
+fig('cau-cong-thuc', 640, 250, 'Cùng một phép tính viết hai cách. Mỗi ký hiệu ứng với đúng một việc bạn vừa làm bằng tay.', 'One calculation written two ways. Each symbol stands for exactly one thing you just did by hand.', ({ S, B, A }) => {
+  const P = [[110, 'Σ', L('cộng tất cả\ncác khả năng', 'add up\nall cases'), 0], [310, 'pᵢ', L('xác suất của\nkhả năng thứ i', 'probability\nof case i'), 1], [510, 'xᵢ', L('số tiền của\nkhả năng thứ i', 'amount won\nin case i'), 2]];
+  P.forEach(([x, s, d, c]) => { S(x, 28, s, { z: 32, b: 1, c }); A(x, 52, x, 74, c); B(x - 80, 76, 160, 48, d, c, { z: 14 }); });
+  S(410, 28, '×', { z: 20, c: 0 });
+  S(8, 160, L('Thay số vào:', 'Put in the numbers:'), { a: 'start', z: 14, c: 0 });
+  [['0.2 × 10', 60], ['0.8 × 0', 270]].forEach(([t, x], i) => B(x, 180, 130, 42, LANG === 'en' ? t : t.replace('.', ','), 1, { b: 1 }));
+  S(230, 201, '+', { z: 22, b: 1 }); S(425, 201, '=', { z: 22, b: 1 }); B(450, 180, 130, 42, L('2 đồng', '2 coins'), 2, { b: 1 });
+});
 fig('doan-tu', 560, 236, 'Thanh dài là model tin nhiều. Cột phải là số bit bất ngờ nếu từ đó hóa ra là đáp án: xác suất giảm một nửa thì thêm 1 bit. Số minh họa.', 'A long bar means strong belief. The right column is the surprise in bits if that word turns out to be the answer: halve the probability, add 1 bit. Illustrative numbers.', ({ S, bar, N }) => {
   S(8, 16, L('Con mèo không ăn vì nó ___', 'The cat did not eat because it was ___'), { a: 'start', b: 1, z: 15 }); S(552, 16, L('độ bất ngờ', 'surprise'), { a: 'end', z: 13, c: 0 });
   [[L('no', 'full'), .5, '1 bit'], [L('mệt', 'tired'), .25, '2 bit'], [L('ốm', 'sick'), .125, '3 bit'], [L('bay', 'flying'), 1 / 64, '6 bit']].forEach(([w, p, b], i) => { const y = 42 + i * 40; S(76, y + 13, w, { a: 'end' }); bar(86, y, 560 * p, 26, i === 3 ? 2 : 1); S(94 + 560 * p, y + 13, L((100 * p).toFixed(p < .02 || p === .125 ? 1 : 0).replace('.', ','), (100 * p).toFixed(p < .02 || p === .125 ? 1 : 0)) + '%', { a: 'start', z: 13.5 }); S(552, y + 13, L(b, b.replace('bit', b[0] === '1' ? 'bit' : 'bits')), { a: 'end', b: 1 }); });
@@ -283,6 +291,24 @@ fig('cong-don-loi', 640, 236, 'Mỗi bước đúng 95% nghe rất tốt, nhưng
 fig('vong-van-hanh', 640, 236, 'Mỗi lỗi thật trở thành một bài kiểm tra vĩnh viễn, nên hệ thống không vấp lại chỗ cũ.', 'Every real failure becomes a permanent test, so the system does not trip over the same spot twice.', ({ S, B, A }) => {
   const P = [[30, 30, L('người dùng hỏi,\nghi lại vết', 'users ask,\ntraces are logged'), 0], [245, 30, L('tìm câu\ntrả lời sai', 'find the\nwrong answers'), 2], [460, 30, L('thêm vào bộ\nkiểm thử', 'add to the\ntest set'), 1], [460, 150, L('sửa, rồi chạy\ncả bộ kiểm thử', 'fix, then run\nthe whole set'), 1], [245, 150, L('đưa ra 1% người,\nso với bản cũ', 'release to 1%,\ncompare with old'), 0], [30, 150, L('đưa ra\nmọi người', 'release to\neveryone'), 0]]; P.forEach(([x, y, t, c], i) => B(x, y, 150, 56, `${i + 1}. ` + t, c, { b: !!c, z: 13.5 }));
   A(181, 58, 243, 58); A(396, 58, 458, 58); A(535, 87, 535, 148); A(458, 178, 396, 178); A(243, 178, 181, 178); A(105, 149, 105, 88); S(320, 118, L('mỗi vòng, bộ kiểm thử dày thêm', 'each round makes the test set stronger'), { b: 1, c: 1 }); S(105, 222, L('kém đi? quay về bản cũ ngay', 'worse? roll back at once'), { z: 13, c: 2 });
+});
+
+fig('bang-diem-du-an', 660, 292, 'Số câu đúng của từng phiên bản trong bài. Năm thanh trên: 14 câu dùng để sửa. Thanh cuối: 10 câu chưa ai xem.', 'Right answers for each version in the lesson. Top five bars: the 14 questions used for fixing. Last bar: 10 questions nobody had looked at.', ({ S, B, bar, N }) => {
+  const V = [['v1', L('bản đơn giản nhất', 'simplest version'), 5, 14, ''], ['v2', L('bỏ tài liệu hết hiệu lực', 'drop expired documents'), 7, 14, '+2'], ['v3', L('biết nói "không tìm thấy"', 'can say "not found"'), 8, 14, L('+2, hỏng 1', '+2, broke 1')], ['v4', L('hiểu từ đồng nghĩa', 'knows synonyms'), 12, 14, '+4'], ['v5', L('đặt được ngày nghỉ', 'can book leave'), 14, 14, '+2'], ['v5', L('trên câu chưa từng thấy', 'on unseen questions'), 6, 10, '']];
+  V.forEach(([v, d, k, n, note], i) => { const y = 14 + i * 40 + (i === 5 ? 22 : 0), c = i === 5 ? 2 : 1; S(8, y + 14, v, { a: 'start', b: 1, c }); S(36, y + 14, d, { a: 'start', z: 13.5 }); bar(230, y, 260, 28, 0, { op: .15 }); bar(230, y, 260 * k / n, 28, c); S(500, y + 14, k + '/' + n, { a: 'start', b: 1 }); if (note) S(550, y + 14, note, { a: 'start', z: 13, c: i === 2 ? 2 : 0 }); });
+  N(8, 220, 652, 220);
+});
+fig('duong-va-dich', 660, 262, 'Hai agent đầu đi hai đường khác nhau nhưng cùng tới đích đúng. Agent thứ ba nói rất hay mà dữ liệu không đổi.', 'The first two agents take different paths to the same correct result. The third says all the right words, but the data has not changed.', ({ S, B, A }) => {
+  S(60, 16, L('đường đi', 'path'), { z: 13, c: 0 }); S(386, 16, L('lời nói', 'words'), { z: 13, c: 0 }); S(560, 16, L('dữ liệu sau cùng', 'final data'), { z: 13, c: 0 });
+  const V = L('xác minh', 'verify'); [[[V, L('hoàn 40', 'refund 40')], 40, 1], [[V, L('hoàn 25', 'refund 25'), L('hoàn 15', 'refund 15')], 40, 1], [[V], 0, 2]].forEach(([p, m, c], i) => { const y = 32 + i * 66; p.forEach((t, j) => { B(8 + j * 102, y, 84, 40, t, 0, { z: 13.5 }); A(93 + j * 102, y + 20, j < p.length - 1 ? 108 + j * 102 : 324, y + 20); }); B(326, y, 120, 40, L('"Đã hoàn tiền"', '"Refunded"'), 0, { z: 13.5 }); A(447, y + 20, 478, y + 20); B(480, y, 172, 40, L('Lan nhận ', 'Lan received ') + m + (c === 1 ? '  ✓' : '  ✗'), c, { b: 1 }); });
+  S(330, 244, L('Chấm cột cuối: hai đạt, một trượt.', 'Grade the last column: two pass, one fails.'), { b: 1 });
+});
+fig('ba-hinh-dang', 680, 262, 'Khung xanh là chỗ model làm việc. Càng xuống dưới, model càng tự quyết nhiều hơn.', 'Highlighted boxes are where the model works. Further down, the model decides more by itself.', ({ S, B, A, Q }) => {
+  const n = (y, t, d) => { S(8, y + 12, t, { a: 'start', b: 1 }); S(8, y + 31, d, { a: 'start', z: 13, c: 0 }); };
+  n(10, L('Một lần gọi', 'One call'), L('phân loại email', 'sorting email')); B(180, 10, 90, 42, 'email'); A(271, 31, 298, 31); B(300, 10, 90, 42, 'model', 1, { b: 1 }); A(391, 31, 418, 31); B(420, 10, 100, 42, L('nhãn', 'label'));
+  n(94, L('Quy trình cố định', 'Fixed workflow'), L('đọc hóa đơn', 'reading invoices')); B(180, 94, 90, 42, L('ảnh', 'image')); A(271, 115, 298, 115); B(300, 94, 90, 42, 'model', 1, { b: 1 }); A(391, 115, 418, 115); B(420, 94, 100, 42, L('luật kiểm tra', 'rule check'), 0, { z: 13.5 }); A(521, 115, 548, 115); B(550, 94, 122, 42, L('nhận, hoặc\nngười xem', 'accept, or\nhuman review'), 0, { z: 13.5 });
+  n(194, 'Agent', L('hỗ trợ khách', 'customer support')); B(180, 194, 90, 42, L('yêu cầu', 'request')); A(271, 215, 298, 215); B(300, 194, 90, 42, 'model', 1, { b: 1 }); A(391, 206, 418, 206, 1); A(420, 226, 393, 226); B(420, 194, 100, 42, L('công cụ', 'tools')); S(405, 178, L('lặp tới khi model thấy xong', 'repeats until the model is satisfied'), { z: 13, c: 1 }); A(521, 215, 548, 215); B(550, 194, 122, 42, L('việc đã xong?', 'job done?'), 2, { z: 13.5 });
+  S(611, 31, L('dễ chấm nhất', 'easiest to grade'), { z: 13, c: 0 }); S(611, 250, L('khó chấm nhất', 'hardest to grade'), { z: 13, c: 0 });
 });
 
 // ---------- Bài đọc thêm ----------

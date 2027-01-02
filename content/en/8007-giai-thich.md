@@ -33,6 +33,14 @@ A **sparse autoencoder** untangles them: project up to thousands of dimensions a
 
 $$z=\text{TopK}(W_{enc}(x-b)),\quad \hat x=W_{dec}z+b,\quad \mathcal L=\|x-\hat x\|^2$$
 
+::math::
+**Meaning.** $x$ is an internal state of the model. $W_{enc}$ asks thousands of concepts "are you present?", TopK keeps only the $k$ strongest answers, and $W_{dec}$ rebuilds $x$ from them. The loss is the rebuilding error.
+
+**Why.** If $x$ can be rebuilt from a few concepts, those concepts capture its content. Forcing few of them to light up (sparsity) lets each have its own meaning that people can read.
+
+**Example.** The match with 4 concepts is $(0.2,3,0.1,1.5)$ and $k=2$: $(0,3,0,1.5)$ remains. It reads: "mostly concept 2, with a bit of concept 4".
+::endmath::
+
 Variants: ReLU+L1 (shrinks values), Gated, **TopK**, **JumpReLU**, Matryoshka; **transcoders** replace the MLP itself; **crosscoders** span layers or models.
 
 ::play superposition::

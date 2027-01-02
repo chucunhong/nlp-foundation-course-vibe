@@ -14,7 +14,23 @@ Cửa sổ ngữ cảnh luôn hữu hạn. Từ 2014 ngành thử đi thử lạ
 
 $$w_i=\text{softmax}_i\big(\beta\cos(k,M_i)\big),\qquad r=\sum_iw_iM_i$$
 
+::math::
+**Nghĩa.** $k$ là thứ đang tìm, $M_i$ là nội dung ô nhớ $i$. So độ giống bằng $\cos$, đổi thành tỉ lệ $w_i$, rồi đọc ra hỗn hợp $r$ của các ô.
+
+**Vì sao.** Không tra bằng số ô mà bằng **nội dung**, như nhớ ra bài hát nhờ một câu hát. Softmax khiến phép tra có đạo hàm nên học được; $\beta$ chỉnh nó rõ hay mờ.
+
+**Ví dụ.** Hai ô giống 0,9 và 0,1. $\beta=1$: đọc 69% ô đầu, 31% ô sau, khá nhòe. $\beta=10$: 99,97% ô đầu, gần như tra đúng một ô.
+::endmath::
+
 $$M_i\leftarrow M_i\odot(1-w_i\,e)+w_i\,a$$
+
+::math::
+**Nghĩa.** Hai bước trên mỗi ô $i$: **xóa** (nhân với $1-w_ie$), rồi **ghi** (cộng $w_ia$). $w_i$ cho biết ô này được trỏ tới mạnh cỡ nào.
+
+**Vì sao.** Chỉ cộng thì cái cũ và cái mới chồng lên nhau. Phải xóa trước mới sửa được. Vector $e$ cho phép xóa riêng từng chiều, giữ các chiều khác.
+
+**Ví dụ.** Ô cũ $(4,2)$, trỏ một nửa $w=0{,}5$, xóa hết $e=(1,1)$, ghi $a=(10,0)$: $(4\cdot0{,}5+5;\ 2\cdot0{,}5+0)=(7,1)$. Ô không được trỏ, $w=0$: giữ nguyên $(4,2)$.
+::endmath::
 
 $\beta$ là độ sắc, $e$ là vector xóa, $a$ là vector ghi. Bản gốc còn dịch địa chỉ sang ô bên cạnh, để chép chuỗi theo thứ tự.
 
@@ -52,6 +68,14 @@ for beta in [2, 10, 50]:
 **Infini-attention** giữ mỗi đầu một ma trận $M$ và vector $z$, với $\sigma=\text{ELU}+1$:
 
 $$M\leftarrow M+\sigma(K)^\top V,\quad z\leftarrow z+\sum_t\sigma(K_t),\qquad A_{\text{nhớ}}=\frac{\sigma(Q)M}{\sigma(Q)z},\qquad A=g\,A_{\text{nhớ}}+(1-g)A_{\text{cửa sổ}}$$
+
+::math::
+**Nghĩa.** $M$ cộng dồn các cặp khóa–giá trị, $z$ cộng dồn riêng các khóa. Đọc là lấy $M$ chia cho $z$. $g$ là cổng, chọn nghe trí nhớ xa hay cửa sổ gần.
+
+**Vì sao.** Giá trị cộng mãi thì phình ra; chia cho tổng khóa để trở lại thành **trung bình có trọng số**, đúng vai trò mẫu số của softmax.
+
+**Ví dụ.** Dùng số đơn: ghi khóa 1 với giá trị 4, khóa 3 với giá trị 8. $M=1\cdot4+3\cdot8=28$, $z=4$. Đọc: $28/4=7$. Cửa sổ gần trả 3, $g=0{,}25$: kết quả $0{,}25\cdot7+0{,}75\cdot3=4$.
+::endmath::
 
 > **Bẫy:** đọc kết quả bộ nhớ cố định với sự nghi ngờ. Nhóm Hugging Face thử tái lập Infini-attention và gọi đó là [một thí nghiệm thất bại](https://huggingface.co/blog/infini-attention). Demo "tìm mật khẩu ở token thứ một triệu" chỉ cần nhớ **một** điều; ngữ cảnh thật chứa hàng nghìn điều.
 

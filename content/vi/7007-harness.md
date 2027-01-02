@@ -55,6 +55,32 @@ Không cache thì chi phí tăng theo **bình phương** số lượt.
 
 **Bốn thao tác phải có**: thêm, sửa, **xóa**, bỏ qua. Mỗi mục nên ghi nguồn và ngày. Bộ nhớ cũng là đường tấn công: nội dung độc được ghi hôm nay sẽ chạy ở phiên sau.
 
+**Ghi gì?** Ghi điều **tự rút ra được** và sẽ mất nếu không ghi: quy tắc đã thử và đúng, kế hoạch, bẫy đã gặp. Đừng ghi thứ lúc nào cũng xem lại được. Trong [thử nghiệm chơi Pokémon của Anthropic](https://www.anthropic.com/research/components-of-agent-memory), một model cũ ghi 413 file, gồm cả vị trí trên bản đồ vốn hiện sẵn trên màn hình, rồi mất công đọc lại những ghi chú đã lỗi thời. Model mới giữ ít file hơn nhiều và đi xa hơn nhiều (mỗi bên một lượt chạy, nên đây là minh họa chứ chưa phải bằng chứng chắc).
+
+## Dọn bộ nhớ lúc rảnh
+
+Một ghi chú sai nguy hiểm hơn là không có ghi chú, vì phiên sau sẽ **tin** nó. Lúc đang làm việc, agent khó nhận ra mình ghi sai. Cách chữa: khi rảnh, chạy một lượt nền **đọc lại nhật ký gốc**, sửa ghi chú sai, gộp ghi chú trùng, xóa ghi chú cũ. Việc này có tên *sleep-time compute* hay *dreaming*. Con người cũng củng cố trí nhớ khi ngủ, nên mới có tên ấy.
+
+```python
+import random
+def notebook(clean_every, sessions=200, facts=30, seed=0):                                  # the share of notes that are true, averaged over the last 100 sessions
+    r = random.Random(seed); truth = [0] * facts; notes = [0] * facts; log = []; good = []
+    for s in range(1, sessions + 1):
+        f = r.randrange(facts); truth[f] = s; log.append((f, s))                             # one fact changes, and the raw log records it
+        x = r.random(); notes[f] = s if x < .85 else notes[f] if x < .95 else -s             # noted correctly 85%, forgotten 10%, written down wrong 5%
+        if clean_every and s % clean_every == 0:
+            for f2, v in dict(log).items():                                                  # reread the log since last time; the newest value of each fact wins
+                if notes[f2] != v and r.random() < .9: notes[f2] = v
+            log = []
+        if s > 100: good.append(sum(a == b for a, b in zip(notes, truth)) / facts)
+    return sum(good) / len(good)
+for k in (0, 50, 10): print(f"{'never cleaned up' if not k else f'cleaned up every {k} sessions':32s} true notes: {sum(notebook(k, seed=i) for i in range(50)) / 50:.0%}")
+```
+
+(Các tỉ lệ ghi đúng, quên, ghi sai là giả định.) Điều làm nó hoạt động là **nhật ký gốc còn đó** để đối chiếu. Nếu chỉ đọc lại chính các ghi chú, agent không có gì để biết câu nào sai. Vì thế: giữ nhật ký thô, để mỗi ghi chú trỏ về chỗ nó được rút ra, và lưu phiên bản cũ phòng khi lượt dọn sửa hỏng.
+
+Cùng bài viết đó cho thấy lượt nền còn viết được một **wiki** nối các ghi chú với nhau. Wiki giúp rõ khi câu hỏi cần ghép nhiều tài liệu (87% so với 73% nếu chỉ tìm kiếm, trong một bài thử nhỏ), và gần như không giúp gì khi đáp án nằm gọn trong một tài liệu.
+
 ## Tự cải tiến
 
 Vòng lặp: chạy → chấm → tìm nguyên nhân → sửa → **giữ nếu thật sự tốt hơn**. Khác nhau ở thứ bị sửa:
@@ -95,6 +121,8 @@ Q: Harness gồm những gì?
 A: Mọi thứ quanh model: chỉ dẫn, công cụ, quản lý ngữ cảnh, bộ nhớ, vòng lặp điều khiển, kiểm chứng và quyền.
 Q: Vì sao chi phí agent không cache tăng theo bình phương số lượt?
 A: Mỗi lượt gửi lại toàn bộ lịch sử, mà lịch sử dài thêm sau mỗi lượt.
+Q: Vì sao dọn bộ nhớ phải đọc lại nhật ký gốc, không chỉ đọc ghi chú?
+A: Ghi chú sai trông cũng giống ghi chú đúng. Chỉ nhật ký gốc mới cho biết điều gì thật sự đã xảy ra.
 Q: Vì sao "giữ điểm cao nhất" trong vòng tự cải tiến gây ảo tưởng?
 A: Với bộ chấm nhỏ, điểm cao nhất phần lớn do may mắn; cần kiểm định và tập kiểm tra riêng.
 ```

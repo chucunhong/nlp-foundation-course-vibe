@@ -3,10 +3,20 @@
 An interactive course on NLP and large language models, from counting words to the models of late 2026, and on to applying and deploying them. Every lesson exists in English and Vietnamese. ([Tiếng Việt](README.vi.md))
 
 <!-- stats -->
-**52 core lessons** (about 37 hours), 41 optional lessons, 186 core techniques out of 1,101 catalogued, 444 models.
+**56 core lessons** (about 40 hours), 41 optional lessons, 193 core techniques out of 1,140 catalogued, 444 models.
 <!-- /stats -->
 
-**Start:** open `index.html` in a browser and press "English" in the sidebar. There is nothing to install. The first time you run code, the browser downloads Python (about 15 MB); everything else works offline. Progress and edited code are stored in your browser.
+**Start:** open `index.html` in a browser and press "English" in the sidebar. There is nothing to install. The first time you run code, the browser downloads Python (about 15 MB); everything else works offline. Progress, edited code and notes are stored in your browser.
+
+**On your phone:** the site works as an installable app that also runs offline.
+
+1. In the GitHub repository, open Settings > Pages and set Source to "GitHub Actions" (once). Every push to `master`, and every daily update, then publishes the site.
+2. On the phone, open `https://<user>.github.io/<repository>/`.
+3. iPhone: in Safari tap Share, then "Add to Home Screen". Android: in Chrome open the ⋮ menu, then "Install app". On iPhone, install before you start studying, because progress made in Safari does not move to the app.
+
+Run one code snippet while online and Python also works offline afterwards. Progress is kept per device: to move it, use "Download backup" and "Import backup" on the "Notes and saved" page.
+
+**Notes:** select any passage in a lesson, or press "☆ Save" next to a heading, to keep it for later and add a comment. "Notes and saved" in the sidebar lists everything, with search, a "Got it" mark, Markdown export, and a backup file. Clearing browser data erases notes, so download a backup now and then.
 
 ## How to study
 
@@ -50,6 +60,7 @@ If your goal is narrower, take these routes through the core lessons:
 The shared language of everything that follows: probability, entropy, gradients.
 
 - A map of 75 years of NLP: where everything sits
+- Reading mathematical notation: an alphabet for the whole course
 - Probability, entropy, cross-entropy, perplexity, KL
 - Neural networks and backpropagation
 - Optimization: from SGD to AdamW and Muon
@@ -205,6 +216,7 @@ Every metric, from BLEU to the RAG Triad, and how not to fool yourself.
 - LLMs as judges, and statistics to avoid fooling yourself
 - Benchmarks: a map, contamination, and reading leaderboards
 - Hallucination, safety, privacy and fairness
+- Evaluating agents and long tasks: outcomes, reliability, rubrics, time horizons
 
 <details><summary>Optional: 4 lessons</summary>
 
@@ -219,11 +231,13 @@ Every metric, from BLEU to the RAG Triad, and how not to fool yourself.
 
 Choosing a model, costing, serving, building RAG and agents, operations.
 
+- A map of modern LLM applications: how each is built, how it fails, how to grade it
 - Choosing a model: quality, cost, API or self-hosting
 - Serving LLMs: vLLM, SGLang, SLOs, queues and scaling
 - RAG in practice: from a demo to a system people can use
 - Agents in practice: tools, permissions, recovery, evaluation
 - Operations: observability, gradual rollout, drift, incidents
+- Project: building an assistant from a blank page to live use
 
 <details><summary>Optional: 3 lessons</summary>
 
@@ -239,6 +253,8 @@ Choosing a model, costing, serving, building RAG and agents, operations.
 | Path | Contents |
 |---|---|
 | `index.html`, `site/` | the website; `site/data.js` is generated |
+| `site/mobile.js`, `sw.js`, `manifest.webmanifest` | phone layout, offline copy and app install |
+| `.github/workflows/` | daily update, and publishing to GitHub Pages |
 | `content/guide/` | for every lesson, in both languages: the question it answers, the link from the previous lesson, a plain-words explanation, three points to remember, and the lead-in to the next lesson |
 | `site/fig-lessons.js`, `site/figures.js` | the bilingual illustrations (SVG drawn in code) and the small drawing kit behind them |
 | `content/vi/`, `content/en/` | lessons in Markdown; the English files reuse the Vietnamese files' code through `::code N::` |
@@ -340,17 +356,39 @@ These are scanned for new posts. Being listed here does not mean every post was 
 ### Everything cited in the course
 
 <!-- sources -->
-**116 web pages and 964 papers** are linked from the lessons and the technique map. The lists below are generated from the course content by `python tools/sources.py`.
+**133 web pages and 995 papers** are linked from the lessons and the technique map. The lists below are generated from the course content by `python tools/sources.py`.
 
 ### Blogs, documentation and reports
 
-<details><summary><b>Hugging Face</b> (12)</summary>
+<details><summary><b>Anthropic</b> (16)</summary>
+
+- [A postmortem of three recent issues](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)
+- [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)
+- [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+- [Code execution with MCP for efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- [Confidential Inference via trusted VMs](https://www.anthropic.com/research/confidential-inference-trusted-vms)
+- [Contextual retrieval in AI systems](https://www.anthropic.com/news/contextual-retrieval)
+- [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+- [Eval awareness in Opus 4.6 on BrowseComp](https://www.anthropic.com/engineering/eval-awareness-browsecomp)
+- [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode)
+- [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Infrastructure noise in agentic coding evals](https://www.anthropic.com/engineering/infrastructure-noise)
+- [Introducing advanced tool use for Claude](https://www.anthropic.com/engineering/advanced-tool-use)
+- [The components of agent memory](https://www.anthropic.com/engineering/components-of-agent-memory)
+- [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)
+
+</details>
+<details><summary><b>Hugging Face</b> (14)</summary>
 
 - [A failed experiment: Infini-Attention, and why we should keep trying?](https://huggingface.co/blog/infini-attention)
 - [BenchMIRT: What are LLM benchmarks actually measuring?](https://huggingface.co/blog/allenai/benchmirt)
 - [Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion](https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram)
 - [Can Your Agent's Memory Find the Answer? Introducing recall-eval](https://huggingface.co/blog/recall-eval)
 - [Harness Adapters for All, Now!](https://huggingface.co/blog/harness-adapters-for-all)
+- [How to build and maintain an agentic evaluation](https://huggingface.co/blog/agentic-evals)
+- [Keep the Tokens Flowing: Lessons from 16 Open-Source RL Libraries](https://huggingface.co/blog/async-rl-training-landscape)
 - [Multi-Agent RL: Teaching LLMs to Coordinate](https://huggingface.co/blog/tngtech/multi-agent-rl-teaching-llms-to-coordinate)
 - [Quantization-Aware Healing: a compressed, 4-bit model that outperforms its full-precision original](https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing)
 - [SFT Trainer](https://huggingface.co/docs/trl/sft_trainer)
@@ -358,20 +396,6 @@ These are scanned for new posts. Being listed here does not mean every post was 
 - [Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems](https://huggingface.co/blog/training-swarms)
 - [Token Pooling-Aware Training for Multi-Vector Embedding Models](https://huggingface.co/blog/token-pooling)
 - [tokenizers v1: encode, decode and scaling, measured](https://huggingface.co/blog/tokenizers-v1)
-
-</details>
-<details><summary><b>Anthropic</b> (10)</summary>
-
-- [A postmortem of three recent issues](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)
-- [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
-- [Code execution with MCP for efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)
-- [Contextual retrieval in AI systems](https://www.anthropic.com/news/contextual-retrieval)
-- [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
-- [Eval awareness in Opus 4.6 on BrowseComp](https://www.anthropic.com/engineering/eval-awareness-browsecomp)
-- [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
-- [Infrastructure noise in agentic coding evals](https://www.anthropic.com/engineering/infrastructure-noise)
-- [Introducing advanced tool use for Claude](https://www.anthropic.com/engineering/advanced-tool-use)
-- [The components of agent memory](https://www.anthropic.com/engineering/components-of-agent-memory)
 
 </details>
 <details><summary><b>Together AI</b> (9)</summary>
@@ -408,6 +432,16 @@ These are scanned for new posts. Being listed here does not mean every post was 
 - [verifiers v1: Decomposing Tasksets and Harnesses for Agentic RL & Evaluations](https://www.primeintellect.ai/blog/verifiers-v1)
 
 </details>
+<details><summary><b>vLLM</b> (6)</summary>
+
+- [Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM](https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing)
+- [Encoder Disaggregation in vLLM: Scaling Multimodal Serving with EPD](https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd)
+- [Sleep Mode](https://docs.vllm.ai/en/latest/features/sleep_mode/)
+- [Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2](https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2)
+- [vLLM: Disaggregated Prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/)
+- [vLLM: Optimization and Tuning](https://docs.vllm.ai/en/latest/configuration/optimization/)
+
+</details>
 <details><summary><b>Ai2</b> (5)</summary>
 
 - [Can we trust LLMs to judge whether a research idea is novel?](https://allenai.org/blog/novelty-bench)
@@ -417,13 +451,22 @@ These are scanned for new posts. Being listed here does not mean every post was 
 - [SPECTER3: Embeddings for scientific search and patent retrieval](https://allenai.org/blog/specter3)
 
 </details>
-<details><summary><b>vLLM</b> (5)</summary>
+<details><summary><b>GitHub</b> (5)</summary>
 
-- [Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM](https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing)
-- [Encoder Disaggregation in vLLM: Scaling Multimodal Serving with EPD](https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd)
-- [Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2](https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2)
-- [vLLM: Disaggregated Prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/)
-- [vLLM: Optimization and Tuning](https://docs.vllm.ai/en/latest/configuration/optimization/)
+- [Data Annotation Best Practices Guide · center-for-threat-informed-defense/tram Wiki](https://github.com/center-for-threat-informed-defense/tram/wiki/Data-Annotation-Best-Practices-Guide)
+- [llm-d/llm-d: State of the art inference performance with modern accelerators on Kubernetes](https://github.com/llm-d/llm-d)
+- [ml-engineering/training/instabilities/training-loss-patterns.md at master · stas00/ml-engineering](https://github.com/stas00/ml-engineering/blob/master/training/instabilities/training-loss-patterns.md)
+- [open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai)
+- [spotify/annoy: Approximate Nearest Neighbors in C++/Python optimized for memory usage and loading/saving to disk](https://github.com/spotify/annoy)
+
+</details>
+<details><summary><b>Google Research</b> (5)</summary>
+
+- [Building better AI benchmarks: How many raters are enough?](https://research.google/blog/building-better-ai-benchmarks-how-many-raters-are-enough/)
+- [Commitment tuning: Training reasoning models without annotated rationales](https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/)
+- [ConvApparel: Measuring and bridging the realism gap in user simulators](https://research.google/blog/convapparel-measuring-and-bridging-the-realism-gap-in-user-simulators/)
+- [New framework for auditing machine unlearning](https://research.google/blog/new-framework-for-auditing-machine-unlearning/)
+- [The sleep framework: A new way for LLMs to retain knowledge in continual learning](https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/)
 
 </details>
 <details><summary><b>BAIR (Berkeley)</b> (4)</summary>
@@ -432,22 +475,6 @@ These are scanned for new posts. Being listed here does not mean every post was 
 - [Fantastic ML Discoveries and Where to Find Them](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/)
 - [Learning Continually from Inference Compute](https://bair.berkeley.edu/blog/2026/12/21/population-serving/)
 - [Scaling Laws for Rosetta Neurons: Universality, Superposition, and Specialization](https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/)
-
-</details>
-<details><summary><b>GitHub</b> (4)</summary>
-
-- [llm-d/llm-d: State of the art inference performance with modern accelerators on Kubernetes](https://github.com/llm-d/llm-d)
-- [ml-engineering/training/instabilities/training-loss-patterns.md at master · stas00/ml-engineering](https://github.com/stas00/ml-engineering/blob/master/training/instabilities/training-loss-patterns.md)
-- [open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai)
-- [spotify/annoy: Approximate Nearest Neighbors in C++/Python optimized for memory usage and loading/saving to disk](https://github.com/spotify/annoy)
-
-</details>
-<details><summary><b>Google Research</b> (4)</summary>
-
-- [Building better AI benchmarks: How many raters are enough?](https://research.google/blog/building-better-ai-benchmarks-how-many-raters-are-enough/)
-- [Commitment tuning: Training reasoning models without annotated rationales](https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/)
-- [New framework for auditing machine unlearning](https://research.google/blog/new-framework-for-auditing-machine-unlearning/)
-- [The sleep framework: A new way for LLMs to retain knowledge in continual learning](https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/)
 
 </details>
 <details><summary><b>Hamel Husain</b> (3)</summary>
@@ -553,21 +580,27 @@ These are scanned for new posts. Being listed here does not mean every post was 
 - [Do text embeddings perfectly encode text?](https://thegradient.pub/text-embedding-inversion/)
 
 </details>
-<details><summary><b>Other sites</b> (15)</summary>
+<details><summary><b>Other sites</b> (21)</summary>
 
+- [2027 State of Agent Engineering](https://www.langchain.com/state-of-agent-engineering)
 - [A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/)
 - [C2PA: content provenance standard](https://c2pa.org)
+- [CUPED](https://exp-platform.com/cuped/)
 - [Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)
+- [Guidelines for Human-AI Interaction](https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/)
 - [InferenceX: chip specifications and comparison](https://inferencex.semianalysis.com/gpu-specs)
 - [Inside–outside algorithm](https://en.wikipedia.org/wiki/Inside%E2%80%93outside_algorithm)
 - [Introduction to LLM Evaluation Metrics](https://deepeval.com/docs/metrics-introduction)
 - [LLM 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - [NVIDIA's official statement on the Vera Rubin spec change (Wccftech)](https://wccftech.com/nvidia-official-statement-on-vera-rubin-spec-change/)
+- [ReviewBench: An open benchmark for AI code review](https://github.blog/ai-and-ml/reviewbench-an-open-benchmark-for-ai-code-review/)
+- [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/)
 - [Top 10 For Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026/)
 - [TruLens: RAG Triad](https://www.trulens.org/getting_started/core_concepts/rag_triad/)
 - [US patent 1261167A (Soundex)](https://patents.google.com/patent/US1261167A/en)
 - [VinUni công bố xếp hạng: AI của tỷ phú Phạm Nhật Vượng đứng đầu ở 1 chỉ số](https://cafef.vn/vinuni-cong-bo-xep-hang-ai-cua-ty-phu-pham-nhat-vuong-dung-tren-chatgpt-va-gemini-o-1-chi-so-188260706222217467.chn)
 - [VinUni ra mắt bộ công cụ đánh giá năng lực AI dành cho tiếng Việt](https://vneconomy.vn/techconnect/vinuni-ra-mat-bo-cong-cu-danh-gia-nang-luc-ai-danh-cho-tieng-viet.htm)
+- [What We’ve Learned From A Year of Building with LLMs](https://applied-llms.org/)
 - [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io)
 - [Your Efficient RL Framework Secretly Brings You Off-Policy RL Training](https://fengyao.notion.site/off-policy-rl)
 
@@ -1048,7 +1081,7 @@ Each paper is listed once, under the first part that uses it.
 - [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477)
 
 </details>
-<details><summary><b>Part 5. Training LLMs</b> (189)</summary>
+<details><summary><b>Part 5. Training LLMs</b> (191)</summary>
 
 - [A General Theoretical Paradigm to Understand Learning from Human Preferences](https://arxiv.org/abs/2310.12036)
 - [A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA](https://arxiv.org/abs/2312.03732)
@@ -1177,6 +1210,7 @@ Each paper is listed once, under the first part that uses it.
 - [ReMax: A Simple, Effective, and Efficient Reinforcement Learning Method for Aligning Large Language Models](https://arxiv.org/abs/2310.10505)
 - [RedPajama: an Open Dataset for Training Large Language Models](https://arxiv.org/abs/2411.12372)
 - [RegMix: Data Mixture as Regression for Language Model Pre-training](https://arxiv.org/abs/2407.01492)
+- [Reinforcement Learning via Self-Distillation](https://arxiv.org/abs/2601.20802)
 - [Repetition over Diversity: High-Signal Data Filtering for Sample-Efficient German Language Modeling](https://arxiv.org/abs/2604.28075)
 - [Rethinking Entropy Interventions in RLVR: An Entropy Change Perspective](https://arxiv.org/abs/2510.10150)
 - [Ring Attention with Blockwise Transformers for Near-Infinite Context](https://arxiv.org/abs/2310.01889)
@@ -1191,6 +1225,7 @@ Each paper is listed once, under the first part that uses it.
 - [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
 - [Scaling Laws for Reward Model Overoptimization](https://arxiv.org/abs/2210.10760)
 - [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171)
+- [Self-Distillation Enables Continual Learning](https://arxiv.org/abs/2601.19897)
 - [Self-Instruct: Aligning Language Models with Self-Generated Instructions](https://arxiv.org/abs/2212.10560)
 - [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651)
 - [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020)
@@ -1309,7 +1344,6 @@ Each paper is listed once, under the first part that uses it.
 </details>
 <details><summary><b>Part 7. Retrieval, RAG and agents</b> (124)</summary>
 
-- [$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)
 - [A Deep Relevance Matching Model for Ad-hoc Retrieval](https://arxiv.org/abs/1711.08611)
 - [A Survey of Multimodal Retrieval-Augmented Generation](https://arxiv.org/abs/2504.08748)
 - [ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data](https://arxiv.org/abs/2403.04871)
@@ -1430,13 +1464,16 @@ Each paper is listed once, under the first part that uses it.
 - [Toolformer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761)
 - [Universal Sentence Encoder](https://arxiv.org/abs/1803.11175)
 - [Unsupervised Dense Information Retrieval with Contrastive Learning](https://arxiv.org/abs/2112.09118)
+- [Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity](https://arxiv.org/abs/2510.01171)
 - [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291)
 - [WebGPT: Browser-assisted question-answering with human feedback](https://arxiv.org/abs/2112.09332)
 - [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](https://arxiv.org/abs/2501.13956)
 
 </details>
-<details><summary><b>Part 8. Evaluating and understanding models</b> (131)</summary>
+<details><summary><b>Part 8. Evaluating and understanding models</b> (142)</summary>
 
+- [$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)
+- [$τ^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment](https://arxiv.org/abs/2506.07982)
 - [A Call for Clarity in Reporting BLEU Scores](https://arxiv.org/abs/1804.08771)
 - [A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification](https://arxiv.org/abs/2107.07511)
 - [A Probabilistic Earley Parser as a Psycholinguistic Model](https://aclanthology.org/N01-1021/)
@@ -1448,6 +1485,7 @@ Each paper is listed once, under the first part that uses it.
 - [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640)
 - [Alignment faking in large language models](https://arxiv.org/abs/2412.14093)
 - [An Enigma of Artificial Reason: Investigating the Production-Evaluation Gap in Large Reasoning Models](https://arxiv.org/abs/2606.01462)
+- [Analyzing Dataset Annotation Quality Management in the Wild](https://arxiv.org/abs/2307.08153)
 - [Assessing the Ability of LSTMs to Learn Syntax-Sensitive Dependencies](https://arxiv.org/abs/1611.01368)
 - [Attention is not Explanation](https://arxiv.org/abs/1902.10186)
 - [Axiomatic Attribution for Deep Networks](https://arxiv.org/abs/1703.01365)
@@ -1474,6 +1512,7 @@ Each paper is listed once, under the first part that uses it.
 - [Deep Learning with Differential Privacy](https://arxiv.org/abs/1607.00133)
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813)
 - [DiscoTrace: Representing and Comparing Answering Strategies of Humans and LLMs in Information-Seeking Question Answering](https://arxiv.org/abs/2604.15140)
+- [EVA-Bench: A New End-to-end Framework for Evaluating Voice Agents](https://arxiv.org/abs/2605.13841)
 - [Eliciting Latent Predictions from Transformers with the Tuned Lens](https://arxiv.org/abs/2303.08112)
 - [Enabling Large Language Models to Generate Text with Citations](https://arxiv.org/abs/2305.14627)
 - [Estimating Training Data Influence by Tracing Gradient Descent](https://arxiv.org/abs/2002.08484)
@@ -1487,9 +1526,11 @@ Each paper is listed once, under the first part that uses it.
 - [From Token Probabilities to Semantic Constraints: Towards Declarative Probabilistic Evaluation of Language Models](https://arxiv.org/abs/2609.13520)
 - [Function Vectors in Large Language Models](https://arxiv.org/abs/2310.15213)
 - [G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment](https://arxiv.org/abs/2303.16634)
+- [GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks](https://arxiv.org/abs/2510.04374)
 - [GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding](https://arxiv.org/abs/1804.07461)
 - [GPQA: A Graduate-Level Google-Proof Q&A Benchmark](https://arxiv.org/abs/2311.12022)
 - [Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack](https://arxiv.org/abs/2404.01833)
+- [HealthBench: Evaluating Large Language Models Towards Improved Human Health](https://arxiv.org/abs/2505.08775)
 - [Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110)
 - [How does clickthrough data reflect retrieval quality?](https://doi.org/10.1145/1458082.1458092)
 - [How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats](https://arxiv.org/abs/2609.35815)
@@ -1509,7 +1550,9 @@ Each paper is listed once, under the first part that uses it.
 - [Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs](https://arxiv.org/abs/1802.10026)
 - [MAUVE: Measuring the Gap Between Neural Text and Human Text using Divergence Frontiers](https://arxiv.org/abs/2102.01454)
 - [METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments](https://aclanthology.org/W05-0909/)
+- [MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering](https://arxiv.org/abs/2410.07095)
 - [MTEB: Massive Text Embedding Benchmark](https://arxiv.org/abs/2210.07316)
+- [Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499)
 - [Measuring Massive Multitask Language Understanding](https://arxiv.org/abs/2009.03300)
 - [Men Also Like Shopping: Reducing Gender Bias Amplification using Corpus-level Constraints](https://arxiv.org/abs/1707.09457)
 - [Mind the (DH) Gap! A Contrast in Risky Choices Between Reasoning and Conversational LLMs](https://arxiv.org/abs/2602.15173)
@@ -1518,14 +1561,16 @@ Each paper is listed once, under the first part that uses it.
 - [MultiBLiMP 1.0: A Massively Multilingual Benchmark of Linguistic Minimal Pairs](https://arxiv.org/abs/2504.02768)
 - [Not All Language Model Features Are One-Dimensionally Linear](https://arxiv.org/abs/2405.14860)
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173)
+- [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972)
 - [On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599)
+- [PaperBench: Evaluating AI's Ability to Replicate AI Research](https://arxiv.org/abs/2504.01848)
 - [Persona Vectors: Monitoring and Controlling Character Traits in Language Models](https://arxiv.org/abs/2507.21509)
 - [Poincaré Embeddings for Learning Hierarchical Representations](https://arxiv.org/abs/1705.08039)
-- [Prediction-Powered Inference](https://arxiv.org/abs/2301.09633)
 - [Prometheus: Inducing Fine-grained Evaluation Capability in Language Models](https://arxiv.org/abs/2310.08491)
 - [Quantifying Attention Flow in Transformers](https://arxiv.org/abs/2005.00928)
 - [RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation](https://arxiv.org/abs/2408.08067)
 - [RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models](https://arxiv.org/abs/2401.00396)
+- [RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts](https://arxiv.org/abs/2411.15114)
 - [ROUGE: A Package for Automatic Evaluation of Summaries](https://aclanthology.org/W04-1013/)
 - [RULER: What's the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654)
 - [Ragas: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/abs/2309.15217)
@@ -1555,6 +1600,7 @@ Each paper is listed once, under the first part that uses it.
 - [The Imperfective Paradox in Large Language Models](https://arxiv.org/abs/2601.09373)
 - [The Leaderboard Illusion](https://arxiv.org/abs/2504.20879)
 - [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987)
+- [TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks](https://arxiv.org/abs/2412.14161)
 - [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548)
 - [Toy Models of Superposition](https://arxiv.org/abs/2209.10652)
 - [Training Verifiers to Solve Math Word Problems](https://arxiv.org/abs/2110.14168)
@@ -1570,15 +1616,33 @@ Each paper is listed once, under the first part that uses it.
 - [tinyBenchmarks: evaluating LLMs with fewer examples](https://arxiv.org/abs/2402.14992)
 
 </details>
-<details><summary><b>Part 9. Applications and deployment</b> (7)</summary>
+<details><summary><b>Part 9. Applications and deployment</b> (25)</summary>
 
+- [$τ$-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains](https://arxiv.org/abs/2603.13686)
 - [A Proof for the Queuing Formula: L = λ W](https://doi.org/10.1287/opre.9.3.383)
 - [Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models](https://arxiv.org/abs/2510.04618)
 - [Agentic RAG Evaluation: Budget Allocation Across Questions, Trajectories, and Reads](https://arxiv.org/abs/2610.05034)
+- [Are LLMs Reliable Code Reviewers? Systematic Overcorrection in Requirement Conformance Judgement](https://arxiv.org/abs/2603.00539)
+- [Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](https://arxiv.org/abs/2305.03111)
+- [DRACO: a Cross-Domain Benchmark for Deep Research Accuracy, Completeness, and Objectivity](https://arxiv.org/abs/2602.11685)
+- [DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents](https://arxiv.org/abs/2506.11763)
 - [Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?](https://arxiv.org/abs/2405.05904)
+- [Fairness in Serving Large Language Models](https://arxiv.org/abs/2401.00588)
+- [How to Correctly Report LLM-as-a-Judge Evaluations](https://arxiv.org/abs/2511.21140)
+- [Know Me, Respond to Me: Benchmarking LLMs for Dynamic User Profiling and Personalized Responses at Scale](https://arxiv.org/abs/2504.14225)
+- [LaMP: When Large Language Models Meet Personalization](https://arxiv.org/abs/2304.11406)
+- [OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations](https://arxiv.org/abs/2412.07626)
+- [Prediction-Powered Inference](https://arxiv.org/abs/2301.09633)
+- [QMSum: A New Benchmark for Query-based Multi-domain Meeting Summarization](https://arxiv.org/abs/2104.05938)
+- [ResearchRubrics: A Benchmark of Prompts and Rubrics For Evaluating Deep Research Agents](https://arxiv.org/abs/2511.07685)
 - [S-LoRA: Serving Thousands of Concurrent LoRA Adapters](https://arxiv.org/abs/2311.03285)
+- [SWE-PRBench: Benchmarking AI Code Review Quality Against Pull Request Feedback](https://arxiv.org/abs/2603.26130)
+- [Semantic Evaluation for Text-to-SQL with Distilled Test Suites](https://arxiv.org/abs/2010.02840)
 - [Sequential Tests of Statistical Hypotheses](https://doi.org/10.1214/aoms/1177731118)
+- [ServerlessLLM: Low-Latency Serverless Inference for Large Language Models](https://arxiv.org/abs/2401.14351)
+- [Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](https://arxiv.org/abs/2411.07763)
 - [Splitwise: Efficient generative LLM inference using phase splitting](https://arxiv.org/abs/2311.18677)
+- [TutorBench: A Benchmark To Assess Tutoring Capabilities Of Large Language Models](https://arxiv.org/abs/2510.02663)
 
 </details>
 <!-- /sources -->

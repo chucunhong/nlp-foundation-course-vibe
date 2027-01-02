@@ -55,6 +55,14 @@ Viết nhiều **hàm gán nhãn** (có chữ "hoàn tiền" → khiếu nại; 
 
 $$E[\lambda_i\lambda_j]=a_ia_j\quad\Rightarrow\quad |a_1|=\sqrt{\frac{E[\lambda_1\lambda_2]\,E[\lambda_1\lambda_3]}{E[\lambda_2\lambda_3]}}$$
 
+::math::
+**Nghĩa.** $\lambda_i$ là phiếu $+1$ hoặc $-1$ của hàm $i$. $E[\lambda_i\lambda_j]$ đo hai hàm hay đồng ý tới đâu. $a_i$ là mức hàm $i$ khớp với **sự thật** mà ta không thấy.
+
+**Vì sao.** Hai hàm chỉ giống nhau qua sự thật, nên mức đồng ý bằng tích $a_ia_j$. Có ba cặp thì có ba phương trình: nhân hai cái chứa $a_1$ rồi chia cho cái không chứa, còn lại $a_1^2$.
+
+**Ví dụ.** Đo được mức đồng ý 0,48; 0,40; 0,30. $a_1=\sqrt{0{,}48\cdot0{,}40/0{,}30}=\sqrt{0{,}64}=0{,}8$, tức hàm 1 đúng $(1+0{,}8)/2=90\%$. Biết được mà chưa cần nhãn thật nào.
+::endmath::
+
 Rồi bỏ phiếu có trọng số $\log\frac{p_i}{1-p_i}$ với $p_i=(1+a_i)/2$, đúng như Naive Bayes.
 
 ```python
@@ -92,6 +100,14 @@ Trước LLM, few-shot được giải bằng cách **tập trên nhiều việc
 | Theo **model** | mạng có bộ nhớ đọc cả tập ví dụ rồi trả lời | MANN (2016) |
 
 MAML tối ưu loss **sau khi** đã thích nghi: $\min_\theta\sum_{\tau}\mathcal L_\tau\big(\theta-\alpha\nabla\mathcal L_\tau(\theta)\big)$. Đạo hàm đi xuyên qua bước gradient bên trong nên cần đạo hàm bậc hai; bản bậc nhất (FOMAML, Reptile) bỏ phần đó mà kết quả gần bằng.
+
+::math::
+**Nghĩa.** $\tau$ là một việc nhỏ. Trong ngoặc là trọng số **sau khi** đã học việc đó một bước cỡ $\alpha$. Ta tìm điểm xuất phát $\theta$ sao cho học một bước xong thì mọi việc đều tốt.
+
+**Vì sao.** Tối ưu loss trước khi học sẽ cho một điểm trung bình nhạt nhòa. Tối ưu loss sau khi học thì tìm được chỗ **dễ đi tới mọi việc**, đúng thứ cần khi chỉ có vài ví dụ.
+
+**Ví dụ.** Hai việc có đáp án tốt nhất là 2 và 6, loss là bình phương khoảng cách, $\alpha=0{,}25$ nên một bước đi được nửa đường. Từ $\theta=4$: tới 3 và 5, tổng loss $1+1=2$. Từ $\theta=2$: tới 2 và 4, tổng $0+4=4$. Điểm 4 tốt hơn.
+::endmath::
 
 ```python
 import numpy as np

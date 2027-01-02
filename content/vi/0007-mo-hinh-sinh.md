@@ -27,6 +27,14 @@ Muốn cực đại $\log p(x)=\log\int p(z)p(x\mid z)\,dz$ nhưng tích phân k
 
 $$\log p(x)=\underbrace{\mathbb E_q[\log p(x\mid z)]-D_{KL}(q\,\|\,p(z))}_{\text{ELBO}}+\underbrace{D_{KL}(q\,\|\,p(z\mid x))}_{\ge0}$$
 
+::math::
+**Nghĩa.** $z$ là nguyên nhân ẩn, $q$ là phỏng đoán của ta về $z$. ELBO gồm hai phần: dựng lại $x$ từ $z$ tốt tới đâu, trừ đi mức $q$ đi xa khỏi niềm tin ban đầu $p(z)$.
+
+**Vì sao.** Phần cuối cùng là một KL nên không bao giờ âm. Bỏ nó đi thì ELBO luôn **nhỏ hơn hoặc bằng** $\log p(x)$. Thứ cần tối đa không tính được, nhưng đẩy cái sàn lên thì nó cũng bị đội lên theo.
+
+**Ví dụ.** Trong ví dụ $x=2$ bên dưới. Đoán đúng, $q=\mathcal N(1,\frac12)$: dựng lại $-1{,}669$, trừ KL $0{,}597$, ra $-2{,}266$, bằng đúng $\log p(2)$. Đoán lười, $q=\mathcal N(0,1)$: KL bằng 0 nhưng dựng lại tệ, ELBO chỉ $-3{,}419$.
+::endmath::
+
 Tăng ELBO vừa làm model khớp dữ liệu, vừa kéo $q$ về hậu nghiệm thật.
 
 **Tính tay.** $z\sim\mathcal N(0,1)$, $x\mid z\sim\mathcal N(z,1)$, quan sát $x=2$. Khi đó $x\sim\mathcal N(0,2)$ nên $\log p(2)=-\tfrac12\log(4\pi)-1=-2{,}266$. Hậu nghiệm là $\mathcal N(1,\tfrac12)$. Đặt $q$ đúng bằng nó thì ELBO bằng $\log p$; mọi $q$ khác cho số nhỏ hơn.
@@ -66,9 +74,25 @@ Dùng ở đâu: học chọn chuyên gia, học mặt nạ, và sinh chữ nhan
 
 $\min_G\max_D\ \mathbb E[\log D(x)]+\mathbb E[\log(1-D(G(\epsilon)))]$. Gradient phải chảy từ người soi qua mẫu về người vẽ. Với ảnh thì được; với chữ, bước chọn token cắt đứt gradient. **SeqGAN** (2016) dùng REINFORCE với điểm của người soi làm phần thưởng. Kết quả thua huấn luyện hợp lý cực đại cả về chất lượng lẫn độ đa dạng, vì **sập mode**: người vẽ chỉ lặp vài câu an toàn. Nhưng cấu trúc "model sinh + model chấm + REINFORCE" chính là khung của RLHF ([[can-chinh]]).
 
+::math::
+**Nghĩa.** $D(x)$ là xác suất người soi cho rằng $x$ là hàng thật. $G(\epsilon)$ là hàng giả vẽ từ nhiễu. Người soi muốn tổng **lớn**: hàng thật được gần 1, hàng giả gần 0. Người vẽ muốn tổng đó **nhỏ**.
+
+**Vì sao.** Hai người dùng chung một con số nhưng kéo ngược nhau, nên ai cũng phải giỏi lên. Dùng $\log$ vì đây chính là loss phân loại thật/giả đổi dấu.
+
+**Ví dụ.** Người soi giỏi: hàng thật 0,9, hàng giả 0,1: $\ln0{,}9+\ln0{,}9=-0{,}21$. Khi hàng giả giống hệt, người soi chỉ biết đoán 0,5: $2\ln0{,}5=-1{,}39$. Đó là chỗ người vẽ muốn tới.
+::endmath::
+
 ## Mô hình năng lượng
 
 Gán cho **cả câu** một điểm $E(x)$ tùy ý, không cần phân tích theo từng token. Rất hợp với ràng buộc toàn cục ("câu phải chứa từ *mèo*"), nhưng $Z=\sum_xe^{-E(x)}$ thì không tính nổi. **Metropolis–Hastings** tránh được $Z$: đề nghị sửa một chỗ, chấp nhận với xác suất $\min(1,e^{E(x)-E(x')})$; tỉ số làm $Z$ triệt tiêu.
+
+::math::
+**Nghĩa.** $E(x)$ là "độ khó chịu" của câu: càng thấp càng hợp. $x$ là câu hiện tại, $x'$ là câu sau khi sửa thử một chỗ. Công thức cho biết có nhận bản sửa không.
+
+**Vì sao.** Sửa cho tốt hơn thì luôn nhận. Sửa làm tệ đi vẫn nhận **đôi khi**, để không kẹt ở câu tạm được đầu tiên. $Z$ có mặt ở cả tử lẫn mẫu nên biến mất, vì vậy không cần tính nó.
+
+**Ví dụ.** Từ $E=3$ xuống $2$: $e^1>1$, nhận chắc chắn. Từ $2$ lên $3$: nhận với xác suất $e^{-1}=37\%$. Từ $2$ lên $7$: $0{,}7\%$.
+::endmath::
 
 ```python
 import itertools

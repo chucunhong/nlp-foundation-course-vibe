@@ -9,6 +9,14 @@ $P(x_1..x_n)=\prod_t P(x_t\mid x_1..x_{t-1})$ always holds, but long histories a
 
 $$P(x_t\mid x_{t-1})=\frac{\text{count}(x_{t-1},x_t)}{\text{count}(x_{t-1})}$$
 
+::math::
+**Meaning.** Of all the times the previous word was seen, what share was followed by $x_t$? The sign $\mid$ reads "given".
+
+**Why.** This is the definition of conditional probability: narrow down to the known cases (denominator), then count those of interest (numerator). It is also the choice that makes the text we saw as likely as possible.
+
+**Example.** "ice" was seen 50 times: 40 times as "ice cream" and 10 times as "ice cube". So $P(\text{cream}\mid\text{ice})=40/50=0.8$ and $P(\text{cube}\mid\text{ice})=0.2$.
+::endmath::
+
 ## Worked example
 
 Corpus: `<s> tôi ăn cơm </s>` (I eat rice), `<s> tôi ăn phở </s>` (I eat pho), `<s> bạn ăn cơm </s>` (you eat rice).
@@ -31,6 +39,14 @@ Corpus: `<s> tôi ăn cơm </s>` (I eat rice), `<s> tôi ăn phở </s>` (I eat 
 **The clever part of Kneser–Ney.** "Francisco" is frequent, but almost only after "San". When backing off, do not ask "is this word common?" but "how many different words can it follow?":
 
 $$P_{KN}(w\mid v)=\frac{\max(c(v,w)-D,0)}{c(v)}+\lambda(v)\,\frac{|\{v':c(v',w)>0\}|}{|\{(v',w'):c(v',w')>0\}|}$$
+
+::math::
+**Meaning.** First fraction: count as usual but **subtract $D$** from every pair seen. Second term: the amount saved is shared among words according to **how many different words** $w$ has followed. $|\{\ldots\}|$ means "count the elements".
+
+**Why.** Counts of pairs we did see tend to be a little too high, so we take some off and keep it for unseen pairs. $\lambda$ is chosen so that nothing is lost and the total is still 1.
+
+**Example.** After "eat" (3 times): "rice" 2, "soup" 1; with $D=0.75$, $\lambda=\frac{0.75}{3}\cdot2=0.5$. "rice" makes up 1 of the 10 pair types: $\frac{2-0.75}{3}+0.5\cdot0.1=0.467$. "cake" never followed "eat" but makes up 3 of the 10 types: $0+0.5\cdot0.3=0.15$, no longer 0.
+::endmath::
 
 with $\lambda(v)=\frac{D}{c(v)}\,|\{w:c(v,w)>0\}|$ so that everything sums to 1.
 

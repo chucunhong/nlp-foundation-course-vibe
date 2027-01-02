@@ -7,6 +7,14 @@ A benchmark score tells you which **jobs** a model can do. Linguistics and psych
 
 $$S(w_i)=-\log_2P(w_i\mid w_1\dots w_{i-1})$$
 
+::math::
+**Meaning.** How many bits of surprise word $w_i$ brings after reading everything before it.
+
+**Why.** Each bit is one halving of the possibilities. A word that is almost certain carries no news, and the mind has nearly nothing to do.
+
+**Example.** A word with probability $1/2$: 1 bit. $1/8$: 3 bits. $1/1024$: 10 bits. The probability is 128 times smaller, yet surprisal only goes from 3 to 10.
+::endmath::
+
 This is exactly the language-model loss, in bits ([[ngram]]). **Surprisal theory** (Hale 2001, Levy 2008): the effort of understanding a word is proportional to $S$. Effort is measured by how long each word is read, or how long the eye rests on it.
 
 The famous test is the **garden-path sentence**: *The horse raced past the barn **fell***. Readers take *raced* as the main verb, and at *fell* that reading collapses: the sentence means "the horse **that was raced** past the barn fell".
@@ -28,6 +36,14 @@ People also differ in **memory**: the start of a sentence fades. *Lossy-context 
 To learn whether a model knows grammar, do not ask "is this sentence correct?". Compare the probabilities of two sentences that differ in one place:
 
 $$P(\text{The keys to the cabinet \textbf{are} here})\overset{?}{>}P(\text{The keys to the cabinet \textbf{is} here})$$
+
+::math::
+**Meaning.** Does the model give the grammatical sentence a higher probability than the wrong one? The $?$ above $>$ means "this is what we test".
+
+**Why.** A sentence's probability depends on many things: length, rare words, topic. The two sentences differ in **one place**, so everything else cancels and only the rule under test remains.
+
+**Example.** The model gives the *are* sentence $3\cdot10^{-9}$ and the *is* sentence $10^{-9}$. Both are tiny, which is fine: the right one is 3 times higher, so it passes. Repeat on 1,000 pairs and count; 50% is guessing.
+::endmath::
 
 **BLiMP** (2019) has 67 sets of 1,000 pairs each: number agreement, negative polarity items (*ever* needs a negation), syntactic "islands" (places a question word cannot be moved out of)… The advantage: it works on base models and does not depend on a prompt.
 

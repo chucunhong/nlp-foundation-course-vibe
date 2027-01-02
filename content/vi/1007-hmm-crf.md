@@ -20,6 +20,14 @@ Có ràng buộc: `I-LOC` không thể đứng ngay sau `B-PER`. Gán nhãn đ�
 
 $$P(x,y)=\prod_t \underbrace{P(y_t\mid y_{t-1})}_{\text{chuyển}}\;\underbrace{P(x_t\mid y_t)}_{\text{phát}}$$
 
+::math::
+**Nghĩa.** $x$ là các từ nhìn thấy, $y$ là các nhãn ẩn. Xác suất cả câu = nhân ($\prod$) qua từng từ: nhãn này theo sau nhãn trước có hợp không, và nhãn này sinh ra từ này có hợp không.
+
+**Vì sao.** Hai giả định làm bài toán gọn lại: nhãn chỉ phụ thuộc nhãn ngay trước, từ chỉ phụ thuộc nhãn của nó. Nhờ vậy chỉ cần hai bảng đếm nhỏ thay vì một bảng cho mọi câu.
+
+**Ví dụ.** "Hà Nội" với nhãn B, I: bắt đầu bằng B 0,2; B sinh "Hà" 0,1; B sang I 0,6; I sinh "Nội" 0,3. Tích: $0{,}2\cdot0{,}1\cdot0{,}6\cdot0{,}3=0{,}0036$. Con số nhỏ không sao, ta chỉ so các dãy nhãn với nhau.
+::endmath::
+
 Cả hai bảng đều đếm được từ dữ liệu có nhãn. Ba câu hỏi kinh điển:
 
 | Câu hỏi | Thuật toán |
@@ -33,6 +41,14 @@ Cả hai bảng đều đếm được từ dữ liệu có nhãn. Ba câu hỏi
 Có $K^T$ dãy nhãn, nhưng chỉ cần nhớ: "đường tốt nhất kết thúc ở nhãn $k$ tại thời điểm $t$":
 
 $$\delta_t(k)=\max_{j}\ \delta_{t-1}(j)\,P(k\mid j)\,P(x_t\mid k)$$
+
+::math::
+**Nghĩa.** $\delta_t(k)$ là điểm của **con đường tốt nhất** đi tới từ thứ $t$ và kết thúc ở nhãn $k$. Muốn tới đó thì phải đi qua một nhãn $j$ nào đó ở bước trước; thử hết và lấy đường cao nhất.
+
+**Vì sao.** Nếu đường tốt nhất đi qua $j$ thì đoạn tới $j$ cũng phải là đoạn tốt nhất; nếu không, thay đoạn tốt hơn vào là được. Vì vậy mỗi nhãn chỉ cần nhớ một đường.
+
+**Ví dụ.** Ở "Hà": B có điểm 0,02, O có 0,01. Tới "Nội" với nhãn I: từ B được $0{,}02\cdot0{,}6\cdot0{,}3=0{,}0036$; từ O được 0 vì O không được đi sang I. Giữ đường qua B.
+::endmath::
 
 Chi phí $O(TK^2)$. Đổi max thành tổng thì được thuật toán forward.
 
@@ -74,6 +90,14 @@ HMM phải sinh ra $x$, nên khó dùng đặc trưng chồng lấn như "viết
 - **CRF** chuẩn hóa **trên cả chuỗi**, nên hết label bias:
 
 $$P(y\mid x)=\frac{\exp\left(\sum_t A_{y_{t-1},y_t}+\phi(x,t,y_t)\right)}{Z(x)}$$
+
+::math::
+**Nghĩa.** Tử số: cộng điểm của dãy nhãn $y$ rồi mũ lên. $A$ là điểm chuyển nhãn, $\phi$ là điểm hợp giữa nhãn và từ. $Z(x)$ là tổng của mọi dãy nhãn có thể.
+
+**Vì sao.** Đây là **softmax trên cả dãy** thay vì từng từ. Các dãy thi với nhau trọn vẹn, nên một lựa chọn vội ở đầu câu có thể bị cả câu lật lại.
+
+**Ví dụ.** Giả sử chỉ có ba dãy nhãn, tổng điểm 3, 2 và 0. $Z=e^3+e^2+e^0=28{,}5$. Xác suất: 71%, 26%, 3,5%.
+::endmath::
 
 $Z(x)$ là tổng trên mọi dãy nhãn, tính bằng forward. Loss là $\log Z(x)-\text{score}(x,y^*)$. Huấn luyện dùng forward, dự đoán dùng Viterbi: đúng hai hàm ở trên.
 

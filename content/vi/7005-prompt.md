@@ -52,6 +52,17 @@ Với model suy luận (o1, R1 trở đi): nói rõ mục tiêu và ràng buộc
 
 ::end::
 
+::more Muốn nhiều câu trả lời khác nhau thì hỏi thế nào?::
+
+Hỏi "kể một chuyện cười về cà phê" mười lần, bạn hay nhận gần như cùng một câu. Đó là **mode collapse** sau căn chỉnh: người chấm thích câu quen thuộc, nên model học cách nói điều quen thuộc. Tăng nhiệt độ chỉ giúp một phần, và tăng quá thì chữ thành rác. Cách khác:
+
+- **Verbalized sampling** ([2025](https://arxiv.org/abs/2510.01171)): xin *"5 câu, kèm xác suất của từng câu"* rồi chọn ngẫu nhiên. Tác giả báo cáo độ đa dạng tăng 1,6–2,1 lần khi viết sáng tạo mà không cần huấn luyện. Con số xác suất model nói ra chỉ là gợi ý, đừng coi là đã hiệu chỉnh.
+- **Đổi đầu vào**: xáo thứ tự danh sách, đổi vai hoặc góc nhìn, đưa ra các câu đã có và bảo tránh lặp.
+
+Cần nhất khi **sinh dữ liệu tổng hợp** ([[du-lieu]]): mười nghìn mẫu na ná nhau dạy được ít hơn nhiều so với con số đó gợi ra.
+
+::end::
+
 ## Bộ khung prompt tốt
 
 ```text

@@ -46,6 +46,14 @@ Với xác suất chấp nhận mỗi token $a$ và $k$ token nháp, số token 
 
 $$\frac{1-a^{k+1}}{1-a}$$
 
+::math::
+**Nghĩa.** Số token trung bình nhận được mỗi lần chạy model lớn. $a$ là xác suất một token nháp được nhận, $k$ là số token nháp.
+
+**Vì sao.** Token nháp thứ $j$ chỉ được giữ nếu nó và mọi token trước đều được nhận: xác suất $a^j$. Cộng thêm 1 token model lớn luôn tự cho. Tổng $1+a+a^2+\dots+a^k$ là cấp số nhân, rút gọn thành phân số trên.
+
+**Ví dụ.** $a=0{,}5$, $k=3$: $1+0{,}5+0{,}25+0{,}125=1{,}875$. Theo công thức: $(1-0{,}0625)/0{,}5=1{,}875$, khớp. Thêm token nháp thứ 4 chỉ được thêm 0,06.
+::endmath::
+
 $a=0.8,k=4$: 3,36. Trừ thêm chi phí của bản nháp.
 
 ```python

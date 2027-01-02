@@ -81,6 +81,14 @@ Phép thử tương tự cho tương lai (Burns 2023): tinh chỉnh model **mạ
 
 $$PGR=\frac{\text{trò học nhãn yếu}-\text{thầy yếu}}{\text{trò học nhãn thật}-\text{thầy yếu}}$$
 
+::math::
+**Nghĩa.** Mẫu số là **toàn bộ khoảng cách** giữa thầy yếu và trò khi được học nhãn thật. Tử số là phần trò tự lấy lại được dù chỉ học thầy yếu.
+
+**Vì sao.** Chia như vậy để so được các bài khác nhau: 0 là trò chỉ bằng thầy, 1 là trò phát huy hết sức như thể có nhãn thật.
+
+**Ví dụ.** Thầy yếu 60 điểm, trò học nhãn thật 80, trò học thầy yếu 72: $PGR=12/20=0{,}6$. Trò lấy lại được 60% khoảng cách.
+::endmath::
+
 ```python
 d, sig = 40, lambda z: 1 / (1 + np.exp(-np.clip(z, -30, 30))); w = rng.normal(size=d)
 def fit(X, y, steps=400, lr=.5, l2=1e-3):

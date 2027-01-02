@@ -18,6 +18,14 @@ x ──┬─────────────────────┐
 
 $$x\leftarrow x+\text{Attn}(\text{Norm}(x)),\qquad x\leftarrow x+\text{FFN}(\text{Norm}(x))$$
 
+::math::
+**Nghĩa.** $x$ là vector của một token. Mỗi bước: chuẩn hóa bản sao, đưa qua lớp, rồi **cộng kết quả vào** $x$. Trước là attention (nhìn token khác), sau là FFN (tự suy nghĩ).
+
+**Vì sao.** Cộng thay vì thay thế nên thông tin cũ không bao giờ bị mất, và gradient luôn có một đường đi thẳng. Chuẩn hóa trước để lớp nào cũng nhận đầu vào cùng cỡ.
+
+**Ví dụ.** Giả sử mỗi lớp chỉ truyền tín hiệu với hệ số 0,1. Mười hai lớp nối tiếp không có phép cộng: $0{,}1^{12}=10^{-12}$, tắt hẳn. Có phép cộng, hệ số là $1+0{,}1$: $1{,}1^{12}\approx3{,}1$, vẫn sống.
+::endmath::
+
 ::play block::
 
 ## Residual: dòng chính
@@ -46,6 +54,14 @@ Hãy hình dung một **dòng sông** $d$ chiều chảy từ embedding tới đ
 ## FFN: nơi chứa kiến thức
 
 $$\text{FFN}(x)=W_2\,\phi(W_1x),\qquad \text{SwiGLU}(x)=W_2\big(\text{SiLU}(W_gx)\odot W_1x\big)$$
+
+::math::
+**Nghĩa.** $W_1$ hỏi hàng nghìn câu "đầu vào có giống mẫu này không?"; $\phi$ giữ lại mẫu khớp; $W_2$ ghi ra nội dung tương ứng. SwiGLU có thêm nhánh $W_g$ làm cổng, quyết định mở mỗi mẫu bao nhiêu.
+
+**Vì sao.** Nếu bỏ $\phi$ thì $W_2W_1$ chỉ là một ma trận: hai lớp không hơn một. Chỗ "gãy" của $\phi$ mới cho model học được quan hệ kiểu nếu–thì.
+
+**Ví dụ.** Với ReLU: độ khớp $(2,-1)$ thành $(2,0)$, mẫu thứ hai tắt. Với SwiGLU: nội dung là 2; cổng 3 cho $\text{SiLU}(3)=2{,}86$, ra 5,7; cổng $-3$ cho $-0{,}14$, ra $-0{,}28$, gần như đóng.
+::endmath::
 
 FFN gốc nở ra $4d$ rồi co lại. **SwiGLU** thêm một nhánh cổng; để giữ số tham số, dùng $\frac23\cdot4d\approx2.67d$.
 

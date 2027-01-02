@@ -79,10 +79,13 @@ def main():
                 if p not in plays: bad.append(f"{where}: không có playground {p}")
             tags = re.findall(r"^::(more|end)\b", body, re.M)
             if tags != ["more", "end"] * (len(tags) // 2): bad.append(f"{where}: khung ::more:: và ::end:: không khớp")
+            prose = re.sub(r"^```.*?^```$", "", body, flags=re.S | re.M)        # mỗi công thức lớn phải có khung Nghĩa, Vì sao, Ví dụ ngay sau
+            box = r"\s*^::math::\n\*\*%s\*\*.+?\n\n\*\*%s\*\*.+?\n\n\*\*%s\*\*.+?\n::endmath::$" % ((r"Nghĩa\.", r"Vì sao\.", r"Ví dụ\.") if lang == "vi" else (r"Meaning\.", r"Why\.", r"Example\."))
+            bad += [f"{where}: công thức chưa có khung giải thích: {m[0][:60]}" for m in re.finditer(r"\$\$.+?\$\$", prose, re.S) if not re.compile(box, re.M).match(prose, m.end())]
             if "```quiz" not in body: bad.append(f"{where}: thiếu quiz")
             if re.search(r"\\[ \t]+(#|$)", "".join(re.findall(r"^```(?:text|bash|sh)$.*?^```", body, re.S | re.M)), re.M): bad.append(f"{where}: có chữ hoặc dấu cách sau \\ nối dòng, lệnh sẽ bị cắt")
         if en:
-            for what, rx in (("đoạn code", r"^```python$"), ("câu hỏi", r"^Q:"), ("playground", r"^::play"), ("mục", r"^## "), ("khung đọc thêm", r"^::more ")):
+            for what, rx in (("đoạn code", r"^```python$"), ("câu hỏi", r"^Q:"), ("playground", r"^::play"), ("mục", r"^## "), ("khung đọc thêm", r"^::more "), ("khung công thức", r"^::math::$")):
                 a, b = (len(re.findall(rx, t, re.M)) for t in (vi, en))
                 if a != b: bad.append(f"{l['file']}: số {what} lệch, vi={a} en={b}")
             a, b = (Counter(re.findall(r"\]\(http[^)]+\)|\[\[[\w-]+\]\]", re.sub(r"```.*?^```", "", t, flags=re.S | re.M))) for t in (vi, en))
@@ -96,6 +99,9 @@ def main():
         bad += [f"{l['file']}: không có hình {x}" for x in f["vi"] if x not in figs]
         if any(not v["q"] or not v["next"] or (not v["link"] and l["id"] != core[0]) for v in g.values()): bad.append(f"{l['file']}: phần dẫn thiếu câu hỏi hoặc câu nối")
     bad += [f"hình {x} không được bài nào dùng" for x in figs - used]
+    sw = (ROOT / "sw.js").read_text("utf8"); off = set(re.findall(r"'((?:site/)[\w./-]+\.\w+|index\.html|manifest\.webmanifest)'", sw.split("const FILES")[1].split("];")[0])) | {f"site/vendor/fonts/KaTeX_{x}.woff2" for x in re.findall(r"'([\w-]+)'", sw.split("const KATEX")[1].split("];")[0])}
+    have = {"index.html", "manifest.webmanifest"} | {p.relative_to(ROOT).as_posix() for p in (ROOT / "site").rglob("*") if p.suffix in (".js", ".css", ".png", ".woff2")}
+    bad += [f"sw.js: danh sách tệp để học khi mất mạng bị lệch: {x}" for x in sorted(off ^ have)]
     from sources import collect                               # nạp ở đây vì sources.py cũng dùng tệp này
     readme = (ROOT / "README.md").read_text("utf8")
     bad += [f"README.md chưa có nguồn {u} (chạy python tools/sources.py)" for u in collect(d) if f"]({u})" not in readme]

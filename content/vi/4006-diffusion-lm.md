@@ -17,6 +17,14 @@ Với ảnh, nhiễu là số Gauss. Với chữ rời rạc, nhiễu tự nhiê
 
 $$\mathcal L=-\mathbb E_{t,x_t}\left[\frac1t\sum_{i:\,x_{t,i}=\text{[MASK]}}\log p_\theta(x_{0,i}\mid x_t)\right]$$
 
+::math::
+**Nghĩa.** Che ngẫu nhiên một phần câu, rồi phạt model theo $-\log$ xác suất nó gán cho **chữ thật** ở mỗi ô bị che. $t$ là tỉ lệ che, $x_0$ là câu gốc, $x_t$ là câu đã che.
+
+**Vì sao.** Che ít thì có ít ô để chấm, tổng loss tự nhiên nhỏ. Chia cho $t$ để quy về "như thể chấm cả câu", nhờ vậy các mức che so được với nhau.
+
+**Ví dụ.** Câu 10 chữ, mỗi ô bị phạt 1. Che 50%: 5 ô, $5/0{,}5=10$. Che 20%: 2 ô, $2/0{,}2=10$. Cùng một mức giỏi cho cùng một loss.
+::endmath::
+
 Đây chính là BERT với tỉ lệ che thay đổi từ 0 đến 100%. Hệ số $1/t$ biến loss thành cận trên của negative log-likelihood, nên nó là mô hình sinh đúng nghĩa.
 
 ::play diffusion::

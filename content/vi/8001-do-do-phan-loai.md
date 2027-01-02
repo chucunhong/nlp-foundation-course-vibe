@@ -17,7 +17,23 @@ prereq: phan-loai
 
 $$P=\frac{TP}{TP+FP}\qquad R=\frac{TP}{TP+FN}\qquad F_\beta=(1+\beta^2)\frac{PR}{\beta^2P+R}$$
 
+::math::
+**Nghĩa.** $P$ (precision): trong những lần báo "có", bao nhiêu phần đúng? $R$ (recall): trong những ca có thật, bắt được bao nhiêu? $F_\beta$ gộp hai số thành một; $\beta$ là mức coi trọng recall hơn precision.
+
+**Vì sao.** $F$ là trung bình **điều hòa**, bị kéo về phía số nhỏ hơn. Nhờ vậy không ai được điểm cao bằng cách giỏi một phía và bỏ phía kia.
+
+**Ví dụ.** Bộ lọc chỉ báo đúng 1 ca chắc chắn nhất trong 50 ca: $P=1$, $R=0{,}02$. Trung bình cộng là 0,51, nghe tạm được. $F_1=\frac{2\cdot0{,}02}{1{,}02}=0{,}04$: đúng bản chất, gần như vô dụng.
+::endmath::
+
 **Tính tay:** TP 30, FP 10, FN 20, TN 940. $P=0.75$, $R=0.6$, $F_1=\frac{2\cdot0.45}{1.35}=0.667$, accuracy 0,97. $F_2$ coi trọng recall (y tế), $F_{0.5}$ coi trọng precision (chặn thư rác).
+
+::math::
+**Nghĩa.** $F_\beta=\frac{(1+\beta^2)PR}{\beta^2P+R}$. $\beta$ nói recall quan trọng gấp mấy lần precision: $\beta=1$ là như nhau, $\beta=2$ nghiêng về recall, $\beta=0{,}5$ nghiêng về precision.
+
+**Vì sao.** Bỏ sót người bệnh tệ hơn báo nhầm; chặn oan một email quan trọng tệ hơn để lọt một thư rác. Một công thức có núm $\beta$ để bạn nói rõ mình sợ lỗi nào hơn.
+
+**Ví dụ.** Vẫn $P=0{,}75$, $R=0{,}6$. $F_2=\frac{5\cdot0{,}45}{4\cdot0{,}75+0{,}6}=0{,}625$, bị kéo về phía recall thấp. $F_{0{,}5}=\frac{1{,}25\cdot0{,}45}{0{,}25\cdot0{,}75+0{,}6}=0{,}714$, gần precision.
+::endmath::
 
 ::play threshold::
 
@@ -59,6 +75,14 @@ print(f"rare positives: ROC-AUC {auc:.3f} looks great, average precision {ap:.3f
 - **ECE**: chia theo độ tự tin thành các thùng, lấy trung bình có trọng số của $|\text{độ chính xác}-\text{độ tự tin}|$.
 - **Brier**: $\frac1N\sum(p-y)^2$. **Log loss**: phạt rất nặng khi tự tin mà sai. Cả hai là *proper scoring rule*: nói thật là tối ưu.
 - Sửa: **temperature scaling** (chia logit cho một $T$ học trên tập validation), Platt, isotonic.
+
+::math::
+**Nghĩa.** $p$ là xác suất model nói, $y$ là sự thật (1 hoặc 0). Brier là trung bình của bình phương khoảng cách giữa hai số. Log loss là trung bình của $-\log$ xác suất gán cho điều đã xảy ra.
+
+**Vì sao.** Cần một điểm số mà **nói đúng mức tin của mình là có lợi nhất**, nếu không model sẽ học cách nói quá. Bình phương làm được điều đó; lấy trị tuyệt đối thì không.
+
+**Ví dụ.** Việc thật sự xảy ra 70%. Nói 0,7: Brier trung bình $0{,}21$. Nói 1: $0{,}30$. Nói 0,5: $0{,}25$. Còn log loss khi sai: nói 60% bị phạt 0,92, nói 99% bị phạt 4,6.
+::endmath::
 
 ```python
 def ece(p, y, bins=10): b = np.minimum((p * bins).astype(int), bins - 1); return sum(abs(p[b == k].mean() - y[b == k].mean()) * (b == k).mean() for k in range(bins) if (b == k).any())
@@ -112,7 +136,29 @@ Hai cách dùng mới ở EMNLP 2026:
 
 $$\kappa=\frac{p_o-p_e}{1-p_e}$$
 
+::math::
+**Nghĩa.** $p_o$ là tỉ lệ hai người **thật sự** đồng ý, $p_e$ là tỉ lệ đồng ý **do may rủi**. $\kappa$ là phần đồng ý vượt lên trên may rủi: 1 là hoàn toàn khớp, 0 là không hơn tung đồng xu.
+
+**Vì sao.** Trừ $p_e$ ở tử để bỏ phần may. Mẫu $1-p_e$ là mức vượt lớn nhất có thể, chia cho nó để thang luôn kết thúc ở 1.
+
+**Ví dụ.** Cùng đồng ý 90%. Nhãn chia đều 50/50: $p_e=0{,}5$, $\kappa=0{,}4/0{,}5=0{,}8$, rất tốt. Nhãn lệch 90/10: $p_e=0{,}82$, $\kappa=0{,}44$, vì phần lớn sự đồng ý là có sẵn.
+::endmath::
+
 **Tính tay:** hai người đồng ý 90% nhưng cả hai cùng chọn "có" 90% số lần: $p_e=0.9^2+0.1^2=0.82$, $\kappa=\frac{0.08}{0.18}=0.44$. Nhiều người: Fleiss, **Krippendorff α** (chịu được thiếu nhãn). Đồng thuận của người là mốc tham chiếu cho mô hình.
+
+::more Viết hướng dẫn gán nhãn: năm bước::
+
+$\kappa$ thấp thường không phải do người gán nhãn kém, mà do **định nghĩa nhãn còn mơ hồ**. Quy trình phổ biến ([một hướng dẫn thực hành](https://github.com/center-for-threat-informed-defense/tram/wiki/Data-Annotation-Best-Practices-Guide)):
+
+1. **Viết định nghĩa** cho mỗi nhãn, kèm ví dụ đúng, ví dụ *gần đúng nhưng không phải*, và ca khó.
+2. **Chạy thử**: 2–3 người gán **độc lập** cùng khoảng 50 mẫu.
+3. **Đo và xem chỗ bất đồng** theo từng cặp nhãn. Hai nhãn hay lẫn nhau thì gộp lại hoặc viết rõ ranh giới. Sửa hướng dẫn rồi thử lại.
+4. **Gán thật**, và cho mọi người làm chung một phần nhỏ để phát hiện ai đang trôi khỏi hướng dẫn.
+5. **Phân xử** ca bất đồng bằng một người thứ ba, và **giữ lại nhãn gốc** của từng người.
+
+[Một khảo sát 591 bài công bố bộ dữ liệu](https://arxiv.org/abs/2307.08153) đánh giá khoảng 30% làm khâu quản lý chất lượng dưới mức đạt. Khi dùng LLM gán nhãn, quy trình y hệt: prompt chính là bản hướng dẫn, và vẫn cần người gán một phần để so ([[llm-judge]]).
+
+::end::
 
 ```quiz
 Q: Vì sao accuracy 99% có thể vô dụng?

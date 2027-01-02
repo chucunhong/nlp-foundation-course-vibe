@@ -7,6 +7,14 @@ Why doesn't a GPU with twice the compute type twice as fast? Because most of the
 
 $$\text{achieved rate}=\min(\text{peak compute},\ \text{bandwidth}\times I)\qquad I=\frac{\text{operations}}{\text{bytes read}}$$
 
+::math::
+**Meaning.** Real speed is limited by the slower side: the **cook** (compute) or the **person carrying ingredients** (bandwidth). $I$ is the number of operations done per byte delivered.
+
+**Why.** We use $\min$ because the two work in a chain, and speed on one side cannot rescue the other. A small $I$ means each delivery is hardly used, so the cook waits.
+
+**Example.** A chip peaks at 1,000 trillion operations/s with memory at 3 trillion bytes/s. Generating token by token has $I\approx2$: only $3\cdot2=6$ trillion operations/s, 0.6% of the chip. Using all of it needs $I\ge333$, hence batching many requests.
+::endmath::
+
 $I$ is the **arithmetic intensity**. Every chip has a balance point $I^*=\text{peak}/\text{bandwidth}$: below it you are memory-bound, above it compute-bound.
 
 | Chip | bf16 (PFLOP/s, dense) | Memory | Bandwidth | $I^*$ |

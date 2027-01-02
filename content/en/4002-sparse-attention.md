@@ -25,6 +25,14 @@ At 1 million tokens, full attention means $10^{12}$ pairs per layer. Yet each to
 
 $$I_{t,s}=\sum_{h}w_{t,h}\,\text{ReLU}(q^I_{t,h}\cdot k^I_s),\qquad \mathcal S_t=\text{top-}k(I_{t,:}),\qquad \text{attend only over }\mathcal S_t$$
 
+::math::
+**Meaning.** $I_{t,s}$ scores how much old token $s$ deserves a look from the current token $t$. $\mathcal S_t$ lists the $k$ highest-scoring tokens. Real attention runs only on that list.
+
+**Why.** Scoring uses very small vectors, so it is cheap even though it scans everything. The expensive part touches only $k$ tokens. ReLU drops negative scores, so one head's "dislike" cannot erase what another head needs.
+
+**Example.** Scores for 4 old tokens are $(0.2,\ 3.1,\ 0,\ 1.7)$ with $k=2$: only tokens 2 and 4 are read. With 100,000 tokens and $k=2{,}000$, the expensive part touches just 2%.
+::endmath::
+
 The indexer has very few dimensions and runs in low precision. It still scans $O(n)$ per query, but with a far smaller constant; the expensive part is $O(k)$.
 
 **Training the indexer:** top-k is not differentiable, so at first the indexer imitates the full attention distribution through a KL loss (warm-up), and sparsity is switched on afterwards.
@@ -38,6 +46,14 @@ DSA cuts **computation** but still stores KV for every token. V4 also cuts **mem
 **CSA (Compressed Sparse Attention):** merge every $m=4$ tokens into one KV entry with a learned per-channel weighted sum:
 
 $$S=\text{softmax}_{\text{over tokens}}(Z+B),\qquad C^{\text{comp}}_i=\sum_{j\in\text{block }i}S_j\odot C_j$$
+
+::math::
+**Meaning.** Merge a block of tokens into one entry: a **weighted average**. $Z$ is an importance score the model gives, $B$ a preference by position in the block, softmax turns them into shares $S$, and $\odot$ multiplies dimension by dimension.
+
+**Why.** A plain average treats "and" like a proper name. Learned weights keep what is worth keeping. Each dimension is handled separately because each may need to remember a different token.
+
+**Example.** One dimension of 4 tokens holds $(10,0,2,0)$ with weights $(0.7,0.1,0.1,0.1)$: the merged entry is 7.2. A plain average gives only 3, so the main information has faded.
+::endmath::
 
 then apply DSA to the compressed entries. (The full version overlaps: each entry also looks at the previous block, $2m$ tokens in all.)
 

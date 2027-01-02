@@ -41,13 +41,25 @@ An evaluation of 11 methods in one shared harness (arXiv [2608.15008](https://ar
 
 **Four required operations**: add, update, **delete**, ignore. Each entry should record its source and date. Memory is also an attack path: malicious content written today runs in a later session.
 
+**What to write down?** Things the agent **worked out itself** and would lose otherwise: rules that were tested and held, plans, traps it ran into. Do not write down what can be looked up at any time. In [Anthropic's Pokémon experiment](https://www.anthropic.com/research/components-of-agent-memory), an old model wrote 413 files, including map positions that are always visible on screen, and then spent its effort rereading outdated notes. A newer model kept far fewer files and got much further (one run each, so this is an illustration, not firm evidence).
+
+## Cleaning up memory when idle
+
+A wrong note is worse than no note, because later sessions will **trust** it. While working, an agent rarely notices that it wrote something wrong. The remedy: when idle, run a background pass that **rereads the original log**, fixes wrong notes, merges duplicates and deletes old ones. This is called *sleep-time compute* or *dreaming*, because people also consolidate memories during sleep.
+
+::code 2::
+
+(The rates of correct, forgotten and wrong notes are assumptions.) It works because the **original log is still there** to compare with. By rereading only its own notes, the agent has no way to tell which one is wrong. So keep the raw log, let every note point to where it came from, and store old versions in case a clean-up makes things worse.
+
+The same article shows that a background pass can also write a **wiki** that links the notes. It helped clearly when questions needed several documents combined (87% against 73% for search alone, in one small test), and hardly at all when the answer sat in a single document.
+
 ## Self-improvement
 
 The loop: run → grade → diagnose → edit → **keep only if truly better**. Variants differ in what gets edited:
 
 1. **Prompts** (GEPA, DSPy). 2. **Memory and skills** (Reflexion, Voyager). 3. **Harness code** (ADAS, Darwin Gödel Machine, HSI). 4. **Weights** ([[rl-agent]]). 5. **The improvement process itself** (recursive improvement).
 
-::code 2::
+::code 3::
 
 A small evaluation set plus "keep the best score" creates **illusory** progress. Adding a significance test is **not enough** with 30 questions: over 40 attempts a few look "significant" by luck, and the reported score is the very score that was selected. Use a large evaluation set, then re-measure the final version on data **never used for selection**. Two limits always remain: the quality of the grading signal and the ability of the base model.
 
@@ -68,6 +80,8 @@ Q: What does a harness include?
 A: Everything around the model: instructions, tools, context management, memory, control loop, verification and permissions.
 Q: Why does an uncached agent's cost grow with the square of the turns?
 A: Each turn resends the whole history, and the history grows every turn.
+Q: Why must memory clean-up reread the original log, not just the notes?
+A: A wrong note looks just like a right one. Only the original log shows what really happened.
 Q: Why does "keep the best score" mislead in a self-improvement loop?
 A: With a small evaluation set the best score is mostly luck; you need significance tests and a separate test set.
 ```

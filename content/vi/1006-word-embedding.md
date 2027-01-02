@@ -46,6 +46,14 @@ Softmax trên toàn từ vựng quá đắt. **Negative sampling** đổi thành
 
 $$\mathcal L=-\log\sigma(u_c^\top v_w)-\sum_{i=1}^k\log\sigma(-u_{n_i}^\top v_w),\quad n_i\sim \text{freq}^{3/4}$$
 
+::math::
+**Nghĩa.** Số hạng đầu **kéo** cặp từ thật lại gần, tổng phía sau **đẩy** $k$ cặp bịa ra xa. $v_w$ là vector của từ giữa, $u_c$ là vector của từ xung quanh; tích $u^\top v$ lớn khi hai vector cùng hướng; $\sigma$ đổi nó thành xác suất "đây là cặp thật".
+
+**Vì sao.** Với cặp thật ta muốn $\sigma$ gần 1. Với cặp bịa ta muốn $\sigma$ gần 0, tức $\sigma(-x)=1-\sigma(x)$ gần 1. Cả hai viết chung một kiểu: $-\log$ của điều mong muốn, càng gần 1 thì càng ít bị phạt.
+
+**Ví dụ.** Cặp thật có tích 2: $\sigma(2)=0{,}88$, phạt 0,13. Cặp bịa có tích $-1$: $\sigma(1)=0{,}73$, phạt 0,31. Nếu cặp bịa lại có tích $+1$ thì phạt 1,31: model bị buộc phải đẩy nó ra.
+::endmath::
+
 Số mũ $3/4$ nâng nhẹ cơ hội của từ hiếm. Cách khác để tránh softmax đầy đủ: **hierarchical softmax** (đi theo cây nhị phân, $O(\log V)$ bước).
 
 ```python
@@ -71,6 +79,14 @@ print("last loss", round(loss / len(pairs), 3))
 ## GloVe và fastText
 
 **GloVe** khớp trực tiếp log số đếm: $\sum_{ij}f(X_{ij})(w_i^\top\tilde w_j+b_i+\tilde b_j-\log X_{ij})^2$. Trọng số $f$ chặn trên để cặp quá phổ biến không lấn át.
+
+::math::
+**Nghĩa.** $X_{ij}$ là số lần từ $j$ xuất hiện gần từ $i$. Ta tìm các vector sao cho tích vô hướng của hai từ, cộng mức phổ biến riêng của mỗi từ ($b$), bằng $\log$ số đếm. Trong ngoặc là phần còn sai.
+
+**Vì sao.** Dùng $\log$ vì số đếm trải từ 1 tới hàng triệu, và vì $\log$ biến **tỉ số** hai số đếm thành **hiệu** hai vector; đó là lý do phép cộng trừ nghĩa làm được. $f$ cho cặp hiếm trọng số nhỏ, vì số đếm nhỏ thì không đáng tin.
+
+**Ví dụ.** Cặp gặp 100 lần: $\log100=4{,}61$. Model đang cho $4+0{,}3+0{,}2=4{,}5$, sai $-0{,}11$, phạt khoảng 0,011. Với $f(x)=(x/100)^{0{,}75}$ (tối đa 1), cặp gặp 10 lần chỉ nặng 0,18.
+::endmath::
 
 **fastText** biểu diễn từ bằng tổng vector của các n-gram ký tự. Từ lạ hoặc sai chính tả vẫn có vector.
 

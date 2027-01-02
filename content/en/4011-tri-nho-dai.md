@@ -9,7 +9,23 @@ A context window is always finite. Since 2014 the field has asked one question o
 
 $$w_i=\text{softmax}_i\big(\beta\cos(k,M_i)\big),\qquad r=\sum_iw_iM_i$$
 
+::math::
+**Meaning.** $k$ is what we look for and $M_i$ the content of memory cell $i$. Compare them by $\cos$, turn that into shares $w_i$, and read out a mixture $r$ of the cells.
+
+**Why.** We look up by **content**, not by cell number, like recalling a song from one line. Softmax gives the lookup a derivative so it can be learned; $\beta$ makes it sharp or blurry.
+
+**Example.** Two cells with similarity 0.9 and 0.1. $\beta=1$: 69% of the first and 31% of the second, rather blurred. $\beta=10$: 99.97% of the first, nearly an exact lookup.
+::endmath::
+
 $$M_i\leftarrow M_i\odot(1-w_i\,e)+w_i\,a$$
+
+::math::
+**Meaning.** Two steps on every cell $i$: **erase** (multiply by $1-w_ie$), then **write** (add $w_ia$). $w_i$ says how strongly this cell is pointed at.
+
+**Why.** Adding alone would pile the new on top of the old. Erasing first makes real corrections possible. The vector $e$ erases chosen dimensions and leaves the others.
+
+**Example.** Old cell $(4,2)$, half pointed at $w=0.5$, erase all $e=(1,1)$, write $a=(10,0)$: $(4\cdot0.5+5,\ 2\cdot0.5+0)=(7,1)$. A cell that is not pointed at, $w=0$, stays $(4,2)$.
+::endmath::
 
 $\beta$ is the sharpness, $e$ the erase vector, $a$ the add vector. The original also shifts the address to neighbouring slots, to copy sequences in order.
 
@@ -37,6 +53,14 @@ A soft address is differentiable but smears neighbouring slots; a sharp one is c
 **Infini-attention** keeps a matrix $M$ and a vector $z$ per head, with $\sigma=\text{ELU}+1$:
 
 $$M\leftarrow M+\sigma(K)^\top V,\quad z\leftarrow z+\sum_t\sigma(K_t),\qquad A_{\text{mem}}=\frac{\sigma(Q)M}{\sigma(Q)z},\qquad A=g\,A_{\text{mem}}+(1-g)A_{\text{window}}$$
+
+::math::
+**Meaning.** $M$ accumulates key–value pairs, $z$ accumulates the keys alone. Reading divides $M$ by $z$. $g$ is a gate choosing between the distant memory and the nearby window.
+
+**Why.** Values that keep adding up would swell; dividing by the total of the keys turns them back into a **weighted average**, the very job of softmax's denominator.
+
+**Example.** With single numbers: write key 1 with value 4, key 3 with value 8. $M=1\cdot4+3\cdot8=28$, $z=4$. Reading: $28/4=7$. The window returns 3 and $g=0.25$: the result is $0.25\cdot7+0.75\cdot3=4$.
+::endmath::
 
 > **Pitfall:** read fixed-memory results with suspicion. A Hugging Face team tried to reproduce Infini-attention and called it [a failed experiment](https://huggingface.co/blog/infini-attention). A "find the passkey a million tokens back" demo needs to remember **one** thing; real contexts hold thousands.
 

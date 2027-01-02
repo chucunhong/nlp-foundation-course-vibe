@@ -15,6 +15,14 @@ Keep **all** encoder states $h_1..h_n$. At each generation step the decoder asks
 2. Normalize: $\alpha_{ti}=\text{softmax}_i(e_{ti})$
 3. Mix: $\text{context}_t=\sum_i\alpha_{ti}h_i$
 
+::math::
+**Meaning.** $s_{t-1}$ says how far the writing has got and $h_i$ holds the content of source word $i$. $e_{ti}$ is how well they match, $\alpha_{ti}$ the share of attention for word $i$, and $\text{context}_t$ a summary of the source **for this step only**.
+
+**Why.** The two vectors come from different networks, so $W_s$ and $W_h$ bring them into one space before comparing. $\tanh$ keeps numbers between $-1$ and 1, and $v$ gathers them into a single score.
+
+**Example.** With single numbers, all weights 1 and $s=0.5$. A word with $h=1$: $\tanh(1.5)=0.91$. A word with $h=-1$: $\tanh(-0.5)=-0.46$. Softmax: 80% and 20%.
+::endmath::
+
 Score, softmax, mix: self-attention keeps the same three steps and only changes how the ingredients are made.
 
 **By hand:** scores $(2,1,0)$ give $\alpha=(0.665,0.245,0.090)$. With $h=(1,0),(0,1),(1,1)$: context $=(0.755,0.335)$.

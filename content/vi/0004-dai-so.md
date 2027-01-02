@@ -11,6 +11,14 @@ Bốn ý trong bài này xuất hiện lại khắp khóa học: tích vô hư�
 
 $a\cdot b=\sum_i a_ib_i=\|a\|\|b\|\cos\theta$. Nó lớn khi hai vector cùng hướng, bằng 0 khi vuông góc. **Cosine similarity** bỏ độ dài: $\cos\theta=\frac{a\cdot b}{\|a\|\|b\|}$. Nếu mọi vector đã chuẩn hóa về độ dài 1 thì ba cách xếp hạng (dot, cosine, khoảng cách Euclid) cho cùng thứ tự, vì $\|a-b\|^2=2-2a\cdot b$.
 
+::math::
+**Nghĩa.** $\|a\|$ là độ dài của $a$, $\theta$ là góc giữa hai vector. Cosine bằng 1 khi cùng hướng, 0 khi vuông góc, $-1$ khi ngược hướng.
+
+**Vì sao.** Vector dài cho tích vô hướng lớn dù hướng không hợp lắm. Chia cho hai độ dài là bỏ phần "to nhỏ", chỉ còn hỏi hướng. Tài liệu dài và tài liệu ngắn nhờ vậy so được với nhau.
+
+**Ví dụ.** $a=(3,4)$ dài 5. Với $b=(6,8)$ dài 10: $\frac{50}{5\cdot10}=1$, cùng hướng dù to gấp đôi. Với $(4,3)$: $\frac{24}{25}=0{,}96$. Với $(4,-3)$: $0$.
+::endmath::
+
 Attention, tìm kiếm dense, CLIP, reward của contrastive learning: tất cả đều là tích vô hướng.
 
 ## Nhân ma trận: ba cách nhìn
@@ -37,6 +45,14 @@ assert np.allclose(by_dot, A @ B) and np.allclose(by_mix, A @ B) and np.allclose
 ## SVD và hạng thấp
 
 Mọi ma trận viết được thành $M=U\Sigma V^\top$: xoay, co giãn theo từng trục, rồi xoay. Giữ $r$ giá trị kỳ dị lớn nhất cho **xấp xỉ hạng $r$ tốt nhất** (định lý Eckart–Young).
+
+::math::
+**Nghĩa.** Đọc từ phải sang trái: $V^\top$ xoay đầu vào, $\Sigma$ kéo dãn từng trục (các số trên đường chéo là **giá trị kỳ dị**), $U$ xoay kết quả ra vị trí cuối.
+
+**Vì sao.** Tách như vậy thì thấy ngay trục nào quan trọng: số kéo dãn lớn là hướng chứa nhiều thông tin, số gần 0 là hướng bỏ đi cũng không ai biết. Xoay không làm đổi độ dài, nên sai số khi bỏ một trục chính là số kéo dãn của nó.
+
+**Ví dụ.** $M=\begin{pmatrix}3&0\\0&0{,}1\end{pmatrix}$ kéo trục ngang 3 lần, trục dọc 0,1 lần. Giữ hạng 1 là bỏ số 0,1: sai số đúng 0,1, trong khi phần chính vẫn còn nguyên.
+::endmath::
 
 Một ma trận $d\times d$ có $d^2$ số; dạng hạng $r$ là $AB$ với $2dr$ số. Với $d=4096, r=16$: 16,8 triệu còn 131 nghìn, ít hơn 128 lần. Đây là toàn bộ lý do LoRA rẻ.
 

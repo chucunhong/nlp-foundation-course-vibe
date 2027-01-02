@@ -87,7 +87,45 @@ Agent chạy 2 giờ thì chắc chắn có lúc bị ngắt. Lưu sau **mỗi b
 
 1. Hộp cát cho code, danh sách trắng cho mạng. 2. Khóa bí mật không vào ngữ cảnh; tầng thực thi tự gắn. 3. Quyền **bằng người dùng đang gọi**, không phải quyền quản trị chung. 4. Nội dung từ web, email là **dữ liệu**, không phải lệnh ([[an-toan]]). 5. Tránh đủ bộ ba nguy hiểm trong một agent: **dữ liệu riêng + nội dung lạ + đường gửi ra ngoài**.
 
+## Hỏi người bao nhiêu là vừa?
+
+Hỏi trước mọi hành động nghe có vẻ an toàn nhất. Nhưng sau câu hỏi thứ năm mươi, người ta bấm "đồng ý" mà không đọc nữa: **mệt mỏi vì phê duyệt**. Anthropic cho biết người dùng công cụ viết code của họ [đồng ý với 93% số lần được hỏi](https://www.anthropic.com/engineering/claude-code-auto-mode). Một câu hỏi chỉ có ích khi nó hiếm và thường đúng chỗ. Đo điều đó bằng tỉ lệ câu hỏi "đáng hỏi":
+
+$$\text{đáng hỏi}=\frac{\pi R}{\pi R+(1-\pi)F}$$
+
+::math::
+**Nghĩa.** $\pi$ là tỉ lệ hành động nguy hiểm. $R$ là phần hành động nguy hiểm mà bộ lọc bắt được. $F$ là phần hành động lành bị bộ lọc báo nhầm. Kết quả là: trong các lần người dùng bị hỏi, bao nhiêu phần thật sự nguy hiểm. Đây chính là precision ở [[do-do-phan-loai]].
+
+**Vì sao.** Tử số là những lần hỏi đúng. Mẫu số là mọi lần hỏi: đúng cộng nhầm. Hành động nguy hiểm rất hiếm nên $(1-\pi)$ gần bằng 1; chỉ cần $F$ hơi lớn là số lần hỏi nhầm đè bẹp số lần hỏi đúng.
+
+**Ví dụ.** 1.000 hành động, 5 cái nguy hiểm. Bộ lọc bắt được 83% và báo nhầm 0,4%: $5\cdot0{,}83\approx4{,}2$ lần đúng, $995\cdot0{,}004\approx4{,}0$ lần nhầm, tức khoảng 51% đáng hỏi. Nếu hỏi hết: $5/1000=0{,}5\%$.
+::endmath::
+
+Cách làm trong bài viết trên có **hai tầng**. Tầng một nhanh, chỉ trả lời có/không và thà báo nhầm. Tầng hai suy luận kỹ, nhưng chỉ chạy trên những gì tầng một đã gắn cờ. Họ đo được: báo nhầm giảm từ 8,5% xuống 0,4%, đổi lại bỏ sót tăng từ 6,6% lên 17% (chỉ trên 52 trường hợp thật, nên con số còn rung). Thử đặt chúng cạnh hai cách hỏi đơn giản:
+
+```python
+actions, danger = 1000, 5; safe = actions - danger                                          # one day of an agent's actions
+looks = lambda asks: .95 / (1 + asks / 60)                                                  # assumed: the more questions, the less carefully each one is read
+print(f"{'when do we ask?':34s}{'questions':>10s}{'really dangerous':>18s}{'stopped, of 5':>15s}")
+for name, flags_safe, finds in (("before every action", 1., 1.), ("before every write (30%)", .3, 1.), ("one fast filter", .085, .934), ("fast filter, then a careful look", .004, .83)):
+    right = danger * finds; asks = safe * flags_safe + right
+    print(f"{name:34s}{asks:10.0f}{right / asks:18.1%}{right * looks(asks):15.1f}")
+```
+
+Bộ lọc nào cũng bỏ sót, vậy mà cách cuối chặn được nhiều nhất, vì người còn đọc kỹ. Mức chú ý (`looks`) và số 5 trên 1.000 là **giả định của bài học**; hãy đổi thử. Khi chú ý không giảm theo số câu hỏi thì hỏi hết lại thắng.
+
+Bốn quy tắc rút ra:
+
+1. **Chia theo hậu quả**: đọc thì cho qua; sửa được thì cho qua và ghi nhật ký; không quay lại được (gửi tiền, xóa, gửi ra ngoài) thì luôn hỏi người, bất kể bộ lọc nói gì.
+2. **Đừng cho bộ lọc đọc lời giải thích của agent**. Nó chỉ xem yêu cầu của người dùng và lệnh sắp chạy, để agent hay một trang web độc không thuyết phục được nó.
+3. **Bị chặn thì trả lý do** để agent tìm đường khác; bị chặn nhiều lần thì dừng và gọi người.
+4. **Câu hỏi phải đọc được trong 5 giây**: làm gì, với cái gì, có hoàn tác được không.
+
+::play approval::
+
 ## Đánh giá agent
+
+Cách làm đầy đủ, kèm code, nằm ở [[danh-gia-agent]]. Tóm tắt để dùng ngay:
 
 - **Kết cục**: kiểm trạng thái cuối (cơ sở dữ liệu đúng chưa, test qua chưa), không so từng bước với một đường mẫu.
 - **Nhiều lần chạy** mỗi việc: báo cáo cả "đúng ít nhất 1 lần" và "đúng **mọi** lần" ($p^k$). Khách hàng cảm nhận con số sau.
@@ -102,6 +140,8 @@ Agent chạy 2 giờ thì chắc chắn có lúc bị ngắt. Lưu sau **mỗi b
 |---|---|---|
 | Tool correctness | gọi đúng công cụ không? | lời gọi đúng / tổng lời gọi |
 | Argument correctness | tham số đúng không? | lời gọi có tham số đúng / tổng lời gọi |
+| Tool call F1 | có gọi thừa hay thiếu không? | F1 giữa tập lời gọi đã làm và tập cần làm |
+| Topic adherence | có lạc khỏi lĩnh vực cho phép không? | lượt đúng chủ đề / tổng lượt của trợ lý |
 | Plan quality, plan adherence | kế hoạch tốt không, có làm theo không? | LLM so việc–kế hoạch, kế hoạch–các bước |
 | Step efficiency | có bước thừa không? | LLM so việc với các bước đã chạy |
 | Knowledge retention | có quên điều khách đã nói không? | lượt không quên / tổng lượt của trợ lý |
@@ -150,6 +190,8 @@ Q: Khóa chống lặp dùng để làm gì?
 A: Gọi lại cùng một thao tác ghi thì trả kết quả cũ, không thực hiện lần hai.
 Q: Bộ ba nguy hiểm là gì?
 A: Dữ liệu riêng, nội dung không tin cậy, và đường gửi ra ngoài trong cùng một agent.
+Q: Vì sao hỏi người trước mọi hành động lại có thể kém an toàn hơn?
+A: Hỏi quá nhiều thì người ta bấm đồng ý mà không đọc. Ít câu hỏi hơn, đúng chỗ hơn, thì mỗi câu được đọc kỹ.
 Q: Vì sao chấm agent bằng trạng thái cuối?
 A: Có nhiều đường đúng; điều quan trọng là kết quả thật đúng và không có hành động cấm.
 ```

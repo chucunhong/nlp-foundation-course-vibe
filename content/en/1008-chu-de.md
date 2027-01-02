@@ -18,6 +18,14 @@ Take one word out at a time and reassign it with probability
 
 $$P(z=k\mid\cdot)\propto\underbrace{(n_{d,k}+\alpha)}_{\text{this document likes }k}\cdot\underbrace{\frac{n_{k,w}+\beta}{n_k+V\beta}}_{\text{topic }k\text{ likes word }w}$$
 
+::math::
+**Meaning.** $n_{d,k}$: how many words of this document already belong to topic $k$. $n_{k,w}$: how often topic $k$ holds word $w$; $n_k$ is the topic's total. $\propto$ means "proportional to": compute every $k$, then divide by the total.
+
+**Why.** A word should follow the topic that **both its document and the word itself** like, so the two preferences are multiplied. $\alpha,\beta$ are imaginary counts that keep unseen events from having probability 0.
+
+**Example.** The word "goal" in a text with 8 sports words and 2 economics words. "goal" is 50 of 1,000 sports words and 1 of 1,000 economics words. With $\alpha=0.1$, $\beta=0.01$, $V=1{,}000$: 0.401 against 0.0021, so 99.5% sports.
+::endmath::
+
 Words gradually gather into groups, with no gradients at all. The corpus below mixes football and banking news.
 
 ::code 1::

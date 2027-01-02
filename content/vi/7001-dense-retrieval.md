@@ -25,6 +25,14 @@ Mã hóa câu hỏi và tài liệu riêng rẽ, gộp token thành một vector
 
 $$\mathcal L=-\log\frac{e^{q\cdot d^+/\tau}}{\sum_{d\in\text{lô}}e^{q\cdot d/\tau}}$$
 
+::math::
+**Nghĩa.** Đây là softmax trên cả lô: tài liệu đúng $d^+$ chiếm bao nhiêu phần trong cuộc thi với mọi tài liệu khác? Loss là $-\log$ của phần đó. $\tau$ là nhiệt độ.
+
+**Vì sao.** Nếu chỉ kéo cặp đúng lại gần, model sẽ dồn mọi vector về một điểm. Mẫu số bắt nó đồng thời đẩy tài liệu sai ra. $\tau$ nhỏ làm đối thủ sát nút nhất bị chú ý nhiều nhất.
+
+**Ví dụ.** Độ giống: tài liệu đúng 0,8; hai tài liệu sai 0,6 và 0,2. $\tau=0{,}1$: tài liệu đúng chiếm 88%, loss 0,13. $\tau=1$: chỉ 42%, loss 0,86 dù thứ tự đã đúng: tín hiệu quá mờ.
+::endmath::
+
 $\tau$ nhỏ (0,01–0,05) khiến mô hình chú ý mẫu âm khó nhất.
 
 **Mẫu âm khó** (giống nhưng sai, lấy từ BM25 hoặc chính model) là chìa khóa của chất lượng: DPR, ANCE, RocketQA. Cẩn thận **âm giả**: tài liệu thật ra đúng mà không được gán nhãn.
@@ -68,6 +76,14 @@ Giữ vector của **mọi token**. Điểm là tổng, với mỗi token câu h
 
 $$\text{MaxSim}(q,d)=\sum_{i\in q}\max_{j\in d}\ q_i\cdot d_j$$
 
+::math::
+**Nghĩa.** Với **mỗi** từ $i$ của câu hỏi, tìm từ giống nhất trong tài liệu ($\max_j$), rồi cộng các điểm đó lại ($\sum_i$).
+
+**Vì sao.** $\max$: một ý trong câu hỏi chỉ cần được nhắc ở một chỗ, phần còn lại của tài liệu không làm loãng. $\sum$: mọi ý đều phải được đáp, thiếu ý nào mất điểm ý đó.
+
+**Ví dụ.** Hỏi "lương thử việc". Tài liệu X khớp "lương" 0,9 và "thử việc" 0,8: 1,7. Tài liệu Y khớp "lương" tới 0,95 nhưng "thử việc" chỉ 0,1: 1,05. X thắng vì trả lời đủ cả hai ý.
+::endmath::
+
 **Tính tay:** câu hỏi 2 token; độ giống với 3 token tài liệu là $(0.9,0.1,0.2)$ và $(0.3,0.8,0.1)$. Điểm $=0.9+0.8=1.7$. Tài liệu dài nói nhiều chủ đề vẫn khớp được từng phần, thứ một vector duy nhất làm mờ đi.
 
 Chỉ mục lớn hơn hàng chục lần; ColBERTv2/PLAID nén bằng tâm cụm + phần dư, token pooling gộp bớt token. **ColPali/ColQwen** áp dụng cho **ảnh trang tài liệu**: không cần OCR.
@@ -83,6 +99,14 @@ Chỉ mục lớn hơn hàng chục lần; ColBERTv2/PLAID nén bằng tâm cụ
 Dùng đầu MLM của BERT cho mỗi tài liệu một trọng số trên toàn từ vựng, kể cả từ **không xuất hiện**: tài liệu về "ô tô" có trọng số cho "xe hơi".
 
 $$w_t=\max_{i}\log\big(1+\text{ReLU}(z_{i,t})\big)$$
+
+::math::
+**Nghĩa.** $z_{i,t}$: đọc tới token $i$, model nghĩ tới từ $t$ mạnh cỡ nào. $w_t$ là trọng số cuối cùng của từ $t$ cho cả tài liệu.
+
+**Vì sao.** ReLU cho số âm về 0, nên đa số từ có trọng số 0 và chỉ mục nhẹ. $\log$ hãm để một từ không lấn át tất cả, cùng ý với bão hòa của BM25. $\max$ giữ chỗ gợi mạnh nhất. Số 1 trong ngoặc để $\log1=0$.
+
+**Ví dụ.** $z=7$ cho $\ln8=2{,}08$. $z=1$ cho $\ln2=0{,}69$. $z=-3$ cho 0. Điểm thô gấp 7 mà trọng số chỉ gấp 3.
+::endmath::
 
 Phạt để vector thưa, rồi dùng chỉ mục ngược như BM25. Họ hàng: doc2query, DeepCT, DeepImpact, uniCOIL. Thiếu nhãn cho lĩnh vực riêng? Cho LLM vài ví dụ để nó **sinh câu hỏi** cho từng đoạn, lọc lại rồi huấn luyện bộ truy hồi ([Promptagator](https://arxiv.org/abs/2209.11755), chỉ cần tối đa 8 ví dụ).
 

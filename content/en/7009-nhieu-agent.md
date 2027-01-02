@@ -22,6 +22,14 @@ Four agents working alone, never talking, are still more likely than one agent t
 
 $$P(\text{at least one right})=1-(1-p)^n$$
 
+::math::
+**Meaning.** $1-p$ is the chance that one try fails and $(1-p)^n$ the chance that **all $n$ fail**. 1 minus that means at least one succeeds.
+
+**Why.** "Nobody is right" takes a single multiplication; adding up "one, two, three… are right" takes many cases. The multiplication requires the tries to be **independent**.
+
+**Example.** $p=0.1$, 10 tries: $1-0.9^{10}=65\%$. From nearly hopeless to a fair chance, just by trying often. If all 10 agents share the same mistake, the number stays at 10%.
+::endmath::
+
 With $p=0.4$, $n=4$: $1-0.6^4=0.87$. There is no cooperation here at all. So compare at the **same token budget** against three rivals:
 
 | Way to spend the same tokens | Measure |

@@ -36,6 +36,14 @@ i, j = np.unravel_index(S.argmax(), S.shape); print("When? ->", " ".join(toks[i:
 - **Tài liệu dài**: chia rồi gộp (map-reduce), cuốn chiếu, cây tóm tắt.
 - **Mốc khó vượt** với tin tức: ba câu đầu (**Lead-3**).
 
+::math::
+**Nghĩa.** $s$ là câu đang xét, $q$ là chủ đề, $S$ là các câu đã chọn. Điểm = độ liên quan **trừ** độ trùng với câu giống nó nhất trong số đã chọn. $\lambda$ chia trọng lượng giữa hai phần.
+
+**Vì sao.** Chỉ lấy câu liên quan nhất thì được ba câu nói cùng một ý. Dùng $\max$ thay vì trung bình vì chỉ cần trùng với **một** câu đã chọn là đủ thừa.
+
+**Ví dụ.** $\lambda=0{,}7$. Câu A liên quan 0,9 nhưng giống câu đã chọn 0,95: $0{,}63-0{,}285=0{,}345$. Câu B liên quan 0,7, giống 0,2: $0{,}49-0{,}06=0{,}43$. Chọn B.
+::endmath::
+
 ```python
 sents = ["mèo là thú nuôi phổ biến", "mèo là thú nuôi rất phổ biến", "mèo ngủ nhiều giờ mỗi ngày", "giá vàng hôm nay tăng", "loài mèo ngủ nhiều vào ban ngày"]
 B = [set(x.split()) for x in sents]; sim = np.array([[len(a & b) / (len(a) * len(b)) ** .5 for b in B] for a in B]); np.fill_diagonal(sim, 0)

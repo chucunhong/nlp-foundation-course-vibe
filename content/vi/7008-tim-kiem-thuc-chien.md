@@ -157,6 +157,14 @@ for f in (rrf, minmax, dbsf):
 
 **Phản hồi liên quan** (relevance feedback) là bước tiếp theo, và rất cũ: Rocchio (thập niên 1970) kéo vector câu hỏi về phía tài liệu tốt và đẩy khỏi tài liệu xấu, $q'=\alpha q+\beta\,\overline{d^+}-\gamma\,\overline{d^-}$. Bản hiện đại cho reranker hoặc LLM chấm vài kết quả đầu thay người.
 
+::math::
+**Nghĩa.** $q$ là vector câu hỏi, $\overline{d^+}$ là trung bình các tài liệu được đánh giá là **đúng ý**, $\overline{d^-}$ là trung bình các tài liệu sai ý. $\alpha,\beta,\gamma$ là ba núm trọng lượng.
+
+**Vì sao.** Người hỏi hay dùng chữ khác tài liệu. Kéo câu hỏi về phía tài liệu tốt là mượn luôn cách nói của chúng. $\gamma$ thường nhỏ vì "sai ý" có vô vàn kiểu, không chỉ rõ nên đi đâu.
+
+**Ví dụ.** $\alpha=1,\beta=0{,}75,\gamma=0{,}15$. Hai chiều là "xe" và "ô tô". $q=(1,0)$, tài liệu đúng $(0{,}5;1)$, tài liệu sai $(1;0)$: $q'=(1+0{,}375-0{,}15;\ 0{,}75)=(1{,}225;0{,}75)$. Câu hỏi giờ tìm được cả "ô tô".
+::endmath::
+
 ## Chuyện BM42: đọc cả phần đính chính
 
 Năm 2024 Qdrant công bố **BM42**, thay tần suất từ trong BM25 bằng attention, với benchmark nói nó tốt hơn. Bộ chấm có lỗi. [Bài viết hiện nay](https://qdrant.tech/articles/bm42/) mở đầu bằng lời đính chính: BM42 **không** vượt BM25, chỉ nên coi là thử nghiệm. Nhóm viết tiếp **miniCOIL**: giữ công thức BM25, thêm một vector rất nhỏ cho mỗi từ để phân biệt nghĩa ("bat" con dơi và "bat" gậy bóng chày).

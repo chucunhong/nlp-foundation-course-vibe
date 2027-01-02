@@ -14,6 +14,14 @@ $P(x_1..x_n)=\prod_t P(x_t\mid x_1..x_{t-1})$ luôn đúng, nhưng lịch sử d
 
 $$P(x_t\mid x_{t-1})=\frac{\text{count}(x_{t-1},x_t)}{\text{count}(x_{t-1})}$$
 
+::math::
+**Nghĩa.** Trong tất cả những lần gặp từ đứng trước, bao nhiêu phần có từ $x_t$ theo ngay sau? Dấu $\mid$ đọc là "khi đã biết".
+
+**Vì sao.** Đó là định nghĩa xác suất có điều kiện: thu hẹp về các trường hợp đã biết (mẫu số), rồi đếm trường hợp quan tâm (tử số). Đây cũng là cách gán xác suất khiến kho văn bản đã thấy trở nên dễ xảy ra nhất.
+
+**Ví dụ.** Từ "cà" gặp 50 lần: 40 lần là "cà phê", 10 lần là "cà chua". Vậy $P(\text{phê}\mid\text{cà})=40/50=0{,}8$ và $P(\text{chua}\mid\text{cà})=0{,}2$.
+::endmath::
+
 ## Ví dụ tính tay
 
 Kho: `<s> tôi ăn cơm </s>`, `<s> tôi ăn phở </s>`, `<s> bạn ăn cơm </s>`.
@@ -36,6 +44,14 @@ Kho: `<s> tôi ăn cơm </s>`, `<s> tôi ăn phở </s>`, `<s> bạn ăn cơm </
 **Ý hay của Kneser–Ney.** "Francisco" xuất hiện nhiều, nhưng gần như chỉ sau "San". Khi lùi về unigram, không nên hỏi "từ này phổ biến không?" mà hỏi "từ này theo sau được bao nhiêu từ khác nhau?":
 
 $$P_{KN}(w\mid v)=\frac{\max(c(v,w)-D,0)}{c(v)}+\lambda(v)\,\frac{|\{v':c(v',w)>0\}|}{|\{(v',w'):c(v',w')>0\}|}$$
+
+::math::
+**Nghĩa.** Phân số đầu: đếm như thường nhưng **bớt $D$** cho mỗi cặp đã gặp. Số hạng sau: phần bớt ra được chia cho các từ theo việc $w$ từng đứng sau **bao nhiêu từ khác nhau**. $|\{\ldots\}|$ nghĩa là "đếm số phần tử".
+
+**Vì sao.** Cặp đã gặp thường được đếm hơi cao so với thực tế, nên bớt một chút để dành cho cặp chưa gặp. $\lambda$ được chọn để không thừa không thiếu, tổng vẫn bằng 1.
+
+**Ví dụ.** Sau "ăn" (3 lần): "cơm" 2, "phở" 1; $D=0{,}75$ nên $\lambda=\frac{0{,}75}{3}\cdot2=0{,}5$. "cơm" đứng sau 1 trong 10 kiểu cặp: $\frac{2-0{,}75}{3}+0{,}5\cdot0{,}1=0{,}467$. Từ "bánh" chưa từng theo "ăn" nhưng chiếm 3 trong 10 kiểu cặp: $0+0{,}5\cdot0{,}3=0{,}15$, không còn bằng 0.
+::endmath::
 
 với $\lambda(v)=\frac{D}{c(v)}\,|\{w:c(v,w)>0\}|$ để tổng bằng 1.
 

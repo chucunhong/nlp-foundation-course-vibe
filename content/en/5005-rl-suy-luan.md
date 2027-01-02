@@ -9,6 +9,14 @@ To raise the probability of good answers:
 
 $$\nabla J=\mathbb E_{y\sim\pi}\big[A(y)\,\nabla\log\pi(y)\big],\qquad A=R-\text{baseline}$$
 
+::math::
+**Meaning.** $\nabla\log\pi(y)$ is the direction that makes answer $y$ more likely. $A(y)$ is the force: positive lifts the answer, negative pushes it down. $\mathbb E$ is the average over answers the model writes itself.
+
+**Why.** Common answers are sampled often, so they would collect rewards many times. $\nabla\log\pi=\nabla\pi/\pi$ contains a division by $\pi$ that exactly offsets this. We subtract a baseline because the lesson is "better than usual", not "scored something".
+
+**Example.** A question the model usually gets right 60% of the time. A right answer: $A=1-0.6=+0.4$. A wrong one: $A=0-0.6=-0.6$. On an easy question (right 90%), a right answer earns only $+0.1$, since there is little new to learn.
+::endmath::
+
 Subtracting a baseline does not bias the gradient but reduces its variance: reward what is **better than expected**, not whatever scores above zero.
 
 **PPO** reuses a batch of samples for several updates, so it needs a correction factor $\rho=\pi/\pi_{old}$ and clips it: $\min(\rho A,\ \text{clip}(\rho,1-\epsilon,1+\epsilon)A)$. PPO's baseline is a value network as large as the model itself.
@@ -18,6 +26,14 @@ Subtracting a baseline does not bias the gradient but reduces its variance: rewa
 For each question draw $G$ answers, score them, and normalize **within the group**:
 
 $$A_i=\frac{R_i-\text{mean}(R)}{\text{std}(R)}$$
+
+::math::
+**Meaning.** Compare each answer with **the others in its group** for the same question: above average is positive, below is negative.
+
+**Why.** Subtracting the mean is fair to both easy and hard questions. Dividing by the standard deviation (std) gives every question a push of similar size.
+
+**Example.** A hard question with one right answer out of 4: $(1,0,0,0)$, mean 0.25, std 0.433. The right answer gets $+1.73$, each wrong one $-0.58$. The rarer the right answer, the harder it is pushed up.
+::endmath::
 
 No value network.
 
@@ -64,6 +80,14 @@ Why does the standard recipe do SFT **first** and RL second? [Commitment tuning]
 
 $$\nabla J_q = p^{-q}\,\nabla p$$
 
+::math::
+**Meaning.** Every loss in the family pulls in **the same direction** $\nabla p$; $q$ only decides **how hard** when $p$ is still small.
+
+**Why.** The derivative of $\ln p$ is $\frac1p\nabla p$: SFT multiplies the force by $1/p$ on its own. RL maximizes $p$ itself, so nothing is multiplied. Written as $p^{-q}$, the two become the ends of one slider.
+
+**Example.** A hard question with $p=0.01$. $q=0$: factor 1. $q=0.5$: factor 10. $q=1$: factor 100.
+::endmath::
+
 - $q=0$: maximize $p$, which is RL with a right/wrong reward.
 - $q=1$: maximize $\ln p$, the log-likelihood of the answer, like SFT.
 
@@ -90,6 +114,14 @@ Similar: Kimi k1.5, QwQ, Qwen3 (thinking on/off), Magistral. **s1** (2025): 1,00
 Pretraining follows a power law: keep adding and the loss keeps falling smoothly ([[pretrain]]). RL is different: flat, then a fast rise, then a **ceiling**. [ScaleRL](https://arxiv.org/abs/2510.13786) (2025, more than 400,000 GPU-hours of experiments) fits each run with:
 
 $$R(C)=R_0+\frac{A-R_0}{1+(C_{\text{mid}}/C)^{B}}$$
+
+::math::
+**Meaning.** $R_0$ is the starting score, $A$ the ceiling, $C$ the compute, $C_{\text{mid}}$ the point **halfway there**, and $B$ says how steep the climb is.
+
+**Why.** When $C$ is tiny the denominator is huge, so $R\approx R_0$. When $C$ is very large, $(C_{\text{mid}}/C)^B$ goes to 0, so $R\approx A$. In between it climbs fast: an S shape.
+
+**Example.** $R_0=0.2$, $A=0.8$, $C_{\text{mid}}=100$, $B=1$. $C=100$: 0.5. $C=300$: 0.65. $C=900$: 0.74. Tripling compute from 300 to 900 adds only 0.09.
+::endmath::
 
 $A$ is the **ceiling**; $B$ and $C_{\text{mid}}$ say how quickly you reach it. Fit the early part and extrapolate the rest, so two recipes can be compared without finishing either. Findings worth remembering: the type of loss and a larger batch can move the **ceiling**, while loss aggregation, advantage normalization and data curriculum mostly change the **speed**. When the two conflict, prefer the higher ceiling.
 

@@ -13,6 +13,14 @@ Before calling an LLM, many questions about a corpus only need **careful countin
 | **t** | $\frac{c_{12}-E}{\sqrt{c_{12}}}$ with $E=\frac{c_1c_2}N$ | favours frequent pairs |
 | **LLR** (Dunning 1993) | $2\sum O\ln\frac OE$ over the 2×2 table | steadier than $\chi^2$ for small counts, but still needs a minimum count |
 
+::math::
+**Meaning.** For LLR: $O$ is the count observed in each cell of the table and $E$ the count **expected** if the two things were unrelated. Sum over all four cells. It is 0 when every cell is as expected.
+
+**Why.** $\ln\frac OE$ is the surprise of a cell, multiplied by $O$ to cover every occurrence. The factor 2 makes it comparable with the standard $\chi^2$ table: above 3.84 is rare by chance (5%).
+
+**Example.** A word appears 20 times per 1,000 words in group A and 5 times in 1,000 in group B. Each side should have 12.5. LLR $=2(20\ln1.6+5\ln0.4+980\ln\frac{980}{987.5}+995\ln\frac{995}{987.5})=9.75$, above 3.84: a real difference.
+::endmath::
+
 **By hand** (the classic example from Manning & Schütze): *new* 15,828 times, *companies* 4,675 times, adjacent 8 times in 14,307,668 words. Chance predicts $E=\frac{15828\cdot4675}{14307668}=5.17$; $t=\frac{8-5.17}{\sqrt8}=1.0$, below 2.576, so there is **not enough** evidence for a collocation.
 
 ::code 1::
@@ -27,6 +35,14 @@ With raw ratios, rare words always win. **Log-odds with a Dirichlet prior** (Mon
 
 $$\delta_w=\ln\frac{a_w+\alpha_w}{n_a+\alpha_0-a_w-\alpha_w}-\ln\frac{b_w+\alpha_w}{n_b+\alpha_0-b_w-\alpha_w},\qquad z_w=\frac{\delta_w}{\sqrt{\frac1{a_w+\alpha_w}+\frac1{b_w+\alpha_w}}}$$
 
+::math::
+**Meaning.** $a_w,b_w$ count word $w$ in the two groups and $n_a,n_b$ are the total words. $\delta$ compares the odds of the word between groups. $z$ is $\delta$ divided by its uncertainty.
+
+**Why.** $\alpha$ holds imaginary counts from general language, so rare words do not give extreme results. The denominator is large when counts are small, so a word seen a few times cannot score high.
+
+**Example.** Ignore $\alpha$, with 1,000 words per group. Seen 30 and 10 times: $\delta=1.12$, $z=3.1$, trustworthy. Seen 3 and 1 times: $\delta=1.10$, almost the same, but $z=0.95$, which says nothing yet.
+::endmath::
+
 ::code 2::
 
 "sublime" occurs only in the praising group yet scores almost nothing: one occurrence says little. **$\chi^2$** and **mutual information** are also used for **feature selection** in classifiers ([[phan-loai]]).
@@ -36,6 +52,14 @@ $$\delta_w=\ln\frac{a_w+\alpha_w}{n_a+\alpha_0-a_w-\alpha_w}-\ln\frac{b_w+\alpha
 ## Spelling correction: the noisy channel
 
 Someone meant $w$ but the channel distorted it into $x$. Choose $\hat w=\arg\max_wP(x\mid w)\,P(w)$: how likely the typo is, times how common the word is. $P(x\mid w)$ comes from a **confusion matrix** (which letters get typed as which), $P(w)$ from a language model.
+
+::math::
+**Meaning.** $x$ is what was typed and $w$ what may have been meant. $P(w)$: how common the word is. $P(x\mid w)$: how easily someone meaning $w$ types $x$. Choose the $w$ with the largest product.
+
+**Why.** We want $P(w\mid x)$. By Bayes it equals $P(x\mid w)P(w)/P(x)$, and $P(x)$ is the same for every candidate, so it can be dropped. The two remaining parts can be counted from two different sources of data.
+
+**Example.** Typed: *thw*. Candidate *the*: slip 0.001, frequency 0.05, product $5\cdot10^{-5}$. Candidate *thaw*: slip 0.002, frequency 0.00001, product $2\cdot10^{-8}$. Choose *the*, although the slip for *thaw* is more likely.
+::endmath::
 
 ::code 3::
 

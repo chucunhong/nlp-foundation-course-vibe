@@ -23,6 +23,67 @@ Vì sao không viết rubric trước? Vì bạn chưa biết ứng dụng của
 
 **Chọn bộ chấm theo lỗi:** luật viết được bằng code thì viết code (có gọi đúng hàm không, JSON hợp lệ không). Cần phán đoán thì dùng LLM hoặc decision model, mỗi loại lỗi **một** bộ chấm riêng, kiểm với 100–200 nhãn người.
 
+::more Chưa có người dùng thì lấy câu thử ở đâu?::
+
+Bảo LLM "cho tôi 50 câu hỏi thử" sẽ ra 50 câu na ná nhau. Cách tốt hơn, theo [Hamel Husain và Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/): nghĩ ra các **chiều** khác nhau trước, rồi ghép lại.
+
+| Chiều | Giá trị (ví dụ trợ lý đặt vé) |
+|---|---|
+| Việc cần làm | tìm chuyến, đổi ngày, hoàn vé |
+| Người hỏi | đi lần đầu, khách quen, đang vội |
+| Tình huống | đủ thông tin, thiếu ngày, yêu cầu trái quy định |
+
+$3\times3\times3=27$ tổ hợp. Tự viết chừng 20 tổ hợp có thật ngoài đời, rồi mới nhờ LLM biến **từng tổ hợp** thành một câu nói tự nhiên. Chạy qua cả hệ thống và đọc vết như trên.
+
+Câu tự tạo giúp tìm lỗi sớm, nhưng **không** cho biết lỗi đó hay gặp tới đâu, và yếu ở chuyên ngành hẹp hoặc ngôn ngữ ít dữ liệu. Có người dùng thật thì thay dần bằng câu thật.
+
+**Báo một con số cho người ngoài nhóm:** đừng cộng các điểm có trọng số thành "3,7". Hãy báo **tỉ lệ qua hết**: một cuộc chỉ đạt khi đạt mọi phép kiểm. 80 trên 100 cuộc qua hết thì là 80%, và mở ra được xem phép kiểm nào làm rớt.
+
+::end::
+
+## Mỗi ngày mười nghìn cuộc: đọc cuộc nào?
+
+Không ai đọc hết được. Lấy ngẫu nhiên 100 cuộc thì phần lớn là cuộc tốt, bạn chỉ gặp vài lỗi. Chỉ đọc những cuộc có **dấu hiệu lạ** (khách hỏi lại, công cụ báo lỗi, cuộc dài bất thường, khách bỏ đi) thì gặp nhiều lỗi, nhưng dễ tưởng hệ thống hỏng nặng hơn thật. Cách gỡ: đọc cả hai nhóm, rồi trộn lại theo đúng tỉ lệ:
+
+$$\hat p=w\,\hat p_{\text{lạ}}+(1-w)\,\hat p_{\text{thường}}$$
+
+::math::
+**Nghĩa.** $w$ là phần cuộc có dấu hiệu lạ trong **toàn bộ** nhật ký. $\hat p_{\text{lạ}}$ và $\hat p_{\text{thường}}$ là tỉ lệ hỏng bạn đếm được khi đọc từng nhóm. $\hat p$ là ước lượng tỉ lệ hỏng chung.
+
+**Vì sao.** Nhóm lạ bị đọc nhiều hơn phần của nó, nên không được cộng thẳng. Nhân mỗi nhóm với kích thước thật của nó trong nhật ký thì sự thiên lệch do cách chọn mẫu biến mất.
+
+**Ví dụ.** 7% số cuộc có dấu hiệu lạ. Đọc 50 cuộc lạ thấy 15 cuộc hỏng (30%), đọc 50 cuộc thường thấy 1 cuộc hỏng (2%). $0{,}07\cdot0{,}30+0{,}93\cdot0{,}02\approx0{,}04$: khoảng 4% hỏng, chứ không phải $16/100=16\%$.
+::endmath::
+
+```python
+import random
+def day(seed, read=100, n=10000):
+    r = random.Random(seed); logs = []
+    for _ in range(n):
+        bad = r.random() < .04                                                              # 4% of conversations went wrong
+        logs.append((bad, r.random() < (.50 if bad else .05)))                              # a warning sign: a repeated question, an error, a very long run
+    flagged, quiet = [b for b, f in logs if f], [b for b, f in logs if not f]; share = len(flagged) / n; h = read // 2
+    a, s, m1, m2 = r.sample([b for b, _ in logs], read), r.sample(flagged, read), r.sample(flagged, h), r.sample(quiet, h)
+    return [(sum(a), sum(a) / read), (sum(s), sum(s) / read), (sum(m1) + sum(m2), share * sum(m1) / h + (1 - share) * sum(m2) / h)]
+days = [day(i) for i in range(200)]
+print(f"{'100 conversations read, 4% are bad':36s}{'bad ones found':>15s}{'estimated share of bad':>24s}")
+for i, name in enumerate(("at random", "only those with a warning sign", "half and half, then reweighted")): print(f"{name:36s}{sum(d[i][0] for d in days) / 200:15.1f}{sum(d[i][1] for d in days) / 200:24.1%}")
+```
+
+Cùng công đọc 100 cuộc, cách trộn tìm được lỗi gấp khoảng bốn lần lấy ngẫu nhiên mà vẫn ước lượng đúng. Đừng bỏ nhóm thường: loại lỗi **không phát ra dấu hiệu nào** chỉ nằm ở đó.
+
+**Bộ thử cũng cũ đi.** Chính sách, giá, sản phẩm đổi thì đáp án mẫu trở thành sai. Ghi ngày và nguồn cho từng đáp án, xem lại khi nguồn đổi, và mỗi tháng thêm vài lỗi mới tìm được. Giữ một phần nhỏ không đổi để còn so được với tháng trước.
+
+::more Chấm câu trả lời bằng ngôn ngữ bạn không đọc được::
+
+Dịch máy rồi chấm bản dịch thì nhanh, nhưng bản dịch thường **làm mượt** đúng những lỗi cần tìm: sai kính ngữ, câu gượng, lẫn ngôn ngữ. Chia việc ra:
+
+- **Máy kiểm được**: có đúng ngôn ngữ người dùng viết không, số và tên có giữ nguyên không, liên kết có mở được không.
+- **Bản dịch kiểm được**: có đúng sự thật không, có trả lời đúng câu hỏi không.
+- **Cần người bản ngữ**: giọng điệu, tự nhiên, phép lịch sự. Vài chục mẫu mỗi ngôn ngữ đã đáng làm; dùng chúng để kiểm LLM chấm cho ngôn ngữ đó, vì bộ chấm tốt ở tiếng Anh chưa chắc tốt ở tiếng khác.
+
+::end::
+
 ## Decision model: bộ phân loại không cần huấn luyện lại
 
 Tháng 9/2026, **Jev** của TypeSafe mở ra một loại model mới, rồi Perplexity Decider, Liquid d1, Cloudflare Clef và OpenAI Decisions theo sau. Đầu vào là văn bản, chỉ dẫn và các lựa chọn viết bằng lời; đầu ra là **xác suất**, không sinh chữ. Vì vậy nhanh và rẻ hơn hẳn việc hỏi một LLM.
@@ -52,6 +113,14 @@ Văn bản là **phần đầu chung** cho mọi câu hỏi nên chỉ đọc m�
 RL thường thưởng 1 khi đúng, 0 khi sai ([[rl-suy-luan]]): đoán bừa không mất gì. **RLCR** (2025) bắt model nói kèm độ tự tin $q$ và đổi phần thưởng:
 
 $$R=c-(q-c)^2,\qquad c\in\{0,1\}$$
+
+::math::
+**Nghĩa.** $c=1$ nếu trả lời đúng, 0 nếu sai. $q$ là độ tự tin model khai. Thưởng cho việc đúng, trừ đi bình phương khoảng cách giữa lời khai và sự thật.
+
+**Vì sao.** Bình phương làm khai quá đà bị phạt nặng hơn hẳn khai lệch chút ít. Nhờ vậy chỗ lợi nhất là khai đúng bằng xác suất thật.
+
+**Ví dụ.** Model thật sự đúng 70%. Khai 0,7: trung bình được $0{,}7-0{,}21=0{,}49$. Khai 1: $0{,}7-0{,}3=0{,}40$. Khai 0,5: $0{,}7-0{,}25=0{,}45$. Nói thật là lời nhất.
+::endmath::
 
 Sai mà nói $q=0{,}9$: $R=0-0{,}81=-0{,}81$. Sai nhưng nói $q=0{,}2$: $-0{,}04$. Đúng với $q=0{,}9$: $0{,}99$.
 
@@ -133,6 +202,8 @@ Q: Mã hóa mở và mã hóa trục là gì?
 A: Mở: đọc vết và ghi chú lỗi tự do. Trục: gom các ghi chú thành loại lỗi rồi đếm từng loại.
 Q: Vì sao nên ghi lỗi đầu tiên trong một vết?
 A: Vì các lỗi phía sau thường là hậu quả của nó; sửa nó thì chúng cũng mất.
+Q: Đọc toàn cuộc có dấu hiệu lạ và thấy 29% hỏng. Kết luận hệ thống hỏng 29% được không?
+A: Không. Nhóm đó được chọn vì đáng ngờ. Phải đọc cả nhóm thường rồi trộn theo tỉ lệ thật.
 Q: Vì sao một decision model nhận được bộ nhãn bất kỳ?
 A: Nó chấm từng cặp (đầu vào, mô tả nhãn) bằng cùng một đầu ra, rồi softmax trên các điểm. Số nhãn đổi mà tham số không đổi.
 Q: Với $R=c-(q-c)^2$, model biết mình đúng 70% nên nói $q$ bằng bao nhiêu?

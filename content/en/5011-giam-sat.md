@@ -50,6 +50,14 @@ An analogy for the future (Burns 2023): fine-tune a **strong** model on labels f
 
 $$PGR=\frac{\text{student on weak labels}-\text{weak teacher}}{\text{student on true labels}-\text{weak teacher}}$$
 
+::math::
+**Meaning.** The denominator is the **whole gap** between the weak teacher and the student trained on true labels. The numerator is what the student recovers although it learned only from the weak teacher.
+
+**Why.** Dividing makes different tasks comparable: 0 means no better than the teacher, 1 means the student reaches its full strength as if it had true labels.
+
+**Example.** Weak teacher 60 points, student with true labels 80, student taught by the weak teacher 72: $PGR=12/20=0.6$. The student recovers 60% of the gap.
+::endmath::
+
 ::code 3::
 
 The student beats the teacher because the teacher's **random** errors cancel over many examples. **Systematic** errors (the 15 dimensions the teacher cannot see) are learned faithfully: that is the part that is not recovered. With GPT-4 trained on labels from a GPT-2-sized model, the original paper reports that a substantial part is recovered on NLP tasks, but much less for ChatGPT reward modelling.

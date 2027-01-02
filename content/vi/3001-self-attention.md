@@ -24,6 +24,14 @@ Tách key khỏi value vì thứ dùng để **tìm** khác với thứ cần **
 
 $$\text{Attention}(Q,K,V)=\text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
 
+::math::
+**Nghĩa.** $QK^\top$ là bảng điểm: hàng là token đang hỏi, cột là token được nhìn, số lớn là hợp nhau. Softmax đổi mỗi hàng thành tỉ lệ cộng lại bằng 1. Nhân với $V$ là **trộn thông tin** theo tỉ lệ đó.
+
+**Vì sao.** Tích vô hướng lớn khi hai vector cùng hướng, nên đo được độ hợp. Nó là tổng của $d_k$ số nên tự phình lên cỡ $\sqrt{d_k}$; chia đi để đưa về thang bình thường. Không chia thì softmax dồn hết vào một chỗ và model gần như ngừng học.
+
+**Ví dụ.** $d_k=64$, hai điểm thô 16 và 8. Chia $\sqrt{64}=8$ được 2 và 1, softmax ra 73% và 27%. Không chia: 99,97% và 0,03%, token thứ hai coi như không tồn tại.
+::endmath::
+
 ## Tính tay với 3 token
 
 Cho sẵn (đã nhân $W$), $d_k=2$:

@@ -26,6 +26,14 @@ A softmax over the whole vocabulary is too expensive. **Negative sampling** turn
 
 $$\mathcal L=-\log\sigma(u_c^\top v_w)-\sum_{i=1}^k\log\sigma(-u_{n_i}^\top v_w),\quad n_i\sim \text{freq}^{3/4}$$
 
+::math::
+**Meaning.** The first term **pulls** a real pair together; the sum **pushes** $k$ made-up pairs apart. $v_w$ is the vector of the middle word and $u_c$ that of a neighbour; the product $u^\top v$ is large when they point the same way; $\sigma$ turns it into the probability that "this pair is real".
+
+**Why.** For a real pair we want $\sigma$ near 1. For a fake pair we want $\sigma$ near 0, that is $\sigma(-x)=1-\sigma(x)$ near 1. Both take the same form: $-\log$ of what we want, with less penalty the closer it gets to 1.
+
+**Example.** A real pair with product 2: $\sigma(2)=0.88$, penalty 0.13. A fake pair with product $-1$: $\sigma(1)=0.73$, penalty 0.31. If the fake pair had product $+1$, the penalty would be 1.31: the model is forced to push it away.
+::endmath::
+
 The exponent $3/4$ gives rare words a slightly better chance. Another way around the full softmax is **hierarchical softmax** (walk down a binary tree, $O(\log V)$ steps).
 
 ::code 2::
@@ -35,6 +43,14 @@ The exponent $3/4$ gives rare words a slightly better chance. Another way around
 ## GloVe and fastText
 
 **GloVe** fits log counts directly: $\sum_{ij}f(X_{ij})(w_i^\top\tilde w_j+b_i+\tilde b_j-\log X_{ij})^2$. The weight $f$ is capped so very common pairs do not dominate.
+
+::math::
+**Meaning.** $X_{ij}$ counts how often word $j$ appears near word $i$. We look for vectors whose dot product, plus each word's own popularity ($b$), equals the $\log$ of the count. The bracket is what is still wrong.
+
+**Why.** The $\log$ is there because counts range from 1 to millions, and because it turns a **ratio** of counts into a **difference** of vectors, which is why adding and subtracting meanings works. $f$ gives rare pairs little weight, since small counts are unreliable.
+
+**Example.** A pair seen 100 times: $\log100=4.61$. The model gives $4+0.3+0.2=4.5$, off by $-0.11$, a penalty of about 0.011. With $f(x)=(x/100)^{0.75}$ (at most 1), a pair seen 10 times weighs only 0.18.
+::endmath::
 
 **fastText** represents a word as the sum of its character n-gram vectors. Unknown or misspelled words still get a vector.
 

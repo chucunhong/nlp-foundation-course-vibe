@@ -1,6 +1,7 @@
 # Phần cốt lõi. Trang web hiện những mục này trước; mọi thứ còn lại nằm trong "Đọc thêm".
 # Dấu * đầu dòng: bài thuộc lộ trình cốt lõi. Sau dấu | là tên kỹ thuật cốt lõi của bài, đúng như trong catalog/techniques.
 * ban-do |
+* ky-hieu |
 * xac-suat | Entropy; KL divergence; Perplexity
 * mang-noron | Backpropagation; ReLU; Dropout
 * toi-uu | Momentum; Adam; AdamW; Muon
@@ -85,6 +86,8 @@ giai-thich | Induction heads; Superposition; Sparse autoencoder; Attribution gra
 quy-nguon | Influence functions; TRAK; CKA
 ngon-ngu-hoc | Surprisal theory; BLiMP minimal pairs
 phan-tich-loi | Decision Score
+* danh-gia-agent | pass^k; Time horizon (METR); GDPval; HealthBench
+* ung-dung | Test-suite accuracy (text-to-SQL); DeepResearch Bench
 * chon-model |
 * phuc-vu | Little's law
 chay-cuc-bo |
@@ -92,6 +95,7 @@ fine-tune-thuc-te | LoRA serving (S-LoRA)
 * rag-thuc-te |
 * agent-thuc-te |
 * van-hanh |
+* du-an-cuoi | Prediction-powered inference
 agent-chay-dai | Tool search; Programmatic tool calling
 
 # Model tiêu biểu: mỗi cái đánh dấu một bước ngoặt hoặc là đại diện mới nhất của một dòng.

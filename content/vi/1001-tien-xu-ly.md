@@ -80,6 +80,14 @@ Số thao tác chèn, xóa, thay ít nhất để biến chuỗi này thành chu
 
 $$D_{i,j}=\min\begin{cases}D_{i-1,j}+1&\text{xóa}\\D_{i,j-1}+1&\text{chèn}\\D_{i-1,j-1}+[a_i\ne b_j]&\text{thay hoặc giữ}\end{cases}$$
 
+::math::
+**Nghĩa.** $D_{i,j}$ là số lần sửa ít nhất để biến $i$ chữ đầu của từ $a$ thành $j$ chữ đầu của từ $b$. $[a_i\ne b_j]$ bằng 1 nếu hai chữ khác nhau, bằng 0 nếu giống.
+
+**Vì sao.** Chữ cuối cùng chỉ có ba cách xử lý: xóa, chèn, hoặc thay/giữ. Mỗi cách đưa về một bài **nhỏ hơn đã giải rồi**, nên chỉ cần lấy cách rẻ nhất.
+
+**Ví dụ.** "ba" thành "bà". Đã biết $D_{1,1}=0$ (b giống b), $D_{1,2}=D_{2,1}=1$. Vậy $D_{2,2}=\min(1+1,\ 1+1,\ 0+1)=1$: thay một chữ là xong.
+::endmath::
+
 ```python
 def edit_distance(a, b):
     D = [[i + j if i * j == 0 else 0 for j in range(len(b) + 1)] for i in range(len(a) + 1)]

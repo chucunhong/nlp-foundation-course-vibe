@@ -41,6 +41,14 @@ Các mẹo để chạy ở quy mô lớn:
 
 $$w_t=\log\frac{p_t(1-u_t)}{u_t(1-p_t)}$$
 
+::math::
+**Nghĩa.** Từ $t$ là bằng chứng mạnh tới đâu cho việc tài liệu liên quan? So **tỉ lệ cược** gặp từ đó ở tài liệu liên quan, $\frac{p}{1-p}$, với tỉ lệ cược ở tài liệu không liên quan, $\frac{u}{1-u}$.
+
+**Vì sao.** Các từ được coi là độc lập nên bằng chứng nhân với nhau; lấy $\log$ để biến thành cộng điểm. Từ xuất hiện như nhau ở hai nhóm thì tỉ số bằng 1, điểm bằng 0.
+
+**Ví dụ.** Từ có trong 80% tài liệu liên quan, 10% tài liệu còn lại: $\frac{0{,}8\cdot0{,}9}{0{,}1\cdot0{,}2}=36$, điểm $\ln36=3{,}58$. Nếu cả hai đều 50%: điểm 0.
+::endmath::
+
 Chưa biết gì về độ liên quan thì đặt $p_t=0{,}5$ và ước lượng $u_t\approx n_t/N$: $w_t\approx\log\frac{N-n_t}{n_t}$. Đó chính là **IDF** của BM25. Bão hòa tần suất và phạt độ dài được thêm vào sau.
 
 **Tính tay:** $N=1000,n_t=10$: $w_t=\ln\frac{990}{10}=4{,}6$. Từ có trong 500 tài liệu: $w_t=0$.
@@ -56,6 +64,14 @@ Người dùng gõ 2–3 từ, tài liệu dùng từ khác. **Mở rộng truy 
 Một người lướt ngẫu nhiên: với xác suất $d=0{,}85$ bấm một liên kết bất kỳ trên trang, còn lại nhảy tới trang ngẫu nhiên. **PageRank** là tỉ lệ thời gian họ ở mỗi trang:
 
 $$PR(j)=\frac{1-d}{N}+d\sum_{i\to j}\frac{PR(i)}{\text{số liên kết ra của }i}$$
+
+::math::
+**Nghĩa.** Điểm của trang $j$ = một phần nhỏ ai cũng có (do người lướt nhảy ngẫu nhiên) + phiếu từ các trang trỏ tới nó. Mỗi trang **chia đều** điểm của mình cho các liên kết ra.
+
+**Vì sao.** Phiếu của trang quan trọng nặng hơn, còn trang trỏ lung tung thì mỗi phiếu nhẹ đi. Phần nhảy ngẫu nhiên giữ cho người lướt không kẹt trong ngõ cụt.
+
+**Ví dụ.** $N=10$, $d=0{,}85$. Trang $j$ nhận phiếu từ một trang điểm 0,4 có 4 liên kết (góp 0,1) và một trang điểm 0,1 có 1 liên kết (cũng góp 0,1): $0{,}015+0{,}85\cdot0{,}2=0{,}185$.
+::endmath::
 
 **Tính tay:** A→B, A→C, B→C, C→A. Giải hệ: $PR(A)=0{,}388$, $PR(B)=0{,}215$, $PR(C)=0{,}397$. C cao nhất vì có hai phiếu; A gần bằng dù chỉ có một phiếu, vì phiếu đó đến từ C.
 
@@ -81,6 +97,14 @@ for farm in (0, 5, 50):                                                # a link 
 ## Học từ cú nhấp
 
 Cú nhấp rẻ và nhiều nhưng **lệch**: người ta bấm kết quả đầu vì nó ở đầu. **Mô hình theo vị trí** (PBM): $P(\text{bấm})=P(\text{nhìn vị trí }k)\times P(\text{liên quan})$. Muốn biết độ liên quan, chia cho xác suất được nhìn (**IPW**). **Mô hình thác** (cascade): đọc từ trên xuống, dừng ở kết quả đầu tiên vừa ý.
+
+::math::
+**Nghĩa.** Một cú bấm cần hai điều cùng xảy ra: người dùng **nhìn tới** vị trí $k$, và kết quả đó **đáng bấm**. Ta quan sát được tích, nhưng chỉ muốn biết phần thứ hai.
+
+**Vì sao.** Hai việc coi như độc lập nên xác suất nhân với nhau; muốn tách một phần thì chia cho phần kia. Kết quả nằm dưới ít được nhìn, nên mỗi cú bấm ở đó đáng giá hơn.
+
+**Ví dụ.** Vị trí 1 ai cũng nhìn, bấm 15%: liên quan $0{,}15/1=15\%$. Vị trí 5 chỉ 20% người nhìn tới, bấm 5%: liên quan $0{,}05/0{,}2=25\%$. Kết quả thứ năm thật ra tốt hơn.
+::endmath::
 
 ```python
 rng = np.random.default_rng(0)

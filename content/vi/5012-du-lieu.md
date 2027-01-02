@@ -56,6 +56,14 @@ MinHash cho chữ ký $n$ số mỗi tài liệu ([[tien-xu-ly]]), nhưng so t�
 
 $$P(\text{được so})=1-(1-s^r)^b,\qquad \text{điểm gãy } s^*\approx(1/b)^{1/r}$$
 
+::math::
+**Nghĩa.** $s$ là độ giống của hai tài liệu, cũng là xác suất một số trong chữ ký trùng nhau. Mỗi dải có $r$ số, có $b$ dải. Chỉ cần **một** dải trùng hoàn toàn là cặp đó được đem so.
+
+**Vì sao.** Một dải trùng cả: $s^r$. Không dải nào trùng: $(1-s^r)^b$. Lấy 1 trừ đi. Mũ $r$ loại cặp ít giống, mũ $b$ cho cặp rất giống nhiều cơ hội: kết quả là một bậc thang dốc.
+
+**Ví dụ.** $b=20,r=5$. Giống 80%: $1-(1-0{,}328)^{20}=99{,}96\%$ được so. Giống 30%: chỉ 4,7%. Điểm gãy ở khoảng $(1/20)^{1/5}=0{,}55$.
+::endmath::
+
 ```python
 def candidate(s, b, r): return 1 - (1 - s**r)**b
 print("similarity     0.50   0.70   0.80   0.90   0.95   0.99   threshold")

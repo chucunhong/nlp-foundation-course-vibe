@@ -17,6 +17,14 @@ We want $P(\text{class}\mid\text{text})$. Bayes gives $P(c\mid d)\propto P(c)\pr
 
 $P(y=1\mid x)=\sigma(w\cdot x+b)$. It does not assume independence: two words that always appear together share the weight instead of being counted twice. The multi-class version is softmax regression, which is also **the last layer of every LLM**.
 
+::math::
+**Meaning.** Each word has a weight in $w$: positive points to spam, negative to normal mail. Add the points of the words present, add a base level $b$, and $\sigma$ turns the total into a probability.
+
+**Why.** The total can be any number, while a probability must lie between 0 and 1. $\sigma$ does exactly that conversion and treats a score of 0 as "no idea", 50%.
+
+**Example.** "win" $+2$, "meeting" $-3$, $b=0.5$. A mail with both: $2-3+0.5=-0.5$, $\sigma(-0.5)=0.38$: leaning to normal. Only "win": $\sigma(2.5)=0.92$.
+::endmath::
+
 Naive Bayes is **generative** (learns $P(x,y)$); logistic regression is **discriminative** (learns $P(y\mid x)$). With little data the generative model often improves faster; with plenty, the discriminative one wins.
 
 ## SVM: the widest margin

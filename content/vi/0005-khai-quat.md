@@ -12,6 +12,14 @@ Sách thống kê cũ nói: nhiều tham số hơn dữ liệu thì học vẹt.
 
 $$E[(y-\hat f)^2]=\underbrace{(\text{lệch})^2}_{\text{quá đơn giản}}+\underbrace{\text{phương sai}}_{\text{quá nhạy với mẫu}}+\text{nhiễu}$$
 
+::math::
+**Nghĩa.** $\hat f$ là dự đoán của model, $y$ là đáp án. Lỗi trung bình gồm ba phần: **đoán lệch hẳn về một phía**, **đoán thay đổi theo mẫu học được**, và nhiễu không ai tránh được.
+
+**Vì sao.** Hình dung ngắm bắn: lệch là cả chùm đạn nằm xa tâm, phương sai là đạn tản rộng. Hai lỗi độc lập nên bình phương của chúng cộng được với nhau.
+
+**Ví dụ.** Đáp án là 10. Học trên ba bộ dữ liệu khác nhau, model đoán 7, 8, 9. Trung bình 8 nên lệch² $=4$; các lần đoán tản quanh 8 với phương sai 0,67. Thêm nhiễu 1: tổng 5,67.
+::endmath::
+
 Hình chữ U kinh điển: tăng độ phức tạp thì lệch giảm, phương sai tăng. Đúng, nhưng chỉ là **nửa bên trái** của bức tranh.
 
 ## Cận khái quát: từ mẫu tới sự thật
@@ -19,6 +27,14 @@ Hình chữ U kinh điển: tăng độ phức tạp thì lệch giảm, phươn
 **Hoeffding**: đo tỉ lệ đúng $\hat p$ trên $n$ mẫu độc lập thì $P(|\hat p-p|>\varepsilon)\le2e^{-2n\varepsilon^2}$. Nếu **chọn** mô hình tốt nhất trong $|\mathcal H|$ mô hình bằng chính dữ liệu đó, phải bảo đảm cho mọi mô hình cùng lúc:
 
 $$\varepsilon=\sqrt{\frac{\ln(2|\mathcal H|/\delta)}{2n}}$$
+
+::math::
+**Nghĩa.** $\varepsilon$ là khoảng cách lớn nhất giữa điểm đo và điểm thật, đúng với xác suất $1-\delta$. $n$ là số mẫu, $|\mathcal H|$ là số mô hình đem ra chọn.
+
+**Vì sao.** Theo Hoeffding, mỗi mô hình có xác suất bị đo sai nhiều là $2e^{-2n\varepsilon^2}$. Có $|\mathcal H|$ mô hình thì cộng lại tối đa $|\mathcal H|$ lần. Đặt tổng đó bằng $\delta$ rồi giải ra $\varepsilon$.
+
+**Ví dụ.** Một mô hình, $\delta=0{,}05$: $n=100$ cho $\varepsilon=0{,}136$; $n=400$ cho $0{,}068$. Muốn sai số giảm một nửa phải có gấp **bốn** lần mẫu.
+::endmath::
 
 **Tính tay:** $n=1000,\delta=0{,}05$. Một mô hình: $\varepsilon=\sqrt{\ln40/2000}=0{,}043$. Chọn trong 20: $\sqrt{\ln800/2000}=0{,}058$. Giá của việc chọn chỉ tăng theo **log**.
 
@@ -55,6 +71,14 @@ Trên phép cộng modulo, model đạt 100% tập huấn luyện sớm, còn t�
 ## NTK: mạng rộng vô hạn là hồi quy kernel
 
 Nếu mạng cực rộng (với cách khởi tạo chuẩn), mỗi trọng số gần như không đổi khi học, nên mạng hành xử như model **tuyến tính** quanh điểm khởi tạo với kernel $K(x,x')=\langle\nabla_\theta f(x),\nabla_\theta f(x')\rangle$. Đẹp vì chứng minh được hội tụ. Hạn chế: trong chế độ này **đặc trưng không được học**, trong khi học đặc trưng mới là điểm mạnh của mạng thật.
+
+::math::
+**Nghĩa.** $\nabla_\theta f(x)$ là danh sách "mỗi trọng số ảnh hưởng tới đầu ra tại $x$ bao nhiêu". $K(x,x')$ là tích vô hướng của hai danh sách đó: học ở $x'$ thì đầu ra tại $x$ đổi theo bao nhiêu.
+
+**Vì sao.** Một bước gradient tại $x'$ dịch trọng số theo $\nabla f(x')$; đầu ra tại $x$ đổi theo $\nabla f(x)$ nhân với bước dịch ấy. Nhân hai thứ thì ra $K$. Hai câu dùng chung nhiều trọng số sẽ học lẫn nhau nhiều.
+
+**Ví dụ.** Model $f=wx$: gradient theo $w$ là $x$, nên $K(2,3)=2\cdot3=6$. Đầu ra tại 3 thiếu 1, tốc độ học 0,01: đầu ra tại 2 tăng $0{,}01\cdot6=0{,}06$ dù chưa hề học ở đó.
+::endmath::
 
 ## muP: chỉnh siêu tham số ở model nhỏ, dùng cho model lớn
 

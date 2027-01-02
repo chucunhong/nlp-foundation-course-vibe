@@ -23,6 +23,14 @@ Precision n-gram **có chặn trần** (một từ không được tính nhiều
 
 $$\text{BLEU}=\min\!\big(1,e^{1-r/c}\big)\cdot\exp\Big(\tfrac14\sum_{n=1}^4\log p_n\Big)$$
 
+::math::
+**Nghĩa.** $p_n$: trong các cụm $n$ từ máy viết, bao nhiêu phần có trong bản mẫu. $\exp$ của trung bình $\log$ là **trung bình nhân** của bốn số đó. Phần $\min$ phạt câu ngắn: $c$ là độ dài câu máy, $r$ là độ dài bản mẫu.
+
+**Vì sao.** Trung bình nhân bắt phải tốt ở mọi cỡ cụm: đúng từ mà sai trật tự thì $p_4$ thấp, kéo cả điểm xuống. Phải phạt câu ngắn vì viết vài từ chắc ăn là $p_n$ rất cao mà bỏ mất nội dung.
+
+**Ví dụ.** $p=(0{,}8;0{,}6;0{,}4;0{,}3)$: tích 0,0576, căn bậc bốn 0,49. Máy viết 18 từ, mẫu 20 từ: phạt $e^{1-20/18}=0{,}895$. BLEU $=0{,}49\cdot0{,}895=0{,}44$.
+::endmath::
+
 **Tính tay:** máy "the the the the", mẫu "the cat is here": precision thường $4/4$; chặn trần $1/4$.
 
 BLEU là độ đo **cả tập**; tính từng câu cần làm mượt. Luôn dùng **sacreBLEU** và ghi rõ cách tách từ, nếu không các con số không so được. Yếu: không biết đồng nghĩa, mọi từ nặng như nhau, tương quan kém ở hệ chất lượng cao.
@@ -76,6 +84,14 @@ Ghép mỗi token với token giống nhất bên kia theo cosine của embeddin
 Chạy test. Sinh $n$ mẫu, $c$ mẫu qua; ước lượng **không chệch** xác suất ít nhất một trong $k$ mẫu đúng:
 
 $$\text{pass@}k=1-\binom{n-c}{k}\Big/\binom nk$$
+
+::math::
+**Nghĩa.** $\binom nk$ là số cách chọn $k$ mẫu trong $n$ mẫu. $\binom{n-c}{k}$ là số cách chọn mà **toàn mẫu sai**. Phân số là xác suất chọn phải toàn sai; lấy 1 trừ đi là "có ít nhất một mẫu đúng".
+
+**Vì sao.** Đếm "không có mẫu nào đúng" dễ hơn nhiều so với đếm mọi cách có 1, 2, 3… mẫu đúng. Chọn không lặp lại từ các mẫu đã có nên trung bình ra đúng giá trị thật.
+
+**Ví dụ.** Sinh 10 bài, chỉ 1 bài đúng, hỏi pass@5: $1-\binom95/\binom{10}5=1-126/252=0{,}5$. Dễ hiểu: bài đúng duy nhất có một nửa cơ hội lọt vào 5 bài được chọn.
+::endmath::
 
 **Tính tay:** $n=5,c=2,k=2$: $1-\binom32/\binom52=1-3/10=0.7$. Cách ngây thơ $1-(1-0.4)^2=0.64$ bị lệch thấp.
 

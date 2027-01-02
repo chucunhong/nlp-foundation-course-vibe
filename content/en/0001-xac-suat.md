@@ -11,13 +11,37 @@ An event with probability $p$ carries $-\log_2 p$ bits of surprise. A certain ev
 
 $$H(p) = -\sum_x p(x)\log p(x)$$
 
+::math::
+**Meaning.** $H(p)$ is the average surprise, which is also the average number of yes/no questions needed to guess right. $p(x)$ is the probability of $x$; $-\log p(x)$ is the surprise when $x$ happens; multiplying by $p(x)$ and adding up ($\sum_x$) takes an average in which common events weigh more.
+
+**Why.** When two independent events both happen, their probabilities **multiply**, while surprises should **add**. The function that turns multiplication into addition is $\log$. The minus sign is there because the $\log$ of a number below 1 is negative.
+
+**Example.** A fair 50/50 coin: each side surprises by 1 bit, so the average is 1 bit. A 90/10 coin: $0.9\cdot0.152+0.1\cdot3.322=0.469$ bits. The easier to guess, the lower the entropy.
+::endmath::
+
 **Cross-entropy** is the average surprise when data comes from $p$ but you predict with $q$:
 
 $$H(p,q) = -\sum_x p(x)\log q(x)$$
 
+::math::
+**Meaning.** Events happen according to $p$ (the truth) while you believe $q$. $H(p,q)$ is how surprised you are on average.
+
+**Why.** $p$ stands outside the $\log$ because reality decides how often each event happens. $q$ stands inside because your belief decides how surprising it feels. Training a model means adjusting $q$ to make this number as small as possible.
+
+**Example.** It really rains on 50% of days, but you believe 90%. A rainy day surprises you by 0.152 bits and a dry one by 3.322 bits: the average is $0.5\cdot0.152+0.5\cdot3.322=1.737$ bits. With the correct belief of 50% it is only 1 bit.
+::endmath::
+
 **KL divergence** is the extra surprise you pay for using the wrong distribution:
 
 $$D_{KL}(p\|q) = \sum_x p(x)\log\frac{p(x)}{q(x)} = H(p,q) - H(p) \ge 0$$
+
+::math::
+**Meaning.** The **extra** surprise that exists only because the belief is wrong. The sign $\|$ reads "relative to".
+
+**Why.** Take the total surprise $H(p,q)$ and subtract the part nobody can avoid, $H(p)$. Since $\log\frac pq=\log p-\log q$, the two terms merge into one fraction. The result is never negative, because no belief predicts better than the truth itself.
+
+**Example.** The rain again: $1.737-1=0.737$ bits is the price of believing 90%. With the correct belief of 50%, KL is 0.
+::endmath::
 
 ## Worked example
 
@@ -44,6 +68,14 @@ A network outputs **logits** $z_i$, which can be any real numbers. Softmax turns
 
 $$p_i = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}}$$
 
+::math::
+**Meaning.** Turn each score $z_i$ into a positive number, then divide by the total to get shares.
+
+**Why.** Scores can be negative and probabilities cannot, so we need a function that is always positive and keeps the order: $e^z$. Dividing by the total makes everything add up to 1. $T$ divides before the exponential: a small $T$ stretches the gaps, so the leader takes nearly everything.
+
+**Example.** Scores $(2,1,0)$ with $T=1$: $e^z=(7.39,\ 2.72,\ 1)$, total 11.11, giving 67%, 24%, 9%. With $T=0.5$: 87%, 12%, 2%.
+::endmath::
+
 $T$ is the temperature. $T\to0$ picks the largest logit, $T\to\infty$ gives a uniform distribution. Adding a constant to every logit changes nothing, so implementations subtract the maximum to avoid overflow.
 
 ::play sampling::
@@ -53,6 +85,14 @@ $T$ is the temperature. $T\to0$ picks the largest logit, $T\to\infty$ gives a un
 In training, $p$ puts all its mass on the correct token, so cross-entropy reduces to $-\log q(\text{correct token})$. Average that over $N$ tokens and exponentiate to get **perplexity**:
 
 $$\text{PPL} = \exp\Big(-\frac1N\sum_{t=1}^N \ln q(x_t\mid x_{<t})\Big)$$
+
+::math::
+**Meaning.** Inside the brackets is the average loss per token. $\exp$ converts it to a friendlier unit: "how many options it is torn between".
+
+**Why.** Dividing by $N$ makes long and short texts comparable. $\exp$ undoes $\ln$: if every token has probability $1/20$, the loss is $\ln20$, and exponentiating gives exactly 20.
+
+**Example.** A text has 2 tokens, given probabilities 0.5 and 0.125. The average loss is $(0.693+2.079)/2=1.386$ and $e^{1.386}=4$. On average the model hesitates between 4 options, a value between 2 and 8.
+::endmath::
 
 Read it as: on average, how many equally likely options is the model hesitating between? PPL = 20 is as hard as rolling a 20-sided die.
 

@@ -23,6 +23,14 @@ Luôn báo **phân vị** (p50, p95, p99), không báo trung bình. SLO ví dụ
 
 $$L=\lambda W$$
 
+::math::
+**Nghĩa.** $L$ là số câu đang nằm trong máy, $\lambda$ là số câu tới mỗi giây, $W$ là thời gian mỗi câu ở lại.
+
+**Vì sao.** Nhìn từ lúc một câu vào tới lúc nó ra, mất $W$ giây. Trong lúc đó có $\lambda W$ câu mới tới và vẫn còn ở trong. Luật này đúng với mọi hệ ổn định, không cần biết khách tới đều hay dồn cục.
+
+**Ví dụ.** Quán cà phê có 2 khách vào mỗi phút, mỗi người ngồi 15 phút: cần $2\cdot15=30$ ghế. Muốn cần ít ghế hơn: khách ngồi ngắn lại, hoặc ít khách hơn. Máy phục vụ LLM cũng vậy.
+::endmath::
+
 Số câu đang trong máy = tốc độ đến × thời gian ở lại. 5 câu/giây, mỗi câu 8 giây: 40 câu đồng thời. Từ $L$ suy ra lượng KV cache cần, và số GPU.
 
 ## Vì sao "chạy 95% công suất" là sai lầm
@@ -130,6 +138,64 @@ Tách prefill khỏi decode vẫn chưa đủ: một prompt 100.000 token hoàn 
 
 ::end::
 
+## Khi tải tăng vọt: khởi động nguội
+
+Thêm một máy nghe như bấm một nút. Thật ra máy mới phải được cấp, nạp hàng trăm gigabyte trọng số, rồi khởi tạo engine. Trong lúc đó hàng chờ cứ dài ra:
+
+$$T_{\text{nguội}}=\frac{\text{cỡ trọng số}}{\text{băng thông}}+T_{\text{khác}},\qquad \text{hàng chờ}=(\lambda-\mu)\,T_{\text{nguội}}$$
+
+::math::
+**Nghĩa.** $T_{\text{nguội}}$ là thời gian từ lúc gọi thêm máy tới lúc nó trả lời được. $T_{\text{khác}}$ gồm cấp máy và khởi tạo. $\lambda$ là số câu đến mỗi giây, $\mu$ là số câu các máy đang chạy xử lý được mỗi giây.
+
+**Vì sao.** Mỗi giây có $\lambda$ câu vào mà chỉ $\mu$ câu ra, nên hàng chờ dài thêm $\lambda-\mu$; nhân với số giây phải đợi máy mới. Model lớn thì phần nạp trọng số thường chiếm phần lớn, và nó tỉ lệ nghịch với băng thông: **để trọng số ở đâu** quyết định gần hết.
+
+**Ví dụ.** Model 70 tỷ tham số, 2 byte mỗi số: 140 GB. Tải qua mạng 1 GB/s mất 140 giây, thêm 60 giây việc khác là 200 giây. Tải tăng lên 15 câu/s trong khi máy chỉ chịu 10: $5\cdot200=1.000$ câu nằm chờ. Trọng số có sẵn trên đĩa 7 GB/s: 80 giây, 400 câu.
+::endmath::
+
+```python
+def spike(cold, mu=10., load=15.):                                                          # one machine serves 10 requests/s; load jumps to 15/s at t = 0
+    queue = worst = 0.; t = 0
+    while t < 5000:
+        queue = max(0., queue + load - mu * (1 if t < cold else 2)); worst = max(worst, queue); t += 1     # the second machine helps only after its cold start
+        if t > cold and queue == 0: break
+    return worst, t
+print(f"{'140 GB of weights from':28s}{'cold start':>11s}{'longest queue':>15s}{'back to normal':>16s}")
+for name, gbps, other in (("object storage, 1 GB/s", 1, 60), ("local NVMe disk, 7 GB/s", 7, 60), ("the machine's RAM, 25 GB/s", 25, 5)):
+    cold = 140 / gbps + other; q, t = spike(cold); print(f"{name:28s}{cold:9.0f} s{q:15.0f}{t:14.0f} s")
+```
+
+(Băng thông và phần "khác" là con số giả định để so sánh; hãy đo trên máy của bạn.) Nhìn cột cuối: phải mất thêm chừng ấy thời gian nữa mới tiêu hết hàng chờ. Các cách chữa, rẻ trước đắt sau:
+
+1. **Để trọng số gần GPU**: đĩa trong máy hoặc RAM thay vì tải từ xa. [ServerlessLLM](https://arxiv.org/abs/2401.14351) xây cả hệ thống quanh ý này.
+2. **Ngủ thay vì tắt**: [chế độ ngủ](https://docs.vllm.ai/en/latest/features/sleep_mode/) của vLLM cất trọng số sang RAM và trả lại hơn 90% bộ nhớ GPU cho việc khác; thức dậy không phải nạp lại từ đầu. Hợp khi nhiều model ít dùng chung một GPU.
+3. **Giữ sẵn máy nóng** đủ cho mức tăng trong khoảng $T_{\text{nguội}}$, và gọi thêm máy khi hàng chờ **bắt đầu** dài ra, đừng đợi quá tải.
+4. **Có đường lùi trong lúc chờ**: chuyển sang model nhỏ hơn hoặc nhà cung cấp khác, hoặc báo bận sớm thay vì để người dùng đợi vô hạn.
+
+::play coldstart::
+
+::more Một khách gửi cả trăm câu: chia công bằng::
+
+Hai khách dùng chung hệ thống. A chạy một tác vụ nền, gửi 100 câu cùng lúc. B chat bình thường, vài giây một câu. Ai đến trước phục vụ trước thì B xếp hàng sau cả đống của A. Giới hạn số câu mỗi phút cũng chưa hay: lúc máy rảnh, A vẫn bị chặn vô ích.
+
+**Bộ đếm token ảo** (VTC, [Sheng 2024](https://arxiv.org/abs/2401.00588)) làm khác: ghi lại mỗi khách đã dùng bao nhiêu token, và luôn chọn câu của khách **đang dùng ít nhất**. Đếm token chứ không đếm câu, vì một câu 100.000 token nặng hơn cả trăm câu ngắn.
+
+```python
+def share(policy):                                                                          # A dumps 100 requests at t = 0; B sends one every 5 seconds. One request is served per second
+    jobs = [(0, "A", 900)] * 100 + [(5 * i, "B", 300) for i in range(1, 19)]; wait = {"A": [], "B": []}; used = {"A": 0, "B": 0}; todo = sorted(jobs); active = set()
+    for now in range(len(jobs)):
+        ready = [j for j in todo if j[0] <= now]; here = {j[1] for j in ready}
+        for c in here - active:                                                             # back after a pause: lift the counter, so that idle time cannot be saved up
+            if here & active: used[c] = max(used[c], min(used[x] for x in here & active))
+        active = here; j = ready[0] if policy == "first come" else min(ready, key=lambda j: (used[j[1]], j[0]))
+        todo.remove(j); used[j[1]] += j[2]; wait[j[1]].append(now - j[0])
+    return {c: round(float(np.mean(w)), 1) for c, w in wait.items()}
+for p in ("first come", "fair by tokens"): print(f"{p:15s} average wait in seconds: {share(p)}")
+```
+
+B gần như không phải chờ nữa, A chỉ chậm thêm chút ít, và máy không lúc nào ngồi không. Dòng "lift the counter" xử lý một mánh: khách nghỉ cả ngày không được dồn "phần chưa dùng" lại để rồi chiếm máy một lúc.
+
+::end::
+
 ## Danh sách trước khi mở cửa
 
 - Giới hạn độ dài vào/ra và thời gian chờ; hủy sinh khi người dùng ngắt kết nối.
@@ -145,6 +211,8 @@ Q: 4 câu/giây, mỗi câu ở lại 10 giây: bao nhiêu câu đồng thời?
 A: 40, theo định luật Little.
 Q: Vì sao khúc prefill nhỏ làm chữ mượt hơn nhưng TTFT chậm hơn?
 A: Mỗi bước dành ít thời gian cho prefill nên decode không bị khựng, đổi lại prompt cần nhiều bước mới xong.
+Q: Trọng số 200 GB, đĩa 5 GB/s, việc khác 40 giây. Tải vượt sức 3 câu/s. Khi máy mới sẵn sàng, bao nhiêu câu đang chờ?
+A: $200/5+40=80$ giây, nên $3\cdot80=240$ câu.
 Q: Vì sao không tự co giãn theo % sử dụng GPU?
 A: Con số đó gần 100% ngay cả khi còn dư sức gộp lô; hàng đợi và mức KV cache phản ánh tải thật.
 ```

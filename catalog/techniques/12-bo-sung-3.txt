@@ -331,7 +331,7 @@ ECHO | 2026 | rl-agent | 2605.24517 | GRPO, world model | Thêm loss dự đoán
 PaW co-training | 2026 | rl-agent | 2606.02388 | ECHO | Đồng huấn luyện chính sách và mô hình thế giới, loss có chặn | Policy and world-model co-training with a bounded loss
 ScaleRL | 2025 | rl-suy-luan | 2510.13786 | GRPO, scaling laws | Đường chữ S dự đoán kết quả RL khi thêm compute | An S-curve predicting RL results at larger compute
 IsoCompute Playbook | 2026 | rl-suy-luan | 2603.12151 | ScaleRL | Chia ngân sách giữa số mẫu mỗi câu, số câu, số bước | Split the budget between rollouts per prompt, prompts and steps
-Agent dreaming | 2026 | agent | https://www.anthropic.com/engineering/components-of-agent-memory | Sleep-time compute | Lượt chạy nền đọc lại nhật ký để sửa và gộp trí nhớ | A background pass that rereads logs to fix and merge memory
+Agent dreaming | 2026 | harness | https://www.anthropic.com/research/components-of-agent-memory | Sleep-time compute | Lượt chạy nền đọc lại nhật ký để sửa và gộp trí nhớ | A background pass that rereads logs to fix and merge memory
 Layered misalignment monitoring | 2026 | giam-sat | https://openai.com/index/how-we-detect-frontier-model-misalignment/ | Probing, CoT monitoring | Phễu: đầu dò, model đọc, agent điều tra, người trực | A funnel: probes, reader model, investigating agent, person on call
 Truncated Importance Sampling (TIS) | 2025 | rl-agent | https://fengyao.notion.site/off-policy-rl | Importance sampling | Bù lệch giữa máy sinh và máy học bằng tỉ số chặn trên | Corrects sampler–learner mismatch with a capped ratio
 Prototypical Networks | 2017 | it-nhan | 1703.05175 | Matching Networks | Lớp là trung bình các ví dụ trong không gian đã học | A class is the mean of its examples in a learned space
@@ -525,3 +525,44 @@ THPT-Ladder | 2026 | da-ngu | 2608.18336 | | Chấm LLM đúng luật thi tốt 
 VLUE | 2024 | da-ngu | 2403.15882 | GLUE | Bộ đo hiểu ngôn ngữ cho tiếng Việt | A language-understanding suite for Vietnamese
 PhoMT | 2021 | da-ngu | 2110.12199 | | 3 triệu cặp câu Việt–Anh | 3 million Vietnamese–English sentence pairs
 VN-MTEB | 2025 | da-ngu | 2507.21500 | MTEB | 41 bộ dữ liệu đo embedding tiếng Việt | 41 datasets for Vietnamese embeddings
+### Thực hành / Practice
+Verbalized sampling | 2025 | prompt | 2510.01171 | | Xin nhiều câu kèm xác suất để thoát mode collapse | Ask for several answers with probabilities to escape mode collapse
+Annotation quality management | 2023 | do-do-phan-loai | 2307.08153 | | Hướng dẫn, chạy thử, đo đồng thuận, phân xử | Guidelines, pilot, agreement, adjudication
+### Đánh giá agent và ứng dụng / Evaluating agents and applications
+pass^k | 2024 | danh-gia-agent | 2406.12045 | pass@k (HumanEval) | Xác suất cả k lượt đều đúng, tính từng đề rồi lấy trung bình | Chance that all k trials succeed, per task then averaged
+HealthBench | 2025 | danh-gia-agent | 2505.08775 | | 262 bác sĩ viết 48.562 tiêu chí riêng cho từng hội thoại, có điểm âm | 262 physicians wrote 48,562 criteria per conversation, some negative
+GDPval | 2025 | danh-gia-agent | 2510.04374 | | Chuyên gia 44 nghề so mù bài của máy với bài của người | Experts in 44 occupations compare machine and human work blind
+Time horizon (METR) | 2025 | danh-gia-agent | 2503.14499 | | Độ dài công việc mà agent làm đạt một nửa số lần | The task length an agent completes half of the time
+RE-Bench | 2024 | danh-gia-agent | 2411.15114 | | Nghiên cứu ML, so với 61 chuyên gia cùng thời gian | ML research against 61 experts under equal time
+MLE-bench | 2024 | danh-gia-agent | 2410.07095 | | 75 cuộc thi Kaggle cho agent | 75 Kaggle competitions for agents
+PaperBench | 2025 | danh-gia-agent | 2504.01848 | | Dựng lại 20 bài ICML, chấm bằng rubric cây | Reproduce 20 ICML papers, graded by a rubric tree
+TheAgentCompany | 2024 | danh-gia-agent | 2412.14161 | | Agent làm nhân viên trong công ty giả lập | Agents as employees of a simulated company
+τ²-bench | 2025 | danh-gia-agent | 2506.07982 | tau-bench | Khách cũng thao tác được trên môi trường chung | The customer can also act on the shared environment
+EVA-Bench | 2026 | danh-gia-agent | 2605.13841 | | Chấm trợ lý giọng nói về độ đúng và trải nghiệm, soát cả khách giả lập | Voice agents graded on accuracy and experience, with checks on the simulator
+Test-suite accuracy (text-to-SQL) | 2020 | ung-dung | 2010.02840 | Spider (text-to-SQL) | Chạy SQL trên nhiều cơ sở dữ liệu nhỏ để lộ câu gần đúng | Run SQL on many small databases to expose near misses
+BIRD | 2023 | ung-dung | 2305.03111 | Spider (text-to-SQL) | Text-to-SQL trên dữ liệu lớn và bẩn | Text-to-SQL over large, dirty databases
+Spider 2.0 | 2024 | ung-dung | 2411.07763 | Spider (text-to-SQL) | Quy trình SQL của doanh nghiệp, hơn 1.000 cột | Enterprise SQL workflows with over 1,000 columns
+DeepResearch Bench | 2025 | ung-dung | 2506.11763 | | Chấm báo cáo và độ đúng của trích dẫn | Grades reports and the accuracy of their citations
+ResearchRubrics | 2025 | ung-dung | 2511.07685 | | Hơn 2.500 tiêu chí chuyên gia viết cho nghiên cứu sâu | Over 2,500 expert-written criteria for deep research
+DRACO | 2026 | ung-dung | 2602.11685 | | Đề nghiên cứu sâu lấy từ câu hỏi thật, chấm bốn chiều | Deep-research tasks from real requests, graded on four axes
+τ-Voice | 2026 | ung-dung | 2603.13686 | τ²-bench | Trợ lý giọng nói song công làm việc có công cụ | Full-duplex voice agents on tool-based tasks
+OmniDocBench | 2024 | ung-dung | 2412.07626 | | Đo khâu đọc trang tài liệu trên nhiều loại giấy tờ | Measures document parsing across many page types
+TutorBench | 2025 | ung-dung | 2510.02663 | | Rubric cho giải thích, góp ý và gợi ý khi dạy học | Rubrics for explaining, giving feedback and hinting
+Prediction-powered inference | 2023 | du-an-cuoi | 2301.09633 | | Máy chấm nhiều, người chấm ít, cộng phần lệch để hết thiên lệch | Many machine labels, few human ones, plus a correction that removes the bias
+Judge bias correction (sensitivity/specificity) | 2025 | du-an-cuoi | 2511.21140 | LLM-as-a-judge | Sửa điểm giám khảo theo độ nhạy và độ đặc hiệu, kèm khoảng tin cậy | Corrects judge scores by sensitivity and specificity, with confidence intervals
+CUPED | 2013 | du-an-cuoi | https://exp-platform.com/cuped/ | | Trừ phần đoán được từ dữ liệu trước thử nghiệm để A/B cần ít người hơn | Subtracts what pre-experiment data predicts so A/B tests need fewer users
+ConvApparel | 2026 | danh-gia-agent | https://research.google/blog/convapparel-measuring-and-bridging-the-realism-gap-in-user-simulators/ | | Đo khách giả lập giống người tới đâu, kể cả khi gặp trợ lý dở | Measures how human simulated users are, including with a bad assistant
+ReviewBench | 2026 | ung-dung | https://github.blog/ai-and-ml/reviewbench-an-open-benchmark-for-ai-code-review/ | | Chấm agent duyệt code trên thay đổi thật, tính cả lỗi thật ngoài danh sách | Grades code-review agents on real changes, crediting valid finds beyond the known list
+SWE-PRBench | 2026 | ung-dung | 2603.26130 | | So nhận xét của máy với vấn đề người duyệt đã nêu | Compares AI comments with issues raised by human reviewers
+QMSum | 2021 | ung-dung | 2104.05938 | | Tóm tắt cuộc họp theo câu hỏi | Query-based meeting summarization
+PersonaMem | 2025 | ung-dung | 2504.14225 | LongMemEval | Trả lời hợp sở thích đang thay đổi của người dùng | Answers that fit a user's changing preferences
+LaMP | 2023 | ung-dung | 2304.11406 | | Bảy việc cần cá nhân hóa, truy hồi từ hồ sơ người dùng | Seven personalized tasks with retrieval from a user profile
+Virtual token counter (VTC) | 2024 | phuc-vu | 2401.00588 | | Chia công bằng giữa các khách theo số token đã dùng | Fair sharing between customers by tokens used
+ServerlessLLM | 2024 | phuc-vu | 2401.14351 | | Nạp trọng số nhiều tầng để khởi động nguội nhanh | Multi-tier weight loading for fast cold starts
+Two-stage action classifier | 2026 | agent-thuc-te | https://www.anthropic.com/engineering/claude-code-auto-mode | | Lọc nhanh rồi suy luận kỹ để chặn hành động nguy hiểm mà ít hỏi người | A fast filter, then careful reasoning, to block dangerous agent actions with few questions
+Confidential inference | 2025 | chon-model | https://www.anthropic.com/research/confidential-inference-trusted-vms | | Chỉ giải mã dữ liệu trong vùng cách ly đã chứng minh được phần mềm | Decrypt data only inside an isolated area that proves its software
+Two-sided safety evaluation | 2026 | an-toan | https://www.anthropic.com/research/building-strong-safety-evaluations | XSTest | Chấm cả yêu cầu có hại lẫn yêu cầu lành nghe giống, trên cả cuộc trò chuyện | Grade harmful and similar-sounding harmless requests, over whole conversations
+Guidelines for Human-AI Interaction | 2019 | ung-dung | https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/ | | 18 hướng dẫn thiết kế giao diện cho sản phẩm có AI, chia theo bốn thời điểm | 18 interface design guidelines for AI products, by four moments of use
+SDFT (self-distillation fine-tuning) | 2026 | chung-cat | 2601.19897 | OPSD | Model được xem bài mẫu làm thầy cho chính nó, ít quên hơn SFT | The model shown a worked example teaches itself, forgetting less than SFT
+SDPO (self-distillation policy optimization) | 2026 | chung-cat | 2601.20802 | OPSD | Dùng lời báo lỗi làm tín hiệu học dày cho từng token | Turns error messages into a dense per-token learning signal
+Asynchronous RL training | 2026 | rl-agent | https://huggingface.co/blog/async-rl-training-landscape | GRPO | Sinh bài và học chạy song song, chấp nhận bài hơi cũ | Generation and learning overlap, accepting slightly stale episodes

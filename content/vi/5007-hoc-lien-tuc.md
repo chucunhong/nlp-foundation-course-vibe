@@ -27,6 +27,14 @@ Học việc B kéo trọng số rời khỏi vùng tốt cho việc A. Ba nhóm
 - **Ràng buộc**: EWC phạt thay đổi ở tham số quan trọng, $\frac\lambda2\sum_iF_i(\theta_i-\theta_i^A)^2$ với $F$ là thông tin Fisher; hoặc chưng cất giữ đầu ra cũ.
 - **Tách tham số**: mỗi việc một LoRA; chiếu gradient vuông góc với hướng cũ (O-LoRA).
 
+::math::
+**Nghĩa.** $\theta_i^A$ là trọng số sau khi học xong việc cũ A. $F_i$ là mức quan trọng của trọng số $i$ với việc A. Mỗi trọng số được buộc vào chỗ cũ bằng một **lò xo**, lò xo của trọng số quan trọng thì cứng.
+
+**Vì sao.** Quên là do trọng số quan trọng bị kéo đi. Khóa hết thì không học được việc mới; phạt theo $F_i$ thì chỗ không quan trọng vẫn tự do. $F_i$ đo bằng độ nhạy: xê dịch chút mà loss của A đổi nhiều là quan trọng.
+
+**Ví dụ.** $\lambda=2$, hai trọng số cùng dịch 0,5. Trọng số có $F=10$: phạt $10\cdot0{,}25=2{,}5$. Trọng số có $F=0{,}1$: phạt $0{,}025$. Model sẽ học việc mới bằng trọng số thứ hai.
+::endmath::
+
 ```python
 import numpy as np
 rng = np.random.default_rng(0); d = 20
@@ -76,6 +84,14 @@ Lớp **TTT** thay trạng thái ẩn bằng một model nhỏ được cập nh
 **Evolution strategies (ES)**: thêm nhiễu Gauss vào trọng số để có $N$ bản hơi khác nhau, chấm điểm từng bản, rồi dịch trọng số về phía nhiễu nào cho điểm cao:
 
 $$\theta_{t+1}=\theta_t+\frac{\alpha}{N}\sum_{i=1}^{N}Z_i\,\epsilon_i,\qquad Z_i=\text{điểm đã chuẩn hóa của bản }i$$
+
+::math::
+**Nghĩa.** Thử $N$ bản, mỗi bản lệch đi một chút ngẫu nhiên $\epsilon_i$. Bản nào điểm cao ($Z_i>0$) thì đi theo hướng lệch của nó, bản nào điểm thấp thì đi ngược lại.
+
+**Vì sao.** Nếu lệch về một phía mà điểm hay tăng thì phía đó là lên dốc. Lấy trung bình nhiều lần thử là ước lượng được độ dốc mà không cần đạo hàm.
+
+**Ví dụ.** $\theta=1$, hai bản: lệch $+0{,}1$ được $Z=+1$, lệch $-0{,}1$ được $Z=-1$. Với $\alpha=0{,}5$: $\theta=1+\frac{0{,}5}2(0{,}1+0{,}1)=1{,}05$, dịch về phía tốt hơn.
+::endmath::
 
 Chỉ cần chạy xuôi, không cần lan truyền ngược, và điểm thưởng có thể là bất cứ thứ gì đo được. Giá phải trả: gradient ước lượng rất nhiễu. Ý này được [OpenAI](https://arxiv.org/abs/1703.03864) thử cho RL năm 2017, và từ 2025 được dùng lại cho cả LLM.
 

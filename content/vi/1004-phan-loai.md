@@ -41,6 +41,14 @@ assert len(nb.vocab) == 6 and abs(nb.p_word("trúng", "spam") - 3/11) < 1e-9 and
 
 $P(y=1\mid x)=\sigma(w\cdot x+b)$. Nó không giả định độc lập: hai từ luôn đi cùng nhau sẽ chia nhau trọng số thay vì đếm hai lần. Bản nhiều lớp là softmax regression, và cũng chính là **lớp cuối cùng của mọi LLM**.
 
+::math::
+**Nghĩa.** Mỗi từ có một trọng số trong $w$: dương là dấu hiệu thư rác, âm là dấu hiệu thư thường. Cộng điểm các từ có mặt, thêm mức nền $b$, rồi $\sigma$ đổi tổng thành xác suất.
+
+**Vì sao.** Tổng điểm có thể là số bất kỳ, còn xác suất phải nằm giữa 0 và 1. $\sigma$ làm đúng việc đổi đó, và coi điểm 0 là "chưa biết", 50%.
+
+**Ví dụ.** "trúng" $+2$, "họp" $-3$, $b=0{,}5$. Thư có cả hai từ: $2-3+0{,}5=-0{,}5$, $\sigma(-0{,}5)=0{,}38$: nghiêng về thư thường. Chỉ có "trúng": $\sigma(2{,}5)=0{,}92$.
+::endmath::
+
 Naive Bayes là mô hình **sinh** (học $P(x,y)$), logistic regression là mô hình **phân biệt** (học $P(y\mid x)$). Ít dữ liệu thì mô hình sinh thường lên nhanh hơn; nhiều dữ liệu thì mô hình phân biệt thắng.
 
 ## SVM: đường ranh giới rộng nhất

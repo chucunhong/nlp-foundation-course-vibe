@@ -18,7 +18,7 @@ Khóa học đi đúng thứ tự này. Câu về con mèo sẽ theo bạn từ 
 * Mỗi thời kỳ ra đời để sửa một chỗ yếu cụ thể của thời kỳ trước.
 * Ba hướng tiến: cần ít luật hơn, nhìn được xa hơn, một model làm được nhiều việc hơn.
 * Ý cũ thường quay lại dưới dạng mới, nên học phần cũ không uổng.
-> Mọi thời kỳ, trừ thời viết luật, đều dựa trên một phép đo chung: model đoán từ kế tiếp giỏi tới đâu. Bài sau xây phép đo đó.
+> Từ thời kỳ thứ hai trở đi, mọi ý tưởng đều được viết bằng công thức. Bài sau dạy cách đọc chúng, để không công thức nào phía trước làm bạn khựng lại.
 --- en
 ? How did NLP get from hand-written rules to ChatGPT?
 < 
@@ -38,12 +38,50 @@ The course follows this order. The cat sentence stays with you from here to part
 * Each era appeared to fix one specific weakness of the era before.
 * Three directions of progress: fewer rules, longer reach, one model for more tasks.
 * Old ideas often return in new form, so time spent on them is not wasted.
-> Every era except the rule-based one relies on a shared measurement: how well a model predicts the next word. The next lesson builds that measurement.
+> From the second era on, every idea is written as a formula. The next lesson teaches how to read them, so that none of the formulas ahead stops you.
+
+=== ky-hieu
+--- vi
+? Làm sao đọc một công thức như đọc một câu văn?
+< Bài trước kể chuyện bằng lời. Từ đây có công thức, nên cần học bảng chữ cái trước.
+Giả sử bạn chơi một trò: 20% cơ hội được 10 đồng, 80% không được gì. Trung bình mỗi lượt được bao nhiêu? Bạn tính nhẩm: 0,2 × 10 + 0,8 × 0 = 2 đồng.
+
+::fig cau-cong-thuc::
+
+Người viết toán ghi đúng phép tính đó thành $\sum_i p_i x_i$. Không có gì mới ngoài chữ viết tắt:
+
+- $x_i$ là số tiền của khả năng thứ $i$, $p_i$ là xác suất của nó.
+- Hai chữ đứng cạnh nhau là nhân.
+- $\sum$ là "làm vậy với từng khả năng, rồi cộng hết".
+
+Khi gặp công thức dài, hãy làm ba việc: gọi tên từng chữ, hỏi vì sao nó có dạng đó, rồi **thay số nhỏ vào và tính tay**. Việc thứ ba quan trọng nhất: tính được một lần thì công thức hết đáng sợ.
+* $\sum$ là vòng lặp cộng, $\prod$ là vòng lặp nhân, $\log$ biến nhân thành cộng.
+* Tích vô hướng đo hai vector hợp nhau tới đâu; đạo hàm cho biết nên tăng hay giảm một con số.
+* Mọi công thức lớn trong khóa đều có khung Nghĩa, Vì sao, Ví dụ ở ngay bên dưới.
+> Đã đọc được ký hiệu, ta dùng ngay cho câu hỏi đầu tiên: đo model đoán từ kế tiếp giỏi tới đâu.
+--- en
+? How do you read a formula the way you read a sentence?
+< The previous lesson told the story in words. Formulas start here, so we need the alphabet first.
+Suppose you play a game: a 20% chance of winning 10 coins and an 80% chance of nothing. How much do you win per round on average? In your head: 0.2 × 10 + 0.8 × 0 = 2 coins.
+
+::fig cau-cong-thuc::
+
+Mathematicians write that same calculation as $\sum_i p_i x_i$. Nothing is new except the shorthand:
+
+- $x_i$ is the amount in case $i$, and $p_i$ is its probability.
+- Two letters side by side are multiplied.
+- $\sum$ says "do this for every case, then add it all up".
+
+With a long formula, do three things: name each letter, ask why it has that shape, then **put in small numbers and work it out by hand**. The third matters most: once you have computed it, a formula stops being frightening.
+* $\sum$ is a loop that adds, $\prod$ a loop that multiplies, and $\log$ turns multiplication into addition.
+* A dot product measures how well two vectors match; a derivative says whether to raise or lower a number.
+* Every large formula in the course has a Meaning, Why and Example box right below it.
+> Now that we can read the symbols, we use them for the first question: how well does a model predict the next word?
 
 === xac-suat
 --- vi
 ? Làm sao dùng một con số để nói model đoán từ kế tiếp giỏi hay dở?
-< Bài trước cho thấy mọi thời kỳ đều cố đoán chữ tốt hơn. Muốn nói "tốt hơn" thì phải đo được.
+< Từ thời đếm đến nay, model nào cũng cố đoán chữ tốt hơn. Muốn nói "tốt hơn" thì phải đo được, và giờ bạn đã đọc được $\sum$ và $\log$, hai ký hiệu mà phép đo ấy cần.
 Che từ cuối của câu quen thuộc: "Con mèo không ăn vì nó ___". Bạn đoán "no", có thể "mệt", khó mà là "bay". Model cũng vậy: nó không đưa ra một từ, mà chia **100% niềm tin** cho mọi từ trong từ điển.
 
 ::fig doan-tu::
@@ -61,7 +99,7 @@ Lấy trung bình độ bất ngờ trên cả văn bản, ta có **cross-entrop
 > Đã có thước đo. Câu hỏi kế tiếp: model có hàng triệu con số bên trong, làm sao biết phải chỉnh số nào để loss giảm?
 --- en
 ? How can one number say how well a model predicts the next word?
-< The previous lesson showed every era trying to predict text better. To say "better", we must be able to measure.
+< Since the counting era, every model has tried to predict text better. To say "better" we must measure, and you can now read $\sum$ and $\log$, the two symbols that measurement needs.
 Hide the end of our sentence: "The cat did not eat because it was ___". You guess "full", perhaps "tired", hardly "flying". A model does the same. It does not output one word; it divides **100% of its belief** among all words in its vocabulary.
 
 ::fig doan-tu::

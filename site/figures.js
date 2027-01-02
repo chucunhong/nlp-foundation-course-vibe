@@ -26,5 +26,5 @@ function figure(id) {
   const [w, ht, cap, draw] = FIG[id], svg = document.createElementNS(FG.NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${w} ${ht}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', tr(cap)); svg.style.width = w + 'px';
   FG.start(svg); draw(FG);
-  return h('figure', { 'data-figure': id }, h('div', { class: 'fg' }, svg), h('figcaption', {}, tr(cap)));
+  return h('figure', { 'data-figure': id }, h('div', { class: 'fg' }, svg), h('figcaption', {}, tr(cap), ' ', h('button', { class: 'fz', onclick: () => zoomFig(svg) }, T('Xem cả hình', 'See the whole figure'))));
 }

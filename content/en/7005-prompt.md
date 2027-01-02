@@ -47,6 +47,17 @@ For reasoning models (o1, R1 onwards): state goals and constraints, and **do not
 
 ::end::
 
+::more How do you ask for answers that differ?::
+
+Ask for "a joke about coffee" ten times and you often get nearly the same one. This is **mode collapse** after alignment: raters like the familiar, so the model learns to say familiar things. Raising the temperature helps only partly, and too much turns text into garbage. Alternatives:
+
+- **Verbalized sampling** ([2025](https://arxiv.org/abs/2510.01171)): ask for *"5 answers with the probability of each"*, then pick one at random. The authors report 1.6–2.1 times more diversity in creative writing without any training. The probabilities a model states are only hints; do not treat them as calibrated.
+- **Vary the input**: shuffle lists, change the role or viewpoint, show the answers you already have and ask it to avoid them.
+
+It matters most when **generating synthetic data** ([[du-lieu]]): ten thousand look-alike samples teach far less than the number suggests.
+
+::end::
+
 ## A good prompt skeleton
 
 ```text

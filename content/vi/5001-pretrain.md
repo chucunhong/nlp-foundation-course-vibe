@@ -33,6 +33,14 @@ Loss giảm theo **lũy thừa** của tài nguyên, đều đến mức dự đ
 
 $$L(N,D)=E+\frac{A}{N^{\alpha}}+\frac{B}{D^{\beta}}$$
 
+::math::
+**Nghĩa.** Loss = phần **không ai tránh được** ($E$) + phần do **model còn nhỏ** + phần do **dữ liệu còn ít**.
+
+**Vì sao.** Đo thực tế thấy cứ nhân đôi $N$ thì phần thứ hai giảm cùng một tỉ lệ; đó chính là dạng lũy thừa $1/N^\alpha$. Hai phần đứng riêng nên chỉ tăng một bên thì bên kia thành nút cổ chai: vì vậy phải tăng cả hai.
+
+**Ví dụ.** Với $\alpha=0{,}3$: model to gấp đôi thì phần thứ hai còn $2^{-0{,}3}=81\%$; to gấp 10 còn 50%. Muốn giảm một nửa phải trả gấp 10, nên tiến bộ rất đắt.
+::endmath::
+
 $N$ tham số, $D$ token, $E$ là entropy không thể giảm của ngôn ngữ. Chi phí $C\approx6ND$ FLOP.
 
 - **Kaplan 2020**: ưu tiên model to.

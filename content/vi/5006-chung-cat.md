@@ -14,6 +14,14 @@ Nhãn cứng nói "đáp án là mèo". Phân phối của thầy nói "mèo 0,8
 
 $$\mathcal L=T^2\,D_{KL}\big(p_{thầy}^{(T)}\,\|\,p_{trò}^{(T)}\big)$$
 
+::math::
+**Nghĩa.** Đo trò còn cách thầy bao xa, sau khi cả hai phân phối đã được **làm mềm** bằng nhiệt độ $T$.
+
+**Vì sao.** $T>1$ nâng các đáp án phụ lên, để trò thấy được thầy coi thứ gì là "gần đúng". Nhưng làm mềm cũng khiến gradient nhỏ đi cỡ $1/T^2$, nên nhân lại $T^2$ cho lực kéo không đổi.
+
+**Ví dụ.** Logit của thầy $(5,3,0)$ cho mèo, hổ, ô tô. $T=1$: 88%, 12%, 0,6%. $T=3$: 59%, 30%, 11%. Bản thứ hai nói rõ hơn nhiều rằng hổ giống mèo hơn ô tô.
+::endmath::
+
 ## Thuận hay ngược?
 
 Trò nhỏ không khớp hết được thầy nên phải chọn: KL thuận **phủ mọi đỉnh** (chấp nhận nói cả điều thầy không nói), KL ngược **bám một đỉnh** (nói ít mà chắc). Với sinh văn bản, KL ngược thường hợp hơn (**MiniLLM**).
@@ -74,6 +82,11 @@ print(f"error on the student's own sentences: off-policy {fit(False):.3f}, on-po
 ## Tự chưng cất on-policy (OPSD, 2026)
 
 Không cần thầy lớn: **chính model đó khi được xem thêm thông tin** (lời giải mẫu, phản hồi lỗi, gợi ý) đóng vai thầy cho chính nó khi không có thông tin ấy. Ghép với GRPO thành **SDPG** và họ hàng: RL cho biết đúng/sai, tự chưng cất cho biết sai ở đâu.
+
+Hai công thức cụ thể, khác nhau ở thứ được cho xem thêm:
+
+- **SDFT** (arXiv [2601.19897](https://arxiv.org/abs/2601.19897)): cho xem **một bài mẫu**. Dùng khi chỉ có dữ liệu mẫu, thay cho SFT. Vì học trên chữ của chính mình nên model ít quên kiến thức cũ hơn.
+- **SDPO** (arXiv [2601.20802](https://arxiv.org/abs/2601.20802)): cho xem **lời báo lỗi** của lần thử trước, ví dụ lỗi khi chạy code. Một điểm 0 chỉ nói "sai", còn dòng báo lỗi nói sai chỗ nào.
 
 ## Khi OPD hỏng
 

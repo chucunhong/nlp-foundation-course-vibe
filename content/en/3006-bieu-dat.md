@@ -47,6 +47,14 @@ There is another yardstick, finer than the Chomsky hierarchy: **linear temporal 
 
 The classic **Hopfield** network (1982) stores patterns in $W=\sum\xi\xi^\top$ and holds about $0.14d$ of them. The **modern** version updates $q\leftarrow X^\top\mathrm{softmax}(\beta Xq)$, which is one attention step with keys = values = stored patterns, and its capacity grows **exponentially** in $d$.
 
+::math::
+**Meaning.** $X$ holds the stored patterns, one per row; $q$ is a vague fragment of memory. $Xq$ measures how similar $q$ is to each pattern, softmax turns that into shares, and mixing the patterns gives a new, clearer $q$.
+
+**Why.** Each round the most similar pattern contributes more, so $q$ slides towards it. A large $\beta$ makes the choice decisive, so many patterns can lie close together without being confused.
+
+**Example.** Similarity to two patterns is 0.9 and 0.3. $\beta=1$: a 65% and 35% mixture, still blurred. $\beta=10$: 99.8% and 0.2%, almost exactly the first pattern.
+::endmath::
+
 ::code 3::
 
 ## Thinking tools

@@ -13,6 +13,14 @@ x ──┬─────────────────────┐
 
 $$x\leftarrow x+\text{Attn}(\text{Norm}(x)),\qquad x\leftarrow x+\text{FFN}(\text{Norm}(x))$$
 
+::math::
+**Meaning.** $x$ is the vector of one token. Each step normalizes a copy, passes it through a layer, and **adds the result to** $x$. First attention (look at other tokens), then the FFN (think alone).
+
+**Why.** Adding instead of replacing means old information is never lost, and the gradient always has a straight way through. Normalizing first gives every layer inputs of the same size.
+
+**Example.** Suppose each layer passes the signal on with a factor of only 0.1. Twelve layers in a row without the addition: $0.1^{12}=10^{-12}$, dead. With it the factor is $1+0.1$: $1.1^{12}\approx3.1$, still alive.
+::endmath::
+
 ::play block::
 
 ## Residuals: the main stream
@@ -41,6 +49,14 @@ Picture a $d$-dimensional **river** flowing from the embedding to the output. Ea
 ## The FFN: where knowledge lives
 
 $$\text{FFN}(x)=W_2\,\phi(W_1x),\qquad \text{SwiGLU}(x)=W_2\big(\text{SiLU}(W_gx)\odot W_1x\big)$$
+
+::math::
+**Meaning.** $W_1$ asks thousands of questions of the form "does the input look like this pattern?"; $\phi$ keeps the patterns that match; $W_2$ writes the matching content. SwiGLU adds a branch $W_g$ as a gate that decides how far each pattern opens.
+
+**Why.** Without $\phi$, $W_2W_1$ is just one matrix: two layers are no better than one. The bend in $\phi$ is what lets the model learn if–then relations.
+
+**Example.** With ReLU: matches $(2,-1)$ become $(2,0)$, so the second pattern is off. With SwiGLU: the content is 2; a gate of 3 gives $\text{SiLU}(3)=2.86$, hence 5.7; a gate of $-3$ gives $-0.14$, hence $-0.28$, almost closed.
+::endmath::
 
 The original FFN expands to $4d$ and shrinks back. **SwiGLU** adds a gate branch; to keep the parameter count, it uses $\frac23\cdot4d\approx2.67d$.
 

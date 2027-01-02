@@ -12,6 +12,14 @@ For images, noise is Gaussian. For discrete text, the most natural noise is **ma
 
 $$\mathcal L=-\mathbb E_{t,x_t}\left[\frac1t\sum_{i:\,x_{t,i}=\text{[MASK]}}\log p_\theta(x_{0,i}\mid x_t)\right]$$
 
+::math::
+**Meaning.** Mask a random part of the sentence, then charge the model $-\log$ of the probability it gives the **true word** at each masked slot. $t$ is the share masked, $x_0$ the original and $x_t$ the masked sentence.
+
+**Why.** With little masking there are few slots to grade, so the total is naturally small. Dividing by $t$ rescales it "as if the whole sentence were graded", which makes masking levels comparable.
+
+**Example.** A 10-word sentence with a penalty of 1 per slot. Mask 50%: 5 slots, $5/0.5=10$. Mask 20%: 2 slots, $2/0.2=10$. Equal skill gives equal loss.
+::endmath::
+
 This is BERT with a masking rate that ranges from 0 to 100%. The factor $1/t$ turns the loss into an upper bound on the negative log-likelihood, so it is a proper generative model.
 
 ::play diffusion::

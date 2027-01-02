@@ -12,7 +12,23 @@ Giảm từ 16 bit xuống 4 bit làm model nhỏ 4 lần, **và nhanh hơn** v�
 
 $$q=\text{clip}\Big(\text{round}\big(\tfrac xs\big)+z\Big),\qquad \hat x=s(q-z)$$
 
+::math::
+**Nghĩa.** $s$ là khoảng cách giữa hai vạch của cây thước, $z$ là vạch ứng với số 0. Chia cho $s$ rồi làm tròn (round) là tìm vạch gần nhất; clip là chặn khi vượt hai đầu thước. Công thức sau đọc ngược từ vạch ra số.
+
+**Vì sao.** Số nguyên $b$ bit chỉ có $2^b$ giá trị, nên phải trải chúng đều lên khoảng cần dùng. Sai số làm tròn nhiều nhất là $s/2$: thước càng dài (có ngoại lệ) thì vạch càng thưa, sai càng nhiều.
+
+**Ví dụ.** 8 bit cho khoảng 0 đến 5,1: $s=5{,}1/255=0{,}02$, $z=0$. Số 1,234: $1{,}234/0{,}02=61{,}7$, làm tròn 62, đọc lại $62\cdot0{,}02=1{,}24$. Sai 0,006, nhỏ hơn $s/2=0{,}01$.
+::endmath::
+
 Đối xứng: $z=0$, $s=\max|x|/(2^{b-1}-1)$. Bất đối xứng dùng cả min và max.
+
+::math::
+**Nghĩa.** $b$ bit cho $2^b$ mức. Bản đối xứng dùng các mức từ $-(2^{b-1}-1)$ tới $2^{b-1}-1$. $s$ là độ rộng một nấc, chọn sao cho số lớn nhất rơi đúng nấc cuối.
+
+**Vì sao.** Trọng số thường cân quanh 0, nên đặt 0 ở giữa là hợp lý và khỏi phải lưu $z$; phép nhân ma trận cũng nhanh hơn. Dữ liệu lệch một phía (như sau ReLU) thì bản này phí một nửa số nấc, khi đó dùng bất đối xứng.
+
+**Ví dụ.** 8 bit: nấc cuối là $2^7-1=127$. Số lớn nhất 2,54 thì $s=2{,}54/127=0{,}02$. Trọng số $-1$ được lưu thành $-50$.
+::endmath::
 
 **Tính tay, 4 bit đối xứng** (mức −7..7): $x=(0.7,-0.33,0.02)$: $s=0.1$, $q=(7,-3,0)$, $\hat x=(0.7,-0.3,0)$. Nếu có thêm một ngoại lệ 7,0 thì $s=1$ và cả ba thành $(1,0,0)$: **ngoại lệ phá hỏng mọi thứ**. Gần như mọi phương pháp dưới đây là cách sống chung với ngoại lệ.
 

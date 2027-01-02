@@ -24,6 +24,14 @@ RL cho toán là một lượt: hỏi, nghĩ, trả lời, chấm. Agent thì l�
 - Rẽ nhánh từ giữa chặng, so kết quả các nhánh (kiểu cây).
 - Thưởng theo mốc trung gian; coi chừng agent chỉ kiếm mốc.
 
+::math::
+**Nghĩa.** $V(s)$ là dự đoán "từ đây sẽ được bao nhiêu". $\delta_t$ là **độ ngạc nhiên** của một bước: thưởng nhận được cộng dự đoán mới, trừ dự đoán cũ. $\hat A_t$ cộng các ngạc nhiên về sau, càng xa càng nhẹ: hành động này tốt hơn mong đợi bao nhiêu.
+
+**Vì sao.** $\lambda=0$ chỉ tin bước kế tiếp: ít nhiễu, nhưng sai nếu $V$ dở. $\lambda=1$ tin toàn bộ kết quả thật: không lệch, nhưng nhiễu lớn vì gộp may rủi của mọi bước sau. $\lambda$ ở giữa là thỏa hiệp.
+
+**Ví dụ.** Ba bước, thưởng 0, 0, 1; dự đoán 0,5; 0,4; 0,8; $\gamma=1$. Ngạc nhiên: $-0{,}1$; $0{,}4$; $0{,}2$. Bước đầu với $\lambda=0{,}5$: $-0{,}1+0{,}2+0{,}05=0{,}15$. $\lambda=0$: $-0{,}1$. $\lambda=1$: $0{,}5$, đúng bằng kết quả 1 trừ dự đoán 0,5.
+::endmath::
+
 **Tính tay:** $\gamma=\lambda=1$, $V=(0.5,0.8,0.2)$, thưởng cuối 0. $\delta=(0.3,-0.6,-0.2)$. Bước 2 bị phạt nặng nhất: chỗ cơ hội tụt từ 0,8 xuống 0,2.
 
 ```python
@@ -66,6 +74,14 @@ RL cho agent thường **vứt** chữ do công cụ trả về: che khỏi loss
 
 $$\mathcal L=\mathcal L_{\text{RL}}(\text{token hành động})+\lambda\,\mathcal L_{\text{CE}}(\text{token quan sát}),\qquad \lambda\in[0{,}01;\,0{,}05]$$
 
+::math::
+**Nghĩa.** Loss tổng = học **làm** (RL trên hành động) + một chút học **đoán hậu quả** (dự đoán chữ môi trường trả về). $\lambda$ là trọng lượng của phần thứ hai.
+
+**Vì sao.** Ai đoán được hậu quả thì chọn hành động tốt hơn. $\lambda$ phải nhỏ vì phần này chỉ là bài phụ, mục tiêu chính vẫn là làm xong việc.
+
+**Ví dụ.** Phần RL là 0,5, phần dự đoán là 2, $\lambda=0{,}02$: tổng $0{,}5+0{,}04=0{,}54$. Bài phụ chỉ góp khoảng 7%.
+::endmath::
+
 Agent trở thành cả người làm lẫn **mô hình thế giới** của môi trường. Gần như không tốn thêm: xác suất của các token đó đã được tính trong lượt đi. Nhìn cách khác, đây là RL trong đó token quan sát có lợi thế cố định bằng $\lambda$. Lượt **thất bại** vẫn dạy được, vì môi trường vẫn trả lời.
 
 ```python
@@ -100,11 +116,45 @@ Agent nghiên cứu sâu có thể tìm hơn 100 lần cho một câu hỏi, nê
 - **Token phải khớp tuyệt đối** giữa lúc sinh và lúc học: tách token lại từ chuỗi chữ có thể ra id khác và làm hỏng gradient.
 - Khung: verl, OpenRLHF, SkyRL, slime, prime-rl, TRL.
 
+::more Vì sao không bắt mọi máy đợi nhau?::
+
+Các bài làm của agent dài ngắn rất khác nhau: cái xong trong mười giây, cái chạy cả chục phút. Nếu cả lô phải xong mới được học, mọi máy ngồi chờ bài **chậm nhất**. Cách bất đồng bộ: chỗ nào xong thì bắt đầu bài mới ngay, và máy học lấy những bài đã xong.
+
+```python
+import heapq, random
+def rollouts(slots=64, batch=64, learn=20, steps=60, wait=True, seed=0):                    # minutes-long episodes with a long tail; one learning step takes 20 seconds
+    r = random.Random(seed); length = lambda: r.lognormvariate(4, 1); now = busy = 0.; version = 0; lag = []
+    if wait:                                                                                # everyone waits for the slowest episode, then for the learner
+        for _ in range(steps):
+            d = [length() for _ in range(slots)]; now += max(d) + learn; busy += sum(d)
+        return steps * batch / now * 60, busy / (now * slots), 0.
+    run = [(length(), 0) for _ in range(slots)]; heapq.heapify(run); ready = []; free = 0.  # a finished slot starts a new episode at once
+    while version < steps:
+        now, born = heapq.heappop(run); d = length(); heapq.heappush(run, (now + d, version)); ready.append(born)
+        if len(ready) >= batch and now >= free:
+            lag += [version - b for b in ready[:batch]]; ready = ready[batch:]; version += 1; free = now + learn
+    return steps * batch / now * 60, 1., sum(lag) / len(lag)
+for name, w in (("wait for everyone", True), ("never wait", False)):
+    a, b, c = rollouts(wait=w); print(f"{name:18s} {a:4.0f} episodes a minute, generation machines busy {b:4.0%}, episodes are {c:.1f} model versions old")
+```
+
+Nhanh hơn nhiều, cái giá là bài làm do model **cũ hơn** viết ra. Ở đây trung bình chỉ cũ một phiên bản; máy học càng nhanh thì bài càng cũ. Có ba cách giữ cho nó không hại: bỏ bài quá cũ, giới hạn độ dài hàng đợi, hoặc sửa bằng tỉ số quan trọng ([[rl-suy-luan]]). Một điểm dễ bỏ sót: **bài ngắn xong trước**, nên những lô đầu tiên nghiêng về bài ngắn. [Bài khảo sát của Hugging Face](https://huggingface.co/blog/async-rl-training-landscape) so 16 thư viện mã nguồn mở, và gần như tất cả đi tới cùng thiết kế này.
+
+::end::
+
 ::more Máy sinh và máy học không cùng một model::
 
 Bài làm được sinh bằng vLLM (có thể 8 bit), gradient tính bằng PyTorch 16 bit. Trọng số như nhau nhưng xác suất từng token lệch chút ít, nên RL *tưởng* là on-policy lại hóa ra off-policy, và có thể sụp. **TIS** (truncated importance sampling, 2025) nhân gradient với tỉ số đã chặn trên:
 
 $$w=\min\!\left(\frac{\pi_{\text{học}}(y)}{\pi_{\text{sinh}}(y)},\ \rho\right)$$
+
+::math::
+**Nghĩa.** Token do máy sinh viết ra, nhưng máy học mới là người cần học. Tỉ số hai xác suất là hệ số bù cho sự khác nhau đó; $\min$ với $\rho$ là đặt trần.
+
+**Vì sao.** Token mà máy học coi là dễ gặp hơn máy sinh nghĩ thì bị lấy mẫu quá ít, nên tính nặng hơn. Đặt trần vì một tỉ số khổng lồ sẽ khiến cả lô học theo đúng một token.
+
+**Ví dụ.** $\rho=2$. Máy học 0,30, máy sinh 0,20: $w=1{,}5$. Máy học 0,30, máy sinh 0,01: tỉ số 30, bị chặn còn 2.
+::endmath::
 
 Chặn một phía: tỉ số lớn bị cắt để một token không lấn át cả batch, tỉ số nhỏ để nguyên. Khác phép cắt của PPO ([[rl-suy-luan]]), vốn đo model *mới* so với model *cũ*; TIS đo hai **bộ máy**.
 

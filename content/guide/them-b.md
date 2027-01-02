@@ -504,7 +504,7 @@ Quy trình rất thủ công, và đó là điểm hay của nó: mở nhật k�
 * Đọc nhật ký thật trước, chọn độ đo sau.
 * Ghi lỗi đầu tiên của mỗi phiên, gom nhóm, đếm, sửa nhóm lớn nhất.
 * Bộ chấm cũng sai; phải so nó với người trước khi tin.
-> Đây là bước 2 trong vòng vận hành ở bài cuối.
+> Đây là bước 2 trong vòng vận hành ở bài [[van-hanh]].
 --- en
 ? What should we do before choosing a metric?
 < Part 8 offers many metrics and LLM judges. This lesson is about what comes before all of them.
@@ -516,7 +516,7 @@ The process is very manual, and that is its strength: open real logs, write free
 * Read real logs first, choose metrics later.
 * Note the first error per session, group, count, fix the largest group.
 * Scorers make mistakes too; compare them with people before trusting them.
-> This is step 2 of the operations loop in the final lesson.
+> This is step 2 of the operations loop in [[van-hanh]].
 
 === chay-cuc-bo
 --- vi

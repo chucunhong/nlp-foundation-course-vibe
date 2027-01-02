@@ -7,6 +7,14 @@ Classical statistics says that more parameters than data means memorization. LLM
 
 $$E[(y-\hat f)^2]=\underbrace{(\text{bias})^2}_{\text{too simple}}+\underbrace{\text{variance}}_{\text{too sensitive to the sample}}+\text{noise}$$
 
+::math::
+**Meaning.** $\hat f$ is the model's prediction and $y$ the answer. The average error has three parts: **being off in one direction**, **changing with the sample it learned from**, and noise nobody can avoid.
+
+**Why.** Think of target shooting: bias is the whole group landing away from the centre, variance is the shots being scattered. The two errors are independent, so their squares add.
+
+**Example.** The answer is 10. Trained on three different datasets, the model predicts 7, 8, 9. The mean is 8, so bias² $=4$; the predictions scatter around 8 with variance 0.67. Add noise of 1: a total of 5.67.
+::endmath::
+
 The classic U shape: more complexity lowers bias and raises variance. True, but it is only the **left half** of the picture.
 
 ## Generalization bounds: from a sample to the truth
@@ -14,6 +22,14 @@ The classic U shape: more complexity lowers bias and raises variance. True, but 
 **Hoeffding**: if accuracy $\hat p$ is measured on $n$ independent examples, $P(|\hat p-p|>\varepsilon)\le2e^{-2n\varepsilon^2}$. If you **choose** the best of $|\mathcal H|$ models on that same data, the guarantee must hold for all of them at once:
 
 $$\varepsilon=\sqrt{\frac{\ln(2|\mathcal H|/\delta)}{2n}}$$
+
+::math::
+**Meaning.** $\varepsilon$ is the largest gap between measured and true score, valid with probability $1-\delta$. $n$ is the number of samples and $|\mathcal H|$ the number of models to choose from.
+
+**Why.** By Hoeffding, each model has probability $2e^{-2n\varepsilon^2}$ of being badly mismeasured. With $|\mathcal H|$ models this adds up to at most $|\mathcal H|$ times as much. Set the total equal to $\delta$ and solve for $\varepsilon$.
+
+**Example.** One model, $\delta=0.05$: $n=100$ gives $\varepsilon=0.136$; $n=400$ gives $0.068$. Halving the error takes **four** times the samples.
+::endmath::
 
 **By hand:** $n=1000,\delta=0.05$. One model: $\varepsilon=\sqrt{\ln40/2000}=0.043$. Choosing among 20: $\sqrt{\ln800/2000}=0.058$. The price of choosing grows only with the **log**.
 
@@ -37,6 +53,14 @@ On modular addition a model reaches 100% on the training set early, while test a
 ## NTK: an infinitely wide network is kernel regression
 
 In an extremely wide network (standard initialization), each weight barely moves during training, so the network behaves like a **linear** model around its initialization with kernel $K(x,x')=\langle\nabla_\theta f(x),\nabla_\theta f(x')\rangle$. Elegant because convergence can be proved. The limitation: in this regime **features are not learned**, and learning features is precisely the strength of real networks.
+
+::math::
+**Meaning.** $\nabla_\theta f(x)$ lists "how much each weight affects the output at $x$". $K(x,x')$ is the dot product of two such lists: how much the output at $x$ moves when we learn at $x'$.
+
+**Why.** A gradient step at $x'$ shifts the weights along $\nabla f(x')$; the output at $x$ changes by $\nabla f(x)$ times that shift. Multiply the two and you get $K$. Inputs that share many weights learn a lot from each other.
+
+**Example.** The model $f=wx$ has gradient $x$ with respect to $w$, so $K(2,3)=2\cdot3=6$. If the output at 3 is 1 too low and the learning rate is 0.01, the output at 2 rises by $0.01\cdot6=0.06$ without any training there.
+::endmath::
 
 ## muP: tune hyperparameters small, use them large
 

@@ -53,6 +53,14 @@ Mô hình có nhiều khái niệm hơn số chiều, nên các khái niệm **c
 
 $$z=\text{TopK}(W_{enc}(x-b)),\quad \hat x=W_{dec}z+b,\quad \mathcal L=\|x-\hat x\|^2$$
 
+::math::
+**Nghĩa.** $x$ là trạng thái bên trong model. $W_{enc}$ hỏi hàng nghìn khái niệm "có mặt không?", TopK chỉ giữ $k$ câu trả lời mạnh nhất, $W_{dec}$ dựng lại $x$ từ chúng. Loss là độ sai khi dựng lại.
+
+**Vì sao.** Nếu dựng lại được $x$ chỉ từ vài khái niệm thì mấy khái niệm đó đã tóm được nội dung của nó. Ép ít khái niệm sáng (thưa) để mỗi cái có nghĩa riêng, người đọc được.
+
+**Ví dụ.** Độ khớp với 4 khái niệm là $(0{,}2;3;0{,}1;1{,}5)$, $k=2$: còn $(0;3;0;1{,}5)$. Đọc là: "chủ yếu khái niệm 2, có một chút khái niệm 4".
+::endmath::
+
 Biến thể: ReLU+L1 (bị co giá trị), Gated, **TopK**, **JumpReLU**, Matryoshka; **transcoder** thay luôn MLP; **crosscoder** nối nhiều lớp/model.
 
 ::play superposition::

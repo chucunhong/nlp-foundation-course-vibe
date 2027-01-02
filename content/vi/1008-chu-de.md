@@ -23,6 +23,14 @@ Lần lượt bỏ một từ ra rồi gán lại với xác suất
 
 $$P(z=k\mid\cdot)\propto\underbrace{(n_{d,k}+\alpha)}_{\text{tài liệu này thích }k}\cdot\underbrace{\frac{n_{k,w}+\beta}{n_k+V\beta}}_{\text{chủ đề }k\text{ thích từ }w}$$
 
+::math::
+**Nghĩa.** $n_{d,k}$: tài liệu này đã có mấy từ thuộc chủ đề $k$. $n_{k,w}$: chủ đề $k$ đã có mấy lần từ $w$; $n_k$ là tổng số từ của chủ đề $k$. $\propto$ là "tỉ lệ với": tính xong mọi $k$ rồi chia cho tổng.
+
+**Vì sao.** Một từ nên theo chủ đề mà **cả tài liệu lẫn chính nó** đều thích, nên hai mức thích được nhân với nhau. $\alpha,\beta$ là số đếm ảo, để chuyện chưa từng thấy không bị xác suất 0.
+
+**Ví dụ.** Từ "bóng" trong bài có 8 từ thể thao, 2 từ kinh tế. "bóng" chiếm 50 trên 1.000 từ của thể thao, 1 trên 1.000 của kinh tế. Với $\alpha=0{,}1$, $\beta=0{,}01$, $V=1.000$: 0,401 so với 0,0021, tức 99,5% về thể thao.
+::endmath::
+
 Từ tụ lại với nhau dần dần, không cần đạo hàm.
 
 ```python

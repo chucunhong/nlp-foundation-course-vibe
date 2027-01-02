@@ -15,6 +15,14 @@ Backprop tells you the slope. The optimizer decides **how to step**. Each genera
 
 $$m\leftarrow\beta_1m+(1-\beta_1)g,\quad v\leftarrow\beta_2v+(1-\beta_2)g^2,\quad \theta\leftarrow\theta-\eta\frac{m/(1-\beta_1^t)}{\sqrt{v/(1-\beta_2^t)}+\epsilon}$$
 
+::math::
+**Meaning.** $m$ is the average **direction** of recent gradients. $v$ is the average squared gradient, that is their **size**. The step is direction divided by size, times $\eta$. ($\leftarrow$ means "becomes"; $\beta$ is the share of the old value kept.)
+
+**Why.** Dividing by $\sqrt v$ holds back parameters with large gradients and pushes those with small ones, so all move by similar amounts. $m$ and $v$ start at 0, which makes them falsely small at first; dividing by $1-\beta^t$ compensates. $\epsilon$ only prevents division by 0.
+
+**Example.** First step, $g=0.01$, $\beta_1=0.9$, $\beta_2=0.999$: $m=0.001$, corrected to $0.01$; $v=10^{-7}$, corrected to $10^{-4}$, whose root is $0.01$. The step is $\eta\cdot0.01/0.01=\eta$. Try $g=100$: the step is still $\eta$.
+::endmath::
+
 **AdamW** (2017): weight decay added to the gradient gets divided by $\sqrt v$ and distorted. AdamW subtracts $\eta\lambda\theta$ directly, separate from the adaptive part. It was the LLM default for years.
 
 **Muon** (2024): treat weights as a **matrix**, not a bag of numbers. Update matrices tend to be dominated by a few strong directions; Muon orthogonalizes them so every direction is learned evenly. Kimi K2 and DeepSeek-V4 use Muon for most matrices and AdamW for embeddings and the output head.
@@ -38,6 +46,14 @@ $g=0.1$, $\beta_1=0.9$, $\beta_2=0.999$: $m=0.01$, $v=10^{-5}$. Corrected: $\hat
 ## Muon: orthogonalizing with Newton–Schulz
 
 We want to replace $M=U\Sigma V^\top$ by $UV^\top$ (set every singular value to 1) without running an SVD. Iterating $X\leftarrow\frac32X-\frac12XX^\top X$ pushes every singular value in $(0,\sqrt3)$ to 1 using only matrix products.
+
+::math::
+**Meaning.** $X$ goes through this formula many times. Each round turns every singular value $s$ into $1.5s-0.5s^3$ and leaves the directions alone.
+
+**Why.** $XX^\top X$ has the same directions as $X$ with cubed singular values. The number 1 stays put because $1.5-0.5=1$; anything smaller is pushed up. Repeating makes all directions equally strong, using only multiplication, which GPUs do fastest.
+
+**Example.** $s=0.5$: round one $0.75-0.0625=0.6875$, round two $0.869$, round three $0.975$. It approaches 1.
+::endmath::
 
 ::code 3::
 

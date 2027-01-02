@@ -25,6 +25,14 @@ The **probability ranking principle** (PRP): if documents' relevance is independ
 
 $$w_t=\log\frac{p_t(1-u_t)}{u_t(1-p_t)}$$
 
+::math::
+**Meaning.** How strong is word $t$ as evidence of relevance? Compare the **odds** of seeing it in relevant documents, $\frac{p}{1-p}$, with the odds in the others, $\frac{u}{1-u}$.
+
+**Why.** Words are treated as independent, so their evidence multiplies; the $\log$ turns that into adding points. A word equally common in both groups has ratio 1 and score 0.
+
+**Example.** A word in 80% of relevant documents and 10% of the rest: $\frac{0.8\cdot0.9}{0.1\cdot0.2}=36$, score $\ln36=3.58$. If both were 50%, the score would be 0.
+::endmath::
+
 Knowing nothing about relevance, set $p_t=0.5$ and estimate $u_t\approx n_t/N$: $w_t\approx\log\frac{N-n_t}{n_t}$. That is BM25's **IDF**. Frequency saturation and the length penalty were added later.
 
 **By hand:** $N=1000,n_t=10$: $w_t=\ln\frac{990}{10}=4.6$. A word found in 500 documents: $w_t=0$.
@@ -41,6 +49,14 @@ Picture a random surfer: with probability $d=0.85$ they follow a random link on 
 
 $$PR(j)=\frac{1-d}{N}+d\sum_{i\to j}\frac{PR(i)}{\text{number of links out of }i}$$
 
+::math::
+**Meaning.** The score of page $j$ = a small part everyone gets (from random jumps) + votes from the pages linking to it. Each page **splits** its score evenly among its outgoing links.
+
+**Why.** Votes from important pages weigh more, and a page that links everywhere gives lighter votes. The random jump keeps the surfer from being stuck in a dead end.
+
+**Example.** $N=10$, $d=0.85$. Page $j$ gets votes from a page scoring 0.4 with 4 links (adding 0.1) and one scoring 0.1 with 1 link (also 0.1): $0.015+0.85\cdot0.2=0.185$.
+::endmath::
+
 **By hand:** A→B, A→C, B→C, C→A. Solving gives $PR(A)=0.388$, $PR(B)=0.215$, $PR(C)=0.397$. C is highest with two votes; A is close behind with a single vote, because that vote comes from C.
 
 ::code 2::
@@ -52,6 +68,14 @@ $$PR(j)=\frac{1-d}{N}+d\sum_{i\to j}\frac{PR(i)}{\text{number of links out of }i
 ## Learning from clicks
 
 Clicks are cheap and plentiful but **biased**: people click the first result because it is first. The **position-based model** (PBM): $P(\text{click})=P(\text{position }k\text{ is seen})\times P(\text{relevant})$. To recover relevance, divide by the probability of being seen (**IPW**). The **cascade model**: users read from the top and stop at the first satisfying result.
+
+::math::
+**Meaning.** A click needs two things: the user **looks at** position $k$, and the result is **worth clicking**. We observe the product but want only the second part.
+
+**Why.** The two are treated as independent, so their probabilities multiply; to isolate one, divide by the other. Results lower down are seen less, so each click there is worth more.
+
+**Example.** Everyone looks at position 1 and 15% click: relevance $0.15/1=15\%$. Only 20% look at position 5 and 5% click: relevance $0.05/0.2=25\%$. The fifth result is really the better one.
+::endmath::
 
 ::code 3::
 
